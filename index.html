@@ -74,6 +74,7 @@
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
+    html, body { overscroll-behavior-x: none; }
     html { font-size: 14px; }
     body {
       background: var(--surface);
@@ -97,18 +98,19 @@
     .spacer { flex: 1; }
 
     /* =========================================================
-       Enhanced Ripple & Press Feedback
+       Enhanced Ripple "Duang" & Bouncy Press Feedback
        ========================================================= */
     .rp { position: relative; overflow: hidden; isolation: isolate; }
     .ripple-wave {
       position: absolute; border-radius: 50%; pointer-events: none; z-index: 3;
-      background: radial-gradient(circle, rgba(11, 87, 208, .24) 0%, rgba(11, 87, 208, .08) 55%, transparent 72%);
+      background: radial-gradient(circle, rgba(11, 87, 208, .32) 0%, rgba(11, 87, 208, .12) 52%, transparent 72%);
       transform: scale(0);
-      animation: ripple .75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: rippleDuang .72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    @keyframes ripple {
-      0%   { transform: scale(0); opacity: .9; }
-      100% { transform: scale(1.25); opacity: 0; }
+    @keyframes rippleDuang {
+      0%   { transform: scale(0); opacity: .95; }
+      65%  { opacity: .45; }
+      100% { transform: scale(1.38); opacity: 0; }
     }
 
     .particle { position: fixed; width: 8px; height: 8px; border-radius: 50%; pointer-events: none; z-index: 3000; }
@@ -116,6 +118,11 @@
     /* =========================================================
        Buttons & Chrome-style Ask Gemini Pill
        ========================================================= */
+    .btn, .fchip, .icon-btn, .check-pill, .btn-send-up {
+      transition: transform .42s cubic-bezier(0.34, 1.78, 0.64, 1),
+                  border-radius .35s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  background-color .2s ease, box-shadow .22s ease, color .2s ease;
+    }
     .btn {
       position: relative; overflow: hidden; isolation: isolate;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
@@ -124,10 +131,14 @@
       border: 1px solid transparent;
       font-size: 14px; font-weight: 500; letter-spacing: .01em;
       white-space: nowrap; flex-shrink: 0; user-select: none; outline: none;
-      transition: border-radius .35s var(--spring), transform .35s var(--spring),
-                  background-color .2s var(--ease), box-shadow .2s var(--ease), color .2s var(--ease);
     }
-    .btn:active:not(:disabled) { border-radius: 12px; transform: scale(.96); }
+    .btn:active:not(:disabled),
+    .fchip:active:not(:disabled),
+    .check-pill:active:not(:disabled),
+    .btn-send-up:active:not(:disabled) {
+      transform: scale(0.90);
+      border-radius: 14px;
+    }
     .btn:focus-visible { box-shadow: 0 0 0 3px var(--primary-container); }
     .btn:disabled { opacity: .45; cursor: not-allowed; }
     .btn.sm { height: 34px; padding: 0 14px; font-size: 12.5px; }
@@ -189,10 +200,9 @@
       display: inline-flex; align-items: center; justify-content: center;
       flex-shrink: 0;
       background: transparent; border: none; color: var(--on-surface-variant);
-      transition: background-color .2s var(--ease), transform .35s var(--spring), border-radius .35s var(--spring);
     }
     .icon-btn:hover { background: rgba(31,31,31,.07); }
-    .icon-btn:active { transform: scale(.88); border-radius: 12px; }
+    .icon-btn:active:not(:disabled) { transform: scale(0.84); border-radius: 14px; }
     .icon-btn.sm { width: 30px; height: 30px; }
 
     /* =========================================================
@@ -248,10 +258,8 @@
       border: 1px solid rgba(15, 23, 42, .08); background: rgba(255, 255, 255, .72);
       font-size: 12px; font-weight: 500; color: var(--on-surface-variant);
       flex-shrink: 0; white-space: nowrap;
-      transition: all .3s var(--spring);
     }
     .fchip:hover { background: var(--surface-dim); border-color: rgba(15, 23, 42, .14); }
-    .fchip:active { transform: scale(.95); }
     .fchip.selected {
       border-color: rgba(15, 23, 42, .12);
       background: rgba(255, 255, 255, .96);
@@ -390,20 +398,20 @@
     .prompt-bar {
       position: sticky; top: 12px; z-index: 15;
       isolation: isolate;
-      border-radius: var(--r-xl);
+      border-radius: 26px;
       margin-bottom: 20px;
     }
     .prompt-bar::after, .prompt-bar-inner::before { display: none !important; animation: none !important; }
 
     .prompt-bar-inner {
       position: relative; z-index: 1;
-      background: rgba(255, 255, 255, .92);
+      background: rgba(255, 255, 255, .94);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border-radius: inherit;
+      border-radius: 26px;
       border: 1px solid rgba(15, 23, 42, .08);
-      padding: 6px 8px 6px 14px;
-      display: flex; align-items: center; gap: 8px;
+      padding: 12px 14px 10px;
+      display: flex; flex-direction: column; align-items: stretch; gap: 8px;
       box-shadow: 0 4px 18px rgba(15, 23, 42, .06);
       transition: box-shadow .28s var(--ease), background-color .25s var(--ease), border-color .25s var(--ease);
     }
@@ -412,8 +420,12 @@
       box-shadow: 0 8px 26px rgba(11, 87, 208, .12);
     }
 
+    .prompt-top-row {
+      display: flex; align-items: flex-start; gap: 10px; width: 100%;
+    }
+
     .prompt-spark {
-      width: 32px; height: 32px; border-radius: 10px;
+      width: 34px; height: 34px; border-radius: 11px; margin-top: 2px;
       display: flex; align-items: center; justify-content: center;
       background: radial-gradient(circle at 35% 28%, #1C2238 0%, #0D101C 68%, #07080F 100%);
       border: 1px solid rgba(99, 102, 241, .28);
@@ -435,61 +447,133 @@
     .prompt-bar.is-thinking .prompt-spark svg { animation: spin 1.5s linear infinite; }
 
     .floating-input {
-      flex: 1; min-width: 120px; height: 38px; border: none; outline: none;
-      font-size: 14.5px; background: transparent; color: var(--on-surface);
+      flex: 1; width: 100%; min-width: 0;
+      min-height: 46px; max-height: 140px;
+      border: none; outline: none; resize: none; overflow-y: auto;
+      font-size: 15px; line-height: 1.5; padding: 2px 2px;
+      background: transparent; color: var(--on-surface);
     }
     .floating-input::placeholder { color: var(--muted); }
-    input[type="search"]::-webkit-search-cancel-button { display: none; }
     .kbd {
       font-size: 11px; color: var(--muted); border: 1px solid rgba(15, 23, 42, .12);
-      border-radius: 6px; padding: 0 6px; line-height: 18px;
-      font-variant-numeric: tabular-nums;
+      border-radius: 6px; padding: 0 6px; line-height: 18px; margin-top: 6px;
+      font-variant-numeric: tabular-nums; flex-shrink: 0;
       background: rgba(255, 255, 255, .6);
     }
-    #quickTypeSelector { display: flex; gap: 4px; flex-shrink: 0; }
-    #quickTypeSelector .fchip { height: 28px; padding: 0 10px; font-size: 12px; flex-shrink: 0; white-space: nowrap; }
-    .prompt-main-row, .prompt-sub-row, .prompt-sub-actions { display: contents; }
+
+    .prompt-toolbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding-top: 2px;
+    }
+    .prompt-toolbar-left, .prompt-toolbar-right {
+      display: flex; align-items: center; gap: 6px; min-width: 0;
+    }
+    #quickTypeSelector { display: flex; gap: 5px; flex-shrink: 0; }
+    #quickTypeSelector .fchip { height: 30px; padding: 0 11px; font-size: 12px; flex-shrink: 0; white-space: nowrap; }
+
+    /* Multimodal Attachment Strip & Plus Menu */
+    .attachment-strip {
+      display: flex; flex-wrap: wrap; gap: 6px; width: 100%;
+    }
+    .attachment-strip:empty { display: none; }
+    .attach-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      max-width: 210px; height: 34px; padding: 3px 8px 3px 5px;
+      border-radius: 12px; background: var(--surface-dim);
+      border: 1px solid rgba(15, 23, 42, .08);
+      font-size: 12px; font-weight: 500; color: var(--on-surface);
+    }
+    .attach-thumb {
+      width: 24px; height: 24px; border-radius: 7px; object-fit: cover; flex-shrink: 0;
+    }
+    .attach-file-ico {
+      width: 24px; height: 24px; border-radius: 7px; flex-shrink: 0;
+      background: rgba(11, 87, 208, .10); color: var(--primary);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .attach-name {
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1;
+    }
+    .attach-rm {
+      width: 18px; height: 18px; border-radius: 50%; border: none;
+      background: rgba(15, 23, 42, .08); color: var(--on-surface-variant);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 11px; line-height: 1; flex-shrink: 0;
+    }
+    .attach-rm:hover { background: rgba(225, 29, 72, .14); color: var(--academic); }
+
+    .attach-wrap { position: relative; flex-shrink: 0; }
+    .attach-btn {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: var(--surface-dim); color: var(--on-surface);
+    }
+    .attach-btn:hover { background: #E3EAF5; }
+    .attach-menu {
+      position: absolute; left: 0; top: calc(100% + 8px); z-index: 40;
+      min-width: 204px; padding: 6px;
+      border-radius: 16px; background: rgba(255, 255, 255, .98);
+      border: 1px solid rgba(15, 23, 42, .09);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, .14);
+      display: none; flex-direction: column; gap: 2px;
+    }
+    .attach-menu.open { display: flex; animation: rise .18s var(--ease-out); }
+    .attach-menu.upward { top: auto; bottom: calc(100% + 8px); }
+    .attach-menu-item {
+      display: flex; align-items: center; gap: 10px;
+      width: 100%; padding: 9px 11px; border: none; border-radius: 11px;
+      background: transparent; text-align: left;
+      font-size: 13px; font-weight: 500; color: var(--on-surface);
+      transition: background-color .18s ease;
+    }
+    .attach-menu-item:hover { background: var(--surface-dim); }
+
+    /* Circular Gradient Up-Arrow Send Button */
+    .btn-send-up {
+      position: relative; overflow: hidden; isolation: isolate;
+      width: 38px; height: 38px; border-radius: 50%; border: none;
+      background: var(--gemini); background-size: 160% 100%; color: #fff;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(155, 114, 203, .30);
+    }
+    .btn-send-up:hover:not(:disabled) {
+      background-position: 100% 0;
+      box-shadow: 0 6px 18px rgba(155, 114, 203, .42);
+      transform: translateY(-1px);
+    }
+    .btn-send-up:disabled { opacity: .45; cursor: not-allowed; }
 
     @media (min-width: 769px) {
       #main-container::before {
         content: "";
         position: fixed;
         top: 0; left: 0; right: 0;
-        height: 84px; /* 頂部間距 + 輸入框高度 + 下緣約 18px 窄漸變區 */
-        background: linear-gradient(to bottom, var(--surface) 0%, var(--surface) 74%, rgba(248, 250, 253, 0) 100%);
+        height: 146px; /* 頂部間距 + Gemini 兩層輸入框高度 + 下緣窄漸變區 */
+        background: linear-gradient(to bottom, var(--surface) 0%, var(--surface) 84%, rgba(248, 250, 253, 0) 100%);
         backdrop-filter: blur(8px);
         -webkit-backdrop-filter: blur(8px);
-        -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 76%, transparent 100%);
-        mask-image: linear-gradient(to bottom, #000 0%, #000 76%, transparent 100%);
+        -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 86%, transparent 100%);
+        mask-image: linear-gradient(to bottom, #000 0%, #000 86%, transparent 100%);
         pointer-events: none;
         z-index: 14; /* 位於側邊欄 (20) 與輸入框 (15) 之下，捲動內容之上 */
       }
-      .prompt-bar-inner .prompt-spark { order: 1; }
-      .prompt-bar-inner #quickPromptInput { order: 2; }
-      .prompt-bar-inner .kbd { order: 3; }
-      .prompt-bar-inner #quickTypeSelector { order: 4; }
-      .prompt-bar-inner #voiceStatusBadge { order: 5; }
-      .prompt-bar-inner #voiceBtn { order: 6; }
-      .prompt-bar-inner #quickAddBtn { order: 7; }
-      .prompt-bar-inner #aiPlanBtn { order: 8; }
-      .prompt-bar-inner #detailBtn { order: 9; }
     }
 
-    /* Gemini Voice Input States (Recording & Transcribing) */
-    #voiceBtn.recording {
+    /* Unified Dual-Track Voice Input States (Recording & Transcribing) */
+    .voice-btn.recording, #voiceBtn.recording, #chatVoiceBtn.recording {
       background: var(--academic-bg);
       color: var(--academic);
       animation: voicePulse 1.4s ease-out infinite;
     }
-    #voiceBtn.transcribing {
+    .voice-btn.transcribing, #voiceBtn.transcribing, #chatVoiceBtn.transcribing {
       background: #EEF3FE;
       color: var(--primary);
       cursor: wait;
     }
     .voice-status-badge {
       display: none; align-items: center; gap: 6px;
-      height: 28px; padding: 0 10px; border-radius: var(--r-full);
+      height: 26px; padding: 0 10px; border-radius: var(--r-full);
       font-size: 12px; font-weight: 600; white-space: nowrap; flex-shrink: 0;
+      align-self: flex-start;
       font-variant-numeric: tabular-nums;
     }
     .voice-status-badge.recording {
@@ -724,6 +808,7 @@
       border-top: 1px solid rgba(15, 23, 42, .06);
       min-height: 40px;
     }
+    .card-foot-meta { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; overflow: hidden; }
     .card-tags { display: flex; gap: 6px; overflow: hidden; min-width: 0; mask-image: linear-gradient(90deg, #000 85%, transparent); }
     .mobile-step-count { display: none; }
 
@@ -757,10 +842,8 @@
       height: 28px; padding: 0 10px; border-radius: var(--r-full);
       border: 1px solid rgba(15, 23, 42, .12); background: var(--surface-card); color: var(--on-surface-variant);
       font-size: 11.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px;
-      transition: all .28s var(--spring);
     }
     .check-pill:hover { background: var(--surface-dim); color: var(--on-surface); border-color: rgba(15, 23, 42, .2); }
-    .check-pill:active { transform: scale(.92); border-radius: 10px; }
     .check-pill.done { background: var(--green-bg); color: var(--green-strong); border-color: rgba(22, 163, 74, .25); }
 
     .card.thinking {
@@ -988,7 +1071,7 @@
       transform: translateY(0) scale(1);
     }
     .chat-head {
-      padding: 13px 14px 11px 16px;
+      padding: 12px 12px 11px 16px;
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       border-bottom: 1px solid rgba(15, 23, 42, .07);
       flex-shrink: 0;
@@ -1000,7 +1083,15 @@
     .chat-head-title svg { fill: url(#gemGradBrand); }
     .chat-model-label {
       font-size: 11px; font-weight: 500; color: var(--muted);
-      overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 120px;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 110px;
+    }
+    #closeChatDrawerBtn, .chat-close-btn {
+      min-width: 48px; height: 36px; width: auto;
+      padding: 0 14px; border-radius: 9999px;
+      background: var(--surface-dim); color: var(--on-surface-variant);
+    }
+    #closeChatDrawerBtn:hover, .chat-close-btn:hover {
+      background: rgba(15, 23, 42, .10); color: var(--on-surface);
     }
     .chat-context-bar {
       padding: 8px 16px;
@@ -1043,6 +1134,18 @@
       padding: 10px 13px; border-radius: 16px;
       font-size: 13.5px; line-height: 1.55; word-break: break-word;
     }
+    .chat-msg-attachments {
+      display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px;
+    }
+    .chat-msg-att-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 2px 8px; border-radius: 8px;
+      background: rgba(255, 255, 255, .20); font-size: 11.5px;
+    }
+    .chat-msg-att-thumb {
+      width: 44px; height: 44px; border-radius: 8px; object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, .28);
+    }
     .chat-msg-wrap.user .chat-bubble {
       background: var(--primary); color: #fff;
       border-bottom-right-radius: 6px;
@@ -1066,18 +1169,33 @@
     .chat-foot {
       padding: 10px 12px;
       border-top: 1px solid rgba(15, 23, 42, .07);
-      display: flex; align-items: center; gap: 8px;
-      background: rgba(255, 255, 255, .86);
+      background: rgba(255, 255, 255, .92);
       flex-shrink: 0;
     }
-    .chat-input {
-      flex: 1; min-width: 0; height: 38px; padding: 0 13px;
-      border-radius: var(--r-full);
-      border: 1px solid rgba(15, 23, 42, .12);
-      background: var(--surface); font-size: 13.5px; outline: none;
-      transition: border-color .2s ease, box-shadow .2s ease;
+    .chat-composer {
+      display: flex; flex-direction: column; gap: 6px;
+      padding: 8px 10px 7px;
+      border-radius: 22px;
+      border: 1px solid rgba(15, 23, 42, .11);
+      background: var(--surface);
+      transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
     }
-    .chat-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-container); background: #fff; }
+    .chat-composer:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-container);
+      background: #fff;
+    }
+    .chat-input {
+      width: 100%; min-width: 0; min-height: 36px; max-height: 120px;
+      padding: 4px 4px; border: none; outline: none; resize: none; overflow-y: auto;
+      background: transparent; font-size: 14px; line-height: 1.48; color: var(--on-surface);
+    }
+    .chat-input::placeholder { color: var(--muted); }
+    .chat-toolbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    }
+    .chat-toolbar-right { display: flex; align-items: center; gap: 6px; }
+    .chat-toolbar .btn-send-up { width: 34px; height: 34px; }
 
     @keyframes spin { to { transform: rotate(360deg); } }
 
@@ -1119,7 +1237,7 @@
       /* Mobile: remove top fade scrim & redundant FAB, reserve bottom space for thumb prompt bar + nav */
       #main-container::before { display: none !important; }
       .fab { display: none !important; }
-      #main-container { padding: 14px 14px calc(156px + env(safe-area-inset-bottom)); }
+      #main-container { padding: 14px 14px calc(214px + env(safe-area-inset-bottom)); }
 
       /* Clean Settings View on Mobile */
       body[data-tab="settings"] .prompt-bar,
@@ -1128,7 +1246,7 @@
         display: none !important;
       }
 
-      /* Mobile Thumb-Zone Docked Prompt Bar with Smooth Collapsible Sub-Row */
+      /* Mobile Gemini Conversational Large Prompt Bar (Thumb-Zone Docked) */
       .prompt-bar {
         position: fixed;
         top: auto;
@@ -1137,36 +1255,21 @@
         margin: 0; z-index: 25;
       }
       .prompt-bar-inner {
-        flex-direction: column; align-items: stretch; gap: 0;
-        padding: 6px 8px; border-radius: 22px;
-        background: rgba(255, 255, 255, .95);
+        padding: 10px 12px 9px; border-radius: 26px; gap: 6px;
+        background: rgba(255, 255, 255, .96);
         box-shadow: 0 8px 28px rgba(15, 23, 42, .12), 0 0 0 1px rgba(15, 23, 42, .07);
       }
-      .voice-status-badge { width: 100%; justify-content: center; margin-bottom: 6px; }
-      .prompt-main-row {
-        display: flex; align-items: center; gap: 6px; width: 100%;
-      }
-      .prompt-main-row .prompt-spark { display: none; } /* 手機端省空間，把位置讓給輸入框與麥克風 */
-      .prompt-main-row .floating-input { flex: 1; min-width: 0; height: 36px; font-size: 14px; }
+      .prompt-top-row .prompt-spark { display: none; }
       .prompt-bar .kbd { display: none; }
+      .floating-input { min-height: 46px; max-height: 140px; font-size: 14.5px; }
+      .prompt-bar .attach-menu { top: auto; bottom: calc(100% + 10px); }
+      .prompt-toolbar { gap: 4px; }
+      .prompt-toolbar-left, .prompt-toolbar-right { gap: 5px; }
+      #quickTypeSelector { gap: 4px; }
+      #quickTypeSelector .fchip { height: 30px; padding: 0 9px; font-size: 11.5px; }
       #voiceBtn { width: 34px; height: 34px; flex-shrink: 0; }
-      #aiPlanBtn { padding: 0 12px; flex-shrink: 0; white-space: nowrap; }
-
-      .prompt-sub-row {
-        display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%;
-        max-height: 0; opacity: 0; overflow: hidden; margin-top: 0;
-        transition: max-height .32s cubic-bezier(0.2, 0, 0, 1), opacity .25s ease, margin-top .28s ease;
-      }
-      .prompt-bar:focus-within .prompt-sub-row,
-      .prompt-bar.has-text .prompt-sub-row {
-        max-height: 46px; opacity: 1; margin-top: 8px; padding-top: 8px;
-        border-top: 1px solid rgba(15, 23, 42, .06);
-      }
-      .prompt-sub-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-      #quickTypeSelector { flex-shrink: 0; overflow-x: auto; scrollbar-width: none; }
-      #quickTypeSelector::-webkit-scrollbar { display: none; }
-      #quickAddBtn { padding: 0 11px; flex-shrink: 0; white-space: nowrap; }
-      #detailBtn { display: inline-flex; width: 34px; height: 34px; flex-shrink: 0; }
+      #quickAddBtn { height: 32px; padding: 0 10px; font-size: 12px; flex-shrink: 0; }
+      #detailBtn { display: none; }
 
       .display { font-size: 24px; }
       .home-page-head { align-items: flex-start; gap: 10px; margin-bottom: 12px; }
@@ -1189,18 +1292,36 @@
       .stat-label { font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
       .col-select { display: none; }
 
-      /* High-Density Compact Mobile Cards (Single Column, ~3.5-4 per screen) */
+      /* High-Density Compact Mobile Cards with Permanent ✓ Done Footer */
       .card-grid, .card-grid[data-cols] { grid-template-columns: 1fr; gap: 10px; }
       .card { padding: 12px 14px; gap: 6px; border-radius: 16px; }
       .card .star-btn.sm { width: 24px; height: 24px; }
       .card-title { font-size: 15px; line-height: 1.35; -webkit-line-clamp: 1; }
       .card-desc { font-size: 12.5px; line-height: 1.4; -webkit-line-clamp: 1; }
-      .card-actions { display: none !important; }
       .card-foot {
-        border-top: none; padding-top: 0; margin-top: 2px; min-height: 0;
-        order: 1;
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-top: 6px;
+        padding-top: 8px;
+        min-height: 0;
+        border-top: 1px solid rgba(15, 23, 42, .05);
+        order: 3;
       }
-      .card-foot.is-mobile-empty { display: none; }
+      .card-actions {
+        display: flex !important;
+        opacity: 1 !important;
+        transform: none !important;
+        pointer-events: auto !important;
+        margin-left: auto;
+      }
+      .card-actions .btn { display: none; }
+      .card-actions .check-pill {
+        height: 28px;
+        padding: 0 12px;
+        font-size: 12px;
+      }
       .mobile-step-count {
         display: inline-flex; align-items: center; gap: 4px;
         font-size: 11.5px; font-weight: 600; color: var(--muted);
@@ -1263,9 +1384,9 @@
         display: none;
       }
 
-      /* 懸浮 Gemini 聊天按鈕在手機版上移避開底部輸入框，輸入框啟用時平滑隱藏 */
+      /* 懸浮 Gemini 聊天按鈕在手機版上移避開底部大輸入框，輸入框啟用時平滑隱藏 */
       .chat-fab, #chatFabBtn {
-        right: 16px; bottom: calc(138px + env(safe-area-inset-bottom)) !important;
+        right: 16px; bottom: calc(188px + env(safe-area-inset-bottom)) !important;
         width: 48px; height: 48px; z-index: 35;
         transition: transform .25s cubic-bezier(0.2, 0, 0, 1), opacity .22s ease;
       }
@@ -1285,7 +1406,7 @@
         z-index: 65;
       }
       .chat-drawer.open { transform: translateY(0); }
-      #appToast { bottom: calc(136px + env(safe-area-inset-bottom)); }
+      #appToast { bottom: calc(192px + env(safe-area-inset-bottom)); }
     }
   </style>
 </head>
@@ -1448,39 +1569,58 @@
   <main id="main-container">
     <div class="prompt-bar" id="promptBar">
       <div class="prompt-bar-inner">
-        <span id="voiceStatusBadge" class="voice-status-badge" aria-live="polite"></span>
+        <input type="file" id="promptImageInput" accept="image/*" multiple style="display:none" onchange="handleAttachmentFiles('prompt', this.files); this.value='';">
+        <input type="file" id="promptFileInput" accept=".pdf,.txt,.md,.csv,.json,image/*" multiple style="display:none" onchange="handleAttachmentFiles('prompt', this.files); this.value='';">
 
-        <div class="prompt-main-row">
+        <span id="voiceStatusBadge" class="voice-status-badge" aria-live="polite"></span>
+        <div id="promptAttachmentStrip" class="attachment-strip"></div>
+
+        <div class="prompt-top-row">
           <div class="prompt-spark" onclick="$('quickPromptInput').focus()" aria-hidden="true">
             <svg width="26" height="26" viewBox="0 0 120 120" fill="none"><use href="#mindnoteLogoSvg"/></svg>
           </div>
-          <button id="voiceBtn" class="icon-btn" onclick="toggleVoiceInput()" title="Gemini 語音輸入" aria-label="Gemini Voice Input">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg>
-          </button>
-          <input id="quickPromptInput" class="floating-input" type="search" name="mindnote_capture_field"
-                 autocomplete="off" autocorrect="on" enterkeyhint="done"
-                 data-lpignore="true" data-1p-ignore="true" data-form-type="other"
-                 oninput="syncPromptHasText()"
-                 onkeydown="if(event.key==='Enter' && !event.isComposing) executeQuickLocalAdd()">
+          <textarea id="quickPromptInput" class="floating-input" rows="2" name="mindnote_capture_field"
+                    autocomplete="off" autocorrect="on"
+                    data-lpignore="true" data-1p-ignore="true" data-form-type="other"
+                    oninput="autoResizeTextarea(this); syncPromptHasText();"
+                    onkeydown="handlePromptKeydown(event)"></textarea>
           <span class="kbd">/</span>
-          <button id="aiPlanBtn" class="btn btn-ai sm" onclick="executeAiQuickCapture()">
-            <svg width="16" height="16" viewBox="0 0 120 120" fill="none" style="filter:drop-shadow(0 1px 2px rgba(7,8,15,.4));"><use href="#mindnoteLogoSvg"/></svg>
-            <span data-i18n="aiPlanBtn">AI 整理</span>
-          </button>
         </div>
 
-        <div class="prompt-sub-row">
-          <div id="quickTypeSelector">
-            <button type="button" class="fchip cat-academic" data-type="academic" onmousedown="event.preventDefault()" onclick="setQuickType('academic')"><span class="dot"></span><span data-i18n="academicShort">學術</span></button>
-            <button type="button" class="fchip cat-memo" data-type="memo" onmousedown="event.preventDefault()" onclick="setQuickType('memo')"><span class="dot"></span><span data-i18n="memoShort">備忘</span></button>
+        <div class="prompt-toolbar">
+          <div class="prompt-toolbar-left">
+            <div class="attach-wrap">
+              <button type="button" id="attachBtn" class="icon-btn attach-btn" onmousedown="event.preventDefault()" onclick="toggleAttachMenu('prompt', event)" title="附加檔案" aria-label="Attach files">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+              <div id="promptAttachMenu" class="attach-menu" onclick="event.stopPropagation()">
+                <button type="button" class="attach-menu-item" onclick="closeAllAttachMenus(); $('promptImageInput').click();">
+                  <span>🖼️</span><span data-i18n="attachImage">圖片 / 拍照</span>
+                </button>
+                <button type="button" class="attach-menu-item" onclick="closeAllAttachMenus(); $('promptFileInput').click();">
+                  <span>📄</span><span data-i18n="attachFile">文件 / PDF / 雲端檔案</span>
+                </button>
+              </div>
+            </div>
+            <div id="quickTypeSelector">
+              <button type="button" class="fchip cat-academic" data-type="academic" onmousedown="event.preventDefault()" onclick="setQuickType('academic')"><span class="dot"></span><span data-i18n="academicShort">學術</span></button>
+              <button type="button" class="fchip cat-memo" data-type="memo" onmousedown="event.preventDefault()" onclick="setQuickType('memo')"><span class="dot"></span><span data-i18n="memoShort">備忘</span></button>
+            </div>
           </div>
-          <div class="prompt-sub-actions">
-            <button id="quickAddBtn" class="btn btn-outlined sm" onmousedown="event.preventDefault()" onclick="executeQuickLocalAdd()">
+
+          <div class="prompt-toolbar-right">
+            <button type="button" id="voiceBtn" class="icon-btn voice-btn" onmousedown="event.preventDefault()" onclick="toggleUnifiedVoice('quickPromptInput', 'voiceBtn')" title="Gemini 語音輸入" aria-label="Gemini Voice Input">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg>
+            </button>
+            <button type="button" id="quickAddBtn" class="btn btn-outlined sm" onmousedown="event.preventDefault()" onclick="executeQuickLocalAdd()">
               <span>＋</span>
               <span data-i18n="addBtn">新增</span>
             </button>
-            <button id="detailBtn" class="icon-btn" onmousedown="event.preventDefault()" onclick="openNewModalWithDraft()" title="Full Form">
+            <button type="button" id="detailBtn" class="icon-btn" onmousedown="event.preventDefault()" onclick="openNewModalWithDraft()" title="Full Form" aria-label="Full Form">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/></svg>
+            </button>
+            <button type="button" id="aiPlanBtn" class="btn-send-up rp" onmousedown="event.preventDefault()" onclick="executeAiQuickCapture()" title="AI 整理" aria-label="AI Plan & Send">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
             </button>
           </div>
         </div>
@@ -1630,10 +1770,10 @@
         <span id="chatTitleLabel">Gemini 對話助手</span>
         <span id="chatModelBadge" class="chat-model-label"></span>
       </div>
-      <div class="row gap4">
+      <div class="row gap6">
         <button type="button" id="chatClearBtn" class="btn btn-text xs" onclick="clearChatHistory()"></button>
-        <button type="button" class="icon-btn sm" onclick="closeChatDrawer()" aria-label="Close Chat">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        <button type="button" id="closeChatDrawerBtn" class="icon-btn chat-close-btn" onclick="closeChatDrawer()" aria-label="Close Chat">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
     </div>
@@ -1647,9 +1787,39 @@
     </div>
     <div id="chatBody" class="chat-body"></div>
     <div class="chat-foot">
-      <input id="chatInput" class="chat-input" autocomplete="off"
-             onkeydown="if(event.key==='Enter' && !event.isComposing) sendChatMessage()">
-      <button type="button" id="chatSendBtn" class="btn btn-filled sm" onclick="sendChatMessage()"></button>
+      <input type="file" id="chatImageInput" accept="image/*" multiple style="display:none" onchange="handleAttachmentFiles('chat', this.files); this.value='';">
+      <input type="file" id="chatFileInput" accept=".pdf,.txt,.md,.csv,.json,image/*" multiple style="display:none" onchange="handleAttachmentFiles('chat', this.files); this.value='';">
+      <div class="chat-composer">
+        <span id="chatVoiceBadge" class="voice-status-badge" aria-live="polite"></span>
+        <div id="chatAttachmentStrip" class="attachment-strip"></div>
+        <textarea id="chatInput" class="chat-input" rows="1" autocomplete="off"
+                  data-lpignore="true" data-1p-ignore="true" data-form-type="other"
+                  oninput="autoResizeTextarea(this, 120)"
+                  onkeydown="handleChatKeydown(event)"></textarea>
+        <div class="chat-toolbar">
+          <div class="attach-wrap">
+            <button type="button" id="chatAttachBtn" class="icon-btn attach-btn" onmousedown="event.preventDefault()" onclick="toggleAttachMenu('chat', event)" title="附加檔案" aria-label="Attach files">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+            <div id="chatAttachMenu" class="attach-menu upward" onclick="event.stopPropagation()">
+              <button type="button" class="attach-menu-item" onclick="closeAllAttachMenus(); $('chatImageInput').click();">
+                <span>🖼️</span><span data-i18n="attachImage">圖片 / 拍照</span>
+              </button>
+              <button type="button" class="attach-menu-item" onclick="closeAllAttachMenus(); $('chatFileInput').click();">
+                <span>📄</span><span data-i18n="attachFile">文件 / PDF / 雲端檔案</span>
+              </button>
+            </div>
+          </div>
+          <div class="chat-toolbar-right">
+            <button type="button" id="chatVoiceBtn" class="icon-btn sm voice-btn" onmousedown="event.preventDefault()" onclick="toggleUnifiedVoice('chatInput', 'chatVoiceBtn')" title="Gemini 語音輸入" aria-label="Gemini Voice Input">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg>
+            </button>
+            <button type="button" id="chatSendBtn" class="btn-send-up rp" onmousedown="event.preventDefault()" onclick="sendChatMessage()" aria-label="Send">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
   </aside>
 
@@ -1711,8 +1881,9 @@
         voiceTitle: 'Gemini 語音輸入', voiceNeedKey: '請先至「設定」填入 Gemini API Key 才能使用語音輸入',
         voiceNoMic: '此瀏覽器或非 HTTPS 環境不支援麥克風錄音', voiceMicDenied: '無法取得麥克風權限，請允許麥克風存取',
         voiceRecording: sec => `錄音中 ${sec}`, voiceTapStop: '🎤 錄音中… 再次點擊麥克風結束並轉錄',
-        voiceTranscribing: '語音轉錄中…', voiceDone: m => `✨ 語音轉錄完成（${m}）`,
-        voiceTooShort: '錄音時間太短，未偵測到語音內容', voiceEmpty: '未能辨識出語音文字，請再試一次'
+        voiceTranscribing: 'Gemini 精準校對中…', voiceDone: m => `✨ 語音轉錄完成（${m}）`,
+        voiceTooShort: '錄音時間太短，未偵測到語音內容', voiceEmpty: '未能辨識出語音文字，請再試一次',
+        attachImage: '圖片 / 拍照', attachFile: '文件 / PDF / 雲端檔案', attachTitle: '附加圖片或檔案'
       },
       'zh-CN': {
         brandSub: '极简快速 · 有序行动', newNote: '快速新增笔记', navHome: '今日行动', navCat: '分类',
@@ -1765,8 +1936,9 @@
         voiceTitle: 'Gemini 语音输入', voiceNeedKey: '请先到「设置」填入 Gemini API Key 才能使用语音输入',
         voiceNoMic: '此浏览器或非 HTTPS 环境不支持麦克风录音', voiceMicDenied: '无法获取麦克风权限，请允许麦克风访问',
         voiceRecording: sec => `录音中 ${sec}`, voiceTapStop: '🎤 录音中… 再次点击麦克风结束并转录',
-        voiceTranscribing: '语音转录中…', voiceDone: m => `✨ 语音转录完成（${m}）`,
-        voiceTooShort: '录音时间太短，未检测到语音内容', voiceEmpty: '未能识别出语音文字，请再试一次'
+        voiceTranscribing: 'Gemini 精准校对中…', voiceDone: m => `✨ 语音转录完成（${m}）`,
+        voiceTooShort: '录音时间太短，未检测到语音内容', voiceEmpty: '未能识别出语音文字，请再试一次',
+        attachImage: '图片 / 拍照', attachFile: '文件 / PDF / 云端文件', attachTitle: '附加图片或文件'
       },
       'en': {
         brandSub: 'Minimal · Action First', newNote: 'New Note', navHome: 'Today Flow', navCat: 'Categories',
@@ -1819,8 +1991,9 @@
         voiceTitle: 'Gemini Voice Input', voiceNeedKey: 'Add a Gemini API Key in Settings to use voice input',
         voiceNoMic: 'Microphone recording is unavailable in this browser or context', voiceMicDenied: 'Microphone permission denied',
         voiceRecording: sec => `Rec ${sec}`, voiceTapStop: '🎤 Recording… Tap mic again to stop & transcribe',
-        voiceTranscribing: 'Transcribing voice…', voiceDone: m => `✨ Transcribed (${m})`,
-        voiceTooShort: 'Recording too short — no audio captured', voiceEmpty: 'No speech detected, please try again'
+        voiceTranscribing: 'Gemini calibrating…', voiceDone: m => `✨ Transcribed (${m})`,
+        voiceTooShort: 'Recording too short — no audio captured', voiceEmpty: 'No speech detected, please try again',
+        attachImage: 'Image / Camera', attachFile: 'Files / PDF / Drive', attachTitle: 'Attach image or file'
       }
     };
 
@@ -1866,11 +2039,25 @@
         $('voiceBtn').title = t('voiceTitle');
         $('voiceBtn').setAttribute('aria-label', t('voiceTitle'));
       }
+      if ($('chatVoiceBtn')) {
+        $('chatVoiceBtn').title = t('voiceTitle');
+        $('chatVoiceBtn').setAttribute('aria-label', t('voiceTitle'));
+      }
+      if ($('attachBtn')) $('attachBtn').title = t('attachTitle');
+      if ($('chatAttachBtn')) $('chatAttachBtn').title = t('attachTitle');
+      if ($('aiPlanBtn')) {
+        $('aiPlanBtn').title = t('aiPlanBtn');
+        $('aiPlanBtn').setAttribute('aria-label', t('aiPlanBtn'));
+      }
       if ($('chatTitleLabel')) $('chatTitleLabel').textContent = t('chatTitle');
       if ($('chatClearBtn')) $('chatClearBtn').textContent = t('chatClear');
       if ($('chatContextLabel')) $('chatContextLabel').textContent = t('chatContextToggle');
       if ($('chatInput')) $('chatInput').placeholder = t('chatPlaceholder');
-      if ($('chatSendBtn') && !isChatLoading) $('chatSendBtn').textContent = t('chatSend');
+      if ($('chatSendBtn') && !isChatLoading) {
+        $('chatSendBtn').innerHTML = ICON.arrowUp;
+        $('chatSendBtn').title = t('chatSend');
+        $('chatSendBtn').setAttribute('aria-label', t('chatSend'));
+      }
     }
 
     // ==========================================
@@ -1915,7 +2102,9 @@
       database: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg>',
       emptyHorizon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v2M5.6 7.6l1.4 1.4M18.4 7.6 17 9M3 16h18M7 16a5 5 0 0 1 10 0"/></svg>',
       emptyTray: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h5l2 3h4l2-3h5"/><path d="M5.4 5h13.2L21 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6L5.4 5Z"/></svg>',
-      emptyLeaf: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c2-7 7-12 14-14-1 7-6 12-14 14Z"/><path d="M5 19c4-4 8-7 12-9"/></svg>'
+      emptyLeaf: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c2-7 7-12 14-14-1 7-6 12-14 14Z"/><path d="M5 19c4-4 8-7 12-9"/></svg>',
+      arrowUp: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>',
+      fileDoc: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>'
     };
 
     const DEFAULT_NOTES = [
@@ -2012,7 +2201,7 @@
     // 2. Motion: Enhanced Ripple, Particles, Audio, Toast, Confirm
     // ==========================================
     let lastPointer = { x: innerWidth / 2, y: innerHeight / 2 };
-    const RIPPLE_SEL = '.btn, .icon-btn, .nav-item, .card, .fchip, .list-item, .check-pill, .step-row, .cal-cell, .fab, .rp';
+    const RIPPLE_SEL = '.btn, .icon-btn, .btn-send-up, .nav-item, .card, .fchip, .list-item, .check-pill, .step-row, .cal-cell, .fab, .rp';
     document.addEventListener('pointerdown', e => {
       lastPointer = { x: e.clientX, y: e.clientY };
       const el = e.target.closest(RIPPLE_SEL);
@@ -2069,13 +2258,33 @@
     const playTickChime = () => tone(880, 0, .09, .09);
 
     let toastTimer = null;
-    function showToast(msg) {
+    let toastShownAt = 0;
+
+    function hideToast() {
+      clearTimeout(toastTimer);
       const el = $('appToast');
+      if (el) el.classList.remove('show');
+    }
+
+    // 嚴格白名單：只有 category === 'api' 或 category === 'exit' 才允許顯示黑色 Toast
+    function showToast(msg, category = '') {
+      if (category !== 'api' && category !== 'exit') return;
+      const el = $('appToast');
+      if (!el || !msg) return;
       el.textContent = msg;
       el.classList.add('show');
+      toastShownAt = Date.now();
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+      toastTimer = setTimeout(hideToast, 2800);
     }
+
+    // 點擊螢幕任何地方即刻收起 Toast
+    document.addEventListener('pointerdown', () => {
+      const el = $('appToast');
+      if (el && el.classList.contains('show') && Date.now() - toastShownAt > 120) {
+        hideToast();
+      }
+    }, { passive: true });
 
     let confirmResolver = null;
     function askConfirm(title, message, okLabel = t('ok')) {
@@ -2218,13 +2427,148 @@
     let promptFocusPushed = false;
     let promptBlurTimer = null;
 
+    // Multimodal Attachments Manager (Shared by Main Prompt Box & Chat Drawer)
+    const pendingAttachments = { prompt: [], chat: [] };
+
+    function autoResizeTextarea(el, maxH = 140) {
+      if (!el) return;
+      el.style.height = 'auto';
+      const nextH = Math.min(el.scrollHeight, maxH);
+      el.style.height = `${Math.max(nextH, el.id === 'chatInput' ? 36 : 46)}px`;
+    }
+
+    function handlePromptKeydown(e) {
+      if (e.key === 'Enter' && !e.isComposing && !e.shiftKey && window.innerWidth > 768) {
+        e.preventDefault();
+        executeAiQuickCapture();
+      }
+    }
+
+    function handleChatKeydown(e) {
+      if (e.key === 'Enter' && !e.isComposing && !e.shiftKey && window.innerWidth > 768) {
+        e.preventDefault();
+        sendChatMessage();
+      }
+    }
+
+    function closeAllAttachMenus() {
+      document.querySelectorAll('.attach-menu.open').forEach(m => m.classList.remove('open'));
+    }
+
+    function toggleAttachMenu(scope, e) {
+      if (e) e.stopPropagation();
+      const menuId = scope === 'chat' ? 'chatAttachMenu' : 'promptAttachMenu';
+      const menu = $(menuId);
+      if (!menu) return;
+      const willOpen = !menu.classList.contains('open');
+      closeAllAttachMenus();
+      if (willOpen) menu.classList.add('open');
+    }
+
+    document.addEventListener('click', e => {
+      if (!e.target.closest('.attach-wrap')) closeAllAttachMenus();
+    });
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve(String(r.result || ''));
+        r.onerror = () => reject(new Error('Failed to read file'));
+        r.readAsDataURL(file);
+      });
+    }
+
+    function readFileAsText(file) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve(String(r.result || ''));
+        r.onerror = () => reject(new Error('Failed to read text file'));
+        r.readAsText(file);
+      });
+    }
+
+    async function handleAttachmentFiles(scope, fileList) {
+      const files = Array.from(fileList || []);
+      if (!files.length) return;
+      const list = pendingAttachments[scope] || (pendingAttachments[scope] = []);
+      for (const file of files) {
+        if (list.length >= 6) break;
+        const mime = (file.type || '').toLowerCase();
+        const ext = (file.name.split('.').pop() || '').toLowerCase();
+        const isImage = mime.startsWith('image/') || ['png', 'jpg', 'jpeg', 'webp', 'gif', 'heic'].includes(ext);
+        const isPdf = mime === 'application/pdf' || ext === 'pdf';
+        const isText = mime.startsWith('text/') || ['txt', 'md', 'csv', 'json'].includes(ext);
+        try {
+          if (isImage || isPdf) {
+            const dataUrl = await readFileAsDataUrl(file);
+            const commaIdx = dataUrl.indexOf(',');
+            const base64 = commaIdx !== -1 ? dataUrl.slice(commaIdx + 1) : '';
+            if (!base64) continue;
+            list.push({
+              id: uid('att'),
+              name: file.name,
+              mimeType: isPdf ? 'application/pdf' : (mime || 'image/jpeg'),
+              kind: isImage ? 'image' : 'pdf',
+              dataUrl: isImage ? dataUrl : '',
+              base64
+            });
+          } else if (isText) {
+            const textContent = (await readFileAsText(file)).slice(0, 12000);
+            list.push({
+              id: uid('att'),
+              name: file.name,
+              mimeType: mime || 'text/plain',
+              kind: 'text',
+              textContent
+            });
+          }
+        } catch (err) {}
+      }
+      renderAttachmentStrip(scope);
+      if (scope === 'prompt') syncPromptHasText();
+    }
+
+    function removeAttachment(scope, attId) {
+      pendingAttachments[scope] = (pendingAttachments[scope] || []).filter(a => a.id !== attId);
+      renderAttachmentStrip(scope);
+      if (scope === 'prompt') syncPromptHasText();
+    }
+
+    function renderAttachmentStrip(scope) {
+      const strip = $(scope === 'chat' ? 'chatAttachmentStrip' : 'promptAttachmentStrip');
+      if (!strip) return;
+      const list = pendingAttachments[scope] || [];
+      if (!list.length) { strip.innerHTML = ''; return; }
+      strip.innerHTML = list.map(a => `
+        <span class="attach-chip">
+          ${a.kind === 'image' && a.dataUrl
+            ? `<img class="attach-thumb" src="${a.dataUrl}" alt="">`
+            : `<span class="attach-file-ico">${ICON.fileDoc}</span>`}
+          <span class="attach-name">${esc(a.name)}</span>
+          <button type="button" class="attach-rm" onclick="removeAttachment('${scope}','${esc(a.id)}')" aria-label="Remove">✕</button>
+        </span>`).join('');
+    }
+
+    function buildGeminiPartsFromAttachments(attachments) {
+      const parts = [];
+      let textContext = '';
+      for (const a of (attachments || [])) {
+        if ((a.kind === 'image' || a.kind === 'pdf') && a.base64) {
+          parts.push({ inlineData: { mimeType: a.mimeType, data: a.base64 } });
+        } else if (a.kind === 'text' && a.textContent) {
+          textContext += `\n\n[Attached File: ${a.name}]\n${a.textContent}`;
+        }
+      }
+      return { parts, textContext };
+    }
+
     function syncPromptHasText() {
       const bar = $('promptBar');
       const inp = $('quickPromptInput');
       if (!bar || !inp) return;
-      const hasText = inp.value.trim().length > 0;
-      bar.classList.toggle('has-text', hasText);
-      if (hasText) {
+      const hasContent = inp.value.trim().length > 0 || (pendingAttachments.prompt?.length > 0);
+      bar.classList.toggle('has-text', hasContent);
+      if (hasContent) {
         document.body.classList.add('prompt-active');
       } else if (!bar.contains(document.activeElement)) {
         document.body.classList.remove('prompt-active');
@@ -2251,8 +2595,8 @@
         clearTimeout(promptBlurTimer);
         promptBlurTimer = setTimeout(() => {
           const inBar = bar && bar.contains(document.activeElement);
-          const hasText = inp.value.trim().length > 0;
-          if (!inBar && !hasText) {
+          const hasContent = inp.value.trim().length > 0 || (pendingAttachments.prompt?.length > 0);
+          if (!inBar && !hasContent) {
             document.body.classList.remove('prompt-active');
             if (promptFocusPushed) {
               promptFocusPushed = false;
@@ -2458,12 +2802,13 @@
       return { ok: false, error: lastError };
     }
 
-    async function callGeminiRaw(promptText, maxTokens = 1200, temperature = 0.2) {
+    async function callGeminiRaw(promptText, maxTokens = 1200, temperature = 0.2, extraParts = []) {
       const apiKey = getStoredGeminiKey();
       if (!apiKey) return null;
       const res = await callGeminiWithFallback(
-        [{ parts: [{ text: promptText }] }],
-        { temperature, maxOutputTokens: maxTokens, responseMimeType: 'application/json' }
+        [{ parts: [...(extraParts || []), { text: promptText }] }],
+        { temperature, maxOutputTokens: maxTokens, responseMimeType: 'application/json' },
+        { silent: true }
       );
       if (!res.ok) return null;
       try {
@@ -2472,7 +2817,6 @@
         if (!match) throw new Error('No JSON object found in model output');
         return JSON.parse(match[0]);
       } catch (e) {
-        showToast('⚠️ Gemini API 提示: JSON 解析失敗 (' + (e?.message || 'format error') + ')');
         return null;
       }
     }
@@ -2486,13 +2830,12 @@
       localStorage.setItem('mindnote_gemini_model', clean);
       settingsApiStatus = null;
       if ($('chatModelBadge') && getStoredGeminiKey()) $('chatModelBadge').textContent = clean;
-      showToast(`✨ Model: ${clean}`);
     }
 
     async function testAndSyncGeminiModels() {
       const inputKey = $('geminiApiKeyInput') ? sanitizeApiKey($('geminiApiKeyInput').value) : getStoredGeminiKey();
       if (!inputKey) {
-        showToast('⚠️ Gemini API 提示: 請先輸入 API Key');
+        showToast('⚠️ Gemini API 提示: 請先輸入 API Key', 'api');
         return;
       }
       localStorage.setItem('mindnote_gemini_api_key', inputKey);
@@ -2511,7 +2854,7 @@
       if (!syncRes.ok) {
         isTestingSync = false;
         settingsApiStatus = { type: 'err', text: `❌ ${syncRes.error}` };
-        showToast('⚠️ Gemini API 提示: ' + syncRes.error);
+        showToast('⚠️ Gemini API 提示: ' + syncRes.error, 'api');
         renderCurrentView();
         renderChatDrawer();
         return;
@@ -2533,10 +2876,10 @@
         const okText = `${t('connSuccess')(targetModel)} · ${t('modelsSynced')(syncRes.models.length)}`;
         settingsApiStatus = { type: 'ok', text: okText };
         playSuccessChime();
-        showToast(t('connSuccess')(targetModel));
+        showToast(t('connSuccess')(targetModel), 'api');
       } else {
         settingsApiStatus = { type: 'err', text: `❌ ${testRes.error}` };
-        showToast('⚠️ Gemini API 提示: ' + testRes.error);
+        showToast('⚠️ Gemini API 提示: ' + testRes.error, 'api');
       }
       renderCurrentView();
       renderChatDrawer();
@@ -2584,30 +2927,34 @@
       };
     }
 
-    async function smartPlanTask(rawInput, forceAi = false) {
-      if (!forceAi && isSimpleShortTask(rawInput)) {
+    async function smartPlanTask(rawInput, forceAi = false, attachments = []) {
+      const hasAttachments = Array.isArray(attachments) && attachments.length > 0;
+      if (!forceAi && !hasAttachments && isSimpleShortTask(rawInput)) {
         return { ...localRuleEnginePlan(rawInput), usedAi: false };
       }
+      const { parts: attParts, textContext } = buildGeminiPartsFromAttachments(attachments);
+      const fallbackText = rawInput || (attachments.map(a => a.name).join(', ') || 'Attached Note');
       const prompt = [
         `Today is ${todayStr()}. You are a smart, flexible, ADHD-friendly personal assistant.`,
         `Guidelines:`,
-        `1. Language Adaptation: Automatically detect the user's input language and respond naturally in the exact same language (if Chinese-English mixed, reply in natural Chinese while keeping English terms; if pure English, reply in English).`,
-        `2. Voice STT Repair: Intelligently fix speech-to-text homophone typos, spoken filler words, and self-corrections using context (e.g., if someone says "9點…不對是10點 切特10-到12", understand it smoothly as 10:00–12:00).`,
-        `3. Natural & Unscripted Output: Freely craft a crisp title, helpful optional detail, brief authentic motivation ("why"), and 2-5 genuinely useful steps tailored specifically to this task's context. Avoid repetitive boilerplate phrasing or starting every task with the same stock sentence.`,
-        `4. Due Time Extraction: If the input specifies a clock time (such as 10:00, 18:30, or the start time of a range like 10:00–12:00), return it in 24-hour "HH:MM" format in "due_time"; otherwise return "".`,
-        `5. Category must strictly be "academic" (exams, classes, assignments, papers, research, lab study) or "memo" (daily errands, life, fitness, shopping, personal reminders).`,
-        `6. Output valid JSON ONLY matching: {"category":"academic|memo","clean_title":"string","detail":"string","days":integer,"due_time":"HH:MM or empty string","why":"string","steps":["..."],"tags":["#tag1","#tag2"]}.`,
-        `User input: ${JSON.stringify(rawInput)}`
+        `1. Language Adaptation: Automatically detect the user's input or attached content language and respond naturally in the exact same language (if Chinese-English mixed, reply in natural Chinese while keeping English terms; if pure English, reply in English).`,
+        `2. Voice STT Repair: Intelligently fix speech-to-text homophone typos, spoken filler words, and self-corrections using context.`,
+        `3. Multimodal Understanding: If images, PDFs, or text files are attached, read and extract key deadlines, tasks, notes, and actionable steps from them.`,
+        `4. Natural & Unscripted Output: Freely craft a crisp title, helpful optional detail, brief authentic motivation ("why"), and 2-5 genuinely useful steps tailored specifically to this task's context.`,
+        `5. Due Time Extraction: If the input specifies a clock time (such as 10:00, 18:30, or the start time of a range like 10:00–12:00), return it in 24-hour "HH:MM" format in "due_time"; otherwise return "".`,
+        `6. Category must strictly be "academic" (exams, classes, assignments, papers, research, lab study) or "memo" (daily errands, life, fitness, shopping, personal reminders).`,
+        `7. Output valid JSON ONLY matching: {"category":"academic|memo","clean_title":"string","detail":"string","days":integer,"due_time":"HH:MM or empty string","why":"string","steps":["..."],"tags":["#tag1","#tag2"]}.`,
+        `User input: ${JSON.stringify(rawInput || 'Please analyze the attached file(s) and create an actionable MindNote card.')}${textContext}`
       ].join('\n');
 
-      const p = await callGeminiRaw(prompt, 1200, 0.45);
-      if (!p) return { ...localRuleEnginePlan(rawInput), usedAi: false };
+      const p = await callGeminiRaw(prompt, 1200, 0.45, attParts);
+      if (!p) return { ...localRuleEnginePlan(fallbackText), usedAi: false };
       const type = p.category === 'academic' ? 'academic' : 'memo';
-      const days = Number.isFinite(+p.days) ? Math.max(0, Math.round(+p.days)) : parseDueOffset(rawInput);
-      const dueTime = normalizeDueTime(p.due_time) || extractLocalDueTime(rawInput);
+      const days = Number.isFinite(+p.days) ? Math.max(0, Math.round(+p.days)) : parseDueOffset(fallbackText);
+      const dueTime = normalizeDueTime(p.due_time) || extractLocalDueTime(fallbackText);
       return {
         usedAi: true, type,
-        title: p.clean_title || rawInput.slice(0, 26),
+        title: p.clean_title || fallbackText.slice(0, 26),
         content: (p.detail && p.detail !== p.clean_title) ? p.detail : '',
         reason: p.why || '',
         dueDate: getRelativeDateStr(days),
@@ -2617,57 +2964,63 @@
       };
     }
 
-    // Button 1 & Enter key: Pure local 0-Token instant add
+    // Button 1: Pure local 0-Token instant add
     function executeQuickLocalAdd() {
       const input = $('quickPromptInput');
       const val = input.value.trim();
-      if (!val) { input.focus(); return; }
-      const p = localRuleEnginePlan(val);
+      const atts = [...(pendingAttachments.prompt || [])];
+      if (!val && !atts.length) { input.focus(); return; }
+      const seedText = val || atts.map(a => a.name).join(', ');
+      const p = localRuleEnginePlan(seedText);
       if (quickSelectedType !== 'auto') p.type = quickSelectedType;
+      if (atts.length) {
+        const attNames = atts.map(a => `📎 ${a.name}`).join(' · ');
+        p.content = p.content ? `${p.content}\n${attNames}` : attNames;
+      }
       notes.unshift({ id: uid('note'), ...p, createdAt: new Date().toISOString(), completed: false, starred: false });
       input.value = '';
+      autoResizeTextarea(input);
+      pendingAttachments.prompt = [];
+      renderAttachmentStrip('prompt');
       syncPromptHasText();
       saveState(); playTickChime();
-      showToast(`⚡ ${p.title} (0 Token)`);
     }
 
-    // Button 2: Unconditional Gemini AI deep planning & STT cleanup
+    // Button 2 (↑ Up-Arrow) & Desktop Enter: Multimodal Gemini AI capture
     async function executeAiQuickCapture() {
       const input = $('quickPromptInput');
       const val = input.value.trim();
+      const atts = [...(pendingAttachments.prompt || [])];
       const btn = $('aiPlanBtn');
-      if (!val || btn.disabled) { if (!val) input.focus(); return; }
+      if ((!val && !atts.length) || btn.disabled) { if (!val && !atts.length) input.focus(); return; }
 
       if (!getStoredGeminiKey()) {
-        const p = localRuleEnginePlan(val);
-        if (quickSelectedType !== 'auto') p.type = quickSelectedType;
-        notes.unshift({ id: uid('note'), ...p, createdAt: new Date().toISOString(), completed: false, starred: false });
-        input.value = '';
-        syncPromptHasText();
-        saveState(); playTickChime();
-        showToast(t('needApiKeyToast'));
+        executeQuickLocalAdd();
         return;
       }
 
-      const orig = btn.innerHTML;
       input.readOnly = true; $('promptBar').classList.add('is-thinking');
-      btn.disabled = true; btn.innerHTML = `${ICON.spinner}<span>${t('thinking')}</span>`;
+      btn.disabled = true; btn.innerHTML = ICON.spinner;
 
+      const previewLabel = val ? val.slice(0, 24) : (atts[0]?.name || t('thinking'));
       const tempId = 'temp-' + Date.now();
-      notes.unshift({ id: tempId, type: quickSelectedType === 'auto' ? 'memo' : quickSelectedType, title: val.slice(0, 24), completed: false, tags: [], steps: [], isOptimistic: true });
+      notes.unshift({ id: tempId, type: quickSelectedType === 'auto' ? 'memo' : quickSelectedType, title: previewLabel, completed: false, tags: [], steps: [], isOptimistic: true });
       renderCurrentView();
 
       try {
-        const p = await smartPlanTask(val, true);
+        const p = await smartPlanTask(val, true, atts);
         if (quickSelectedType !== 'auto') p.type = quickSelectedType;
         const finalNote = { id: uid('note'), type: p.type, title: p.title, content: p.content, reason: p.reason, createdAt: new Date().toISOString(), dueDate: p.dueDate, dueTime: p.dueTime || '', completed: false, starred: false, tags: p.tags, steps: p.steps };
         const idx = notes.findIndex(n => n.id === tempId);
         if (idx !== -1) notes[idx] = finalNote; else notes.unshift(finalNote);
         input.value = '';
+        autoResizeTextarea(input);
+        pendingAttachments.prompt = [];
+        renderAttachmentStrip('prompt');
         syncPromptHasText();
         saveState();
-        if (p.usedAi) { playSuccessChime(); showToast(`✨ ${finalNote.title}`); }
-        else { playTickChime(); }
+        if (p.usedAi) playSuccessChime();
+        else playTickChime();
       } finally {
         const hadTemp = notes.some(n => n.id === tempId);
         if (hadTemp) {
@@ -2675,7 +3028,8 @@
           renderCurrentView();
         }
         input.readOnly = false; $('promptBar').classList.remove('is-thinking');
-        btn.disabled = false; btn.innerHTML = orig; input.focus();
+        btn.disabled = false; btn.innerHTML = ICON.arrowUp;
+        if (window.innerWidth > 768) input.focus();
       }
     }
 
@@ -2793,19 +3147,42 @@
     }
 
     // ==========================================
-    // 6. 100% Gemini API Multimodal Voice Input (MediaRecorder -> Base64 -> generateContent)
+    // 6. Unified Dual-Track "Speak-as-you-Type" Voice Engine (Live SpeechRecognition + MediaRecorder -> Gemini Calibration)
     // ==========================================
     const VOICE_MIC_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg>';
     const VOICE_STOP_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="3"/></svg>';
 
-    let isRecordingVoice = false;
-    let isTranscribingVoice = false;
-    let voiceMediaRecorder = null;
-    let voiceMediaStream = null;
-    let voiceAudioChunks = [];
-    let voiceRecTimer = null;
-    let voiceMaxTimer = null;
-    let voiceRecSeconds = 0;
+    function cleanTranscribedText(raw) {
+      let text = String(raw || '').trim();
+      text = text.replace(/^["'「『]+|["'」』]+$/g, '').trim();
+      const cjk = '\\u4e00-\\u9fff\\u3400-\\u4dbf\\uf900-\\ufaff';
+      const cjkPunct = '，。！？、；：「」『』（）【】《》—…·';
+      let prev = '';
+      while (text !== prev) {
+        prev = text;
+        text = text.replace(new RegExp(`([${cjk}])\\s+([${cjk}])`, 'g'), '$1$2');
+        text = text.replace(new RegExp(`([${cjk}])\\s+([${cjkPunct}])`, 'g'), '$1$2');
+        text = text.replace(new RegExp(`([${cjkPunct}])\\s+([${cjk}])`, 'g'), '$1$2');
+        text = text.replace(new RegExp(`([${cjkPunct}])\\s+([${cjkPunct}])`, 'g'), '$1$2');
+      }
+      return text;
+    }
+
+    let voiceState = {
+      recording: false,
+      transcribing: false,
+      targetInputId: 'quickPromptInput',
+      btnId: 'voiceBtn',
+      badgeId: 'voiceStatusBadge',
+      baseText: '',
+      recognition: null,
+      mediaRecorder: null,
+      mediaStream: null,
+      audioChunks: [],
+      recTimer: null,
+      maxTimer: null,
+      seconds: 0
+    };
 
     function formatVoiceDuration(sec) {
       const m = Math.floor(sec / 60);
@@ -2835,41 +3212,54 @@
       });
     }
 
-    function stopVoiceStream() {
-      clearInterval(voiceRecTimer); voiceRecTimer = null;
-      clearTimeout(voiceMaxTimer); voiceMaxTimer = null;
-      if (voiceMediaStream) {
-        try { voiceMediaStream.getTracks().forEach(track => track.stop()); } catch (e) {}
-        voiceMediaStream = null;
+    function joinBaseAndVoiceText(baseText, segment) {
+      const b = String(baseText || '');
+      const s = String(segment || '').trim();
+      if (!b) return s;
+      if (!s) return b;
+      const needsSpace = !/[\s\n]$/.test(b) && /[A-Za-z0-9]$/.test(b) && /^[A-Za-z0-9]/.test(s);
+      return needsSpace ? `${b} ${s}` : `${b}${s}`;
+    }
+
+    function stopVoiceResources() {
+      clearInterval(voiceState.recTimer); voiceState.recTimer = null;
+      clearTimeout(voiceState.maxTimer); voiceState.maxTimer = null;
+      if (voiceState.recognition) {
+        try { voiceState.recognition.onresult = null; voiceState.recognition.onerror = null; voiceState.recognition.onend = null; voiceState.recognition.stop(); } catch (e) {}
+        voiceState.recognition = null;
+      }
+      if (voiceState.mediaStream) {
+        try { voiceState.mediaStream.getTracks().forEach(track => track.stop()); } catch (e) {}
+        voiceState.mediaStream = null;
       }
     }
 
-    function updateVoiceUi(state = 'idle') {
-      const btn = $('voiceBtn');
-      const badge = $('voiceStatusBadge');
-      const bar = $('promptBar');
-      const inp = $('quickPromptInput');
+    function updateUnifiedVoiceUi(mode = 'idle') {
+      const btn = $(voiceState.btnId);
+      const badge = $(voiceState.badgeId);
+      const inp = $(voiceState.targetInputId);
+      const isPrompt = voiceState.targetInputId === 'quickPromptInput';
+      const bar = isPrompt ? $('promptBar') : null;
       if (!btn) return;
 
-      btn.classList.toggle('recording', state === 'recording');
-      btn.classList.toggle('transcribing', state === 'transcribing');
-      btn.disabled = state === 'transcribing';
+      btn.classList.toggle('recording', mode === 'recording');
+      btn.classList.toggle('transcribing', mode === 'transcribing');
+      btn.disabled = mode === 'transcribing';
 
-      if (state === 'recording') {
+      if (mode === 'recording') {
         btn.innerHTML = VOICE_STOP_SVG;
         if (badge) {
           badge.className = 'voice-status-badge recording';
-          badge.innerHTML = `<span class="voice-rec-dot"></span><span>${esc(t('voiceRecording')(formatVoiceDuration(voiceRecSeconds)))}</span>`;
+          badge.innerHTML = `<span class="voice-rec-dot"></span><span>${esc(t('voiceRecording')(formatVoiceDuration(voiceState.seconds)))}</span>`;
         }
         if (bar) bar.classList.remove('is-thinking');
-      } else if (state === 'transcribing') {
+      } else if (mode === 'transcribing') {
         btn.innerHTML = ICON.spinner;
         if (badge) {
           badge.className = 'voice-status-badge transcribing';
           badge.innerHTML = `${ICON.spinner}<span>${esc(t('voiceTranscribing'))}</span>`;
         }
         if (bar) bar.classList.add('is-thinking');
-        if (inp) inp.placeholder = t('voiceTranscribing');
       } else {
         btn.innerHTML = VOICE_MIC_SVG;
         if (badge) {
@@ -2877,19 +3267,17 @@
           badge.innerHTML = '';
         }
         if (bar && !$('aiPlanBtn')?.disabled) bar.classList.remove('is-thinking');
-        if (inp) inp.placeholder = t('quickPh');
+        if (inp) inp.placeholder = isPrompt ? t('quickPh') : t('chatPlaceholder');
       }
     }
 
-    async function transcribeVoiceBlob(blob, mimeType) {
-      if (!blob || blob.size < 400) {
-        showToast(t('voiceTooShort'));
-        updateVoiceUi('idle');
+    async function calibrateVoiceWithGemini(blob, mimeType, targetInputId, baseText) {
+      if (!getStoredGeminiKey() || !blob || blob.size < 400) {
+        updateUnifiedVoiceUi('idle');
         return;
       }
-      isTranscribingVoice = true;
-      updateVoiceUi('transcribing');
-      showToast(`✨ ${t('voiceTranscribing')}`);
+      voiceState.transcribing = true;
+      updateUnifiedVoiceUi('transcribing');
 
       try {
         const base64Audio = await blobToBase64(blob);
@@ -2903,7 +3291,7 @@
               }
             },
             {
-              text: '請精準轉錄這段語音內容為純文字。完整保留原本的語言與中英文夾雜專有名詞，自動修正明顯口語贅字、重複結巴或自我更正，直接輸出乾淨的轉錄文字即可，不要加上任何前綴、說明或引號。'
+              text: '請精準逐字轉錄這段語音，並加上適當標點符號。說話者可能會混雜使用繁體中文、英文或其他外語，請務必保留每一種語言的原始文字與專有名詞，絕對不要進行翻譯、潤飾或改寫；輸出繁體或簡體中文時，漢字與漢字之間、漢字與標點符號之間絕對不要加任何空格，僅在英文單字之間保留正常空格，直接輸出轉錄結果即可。'
             }
           ]
         }];
@@ -2911,125 +3299,158 @@
         const res = await callGeminiWithFallback(
           contents,
           { temperature: 0.1, maxOutputTokens: 1024 },
-          { timeoutMs: 30000 }
+          { silent: true, timeoutMs: 30000 }
         );
 
         if (res.ok) {
-          const transcript = res.text.replace(/^["'「『]+|["'」』]+$/g, '').trim();
-          if (transcript) {
-            const inp = $('quickPromptInput');
+          const finalGeminiText = cleanTranscribedText(res.text);
+          if (finalGeminiText) {
+            const inp = $(targetInputId);
             if (inp) {
-              inp.value = inp.value.trim() ? `${inp.value.trim()} ${transcript}` : transcript;
-              syncPromptHasText();
-              inp.focus();
+              inp.value = joinBaseAndVoiceText(baseText, finalGeminiText);
+              autoResizeTextarea(inp, targetInputId === 'chatInput' ? 120 : 140);
+              if (targetInputId === 'quickPromptInput') syncPromptHasText();
             }
             playTickChime();
-            showToast(t('voiceDone')(res.model));
-          } else {
-            showToast(t('voiceEmpty'));
           }
         }
       } catch (e) {
-        showToast('⚠️ Gemini API 提示: ' + (e?.message || 'Voice transcription failed'));
       } finally {
-        isTranscribingVoice = false;
-        updateVoiceUi('idle');
+        voiceState.transcribing = false;
+        updateUnifiedVoiceUi('idle');
       }
     }
 
-    async function toggleVoiceInput() {
-      if (isTranscribingVoice) return;
+    async function toggleUnifiedVoice(targetInputId = 'quickPromptInput', btnId = 'voiceBtn') {
+      if (voiceState.transcribing) return;
 
-      // If currently recording, stop and trigger Gemini transcription
-      if (isRecordingVoice && voiceMediaRecorder) {
-        isRecordingVoice = false;
-        try {
-          if (voiceMediaRecorder.state !== 'inactive') voiceMediaRecorder.stop();
-        } catch (e) {
-          stopVoiceStream();
-          updateVoiceUi('idle');
+      // If currently recording, stop and trigger Track B Gemini calibration
+      if (voiceState.recording) {
+        const wasSameBtn = voiceState.btnId === btnId;
+        voiceState.recording = false;
+        if (voiceState.recognition) {
+          try { voiceState.recognition.stop(); } catch (e) {}
+          voiceState.recognition = null;
         }
-        return;
-      }
-
-      if (!getStoredGeminiKey()) {
-        showToast(t('voiceNeedKey'));
-        return;
-      }
-      if (!navigator.mediaDevices?.getUserMedia || typeof window.MediaRecorder === 'undefined') {
-        showToast(t('voiceNoMic'));
-        return;
-      }
-
-      try {
-        voiceMediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      } catch (e) {
-        showToast(t('voiceMicDenied'));
-        return;
-      }
-
-      const preferredMimes = [
-        'audio/webm;codecs=opus',
-        'audio/webm',
-        'audio/mp4',
-        'audio/ogg;codecs=opus',
-        'audio/wav'
-      ];
-      const chosenMime = preferredMimes.find(m =>
-        typeof MediaRecorder.isTypeSupported === 'function' && MediaRecorder.isTypeSupported(m)
-      ) || '';
-
-      try {
-        voiceAudioChunks = [];
-        voiceMediaRecorder = chosenMime
-          ? new MediaRecorder(voiceMediaStream, { mimeType: chosenMime })
-          : new MediaRecorder(voiceMediaStream);
-
-        const actualMime = voiceMediaRecorder.mimeType || chosenMime || 'audio/webm';
-
-        voiceMediaRecorder.ondataavailable = e => {
-          if (e.data && e.data.size > 0) voiceAudioChunks.push(e.data);
-        };
-        voiceMediaRecorder.onerror = () => {
-          isRecordingVoice = false;
-          stopVoiceStream();
-          updateVoiceUi('idle');
-          showToast(t('voiceMicDenied'));
-        };
-        voiceMediaRecorder.onstop = () => {
-          isRecordingVoice = false;
-          stopVoiceStream();
-          const blob = new Blob(voiceAudioChunks, { type: actualMime });
-          voiceAudioChunks = [];
-          voiceMediaRecorder = null;
-          transcribeVoiceBlob(blob, actualMime);
-        };
-
-        voiceRecSeconds = 0;
-        isRecordingVoice = true;
-        voiceMediaRecorder.start(250);
-        haptic(15);
-        updateVoiceUi('recording');
-        showToast(t('voiceTapStop'));
-
-        voiceRecTimer = setInterval(() => {
-          voiceRecSeconds++;
-          if (isRecordingVoice) updateVoiceUi('recording');
-        }, 1000);
-
-        // Auto-stop safety cap at 90s to keep payload fast and responsive
-        voiceMaxTimer = setTimeout(() => {
-          if (isRecordingVoice && voiceMediaRecorder && voiceMediaRecorder.state !== 'inactive') {
-            isRecordingVoice = false;
-            voiceMediaRecorder.stop();
+        if (voiceState.mediaRecorder && voiceState.mediaRecorder.state !== 'inactive') {
+          try { voiceState.mediaRecorder.stop(); } catch (e) {
+            stopVoiceResources();
+            updateUnifiedVoiceUi('idle');
           }
-        }, 90000);
-      } catch (e) {
-        isRecordingVoice = false;
-        stopVoiceStream();
-        updateVoiceUi('idle');
-        showToast(t('voiceNoMic'));
+        } else {
+          stopVoiceResources();
+          updateUnifiedVoiceUi('idle');
+        }
+        if (wasSameBtn) return;
       }
+
+      const targetEl = $(targetInputId);
+      if (!targetEl) return;
+
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const canRecord = Boolean(navigator.mediaDevices?.getUserMedia && typeof window.MediaRecorder !== 'undefined');
+      if (!SpeechRec && !canRecord) return;
+
+      const badgeId = targetInputId === 'chatInput' ? 'chatVoiceBadge' : 'voiceStatusBadge';
+      const baseText = targetEl.value;
+
+      voiceState.targetInputId = targetInputId;
+      voiceState.btnId = btnId;
+      voiceState.badgeId = badgeId;
+      voiceState.baseText = baseText;
+      voiceState.seconds = 0;
+      voiceState.audioChunks = [];
+
+      // Track B: Acquire microphone stream for high-accuracy Gemini audio calibration (60s cap)
+      let startedRecorder = false;
+      if (canRecord) {
+        try {
+          voiceState.mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const preferredMimes = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus', 'audio/wav'];
+          const chosenMime = preferredMimes.find(m => typeof MediaRecorder.isTypeSupported === 'function' && MediaRecorder.isTypeSupported(m)) || '';
+          voiceState.mediaRecorder = chosenMime
+            ? new MediaRecorder(voiceState.mediaStream, { mimeType: chosenMime })
+            : new MediaRecorder(voiceState.mediaStream);
+          const actualMime = voiceState.mediaRecorder.mimeType || chosenMime || 'audio/webm';
+
+          voiceState.mediaRecorder.ondataavailable = e => {
+            if (e.data && e.data.size > 0) voiceState.audioChunks.push(e.data);
+          };
+          voiceState.mediaRecorder.onerror = () => {
+            voiceState.recording = false;
+            stopVoiceResources();
+            updateUnifiedVoiceUi('idle');
+          };
+          voiceState.mediaRecorder.onstop = () => {
+            voiceState.recording = false;
+            stopVoiceResources();
+            const blob = new Blob(voiceState.audioChunks, { type: actualMime });
+            voiceState.audioChunks = [];
+            voiceState.mediaRecorder = null;
+            calibrateVoiceWithGemini(blob, actualMime, targetInputId, baseText);
+          };
+          voiceState.mediaRecorder.start(250);
+          startedRecorder = true;
+        } catch (e) {
+          stopVoiceResources();
+          if (!SpeechRec) return;
+        }
+      }
+
+      // Track A: Live SpeechRecognition preview ("speak-as-you-type")
+      let startedRec = false;
+      if (SpeechRec) {
+        try {
+          const rec = new SpeechRec();
+          rec.continuous = true;
+          rec.interimResults = true;
+          rec.lang = currentLang === 'en' ? 'en-US' : currentLang === 'zh-CN' ? 'zh-CN' : 'zh-TW';
+          rec.onresult = event => {
+            if (!voiceState.recording) return;
+            let liveCombined = '';
+            for (let i = 0; i < event.results.length; i++) {
+              liveCombined += event.results[i][0]?.transcript || '';
+            }
+            const cleaned = cleanTranscribedText(liveCombined);
+            const inp = $(targetInputId);
+            if (inp) {
+              inp.value = joinBaseAndVoiceText(baseText, cleaned);
+              autoResizeTextarea(inp, targetInputId === 'chatInput' ? 120 : 140);
+              if (targetInputId === 'quickPromptInput') syncPromptHasText();
+            }
+          };
+          rec.onerror = () => {};
+          rec.start();
+          voiceState.recognition = rec;
+          startedRec = true;
+        } catch (e) {}
+      }
+
+      if (!startedRecorder && !startedRec) {
+        stopVoiceResources();
+        updateUnifiedVoiceUi('idle');
+        return;
+      }
+
+      voiceState.recording = true;
+      haptic(15);
+      updateUnifiedVoiceUi('recording');
+
+      voiceState.recTimer = setInterval(() => {
+        voiceState.seconds++;
+        if (voiceState.recording) updateUnifiedVoiceUi('recording');
+      }, 1000);
+
+      // Safety auto-stop cap at 60 seconds
+      voiceState.maxTimer = setTimeout(() => {
+        if (voiceState.recording) {
+          toggleUnifiedVoice(targetInputId, btnId);
+        }
+      }, 60000);
+    }
+
+    function toggleVoiceInput() {
+      return toggleUnifiedVoice('quickPromptInput', 'voiceBtn');
     }
 
     // ==========================================
@@ -3138,9 +3559,11 @@
           <h3 class="card-title">${esc(n.title)}</h3>
           ${hasContent ? `<p class="card-desc">${esc(n.content)}</p>` : ''}
           ${stepProgressHtml(n)}
-          <div class="card-foot ${!hasTags && !stepTotal ? 'is-mobile-empty' : ''}">
-            <div class="card-tags">${(n.tags || []).map(x => `<span class="tag">${esc(x)}</span>`).join('')}</div>
-            ${stepTotal ? `<span class="mobile-step-count">${stepDone}/${stepTotal}</span>` : ''}
+          <div class="card-foot">
+            <div class="card-foot-meta">
+              <div class="card-tags">${(n.tags || []).map(x => `<span class="tag">${esc(x)}</span>`).join('')}</div>
+              ${stepTotal ? `<span class="mobile-step-count">${stepDone}/${stepTotal}</span>` : ''}
+            </div>
             <div class="card-actions">
               ${n.completed ? '' : `<button class="btn btn-text xs" onclick="event.stopPropagation(); openSprintModal('${esc(n.id)}')">${ICON.timer}<span>${t('sprint')}</span></button>`}
               <button class="check-pill ${n.completed ? 'done' : ''}" onclick="event.stopPropagation(); toggleNoteComplete('${esc(n.id)}')">${ICON.check}<span>${n.completed ? t('completed') : t('done')}</span></button>
@@ -3793,17 +4216,19 @@
       $('chatFabBtn').classList.add('open');
       pushOverlayHistory('chat');
       renderChatDrawer();
-      setTimeout(() => { if ($('chatInput') && getStoredGeminiKey()) $('chatInput').focus(); }, 220);
     }
     function closeChatDrawer(fromPopstate = false) {
       const wasOpen = chatOpen || $('chatDrawer').classList.contains('open');
       chatOpen = false;
+      closeAllAttachMenus();
       $('chatDrawer').classList.remove('open');
       $('chatFabBtn').classList.remove('open');
       if (wasOpen && !fromPopstate) popOverlayHistoryIfNeeded();
     }
     function clearChatHistory() {
       chatHistory = [];
+      pendingAttachments.chat = [];
+      renderAttachmentStrip('chat');
       renderChatDrawer();
     }
     function toggleChatContext(checked) {
@@ -3826,9 +4251,11 @@
       if ($('chatContextCount')) $('chatContextCount').textContent = `(${pendingCount})`;
       if ($('chatContextToggle')) $('chatContextToggle').checked = chatIncludeContext;
       if ($('chatInput')) $('chatInput').disabled = !hasKey || isChatLoading;
+      if ($('chatAttachBtn')) $('chatAttachBtn').disabled = !hasKey || isChatLoading;
+      if ($('chatVoiceBtn')) $('chatVoiceBtn').disabled = !hasKey || isChatLoading;
       if ($('chatSendBtn')) {
         $('chatSendBtn').disabled = !hasKey || isChatLoading;
-        $('chatSendBtn').innerHTML = isChatLoading ? ICON.spinner : esc(t('chatSend'));
+        $('chatSendBtn').innerHTML = isChatLoading ? ICON.spinner : ICON.arrowUp;
       }
 
       if (!hasKey) {
@@ -3849,12 +4276,20 @@
         return;
       }
 
-      body.innerHTML = chatHistory.map(m => `
+      body.innerHTML = chatHistory.map(m => {
+        const attHtml = (m.attachments && m.attachments.length)
+          ? `<div class="chat-msg-attachments">${m.attachments.map(a =>
+              a.kind === 'image' && a.dataUrl
+                ? `<img class="chat-msg-att-thumb" src="${a.dataUrl}" alt="${esc(a.name)}">`
+                : `<span class="chat-msg-att-pill">📄 ${esc(a.name)}</span>`
+            ).join('')}</div>`
+          : '';
+        return `
         <div class="chat-msg-wrap ${m.role}">
-          <div class="chat-bubble">${formatChatBubbleHtml(m.text)}</div>
+          <div class="chat-bubble">${attHtml}${m.text ? formatChatBubbleHtml(m.text) : ''}</div>
           ${m.role === 'model' ? `<button type="button" class="chat-save-btn" onclick="saveChatReplyAsNote('${esc(m.id)}')">${esc(t('chatSaveAsNote'))}</button>` : ''}
-        </div>
-      `).join('') + (isChatLoading ? `
+        </div>`;
+      }).join('') + (isChatLoading ? `
         <div class="chat-msg-wrap model">
           <div class="chat-bubble row gap8">${ICON.spinner}<span>${esc(t('thinking'))}…</span></div>
         </div>` : '');
@@ -3864,11 +4299,15 @@
     async function sendChatMessage() {
       const input = $('chatInput');
       const text = (input?.value || '').trim();
-      if (!text || isChatLoading) return;
+      const atts = [...(pendingAttachments.chat || [])];
+      if ((!text && !atts.length) || isChatLoading) return;
       if (!getStoredGeminiKey()) { renderChatDrawer(); return; }
 
-      chatHistory.push({ id: uid('cm'), role: 'user', text });
+      chatHistory.push({ id: uid('cm'), role: 'user', text, attachments: atts });
       input.value = '';
+      autoResizeTextarea(input, 120);
+      pendingAttachments.chat = [];
+      renderAttachmentStrip('chat');
       isChatLoading = true;
       renderChatDrawer();
 
@@ -3884,12 +4323,17 @@
       ].filter(Boolean).join('\n');
 
       const recent = chatHistory.slice(-14);
-      const contents = recent.map((m, idx) => ({
-        role: m.role,
-        parts: [{ text: idx === 0 && m.role === 'user' ? `${contextHeader}\n\n${m.text}` : m.text }]
-      }));
+      const contents = recent.map((m, idx) => {
+        const { parts: attParts, textContext } = buildGeminiPartsFromAttachments(m.attachments || []);
+        const baseMsgText = m.text || (attParts.length ? 'Please analyze the attached file(s).' : '');
+        const fullText = (idx === 0 && m.role === 'user' ? `${contextHeader}\n\n${baseMsgText}` : baseMsgText) + textContext;
+        return {
+          role: m.role,
+          parts: [...attParts, { text: fullText }]
+        };
+      });
 
-      const res = await callGeminiWithFallback(contents, { temperature: 0.5, maxOutputTokens: 1200 }, { timeoutMs: 20000 });
+      const res = await callGeminiWithFallback(contents, { temperature: 0.5, maxOutputTokens: 1200 }, { silent: true, timeoutMs: 25000 });
       isChatLoading = false;
       if (res.ok) {
         chatHistory.push({ id: uid('cm'), role: 'model', text: res.text });
@@ -3898,7 +4342,7 @@
         chatHistory.push({ id: uid('cm'), role: 'model', text: `⚠️ ${res.error}` });
       }
       renderChatDrawer();
-      if ($('chatInput')) $('chatInput').focus();
+      if (window.innerWidth > 768 && $('chatInput')) $('chatInput').focus();
     }
 
     function saveChatReplyAsNote(msgId) {
@@ -4149,7 +4593,7 @@
     }
 
     // ==========================================
-    // 10.5 Mobile Back / Swipe-Back Guard & Double-Back Exit Toast
+    // 10.5 Mobile Back / Swipe-Back In-Place Guard & Double-Back Exit Toast
     // ==========================================
     let overlayHistoryDepth = 0;
     let programmaticBackCount = 0;
@@ -4157,14 +4601,14 @@
 
     function initExitBackGuard() {
       try {
-        history.replaceState({ mindnoteBase: true }, '');
-        history.pushState({ mindnoteGuard: true }, '');
+        history.replaceState({ mindnoteBase: true }, '', location.href);
+        history.pushState({ mindnoteGuard: true }, '', location.href);
       } catch (e) {}
     }
 
     function pushOverlayHistory(tag) {
       try {
-        history.pushState({ mindnoteOverlay: tag }, '');
+        history.pushState({ mindnoteOverlay: tag }, '', location.href);
         overlayHistoryDepth++;
       } catch (e) {}
     }
@@ -4184,6 +4628,13 @@
       }
 
       if (overlayHistoryDepth > 0) overlayHistoryDepth--;
+
+      // 0. 關閉展開的附件選單
+      if (document.querySelector('.attach-menu.open')) {
+        closeAllAttachMenus();
+        try { history.pushState({ mindnoteGuard: true }, '', location.href); } catch (e) {}
+        return;
+      }
 
       // 1. 優先關閉最上層 Modal
       const openModals = ['confirmModal', 'sprintModal', 'createModal', 'lightboxModal'];
@@ -4205,7 +4656,7 @@
         return;
       }
 
-      // 3. 其次取消輸入框 focus 並收合展開的第二行
+      // 3. 其次取消輸入框 focus
       const quickInput = $('quickPromptInput');
       if (document.activeElement === quickInput || document.body.classList.contains('prompt-active')) {
         promptFocusPushed = false;
@@ -4222,7 +4673,7 @@
         return;
       }
 
-      // 5. 已回到主畫面最底層：防誤觸兩次返回退出（純黑色 Toast 提示，無 Yes/No 按鈕）
+      // 5. 已回到主畫面最底層：原地補回防誤觸 guard（絕不觸發頁面閃爍）
       const now = Date.now();
       if (now - lastExitBackTime < 2000) {
         programmaticBackCount++;
@@ -4231,13 +4682,13 @@
       }
 
       lastExitBackTime = now;
-      try { history.pushState({ mindnoteGuard: true }, ''); } catch (e) {}
+      try { history.pushState({ mindnoteGuard: true }, '', location.href); } catch (e) {}
       const exitMsg = currentLang === 'en'
         ? 'Press back again to exit'
         : currentLang === 'zh-CN'
           ? '再按一次返回退出应用'
           : '再按一次返回退出應用';
-      showToast(exitMsg);
+      showToast(exitMsg, 'exit');
     });
 
     // Boot & Liquid-Mercury Nav Indicator Sync
