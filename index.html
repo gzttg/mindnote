@@ -439,6 +439,7 @@
       font-size: 14.5px; background: transparent; color: var(--on-surface);
     }
     .floating-input::placeholder { color: var(--muted); }
+    input[type="search"]::-webkit-search-cancel-button { display: none; }
     .kbd {
       font-size: 11px; color: var(--muted); border: 1px solid rgba(15, 23, 42, .12);
       border-radius: 6px; padding: 0 6px; line-height: 18px;
@@ -629,8 +630,11 @@
       background: #F3F7FF; border-color: rgba(66, 133, 244, .45);
       box-shadow: 0 4px 16px rgba(66, 133, 244, .14);
     }
-    .li-main { flex: 1; min-width: 0; cursor: pointer; }
+    .li-main { flex: 1; min-width: 0; cursor: pointer; display: flex; align-items: center; gap: 10px; }
+    .li-title-row { min-width: 0; flex: 1; }
     .li-title { min-width: 0; font-size: 14.5px; font-weight: 600; color: var(--on-surface); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .li-meta-row { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .li-step-meta { font-size: 11.5px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
     .li-sub { font-size: 12px; color: var(--on-surface-variant); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
     .li-actions { display: flex; gap: 6px; flex-shrink: 0; }
     .meta-sep { color: rgba(15, 23, 42, .22); user-select: none; font-size: 11px; }
@@ -917,9 +921,9 @@
 
     #appToast {
       position: fixed; bottom: 24px; left: 50%;
-      background: #303030; color: #F2F2F2;
+      background: #242424; color: #F5F5F5;
       padding: 13px 20px; border-radius: 14px; font-size: 13.5px; font-weight: 500;
-      box-shadow: var(--shadow-3); z-index: 2000;
+      box-shadow: var(--shadow-3); z-index: 3000;
       opacity: 0; transform: translate(-50%, 20px) scale(.96);
       transition: opacity .25s var(--ease), transform .45s var(--spring);
       pointer-events: none; max-width: calc(100vw - 32px);
@@ -1217,10 +1221,59 @@
       }
       .sheet-handle { display: block; }
 
-      /* 懸浮 Gemini 聊天按鈕在手機版上移避開底部輸入框 */
+      /* Priority Flow Mobile Two-Row Layout & Circular Sprint Icon Button */
+      .list-item {
+        padding: 11px 12px;
+        gap: 10px;
+        align-items: center;
+      }
+      .li-main {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        min-width: 0;
+        flex: 1;
+      }
+      .li-title-row { width: 100%; }
+      .li-title {
+        white-space: normal;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        font-size: 14.5px;
+        line-height: 1.35;
+      }
+      .li-meta-row {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+        font-size: 11.5px;
+      }
+      .li-actions .btn {
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        border-radius: 50%;
+        justify-content: center;
+      }
+      .li-actions .btn span {
+        display: none;
+      }
+
+      /* 懸浮 Gemini 聊天按鈕在手機版上移避開底部輸入框，輸入框啟用時平滑隱藏 */
       .chat-fab, #chatFabBtn {
-        right: 16px; bottom: calc(134px + env(safe-area-inset-bottom)) !important;
+        right: 16px; bottom: calc(138px + env(safe-area-inset-bottom)) !important;
         width: 48px; height: 48px; z-index: 35;
+        transition: transform .25s cubic-bezier(0.2, 0, 0, 1), opacity .22s ease;
+      }
+      body.prompt-active .chat-fab,
+      body.prompt-active #chatFabBtn {
+        opacity: 0 !important;
+        transform: scale(0.65) translateY(12px) !important;
+        pointer-events: none !important;
       }
       .chat-drawer {
         left: 0; right: 0; bottom: 0; width: 100%; max-width: 100vw;
@@ -1404,7 +1457,9 @@
           <button id="voiceBtn" class="icon-btn" onclick="toggleVoiceInput()" title="Gemini 語音輸入" aria-label="Gemini Voice Input">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg>
           </button>
-          <input id="quickPromptInput" class="floating-input" autocomplete="off"
+          <input id="quickPromptInput" class="floating-input" type="search" name="mindnote_capture_field"
+                 autocomplete="off" autocorrect="on" enterkeyhint="done"
+                 data-lpignore="true" data-1p-ignore="true" data-form-type="other"
                  oninput="syncPromptHasText()"
                  onkeydown="if(event.key==='Enter' && !event.isComposing) executeQuickLocalAdd()">
           <span class="kbd">/</span>
@@ -2030,8 +2085,8 @@
       openModal('confirmModal');
       return new Promise(resolve => { confirmResolver = resolve; });
     }
-    function resolveConfirm(res) {
-      closeModal('confirmModal');
+    function resolveConfirm(res, fromPopstate = false) {
+      closeModal('confirmModal', fromPopstate);
       if (confirmResolver) { const fn = confirmResolver; confirmResolver = null; fn(res); }
     }
 
@@ -2074,7 +2129,14 @@
       renderCurrentView();
     }
 
-    function toggleBatchMode() { isBatchMode = !isBatchMode; selectedNoteIds.clear(); renderCurrentView(); }
+    function toggleBatchMode() {
+      const entering = !isBatchMode;
+      isBatchMode = entering;
+      selectedNoteIds.clear();
+      if (entering) pushOverlayHistory('batch');
+      else popOverlayHistoryIfNeeded();
+      renderCurrentView();
+    }
     function toggleSelectNote(id, e) { if (e) e.stopPropagation(); selectedNoteIds.has(id) ? selectedNoteIds.delete(id) : selectedNoteIds.add(id); haptic(6); renderCurrentView(); }
     function selectAllCurrentNotes() {
       const ids = currentViewIds.filter(id => !String(id).startsWith('temp-'));
@@ -2118,7 +2180,14 @@
     }
 
     function switchNavTab(tab) {
-      currentTab = tab; isBatchMode = false; selectedNoteIds.clear();
+      currentTab = tab;
+      if (isBatchMode) {
+        isBatchMode = false;
+        selectedNoteIds.clear();
+        popOverlayHistoryIfNeeded();
+      } else {
+        selectedNoteIds.clear();
+      }
       document.body.dataset.tab = tab;
       document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.tab === tab));
       navGlideUntil = Date.now() + 600;
@@ -2146,10 +2215,52 @@
       );
     }
 
+    let promptFocusPushed = false;
+    let promptBlurTimer = null;
+
     function syncPromptHasText() {
       const bar = $('promptBar');
       const inp = $('quickPromptInput');
-      if (bar && inp) bar.classList.toggle('has-text', inp.value.trim().length > 0);
+      if (!bar || !inp) return;
+      const hasText = inp.value.trim().length > 0;
+      bar.classList.toggle('has-text', hasText);
+      if (hasText) {
+        document.body.classList.add('prompt-active');
+      } else if (!bar.contains(document.activeElement)) {
+        document.body.classList.remove('prompt-active');
+        if (promptFocusPushed) {
+          promptFocusPushed = false;
+          popOverlayHistoryIfNeeded();
+        }
+      }
+    }
+
+    function initPromptBarFocusHandlers() {
+      const inp = $('quickPromptInput');
+      const bar = $('promptBar');
+      if (!inp) return;
+      inp.addEventListener('focus', () => {
+        clearTimeout(promptBlurTimer);
+        document.body.classList.add('prompt-active');
+        if (window.innerWidth <= 768 && !promptFocusPushed) {
+          promptFocusPushed = true;
+          pushOverlayHistory('prompt');
+        }
+      });
+      inp.addEventListener('blur', () => {
+        clearTimeout(promptBlurTimer);
+        promptBlurTimer = setTimeout(() => {
+          const inBar = bar && bar.contains(document.activeElement);
+          const hasText = inp.value.trim().length > 0;
+          if (!inBar && !hasText) {
+            document.body.classList.remove('prompt-active');
+            if (promptFocusPushed) {
+              promptFocusPushed = false;
+              popOverlayHistoryIfNeeded();
+            }
+          }
+        }, 120);
+      });
     }
 
     function updateNavCounts() {
@@ -3060,8 +3171,10 @@
         longPressTimer = null;
         longPressStart = null;
         suppressCardClickUntil = Date.now() + 500;
+        const wasBatch = isBatchMode;
         isBatchMode = true;
         selectedNoteIds.add(noteId);
+        if (!wasBatch) pushOverlayHistory('batch');
         try { navigator.vibrate && navigator.vibrate(15); } catch (err) {}
         renderCurrentView();
       }, 500);
@@ -3196,11 +3309,17 @@
               <div class="list-item cat-${n.type} ${pickedNote?.id === n.id ? 'ai-picked' : ''}" style="--i:${i}">
                 <label class="round-check" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleNoteComplete('${esc(n.id)}')"><span></span></label>
                 <div class="li-main" onclick="openLightboxModal('${esc(n.id)}')">
-                  <div class="row gap8" style="min-width:0;">${catChip(n.type)}<span class="meta-sep">·</span><span class="li-title">${esc(n.title)}</span>${getDueBadgeHtml(n.dueDate, n.dueTime)}</div>
-                  ${n.steps?.length ? `<div class="li-sub">${t('stepProgress')} ${n.steps.filter(s => s.completed).length}/${n.steps.length}</div>` : ''}
+                  <div class="li-title-row">
+                    <div class="li-title">${esc(n.title)}</div>
+                  </div>
+                  <div class="li-meta-row">
+                    ${catChip(n.type)}
+                    ${getDueBadgeHtml(n.dueDate, n.dueTime)}
+                    ${n.steps?.length ? `<span class="li-step-meta">${n.steps.filter(s => s.completed).length}/${n.steps.length}</span>` : ''}
+                  </div>
                 </div>
                 <div class="li-actions">
-                  <button class="btn btn-tonal xs" onclick="openSprintModal('${esc(n.id)}')">${ICON.timer}<span>${t('sprint')}</span></button>
+                  <button class="btn btn-tonal xs" onclick="openSprintModal('${esc(n.id)}')" aria-label="${esc(t('sprint'))}">${ICON.timer}<span>${t('sprint')}</span></button>
                 </div>
               </div>`).join('')}
           </div>
@@ -3344,7 +3463,7 @@
         <section class="panel">
           <div class="panel-title" style="margin-bottom:8px;"><span style="color:#9B72CB">${ICON.spark}</span> Google Gemini API</div>
           <label class="field-label">API Key</label>
-          <input type="password" id="geminiApiKeyInput" value="${esc(currentKey)}" class="modal-input" placeholder="AIza…" autocomplete="off">
+          <input type="text" id="geminiApiKeyInput" value="${esc(currentKey)}" class="modal-input" placeholder="AIza…" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" style="-webkit-text-security: disc;">
           <label class="field-label">Model</label>
           <div class="row gap8 wrap" style="margin-bottom:12px;">
             <select id="geminiModelInput" class="modal-input" style="flex:1; min-width:200px; margin-bottom:0;" onchange="onModelSelectChange(this.value)">
@@ -3419,8 +3538,22 @@
     // ==========================================
     // 9. Modals & Direct Inline Step Editing
     // ==========================================
-    function openModal(id) { $(id).classList.add('open'); document.body.style.overflow = 'hidden'; }
-    function closeModal(id) { $(id).classList.remove('open'); if (!document.querySelector('.modal-overlay.open')) document.body.style.overflow = ''; }
+    function openModal(id, skipHistory = false) {
+      const el = $(id);
+      if (!el) return;
+      const wasOpen = el.classList.contains('open');
+      el.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      if (!wasOpen && !skipHistory) pushOverlayHistory('modal:' + id);
+    }
+    function closeModal(id, fromPopstate = false) {
+      const el = $(id);
+      if (!el) return;
+      const wasOpen = el.classList.contains('open');
+      el.classList.remove('open');
+      if (!document.querySelector('.modal-overlay.open')) document.body.style.overflow = '';
+      if (wasOpen && !fromPopstate) popOverlayHistoryIfNeeded();
+    }
 
     function openLightboxModal(id) {
       const note = notes.find(n => n.id === id);
@@ -3456,16 +3589,16 @@
         </div>`;
 
       $('lightboxSprintBtn').innerHTML = `${ICON.timer}<span>${t('sprint15')}</span>`;
-      $('lightboxSprintBtn').onclick = () => { closeLightboxModal(); openSprintModal(note.id); };
+      $('lightboxSprintBtn').onclick = () => { closeLightboxModal(true); openSprintModal(note.id, true); };
       $('lightboxAiStepBtn').innerHTML = `${ICON.spark}<span>${t('aiStepsBtn')}</span>`;
       $('lightboxAiStepBtn').onclick = () => openAiStepCopilot(note.id, null);
       $('lightboxEditBtn').textContent = t('edit');
-      $('lightboxEditBtn').onclick = () => { closeLightboxModal(); openEditModal(note.id); };
+      $('lightboxEditBtn').onclick = () => { closeLightboxModal(true); openEditModal(note.id, true); };
       $('lightboxDeleteBtn').textContent = t('del');
       $('lightboxDeleteBtn').onclick = () => deleteNote(note.id);
       openModal('lightboxModal');
     }
-    function closeLightboxModal() { copilotState = null; closeModal('lightboxModal'); }
+    function closeLightboxModal(fromPopstate = false) { copilotState = null; closeModal('lightboxModal', fromPopstate); }
 
     function toggleStepItem(noteId, stepId) {
       let allDone = false;
@@ -3501,14 +3634,14 @@
       setModalCategory(currentTab === 'memo' ? 'memo' : 'academic');
       openModal('createModal'); setTimeout(() => $('formTitle').focus(), 200);
     }
-    function openEditModal(id) {
+    function openEditModal(id, skipHistory = false) {
       const n = notes.find(x => x.id === id); if (!n) return;
       editingNoteId = id; $('modalFormHeading').textContent = t('formEdit');
       $('formTitle').value = n.title; $('formContent').value = n.content || '';
       $('formReason').value = n.reason || ''; $('formSteps').value = (n.steps || []).map(s => s.text).join('\n');
       $('formDueDate').value = n.dueDate || ''; $('formDueTime').value = normalizeDueTime(n.dueTime);
       $('formTags').value = (n.tags || []).join(' ');
-      setModalCategory(n.type); openModal('createModal');
+      setModalCategory(n.type); openModal('createModal', skipHistory);
     }
     function openNewModalWithType(type) { openNewModal(); setModalCategory(type); }
     function openNewModalWithDraft() {
@@ -3518,7 +3651,7 @@
       if (extractedTime) $('formDueTime').value = extractedTime;
       if (quickSelectedType !== 'auto') setModalCategory(quickSelectedType);
     }
-    function closeNewModal() { closeModal('createModal'); }
+    function closeNewModal(fromPopstate = false) { closeModal('createModal', fromPopstate); }
     function setModalCategory(type) { modalCategory = type; ['academic', 'memo'].forEach(x => $(`modalType-${x}`).classList.toggle('selected', x === type)); }
 
     async function generateFormStepsWithAi() {
@@ -3612,12 +3745,12 @@
     // 15-Minute Sprint Timer
     const RING_C = 552.92;
     let sprintSeconds = 900, sprintTotal = 900, sprintTimerInterval = null, sprintRunning = false, currentSprintNoteId = null;
-    function openSprintModal(id) {
+    function openSprintModal(id, skipHistory = false) {
       const n = notes.find(x => x.id === id); currentSprintNoteId = id;
       $('sprintTaskTitle').textContent = n ? n.title : t('sprint15');
-      sprintSeconds = sprintTotal = 900; updateSprintDisplay(); openModal('sprintModal'); startSprintTimer();
+      sprintSeconds = sprintTotal = 900; updateSprintDisplay(); openModal('sprintModal', skipHistory); startSprintTimer();
     }
-    function closeSprintModal() { clearInterval(sprintTimerInterval); sprintRunning = false; $('sprintRingWrap').classList.remove('running'); closeModal('sprintModal'); }
+    function closeSprintModal(fromPopstate = false) { clearInterval(sprintTimerInterval); sprintRunning = false; $('sprintRingWrap').classList.remove('running'); closeModal('sprintModal', fromPopstate); }
     function updateSprintDisplay() {
       $('sprintTimerDisplay').textContent = `${pad(Math.floor(sprintSeconds / 60))}:${pad(sprintSeconds % 60)}`;
       $('sprintRing').style.strokeDashoffset = RING_C * (1 - sprintSeconds / sprintTotal);
@@ -3651,18 +3784,23 @@
     let isChatLoading = false;
 
     function toggleChatDrawer() {
-      chatOpen = !chatOpen;
-      $('chatDrawer').classList.toggle('open', chatOpen);
-      $('chatFabBtn').classList.toggle('open', chatOpen);
       if (chatOpen) {
-        renderChatDrawer();
-        setTimeout(() => { if ($('chatInput') && getStoredGeminiKey()) $('chatInput').focus(); }, 220);
+        closeChatDrawer(false);
+        return;
       }
+      chatOpen = true;
+      $('chatDrawer').classList.add('open');
+      $('chatFabBtn').classList.add('open');
+      pushOverlayHistory('chat');
+      renderChatDrawer();
+      setTimeout(() => { if ($('chatInput') && getStoredGeminiKey()) $('chatInput').focus(); }, 220);
     }
-    function closeChatDrawer() {
+    function closeChatDrawer(fromPopstate = false) {
+      const wasOpen = chatOpen || $('chatDrawer').classList.contains('open');
       chatOpen = false;
       $('chatDrawer').classList.remove('open');
       $('chatFabBtn').classList.remove('open');
+      if (wasOpen && !fromPopstate) popOverlayHistoryIfNeeded();
     }
     function clearChatHistory() {
       chatHistory = [];
@@ -4010,9 +4148,103 @@
       } catch (e) {}
     }
 
+    // ==========================================
+    // 10.5 Mobile Back / Swipe-Back Guard & Double-Back Exit Toast
+    // ==========================================
+    let overlayHistoryDepth = 0;
+    let programmaticBackCount = 0;
+    let lastExitBackTime = 0;
+
+    function initExitBackGuard() {
+      try {
+        history.replaceState({ mindnoteBase: true }, '');
+        history.pushState({ mindnoteGuard: true }, '');
+      } catch (e) {}
+    }
+
+    function pushOverlayHistory(tag) {
+      try {
+        history.pushState({ mindnoteOverlay: tag }, '');
+        overlayHistoryDepth++;
+      } catch (e) {}
+    }
+
+    function popOverlayHistoryIfNeeded() {
+      if (overlayHistoryDepth > 0) {
+        overlayHistoryDepth--;
+        programmaticBackCount++;
+        try { history.back(); } catch (e) { programmaticBackCount = Math.max(0, programmaticBackCount - 1); }
+      }
+    }
+
+    window.addEventListener('popstate', () => {
+      if (programmaticBackCount > 0) {
+        programmaticBackCount--;
+        return;
+      }
+
+      if (overlayHistoryDepth > 0) overlayHistoryDepth--;
+
+      // 1. 優先關閉最上層 Modal
+      const openModals = ['confirmModal', 'sprintModal', 'createModal', 'lightboxModal'];
+      for (const id of openModals) {
+        const el = $(id);
+        if (el && el.classList.contains('open')) {
+          if (id === 'confirmModal') resolveConfirm(false, true);
+          else if (id === 'sprintModal') closeSprintModal(true);
+          else if (id === 'lightboxModal') closeLightboxModal(true);
+          else closeModal(id, true);
+          return;
+        }
+      }
+
+      // 2. 其次關閉懸浮 AI 聊天視窗（若有開啟）
+      const chatDrawer = document.querySelector('.chat-drawer.open, #chatDrawer.open');
+      if (chatDrawer) {
+        closeChatDrawer(true);
+        return;
+      }
+
+      // 3. 其次取消輸入框 focus 並收合展開的第二行
+      const quickInput = $('quickPromptInput');
+      if (document.activeElement === quickInput || document.body.classList.contains('prompt-active')) {
+        promptFocusPushed = false;
+        if (quickInput) quickInput.blur();
+        document.body.classList.remove('prompt-active');
+        return;
+      }
+
+      // 4. 其次退出批次編輯模式
+      if (isBatchMode) {
+        isBatchMode = false;
+        selectedNoteIds.clear();
+        renderCurrentView();
+        return;
+      }
+
+      // 5. 已回到主畫面最底層：防誤觸兩次返回退出（純黑色 Toast 提示，無 Yes/No 按鈕）
+      const now = Date.now();
+      if (now - lastExitBackTime < 2000) {
+        programmaticBackCount++;
+        try { history.back(); } catch (e) {}
+        return;
+      }
+
+      lastExitBackTime = now;
+      try { history.pushState({ mindnoteGuard: true }, ''); } catch (e) {}
+      const exitMsg = currentLang === 'en'
+        ? 'Press back again to exit'
+        : currentLang === 'zh-CN'
+          ? '再按一次返回退出应用'
+          : '再按一次返回退出應用';
+      showToast(exitMsg);
+    });
+
     // Boot & Liquid-Mercury Nav Indicator Sync
     function boot() {
       initSingleFilePwa();
+      initExitBackGuard();
+      initPromptBarFocusHandlers();
       document.body.dataset.tab = currentTab;
       applyStaticI18n();
       renderCurrentView();
