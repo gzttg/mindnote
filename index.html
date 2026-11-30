@@ -101,15 +101,14 @@
        ========================================================= */
     .rp { position: relative; overflow: hidden; isolation: isolate; }
     .ripple-wave {
-      position: absolute; border-radius: 50%;
-      background: radial-gradient(circle, currentColor 0%, transparent 72%);
-      opacity: .26;
-      transform: scale(0); pointer-events: none; z-index: 1;
-      animation: ripple .65s var(--ease-out) forwards;
+      position: absolute; border-radius: 50%; pointer-events: none; z-index: 3;
+      background: radial-gradient(circle, rgba(11, 87, 208, .24) 0%, rgba(11, 87, 208, .08) 55%, transparent 72%);
+      transform: scale(0);
+      animation: ripple .75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     @keyframes ripple {
-      0% { transform: scale(0); opacity: .28; }
-      100% { transform: scale(1.15); opacity: 0; }
+      0%   { transform: scale(0); opacity: .9; }
+      100% { transform: scale(1.25); opacity: 0; }
     }
 
     .particle { position: fixed; width: 8px; height: 8px; border-radius: 50%; pointer-events: none; z-index: 3000; }
@@ -255,7 +254,7 @@
       border-color: rgba(15, 23, 42, .12);
       background: rgba(255, 255, 255, .96);
       color: var(--on-surface);
-      box-shadow: 0 2px 8px rgba(15, 23, 42, .06), inset 0 1px 0 #fff;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, .06);
       font-weight: 600;
     }
     .fchip .dot {
@@ -304,45 +303,37 @@
     .nav-indicator {
       position: absolute; top: 0; left: 0;
       height: 46px; border-radius: var(--r-full);
-      background: linear-gradient(135deg, rgba(255, 255, 255, .96) 0%, rgba(232, 240, 254, .88) 100%);
-      border: 1px solid rgba(255, 255, 255, .95);
-      box-shadow:
-        0 4px 14px rgba(15, 23, 42, .06),
-        0 1px 2px rgba(11, 87, 208, .08),
-        inset 0 1px 0 rgba(255, 255, 255, 1);
+      background: var(--primary-container);
+      border: none;
+      box-shadow: 0 2px 10px rgba(11, 87, 208, .10);
       pointer-events: none; z-index: 0; opacity: 0;
       transform: translate3d(0, 0, 0);
       transition:
-        transform .48s cubic-bezier(0.34, 1.45, 0.64, 1),
-        height .35s cubic-bezier(0.34, 1.45, 0.64, 1),
-        width .35s cubic-bezier(0.34, 1.45, 0.64, 1),
-        background .3s var(--ease),
-        box-shadow .3s var(--ease),
-        opacity .2s var(--ease);
+        transform .54s cubic-bezier(0.34, 1.48, 0.64, 1),
+        height .4s cubic-bezier(0.2, 0, 0, 1),
+        width .4s cubic-bezier(0.2, 0, 0, 1),
+        background-color .35s ease,
+        opacity .2s ease;
       will-change: transform;
     }
-    .nav-indicator[data-tab="academic"] {
-      background: linear-gradient(135deg, rgba(255, 255, 255, .97) 0%, rgba(255, 241, 242, .92) 100%);
-      box-shadow: 0 4px 14px rgba(225, 29, 72, .08), inset 0 1px 0 #fff;
-    }
-    .nav-indicator[data-tab="memo"] {
-      background: linear-gradient(135deg, rgba(255, 255, 255, .97) 0%, rgba(240, 249, 255, .95) 100%);
-      box-shadow: 0 4px 14px rgba(14, 165, 233, .10), inset 0 1px 0 #fff;
-    }
+    .nav-indicator[data-tab="academic"] { background: #FCE8E6; box-shadow: 0 2px 10px rgba(225, 29, 72, .08); }
+    .nav-indicator[data-tab="memo"]     { background: #E8F0FE; box-shadow: 0 2px 10px rgba(14, 165, 233, .10); }
 
     .nav-section { font-size: 11px; font-weight: 600; color: var(--muted); padding: 12px 16px 4px; letter-spacing: .06em; position: relative; z-index: 1; }
     .nav-item {
       position: relative; z-index: 1; overflow: hidden; isolation: isolate;
       width: 100%; height: 46px; padding: 0 16px;
-      border-radius: var(--r-full); border: none; background: transparent;
+      border-radius: var(--r-full); border: none; background: transparent !important;
       font-size: 14px; font-weight: 500; color: var(--on-surface-variant);
       display: flex; align-items: center; gap: 14px; text-align: left;
-      transition: background-color .22s var(--ease), color .25s var(--ease), transform .3s var(--spring);
+      transition:
+        color .26s var(--ease),
+        transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-    .nav-item:hover:not(.active) { background: rgba(15, 23, 42, .04); color: var(--on-surface); }
-    .nav-item:active { transform: scale(.97); }
-    .nav-item .nav-icon { width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; color: var(--c, currentColor); }
-    .nav-item.active { background: transparent; color: var(--c-strong, var(--on-primary-container)); font-weight: 600; }
+    .nav-item:hover:not(.active) { color: var(--on-surface); }
+    .nav-item:active { transform: scale(.96); }
+    .nav-item .nav-icon { width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; color: var(--c, currentColor); transition: transform .35s var(--spring); }
+    .nav-item.active { color: var(--c-strong, var(--on-primary-container)); font-weight: 600; }
     .nav-item .nav-count {
       margin-left: auto; font-size: 11.5px; font-weight: 600;
       color: var(--muted); font-variant-numeric: tabular-nums;
@@ -367,7 +358,7 @@
       padding: 14px 16px; background: var(--surface-card);
       border: 1px solid rgba(15, 23, 42, .06);
       border-radius: 18px; font-size: 12px; line-height: 1.65; color: var(--on-surface-variant);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), var(--shadow-1);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, .04);
     }
     .slogan-head {
       display: inline-flex; align-items: center; gap: 6px;
@@ -378,13 +369,13 @@
       display: inline-flex; align-items: center; justify-content: center;
       background: linear-gradient(145deg, rgba(236, 253, 245, .95), rgba(167, 243, 208, .42));
       color: #15803D;
-      border: 1px solid rgba(255, 255, 255, .9);
-      box-shadow: 0 2px 8px rgba(22, 163, 74, .16);
+      border: 1px solid rgba(22, 163, 74, .12);
+      box-shadow: 0 2px 8px rgba(22, 163, 74, .12);
     }
     .slogan-card b { color: var(--on-surface); font-weight: 600; }
 
     /* =========================================================
-       Main & Ambient Aura Glow Sticky Prompt Bar
+       Main & Clean Static Sticky Prompt Bar
        ========================================================= */
     #main-container { flex: 1; padding: 20px 34px 60px; max-width: 1360px; margin: 0 auto; width: 100%; min-width: 0; }
 
@@ -392,75 +383,26 @@
       position: sticky; top: 12px; z-index: 15;
       isolation: isolate;
       border-radius: var(--r-xl);
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
-    /* Ambient Aura Glow positioned cleanly behind the frosted glass surface */
-    .prompt-bar::after {
-      content: "";
-      position: absolute;
-      inset: -4px 14px -10px 14px;
-      z-index: -1;
-      border-radius: inherit;
-      background:
-        radial-gradient(ellipse 46% 130% at 16% 52%, rgba(66, 133, 244, .36) 0%, transparent 72%),
-        radial-gradient(ellipse 44% 130% at 50% 44%, rgba(155, 114, 203, .30) 0%, transparent 74%),
-        radial-gradient(ellipse 46% 130% at 84% 54%, rgba(56, 189, 248, .34) 0%, transparent 72%);
-      filter: blur(22px);
-      opacity: .56;
-      pointer-events: none;
-      transform: scale(.985) translateY(3px);
-      transition: opacity .45s var(--ease), transform .5s var(--spring);
-    }
-    .prompt-bar:focus-within::after {
-      opacity: .92;
-      transform: scale(1.015) translateY(4px);
-      animation: auraBreath 4.2s ease-in-out infinite;
-    }
-    .prompt-bar.is-thinking::after {
-      opacity: 1;
-      transform: scale(1.03) translateY(4px);
-      animation: auraBreath 1.8s ease-in-out infinite;
-    }
-    @keyframes auraBreath {
-      0%, 100% { opacity: .82; transform: scale(1.005) translateY(3px); }
-      50%      { opacity: 1;   transform: scale(1.035) translateY(5px); }
-    }
+    .prompt-bar::after, .prompt-bar-inner::before { display: none !important; animation: none !important; }
 
     .prompt-bar-inner {
       position: relative; z-index: 1;
-      background: rgba(255, 255, 255, .78);
-      backdrop-filter: blur(20px) saturate(1.6);
-      -webkit-backdrop-filter: blur(20px) saturate(1.6);
+      background: rgba(255, 255, 255, .92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-radius: inherit;
-      border: 1px solid rgba(255, 255, 255, .92);
+      border: 1px solid rgba(15, 23, 42, .08);
       padding: 6px 8px 6px 14px;
       display: flex; align-items: center; gap: 8px;
-      box-shadow:
-        0 2px 12px rgba(15, 23, 42, .05),
-        0 0 0 1px rgba(15, 23, 42, .06),
-        inset 0 1px 0 rgba(255, 255, 255, .98);
-      transition: box-shadow .35s var(--ease), background-color .3s var(--ease), border-color .3s var(--ease);
-    }
-    .prompt-bar-inner::before {
-      content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px;
-      background: linear-gradient(90deg, rgba(66,133,244,.85), rgba(155,114,203,.85), rgba(56,189,248,.9), rgba(66,133,244,.85));
-      background-size: 300% 100%;
-      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      -webkit-mask-composite: xor; mask-composite: exclude;
-      opacity: 0; transition: opacity .35s var(--ease); pointer-events: none;
-      animation: flow 5s linear infinite;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, .06);
+      transition: box-shadow .28s var(--ease), background-color .25s var(--ease), border-color .25s var(--ease);
     }
     .prompt-bar:focus-within .prompt-bar-inner {
-      background: rgba(255, 255, 255, .86);
-      box-shadow:
-        0 8px 26px rgba(66, 133, 244, .12),
-        0 0 0 1px rgba(66, 133, 244, .10),
-        inset 0 1px 0 #fff;
+      border-color: rgba(11, 87, 208, .32);
+      box-shadow: 0 8px 26px rgba(11, 87, 208, .12);
     }
-    .prompt-bar:focus-within .prompt-bar-inner::before,
-    .prompt-bar.is-thinking .prompt-bar-inner::before { opacity: 1; }
-    .prompt-bar.is-thinking .prompt-bar-inner::before { animation-duration: 1.4s; }
-    @keyframes flow { to { background-position: 300% 0; } }
 
     .prompt-spark {
       width: 32px; height: 32px; border-radius: 10px;
@@ -502,60 +444,64 @@
        Page Headers & Precision Geometric Stat Pedestals
        ========================================================= */
     .page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+    .home-page-head { align-items: center; gap: 16px; margin-bottom: 16px; }
+    .home-greet { min-width: 0; flex: 1 1 260px; }
     .eyebrow { font-size: 12px; font-weight: 600; color: var(--primary); letter-spacing: .04em; margin-bottom: 4px; font-variant-numeric: tabular-nums; }
     .display { font-size: 28px; font-weight: 700; letter-spacing: -.015em; line-height: 1.25; text-wrap: balance; font-variant-numeric: tabular-nums; }
     .display .grad { background: var(--gemini); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .page-sub { font-size: 13px; color: var(--on-surface-variant); margin-top: 4px; font-variant-numeric: tabular-nums; }
 
-    .stat-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
+    .stat-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: flex-end; margin-left: auto; margin-bottom: 0; }
     .stat {
-      flex: 1; min-width: 145px; background: var(--surface-card);
-      border-radius: 20px; padding: 14px 16px;
-      border: 1px solid rgba(15, 23, 42, .07);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .96), var(--shadow-1);
-      display: flex; align-items: center; gap: 13px;
+      flex: 0 0 auto; min-width: 110px;
+      background: var(--surface-card);
+      border-radius: 16px; padding: 8px 12px;
+      border: 1px solid rgba(15, 23, 42, .06);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, .04);
+      display: inline-flex; align-items: center; gap: 9px;
       transition: transform .35s var(--spring), box-shadow .25s var(--ease), border-color .25s var(--ease);
     }
     .stat:hover {
-      transform: translateY(-3px);
+      transform: translateY(-2px);
       border-color: rgba(15, 23, 42, .12);
-      box-shadow: inset 0 1px 0 #fff, var(--shadow-2);
+      box-shadow: var(--shadow-2);
     }
     .stat:hover .stat-icon { transform: scale(1.06); }
     .stat-icon {
-      width: 40px; height: 40px; border-radius: 13px;
+      width: 32px; height: 32px; border-radius: 10px;
       display: flex; align-items: center; justify-content: center;
-      border: 1px solid rgba(255, 255, 255, .88);
-      backdrop-filter: blur(8px);
+      border: 1px solid rgba(15, 23, 42, .05);
       flex-shrink: 0;
       transition: transform .38s var(--spring), box-shadow .25s var(--ease);
     }
+    .stat-icon svg { width: 16px; height: 16px; }
     .stat-icon.tone-amber {
       background: linear-gradient(145deg, rgba(255, 251, 235, .96), rgba(253, 230, 138, .44));
       color: #B45309;
-      box-shadow: 0 4px 14px rgba(245, 158, 11, .18), inset 0 1px 0 rgba(255, 255, 255, .95);
+      box-shadow: 0 3px 10px rgba(245, 158, 11, .14);
     }
     .stat-icon.tone-crimson {
       background: linear-gradient(145deg, rgba(255, 241, 242, .96), rgba(254, 205, 211, .48));
       color: #BE123C;
-      box-shadow: 0 4px 14px rgba(225, 29, 72, .16), inset 0 1px 0 rgba(255, 255, 255, .95);
+      box-shadow: 0 3px 10px rgba(225, 29, 72, .13);
     }
     .stat-icon.tone-azure {
       background: linear-gradient(145deg, rgba(240, 249, 255, .96), rgba(186, 230, 253, .52));
       color: #0369A1;
-      box-shadow: 0 4px 14px rgba(14, 165, 233, .18), inset 0 1px 0 rgba(255, 255, 255, .95);
+      box-shadow: 0 3px 10px rgba(14, 165, 233, .14);
     }
     .stat-icon.tone-emerald {
       background: linear-gradient(145deg, rgba(236, 253, 245, .96), rgba(167, 243, 208, .48));
       color: #15803D;
-      box-shadow: 0 4px 14px rgba(22, 163, 74, .16), inset 0 1px 0 rgba(255, 255, 255, .95);
+      box-shadow: 0 3px 10px rgba(22, 163, 74, .13);
     }
+    .stat-meta { display: flex; flex-direction: column; justify-content: center; line-height: 1.15; }
     .stat-num {
-      font-size: 22px; font-weight: 700; line-height: 1.1; letter-spacing: -.02em;
+      font-size: 16px; font-weight: 700; line-height: 1.1; letter-spacing: -.02em;
       font-variant-numeric: tabular-nums;
       transition: color .25s var(--ease), transform .35s var(--spring);
     }
-    .stat-label { font-size: 12px; color: var(--on-surface-variant); margin-top: 2px; }
+    .stat-label { font-size: 11px; color: var(--on-surface-variant); margin-top: 2px; white-space: nowrap; }
 
     .cat-hero { display: flex; align-items: center; gap: 16px; }
     .cat-hero-icon {
@@ -564,7 +510,7 @@
       color: var(--c-strong);
       display: flex; align-items: center; justify-content: center;
       border: 1px solid rgba(15, 23, 42, .08);
-      box-shadow: 0 6px 18px var(--c-glow), inset 0 1px 0 #fff;
+      box-shadow: 0 6px 18px var(--c-glow);
       transition: border-radius .5s var(--spring), transform .5s var(--spring);
     }
     .cat-hero-icon:hover { border-radius: 50%; transform: rotate(-8deg); }
@@ -574,8 +520,8 @@
        ========================================================= */
     .panel {
       background: var(--surface-card); border-radius: var(--r-xl); padding: 20px;
-      border: 1px solid rgba(15, 23, 42, .07);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .96), var(--shadow-1);
+      border: 1px solid rgba(15, 23, 42, .06);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, .04);
       margin-bottom: 26px;
     }
     .panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 8px; flex-wrap: wrap; }
@@ -634,34 +580,40 @@
        Card Grid — Low-Noise Chrome Edge & Hover-Reveal Actions
        ========================================================= */
     .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(264px, 1fr)); gap: 16px; }
+    .card-grid[data-cols="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .card-grid[data-cols="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .card-grid[data-cols="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
     .card {
       position: relative; overflow: hidden; isolation: isolate;
       background: var(--surface-card);
       border-radius: var(--r-lg);
       padding: 17px 18px 14px;
-      border: 1px solid rgba(15, 23, 42, .08);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, .96),
-        0 1px 2px rgba(15, 23, 42, .03),
-        0 4px 14px rgba(15, 23, 42, .025);
+      border: 1px solid rgba(15, 23, 42, .07);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, .04);
       display: flex; flex-direction: column; gap: 10px;
       cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
-      transition: transform .38s var(--spring), box-shadow .3s var(--ease), border-color .25s var(--ease), background-color .25s var(--ease);
+      transition:
+        transform .48s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow .35s cubic-bezier(0.2, 0, 0, 1),
+        border-color .25s ease;
+    }
+    .card::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+      background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(66, 133, 244, .11), transparent 70%);
+      opacity: 0; transition: opacity .3s ease;
     }
     .card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(15, 23, 42, .15);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 1),
-        0 14px 30px rgba(15, 23, 42, .09),
-        0 3px 10px rgba(15, 23, 42, .04);
+      transform: translateY(-6px) scale(1.022);
+      border-color: rgba(11, 87, 208, .22);
+      box-shadow: 0 14px 32px rgba(11, 87, 208, .10), 0 4px 12px rgba(15, 23, 42, .06);
     }
-    .card:active { transform: translateY(-1px) scale(.988); }
+    .card:hover::before { opacity: 1; }
+    .card:active { transform: translateY(-2px) scale(.975); }
     .card.is-done { opacity: .58; }
     .card.is-done .card-title { text-decoration: line-through; text-decoration-color: rgba(15, 23, 42, .35); }
     .card.batch-selected { background: #F0F6FF; border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary), var(--shadow-1); }
-    .card.ai-picked { border-color: rgba(66, 133, 244, .55); box-shadow: inset 0 1px 0 #fff, 0 10px 28px rgba(66, 133, 244, .18); }
+    .card.ai-picked { border-color: rgba(66, 133, 244, .55); box-shadow: 0 10px 28px rgba(66, 133, 244, .18); }
 
     .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .card-title {
@@ -906,10 +858,6 @@
     ::-webkit-scrollbar-thumb { background: var(--outline); border-radius: 99px; border: 2px solid transparent; background-clip: padding-box; }
     ::-webkit-scrollbar-track { background: transparent; }
 
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
-    }
-
     @media (max-width: 768px) {
       html, body, #main-container { max-width: 100vw; overflow-x: hidden; overflow-x: clip; }
       .panel, .stat-row, .modal-input, #viewArea, .card-grid, .card { max-width: 100%; min-width: 0; }
@@ -967,10 +915,17 @@
       #quickTypeSelector::-webkit-scrollbar { display: none; }
       #voiceBtn { order: 4; } #aiPlanBtn { order: 5; } #detailBtn { display: none; }
       .display { font-size: 24px; }
-      .stat { min-width: calc(50% - 6px); padding: 12px 14px; }
+      .home-page-head { align-items: flex-start; gap: 12px; }
+      .home-greet { flex: 1 1 100%; }
+      .stat-row {
+        width: 100%; margin-left: 0;
+        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+      }
+      .stat { width: 100%; min-width: 0; padding: 8px 12px; }
+      .col-select { display: none; }
 
       /* High-Density Compact Mobile Cards (Single Column, ~3.5-4 per screen) */
-      .card-grid { grid-template-columns: 1fr; gap: 10px; }
+      .card-grid, .card-grid[data-cols] { grid-template-columns: 1fr; gap: 10px; }
       .card { padding: 12px 14px; gap: 6px; border-radius: 16px; }
       .card .star-btn.sm { width: 24px; height: 24px; }
       .card-title { font-size: 15px; line-height: 1.35; -webkit-line-clamp: 1; }
@@ -1352,7 +1307,8 @@
         quickPh: '丟進一個念頭（例：明天遺傳學期中考 / 買牛奶）', addBtn: '新增', thinking: '思考中',
         statToday: '今天到期', statOver: '已逾期', statPending: '進行中', statDone: '已完成',
         priorityFlow: '優先待辦', askGemini: '問問 Gemini', askingGemini: '分析中…',
-        sort7d: '7 天內到期', sortAll: '全部未完成', sortToday: '今日與逾期', sortDue: '截止日最近', sortStar: '星號優先', sortNew: '最新建立',
+        sort7d: '7 天內到期', sortAll: '全部未完成', sortToday: '今日與逾期', sortDue: '截止日最近', sortStar: '星號優先', sortNew: '最新建立', sortCategory: '依分類',
+        colAuto: '自動', col2: '2 欄', col3: '3 欄', col4: '4 欄',
         allNotes: '全部筆記', clickHint: '點擊卡片檢視與編輯步驟', batchEdit: '批次編輯',
         selectAll: '全選', unselectAll: '取消全選', deleteSel: '刪除', done: '完成', completed: '已完成',
         sprint: '衝刺', sprint15: '15 分鐘衝刺', aiStepsBtn: 'AI 幫寫步驟',
@@ -1387,7 +1343,8 @@
         quickPh: '丢进一个念头（例：明天遗传学期中考 / 买牛奶）', addBtn: '新增', thinking: '思考中',
         statToday: '今天到期', statOver: '已逾期', statPending: '进行中', statDone: '已完成',
         priorityFlow: '优先待办', askGemini: '问问 Gemini', askingGemini: '分析中…',
-        sort7d: '7 天内到期', sortAll: '全部未完成', sortToday: '今日与逾期', sortDue: '截止日最近', sortStar: '星标优先', sortNew: '最新创建',
+        sort7d: '7 天内到期', sortAll: '全部未完成', sortToday: '今日与逾期', sortDue: '截止日最近', sortStar: '星标优先', sortNew: '最新创建', sortCategory: '按分类',
+        colAuto: '自动', col2: '2 栏', col3: '3 栏', col4: '4 栏',
         allNotes: '全部笔记', clickHint: '点击卡片查看与编辑步骤', batchEdit: '批量编辑',
         selectAll: '全选', unselectAll: '取消全选', deleteSel: '删除', done: '完成', completed: '已完成',
         sprint: '冲刺', sprint15: '15 分钟冲刺', aiStepsBtn: 'AI 帮写步骤',
@@ -1422,7 +1379,8 @@
         quickPh: 'Drop a thought (e.g., Genetics midterm tomorrow / Buy milk)', addBtn: 'Add', thinking: 'Thinking',
         statToday: 'Due Today', statOver: 'Overdue', statPending: 'Active', statDone: 'Done',
         priorityFlow: 'Priority Flow', askGemini: 'Ask Gemini', askingGemini: 'Picking…',
-        sort7d: 'Next 7 Days', sortAll: 'All Active', sortToday: 'Today & Overdue', sortDue: 'Soonest Due', sortStar: 'Starred First', sortNew: 'Newest',
+        sort7d: 'Next 7 Days', sortAll: 'All Active', sortToday: 'Today & Overdue', sortDue: 'Soonest Due', sortStar: 'Starred First', sortNew: 'Newest', sortCategory: 'By Category',
+        colAuto: 'Auto', col2: '2 Col', col3: '3 Col', col4: '4 Col',
         allNotes: 'All Notes', clickHint: 'Click a card to view & edit steps', batchEdit: 'Batch Edit',
         selectAll: 'Select All', unselectAll: 'Clear', deleteSel: 'Delete', done: 'Done', completed: 'Completed',
         sprint: 'Sprint', sprint15: '15m Sprint', aiStepsBtn: 'AI Steps',
@@ -1634,8 +1592,15 @@
       w.addEventListener('animationend', () => w.remove());
     }, { passive: true });
 
+    document.addEventListener('pointermove', e => {
+      const card = e.target.closest('.card');
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      card.style.setProperty('--my', `${e.clientY - r.top}px`);
+    }, { passive: true });
+
     function burst(x = lastPointer.x, y = lastPointer.y) {
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const colors = ['#4285F4', '#EA4335', '#FBBC04', '#34A853', '#9B72CB'];
       for (let i = 0; i < 16; i++) {
         const p = document.createElement('span');
@@ -1696,12 +1661,16 @@
     // ==========================================
     let currentTab = 'home';
     let flowSort = localStorage.getItem('mindnote_sort') || '7days';
+    let allNotesSort = localStorage.getItem('mindnote_all_sort') || 'due';
+    let cardGridCols = localStorage.getItem('mindnote_grid_cols') || 'auto';
+    if (!['auto', '2', '3', '4'].includes(cardGridCols)) cardGridCols = 'auto';
     let quickSelectedType = 'auto';
     let editingNoteId = null;
     let isBatchMode = false;
     let selectedNoteIds = new Set();
     let currentViewIds = [];
     let animateNext = true;
+    let navGlideUntil = 0;
 
     // Ask Gemini Recommendation State
     let aiPickResult = null; // { id, reason }
@@ -1710,6 +1679,19 @@
     function setFlowSort(val) {
       flowSort = val;
       localStorage.setItem('mindnote_sort', val);
+      renderCurrentView();
+    }
+
+    function setAllNotesSort(val) {
+      allNotesSort = val;
+      localStorage.setItem('mindnote_all_sort', val);
+      renderCurrentView();
+    }
+
+    function setCardGridCols(cols) {
+      cardGridCols = ['auto', '2', '3', '4'].includes(String(cols)) ? String(cols) : 'auto';
+      localStorage.setItem('mindnote_grid_cols', cardGridCols);
+      haptic(6);
       renderCurrentView();
     }
 
@@ -1760,10 +1742,13 @@
       currentTab = tab; isBatchMode = false; selectedNoteIds.clear();
       document.body.dataset.tab = tab;
       document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.tab === tab));
+      navGlideUntil = Date.now() + 600;
       updateNavIndicator();
       animateNext = true;
-      renderCurrentView();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      requestAnimationFrame(() => {
+        renderCurrentView();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
     }
 
     function toggleSidebar() {
@@ -2107,6 +2092,25 @@
         <button class="btn btn-filled sm" onclick="toggleBatchMode()">${t('done')}</button>`;
     }
 
+    function getDueTimestamp(n) {
+      const raw = typeof n?.dueDate === 'string' ? n.dueDate.trim() : '';
+      if (!raw) return Number.POSITIVE_INFINITY;
+      const fullMatch = raw.match(/^(\d{4})-(\d{2})-(\d{2})(?:[T\s](\d{1,2}):(\d{2}))?/);
+      if (fullMatch) {
+        const yr = Number(fullMatch[1]), mo = Number(fullMatch[2]) - 1, dy = Number(fullMatch[3]);
+        if (fullMatch[4] !== undefined) {
+          return new Date(yr, mo, dy, Number(fullMatch[4]), Number(fullMatch[5]), 0, 0).getTime();
+        }
+        const timeMatch = String(n?.dueTime || n?.title || '').match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
+        if (timeMatch) {
+          return new Date(yr, mo, dy, Number(timeMatch[1]), Number(timeMatch[2]), 0, 0).getTime();
+        }
+        return new Date(yr, mo, dy, 23, 59, 59, 999).getTime();
+      }
+      const parsed = Date.parse(raw);
+      return Number.isNaN(parsed) ? Number.POSITIVE_INFINITY : parsed;
+    }
+
     function sortNotes(list, mode = 'due') {
       return [...list].sort((a, b) => {
         if (a.isOptimistic) return -1; if (b.isOptimistic) return 1;
@@ -2115,11 +2119,15 @@
           if (a.starred !== b.starred) return b.starred ? 1 : -1;
         } else if (mode === 'newest') {
           return new Date(b.createdAt) - new Date(a.createdAt);
+        } else if (mode === 'category') {
+          const rank = t => (t === 'academic' ? 0 : 1);
+          const diff = rank(a.type) - rank(b.type);
+          if (diff !== 0) return diff;
         }
-        const da = daysUntil(a.dueDate), db = daysUntil(b.dueDate);
-        const va = da === null ? 9999 : da, vb = db === null ? 9999 : db;
-        if (va !== vb) return va - vb;
-        return (b.starred ? 1 : 0) - (a.starred ? 1 : 0);
+        const ta = getDueTimestamp(a), tb = getDueTimestamp(b);
+        if (ta !== tb) return ta - tb;
+        if (a.starred !== b.starred) return b.starred ? 1 : -1;
+        return new Date(b.createdAt) - new Date(a.createdAt);
       });
     }
 
@@ -2251,7 +2259,7 @@
       const overdue = real.filter(n => { const d = daysUntil(n.dueDate); return !n.completed && d !== null && d < 0; }).length;
       const doneCount = real.filter(n => n.completed).length;
 
-      // Priority Flow Filtering & Sorting (Default: within 7 days)
+      // Priority Flow Filtering & Sorting (Default: strict due date/time ascending, overdue first)
       let flowList = notes.filter(n => !n.completed);
       if (flowSort === '7days') {
         flowList = flowList.filter(n => { if (n.isOptimistic) return true; const d = daysUntil(n.dueDate); return d === null || d <= 7; });
@@ -2260,23 +2268,22 @@
       }
       flowList = sortNotes(flowList, flowSort);
 
-      const allSorted = sortNotes(notes, flowSort);
+      const allSorted = sortNotes(notes, allNotesSort);
       currentViewIds = allSorted.map(n => n.id);
       const pickedNote = aiPickResult ? notes.find(n => n.id === aiPickResult.id && !n.completed) : null;
 
       container.innerHTML = `
-        <div class="page-head">
-          <div>
+        <div class="page-head home-page-head">
+          <div class="home-greet">
             <div class="eyebrow">${todayFormatted}</div>
             <h1 class="display"><span class="grad">${gHead}</span>${currentLang === 'en' ? ', ' : '，'}${gTail}</h1>
           </div>
-        </div>
-
-        <div class="stat-row">
-          <div class="stat" style="--i:0"><div class="stat-icon tone-amber">${ICON.statSun}</div><div><div class="stat-num">${dueToday}</div><div class="stat-label">${t('statToday')}</div></div></div>
-          <div class="stat" style="--i:1"><div class="stat-icon tone-crimson">${ICON.statAlert}</div><div><div class="stat-num" style="color:${overdue ? 'var(--academic-strong)' : 'inherit'}">${overdue}</div><div class="stat-label">${t('statOver')}</div></div></div>
-          <div class="stat" style="--i:2"><div class="stat-icon tone-azure">${ICON.statPin}</div><div><div class="stat-num">${real.filter(n => !n.completed).length}</div><div class="stat-label">${t('statPending')}</div></div></div>
-          <div class="stat" style="--i:3"><div class="stat-icon tone-emerald">${ICON.statDone}</div><div><div class="stat-num" style="color:var(--green-strong)">${doneCount}</div><div class="stat-label">${t('statDone')}</div></div></div>
+          <div class="stat-row">
+            <div class="stat" style="--i:0"><div class="stat-icon tone-amber">${ICON.statSun}</div><div class="stat-meta"><div class="stat-num">${dueToday}</div><div class="stat-label">${t('statToday')}</div></div></div>
+            <div class="stat" style="--i:1"><div class="stat-icon tone-crimson">${ICON.statAlert}</div><div class="stat-meta"><div class="stat-num" style="color:${overdue ? 'var(--academic-strong)' : 'inherit'}">${overdue}</div><div class="stat-label">${t('statOver')}</div></div></div>
+            <div class="stat" style="--i:2"><div class="stat-icon tone-azure">${ICON.statPin}</div><div class="stat-meta"><div class="stat-num">${real.filter(n => !n.completed).length}</div><div class="stat-label">${t('statPending')}</div></div></div>
+            <div class="stat" style="--i:3"><div class="stat-icon tone-emerald">${ICON.statDone}</div><div class="stat-meta"><div class="stat-num" style="color:var(--green-strong)">${doneCount}</div><div class="stat-label">${t('statDone')}</div></div></div>
+          </div>
         </div>
 
         <section class="panel" style="--i:2">
@@ -2334,9 +2341,23 @@
 
         <div class="panel-head">
           <h2 class="section-title">${t('allNotes')} <span class="hint" style="font-weight:500;">${allSorted.length}</span></h2>
-          <div class="row gap8 wrap">${batchToolbarHtml()}</div>
+          <div class="row gap8 wrap">
+            <select class="sort-select col-select" aria-label="Grid columns" onchange="setCardGridCols(this.value)">
+              <option value="auto" ${cardGridCols === 'auto' ? 'selected' : ''}>${t('colAuto')}</option>
+              <option value="2" ${cardGridCols === '2' ? 'selected' : ''}>${t('col2')}</option>
+              <option value="3" ${cardGridCols === '3' ? 'selected' : ''}>${t('col3')}</option>
+              <option value="4" ${cardGridCols === '4' ? 'selected' : ''}>${t('col4')}</option>
+            </select>
+            <select class="sort-select" onchange="setAllNotesSort(this.value)">
+              <option value="due" ${allNotesSort === 'due' ? 'selected' : ''}>${t('sortDue')}</option>
+              <option value="newest" ${allNotesSort === 'newest' ? 'selected' : ''}>${t('sortNew')}</option>
+              <option value="starred" ${allNotesSort === 'starred' ? 'selected' : ''}>${t('sortStar')}</option>
+              <option value="category" ${allNotesSort === 'category' ? 'selected' : ''}>${t('sortCategory')}</option>
+            </select>
+            ${batchToolbarHtml()}
+          </div>
         </div>
-        <div class="card-grid">
+        <div class="card-grid" data-cols="${cardGridCols}">
           ${allSorted.length ? allSorted.map((n, i) => renderCompactCardHtml(n, i)).join('') : `<div class="empty"><div class="empty-icon">${ICON.emptyHorizon}</div><div>${t('emptyNotes')}</div></div>`}
         </div>`;
     }
@@ -2350,7 +2371,7 @@
             <div class="cat-hero-icon">${ICON[type]}</div>
             <div>
               <h1 class="display">${catLabel(type, true)}</h1>
-              <p class="page-sub">${t(type === 'academic' ? 'catAcademicDesc' : 'catMemoDesc')} · ${filtered.length}</p>
+              <p class="page-sub">${t(type === 'academic' ? 'catAcademicDesc' : 'catMemoDesc')}</p>
             </div>
           </div>
           <div class="row gap8 wrap">
@@ -2358,7 +2379,7 @@
             <button class="btn btn-filled sm" onclick="openNewModalWithType('${type}')">＋ ${t('addBtn')}</button>
           </div>
         </div>
-        <div class="card-grid">
+        <div class="card-grid" data-cols="${cardGridCols}">
           ${filtered.length ? filtered.map((n, i) => renderCompactCardHtml(n, i)).join('') : `<div class="empty"><div class="empty-icon">${ICON.emptyTray}</div><div>${t('emptyNotes')}</div></div>`}
         </div>`;
     }
@@ -2849,11 +2870,17 @@
       renderCurrentView();
       requestAnimationFrame(() => updateNavIndicator(true));
       if (window.ResizeObserver && $('navRail')) {
-        new ResizeObserver(() => updateNavIndicator(true)).observe($('navRail'));
+        let lastW = 0, lastH = 0;
+        new ResizeObserver(entries => {
+          const r = entries[0]?.contentRect;
+          if (!r || (Math.abs(r.width - lastW) < 1 && Math.abs(r.height - lastH) < 1)) return;
+          lastW = r.width; lastH = r.height;
+          updateNavIndicator(Date.now() > navGlideUntil);
+        }).observe($('navRail'));
       }
-      window.addEventListener('resize', () => updateNavIndicator(true));
+      window.addEventListener('resize', () => updateNavIndicator(Date.now() > navGlideUntil));
       if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(() => updateNavIndicator(true));
+        document.fonts.ready.then(() => updateNavIndicator(Date.now() > navGlideUntil));
       }
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
