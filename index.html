@@ -852,6 +852,153 @@
 
     .fab { display: none; }
 
+    /* =========================================================
+       Settings API Status & Floating Gemini Chat Drawer
+       ========================================================= */
+    .api-status-box {
+      margin-top: 12px; padding: 10px 14px; border-radius: 12px;
+      font-size: 12.5px; line-height: 1.5; display: none; align-items: center; gap: 8px;
+    }
+    .api-status-box.ok {
+      display: flex; background: var(--green-bg); color: var(--green-strong);
+      border: 1px solid var(--green-border);
+    }
+    .api-status-box.err {
+      display: flex; background: var(--academic-bg); color: var(--academic-strong);
+      border: 1px solid var(--academic-border);
+    }
+
+    .chat-fab {
+      position: fixed; right: 24px; bottom: 24px; z-index: 45;
+      width: 54px; height: 54px; border-radius: 50%;
+      border: 1px solid rgba(15, 23, 42, .08);
+      background: rgba(255, 255, 255, .94);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 10px 28px rgba(11, 87, 208, .16), 0 2px 8px rgba(15, 23, 42, .08);
+      display: flex; align-items: center; justify-content: center;
+      transition: transform .42s var(--spring), box-shadow .28s var(--ease), border-color .25s ease;
+    }
+    .chat-fab:hover {
+      transform: translateY(-3px) scale(1.06);
+      border-color: rgba(66, 133, 244, .32);
+      box-shadow: 0 14px 34px rgba(11, 87, 208, .22), 0 4px 12px rgba(15, 23, 42, .08);
+    }
+    .chat-fab:active { transform: scale(.93); }
+    .chat-fab.open { transform: rotate(90deg) scale(.95); }
+    .chat-fab svg { fill: url(#gemGradBrand); transition: transform .4s var(--spring); }
+
+    .chat-drawer {
+      position: fixed; right: 24px; bottom: 88px; z-index: 55;
+      width: 360px; max-width: calc(100vw - 32px);
+      height: 500px; max-height: calc(100vh - 114px);
+      background: rgba(255, 255, 255, .92);
+      backdrop-filter: blur(22px) saturate(1.4);
+      -webkit-backdrop-filter: blur(22px) saturate(1.4);
+      border: 1px solid rgba(15, 23, 42, .09);
+      border-radius: 24px;
+      box-shadow: 0 20px 54px rgba(15, 23, 42, .16), 0 4px 14px rgba(11, 87, 208, .08);
+      display: flex; flex-direction: column; overflow: hidden;
+      opacity: 0; pointer-events: none;
+      transform: translateY(18px) scale(.96);
+      transform-origin: bottom right;
+      transition: opacity .28s var(--ease), transform .42s var(--spring);
+    }
+    .chat-drawer.open {
+      opacity: 1; pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+    .chat-head {
+      padding: 13px 14px 11px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      border-bottom: 1px solid rgba(15, 23, 42, .07);
+      flex-shrink: 0;
+    }
+    .chat-head-title {
+      display: flex; align-items: center; gap: 8px; min-width: 0;
+      font-size: 14.5px; font-weight: 700; color: var(--on-surface);
+    }
+    .chat-head-title svg { fill: url(#gemGradBrand); }
+    .chat-model-label {
+      font-size: 11px; font-weight: 500; color: var(--muted);
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 120px;
+    }
+    .chat-context-bar {
+      padding: 8px 16px;
+      background: rgba(240, 244, 249, .78);
+      border-bottom: 1px solid rgba(15, 23, 42, .06);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 12px; color: var(--on-surface-variant);
+      flex-shrink: 0;
+    }
+    .chat-switch {
+      position: relative; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; user-select: none;
+    }
+    .chat-switch input { position: absolute; opacity: 0; width: 0; height: 0; }
+    .chat-switch-track {
+      width: 34px; height: 19px; border-radius: 99px;
+      background: #CBD5E1; position: relative; transition: background-color .22s ease; flex-shrink: 0;
+    }
+    .chat-switch-track::after {
+      content: ""; position: absolute; top: 2px; left: 2px;
+      width: 15px; height: 15px; border-radius: 50%; background: #fff;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, .2);
+      transition: transform .3s var(--spring);
+    }
+    .chat-switch input:checked + .chat-switch-track { background: var(--primary); }
+    .chat-switch input:checked + .chat-switch-track::after { transform: translateX(15px); }
+
+    .chat-body {
+      flex: 1; overflow-y: auto; padding: 14px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .chat-welcome {
+      margin: auto 0; text-align: center; padding: 20px 14px;
+      color: var(--on-surface-variant); font-size: 13px; line-height: 1.6;
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+    }
+    .chat-msg-wrap { display: flex; flex-direction: column; gap: 5px; max-width: 88%; }
+    .chat-msg-wrap.user { align-self: flex-end; align-items: flex-end; }
+    .chat-msg-wrap.model { align-self: flex-start; align-items: flex-start; }
+    .chat-bubble {
+      padding: 10px 13px; border-radius: 16px;
+      font-size: 13.5px; line-height: 1.55; word-break: break-word;
+    }
+    .chat-msg-wrap.user .chat-bubble {
+      background: var(--primary); color: #fff;
+      border-bottom-right-radius: 6px;
+    }
+    .chat-msg-wrap.model .chat-bubble {
+      background: var(--surface-dim); color: var(--on-surface);
+      border: 1px solid rgba(15, 23, 42, .06);
+      border-bottom-left-radius: 6px;
+    }
+    .chat-save-btn {
+      display: inline-flex; align-items: center; gap: 4px;
+      height: 26px; padding: 0 10px; border-radius: var(--r-full);
+      border: 1px solid rgba(11, 87, 208, .22);
+      background: rgba(255, 255, 255, .92);
+      color: var(--primary); font-size: 11.5px; font-weight: 600;
+      transition: background-color .2s ease, transform .3s var(--spring);
+    }
+    .chat-save-btn:hover { background: var(--primary-container); }
+    .chat-save-btn:active { transform: scale(.94); }
+
+    .chat-foot {
+      padding: 10px 12px;
+      border-top: 1px solid rgba(15, 23, 42, .07);
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(255, 255, 255, .86);
+      flex-shrink: 0;
+    }
+    .chat-input {
+      flex: 1; min-width: 0; height: 38px; padding: 0 13px;
+      border-radius: var(--r-full);
+      border: 1px solid rgba(15, 23, 42, .12);
+      background: var(--surface); font-size: 13.5px; outline: none;
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    .chat-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-container); background: #fff; }
+
     @keyframes spin { to { transform: rotate(360deg); } }
 
     ::-webkit-scrollbar { width: 8px; height: 8px; }
@@ -913,7 +1060,10 @@
       .prompt-bar .kbd { display: none; }
       #quickTypeSelector { order: 3; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
       #quickTypeSelector::-webkit-scrollbar { display: none; }
-      #voiceBtn { order: 4; } #aiPlanBtn { order: 5; } #detailBtn { display: none; }
+      #voiceBtn { order: 4; width: 34px; height: 34px; }
+      #quickAddBtn { order: 5; padding: 0 11px; }
+      #aiPlanBtn { order: 6; padding: 0 12px; }
+      #detailBtn { display: none; }
       .display { font-size: 24px; }
       .home-page-head { align-items: flex-start; gap: 12px; }
       .home-greet { flex: 1 1 100%; }
@@ -962,6 +1112,23 @@
         background: var(--primary-container); color: var(--on-primary-container);
         align-items: center; justify-content: center; box-shadow: var(--shadow-3);
       }
+      .chat-fab {
+        right: 16px; bottom: calc(154px + env(safe-area-inset-bottom));
+        width: 48px; height: 48px; z-index: 35;
+      }
+      body[data-tab="settings"] .chat-fab {
+        bottom: calc(84px + env(safe-area-inset-bottom));
+      }
+      .chat-drawer {
+        left: 0; right: 0; bottom: 0; width: 100%; max-width: 100vw;
+        height: 78vh; max-height: 78vh;
+        border-radius: 26px 26px 0 0;
+        padding-bottom: env(safe-area-inset-bottom);
+        transform: translateY(100%);
+        transform-origin: bottom center;
+        z-index: 65;
+      }
+      .chat-drawer.open { transform: translateY(0); }
       #appToast { bottom: calc(96px + env(safe-area-inset-bottom)); }
     }
   </style>
@@ -1142,7 +1309,7 @@
           </svg>
         </div>
         <input id="quickPromptInput" class="floating-input" autocomplete="off"
-               onkeydown="if(event.key==='Enter' && !event.isComposing) executeAiQuickCapture()">
+               onkeydown="if(event.key==='Enter' && !event.isComposing) executeQuickLocalAdd()">
         <span class="kbd">/</span>
 
         <div id="quickTypeSelector">
@@ -1154,12 +1321,16 @@
         <button id="voiceBtn" class="icon-btn" onclick="toggleVoiceInput()" title="Voice">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg>
         </button>
-        <button id="detailBtn" class="icon-btn" onclick="openNewModalWithDraft()" title="Full Form">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/></svg>
+        <button id="quickAddBtn" class="btn btn-outlined sm" onclick="executeQuickLocalAdd()">
+          <span>＋</span>
+          <span data-i18n="addBtn">新增</span>
         </button>
         <button id="aiPlanBtn" class="btn btn-ai sm" onclick="executeAiQuickCapture()">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.6 4.9 4.1 9 9 10-4.9.6-9 4.1-10 9-.6-4.9-4.1-9-9-10 4.9-.6 9-4.1 10-9z"/></svg>
-          <span data-i18n="addBtn">新增</span>
+          <span data-i18n="aiPlanBtn">AI 整理</span>
+        </button>
+        <button id="detailBtn" class="icon-btn" onclick="openNewModalWithDraft()" title="Full Form">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/></svg>
         </button>
       </div>
     </div>
@@ -1208,11 +1379,6 @@
         <button class="icon-btn sm" onclick="closeNewModal()">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
-      </div>
-
-      <div class="ai-box">
-        <input id="aiModalPromptInput" class="modal-input" onkeydown="if(event.key==='Enter' && !event.isComposing) fillModalViaAi()">
-        <button type="button" id="aiFillBtn" class="btn btn-ai sm" onclick="fillModalViaAi()"></button>
       </div>
 
       <div class="row gap8 wrap" style="margin-bottom:14px;">
@@ -1292,6 +1458,41 @@
     </div>
   </div>
 
+  <!-- ================= Floating Gemini Chat Drawer ================= -->
+  <button id="chatFabBtn" class="chat-fab rp" onclick="toggleChatDrawer()" title="Gemini Chat" aria-label="Gemini Chat">
+    <svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 2c.6 4.9 4.1 9 9 10-4.9.6-9 4.1-10 9-.6-4.9-4.1-9-9-10 4.9-.6 9-4.1 10-9z"/></svg>
+  </button>
+
+  <aside id="chatDrawer" class="chat-drawer" aria-label="Gemini AI Chat">
+    <div class="chat-head">
+      <div class="chat-head-title">
+        <svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 2c.6 4.9 4.1 9 9 10-4.9.6-9 4.1-10 9-.6-4.9-4.1-9-9-10 4.9-.6 9-4.1 10-9z"/></svg>
+        <span id="chatTitleLabel">Gemini 對話助手</span>
+        <span id="chatModelBadge" class="chat-model-label"></span>
+      </div>
+      <div class="row gap4">
+        <button type="button" id="chatClearBtn" class="btn btn-text xs" onclick="clearChatHistory()"></button>
+        <button type="button" class="icon-btn sm" onclick="closeChatDrawer()" aria-label="Close Chat">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="chat-context-bar">
+      <label class="chat-switch">
+        <input type="checkbox" id="chatContextToggle" checked onchange="toggleChatContext(this.checked)">
+        <span class="chat-switch-track"></span>
+        <span id="chatContextLabel">附帶目前待辦清單（Context）</span>
+      </label>
+      <span id="chatContextCount" class="hint"></span>
+    </div>
+    <div id="chatBody" class="chat-body"></div>
+    <div class="chat-foot">
+      <input id="chatInput" class="chat-input" autocomplete="off"
+             onkeydown="if(event.key==='Enter' && !event.isComposing) sendChatMessage()">
+      <button type="button" id="chatSendBtn" class="btn btn-filled sm" onclick="sendChatMessage()"></button>
+    </div>
+  </aside>
+
   <div id="appToast" role="status" aria-live="polite"></div>
 
   <script>
@@ -1304,7 +1505,7 @@
         catAcademic: '學術課業', catMemo: '生活備忘', academicShort: '學術', memoShort: '備忘', auto: '自動',
         navTools: '工具', navCal: '日曆', navSearch: '搜尋標籤', navSettings: '設定',
         sloganTag: '行動節奏', sloganMain: '「不是只記下來，而是讓你願意做下去。」',
-        quickPh: '丟進一個念頭（例：明天遺傳學期中考 / 買牛奶）', addBtn: '新增', thinking: '思考中',
+        quickPh: '丟進一個念頭（例：明天遺傳學期中考 / 買牛奶）', addBtn: '新增', aiPlanBtn: 'AI 整理', thinking: '思考中',
         statToday: '今天到期', statOver: '已逾期', statPending: '進行中', statDone: '已完成',
         priorityFlow: '優先待辦', askGemini: '問問 Gemini', askingGemini: '分析中…',
         sort7d: '7 天內到期', sortAll: '全部未完成', sortToday: '今日與逾期', sortDue: '截止日最近', sortStar: '星號優先', sortNew: '最新建立', sortCategory: '依分類',
@@ -1317,7 +1518,7 @@
         stepProgress: '執行步驟', addStepPh: '手動新增一步，按 Enter…',
         copilotTitle: 'Gemini 步驟草稿（可直接點字修改）', copilotPh: '不滿意？告訴 AI 怎麼改（例：再拆細一點、只有 30 分鐘）',
         copilotRefine: '請 AI 重寫', copilotAdopt: '採納寫入',
-        formNew: '新增筆記', formEdit: '編輯筆記', aiFillPh: '一句話交給 AI 自動填表…', aiFillBtn: 'AI 填表',
+        formNew: '新增筆記', formEdit: '編輯筆記',
         formTitlePh: '標題（具體動作）', formContentPh: '詳細內容或備註（選填）',
         formReasonLbl: '為什麼要做？（選填）', formReasonPh: '一句話提醒自己好處或代價…',
         formStepsLbl: '執行步驟（每行一步）', formStepsPh: '打開講義\n劃出重點\n完成習題 1~3',
@@ -1330,17 +1531,25 @@
         searchTitle: '搜尋與標籤', searchPh: '搜尋標題、內容或 #標籤…', searchRes: '搜尋結果', searchEmpty: '找不到相符的筆記',
         settingsTitle: '系統設定與 API', settingsSub: '配置 Gemini 免費 API Key、語系與本地備份。',
         langLabel: '介面語言', saveSettings: '儲存設定', clearKey: '清除 Key',
+        refreshModels: '🔄 刷新模型列表', refreshingModels: '刷新中…',
+        testMatchModel: '⚡ 測試並自動匹配可用模型', testingModel: '測試中…',
+        needApiKeyToast: '請先前往「設定」填入 Gemini API Key，已改用本地快速建立',
         aiActive: 'AI 已啟用（短句自動 0 Token）', aiOffline: '離線規則引擎',
         backupTitle: '本地資料與備份', exportJson: '匯出 JSON 備份', importJson: '匯入 JSON 備份', resetDemo: '重設示範資料',
         aiLangInstruction: '請使用繁體中文回答。',
-        openCard: '開啟這張卡片'
+        openCard: '開啟這張卡片',
+        chatTitle: 'Gemini 助手', chatClear: '清空對話', chatContextToggle: '附帶目前待辦清單（Context）',
+        chatPlaceholder: '問問 Gemini（例：我今天該先做哪科？）', chatSend: '傳送',
+        chatSaveAsNote: '＋ 轉存為筆記卡片', chatSavedToast: '已轉存為筆記卡片',
+        chatNoKeyTitle: '尚未設定 Gemini API Key', chatNoKeyDesc: '前往設定頁面貼上免費 API Key，即可展開多輪對話與待辦規劃。',
+        chatGoSettings: '前往設定 API Key', chatWelcome: '嗨！我可以幫你整理讀書順序、拆解卡關任務，或討論任何靈感。'
       },
       'zh-CN': {
         brandSub: '极简快速 · 有序行动', newNote: '快速新增笔记', navHome: '今日行动', navCat: '分类',
         catAcademic: '学术课业', catMemo: '生活备忘', academicShort: '学术', memoShort: '备忘', auto: '自动',
         navTools: '工具', navCal: '日历', navSearch: '搜索标签', navSettings: '设置',
         sloganTag: '行动节奏', sloganMain: '「不是只记下来，而是让你愿意做下去。」',
-        quickPh: '丢进一个念头（例：明天遗传学期中考 / 买牛奶）', addBtn: '新增', thinking: '思考中',
+        quickPh: '丢进一个念头（例：明天遗传学期中考 / 买牛奶）', addBtn: '新增', aiPlanBtn: 'AI 整理', thinking: '思考中',
         statToday: '今天到期', statOver: '已逾期', statPending: '进行中', statDone: '已完成',
         priorityFlow: '优先待办', askGemini: '问问 Gemini', askingGemini: '分析中…',
         sort7d: '7 天内到期', sortAll: '全部未完成', sortToday: '今日与逾期', sortDue: '截止日最近', sortStar: '星标优先', sortNew: '最新创建', sortCategory: '按分类',
@@ -1353,7 +1562,7 @@
         stepProgress: '执行步骤', addStepPh: '手动新增一步，按 Enter…',
         copilotTitle: 'Gemini 步骤草稿（可直接点字修改）', copilotPh: '不满意？告诉 AI 怎么改（例：再拆细一点、只有 30 分钟）',
         copilotRefine: '请 AI 重写', copilotAdopt: '采纳写入',
-        formNew: '新增笔记', formEdit: '编辑笔记', aiFillPh: '一句话交给 AI 自动填表…', aiFillBtn: 'AI 填表',
+        formNew: '新增笔记', formEdit: '编辑笔记',
         formTitlePh: '标题（具体动作）', formContentPh: '详细内容或备注（选填）',
         formReasonLbl: '为什么要做？（选填）', formReasonPh: '一句话提醒自己好处或代价…',
         formStepsLbl: '执行步骤（每行一步）', formStepsPh: '打开讲义\n划出重点\n完成习题 1~3',
@@ -1366,17 +1575,25 @@
         searchTitle: '搜索与标签', searchPh: '搜索标题、内容或 #标签…', searchRes: '搜索结果', searchEmpty: '找不到相符的笔记',
         settingsTitle: '系统设置与 API', settingsSub: '配置 Gemini 免费 API Key、语言与本地备份。',
         langLabel: '界面语言', saveSettings: '保存设置', clearKey: '清除 Key',
+        refreshModels: '🔄 刷新模型列表', refreshingModels: '刷新中…',
+        testMatchModel: '⚡ 测试并自动匹配可用模型', testingModel: '测试中…',
+        needApiKeyToast: '请先前往「设置」填入 Gemini API Key，已改用本地快速创建',
         aiActive: 'AI 已启用（短句自动 0 Token）', aiOffline: '离线规则引擎',
         backupTitle: '本地数据与备份', exportJson: '导出 JSON 备份', importJson: '导入 JSON 备份', resetDemo: '重设示范数据',
         aiLangInstruction: '请使用简体中文回答。',
-        openCard: '打开这张卡片'
+        openCard: '打开这张卡片',
+        chatTitle: 'Gemini 助手', chatClear: '清空对话', chatContextToggle: '附带当前待办清单（Context）',
+        chatPlaceholder: '问问 Gemini（例：我今天该先做哪科？）', chatSend: '发送',
+        chatSaveAsNote: '＋ 转存为笔记卡片', chatSavedToast: '已转存为笔记卡片',
+        chatNoKeyTitle: '尚未设置 Gemini API Key', chatNoKeyDesc: '前往设置页面粘贴免费 API Key，即可开始多轮对话与待办规划。',
+        chatGoSettings: '前往设置 API Key', chatWelcome: '嗨！我可以帮你安排学习顺序、拆解卡壳任务，或讨论任何想法。'
       },
       'en': {
         brandSub: 'Minimal · Action First', newNote: 'New Note', navHome: 'Today Flow', navCat: 'Categories',
         catAcademic: 'Academic', catMemo: 'Life & Memo', academicShort: 'Academic', memoShort: 'Memo', auto: 'Auto',
         navTools: 'Tools', navCal: 'Calendar', navSearch: 'Search', navSettings: 'Settings',
         sloganTag: 'Momentum', sloganMain: '"Not just capturing notes, but making it easy to start."',
-        quickPh: 'Drop a thought (e.g., Genetics midterm tomorrow / Buy milk)', addBtn: 'Add', thinking: 'Thinking',
+        quickPh: 'Drop a thought (e.g., Genetics midterm tomorrow / Buy milk)', addBtn: 'Add', aiPlanBtn: 'AI Plan', thinking: 'Thinking',
         statToday: 'Due Today', statOver: 'Overdue', statPending: 'Active', statDone: 'Done',
         priorityFlow: 'Priority Flow', askGemini: 'Ask Gemini', askingGemini: 'Picking…',
         sort7d: 'Next 7 Days', sortAll: 'All Active', sortToday: 'Today & Overdue', sortDue: 'Soonest Due', sortStar: 'Starred First', sortNew: 'Newest', sortCategory: 'By Category',
@@ -1389,7 +1606,7 @@
         stepProgress: 'Action Steps', addStepPh: 'Add a step manually, press Enter…',
         copilotTitle: 'Gemini Draft Steps (click text to edit)', copilotPh: 'Ask AI to adjust (e.g., break smaller, I only have 30 mins)',
         copilotRefine: 'Refine', copilotAdopt: 'Adopt Steps',
-        formNew: 'New Note', formEdit: 'Edit Note', aiFillPh: 'One sentence for AI to auto-fill…', aiFillBtn: 'AI Fill',
+        formNew: 'New Note', formEdit: 'Edit Note',
         formTitlePh: 'Title (concrete action)', formContentPh: 'Details or notes (optional)',
         formReasonLbl: 'Why do this? (optional)', formReasonPh: 'One-line motivation or cost of delay…',
         formStepsLbl: 'Steps (one per line)', formStepsPh: 'Open slides\nHighlight key concepts\nFinish Q1-Q3',
@@ -1402,10 +1619,18 @@
         searchTitle: 'Search & Tags', searchPh: 'Search title, content, or #tags…', searchRes: 'Results', searchEmpty: 'No matching notes found',
         settingsTitle: 'Settings & API', settingsSub: 'Configure free Gemini API Key, language & local backup.',
         langLabel: 'Language', saveSettings: 'Save Settings', clearKey: 'Clear Key',
+        refreshModels: '🔄 Refresh Models', refreshingModels: 'Refreshing…',
+        testMatchModel: '⚡ Test & Auto-Match Model', testingModel: 'Testing…',
+        needApiKeyToast: 'Add a Gemini API Key in Settings first — saved locally instead',
         aiActive: 'AI Active (0-Token for short tasks)', aiOffline: 'Offline Rule Engine',
         backupTitle: 'Local Data & Backup', exportJson: 'Export JSON', importJson: 'Import JSON', resetDemo: 'Reset Demo Data',
         aiLangInstruction: 'Respond in concise English.',
-        openCard: 'Open Card'
+        openCard: 'Open Card',
+        chatTitle: 'Gemini Chat', chatClear: 'Clear', chatContextToggle: 'Attach active tasks (Context)',
+        chatPlaceholder: 'Ask Gemini (e.g., What should I study first tonight?)', chatSend: 'Send',
+        chatSaveAsNote: '＋ Save as Note Card', chatSavedToast: 'Saved as a new note card',
+        chatNoKeyTitle: 'Gemini API Key Required', chatNoKeyDesc: 'Paste your free Gemini API Key in Settings to start chatting with task context.',
+        chatGoSettings: 'Go to Settings', chatWelcome: 'Hi! Ask me to prioritize your tasks, plan tonight’s study order, or brainstorm ideas.'
       }
     };
 
@@ -1420,6 +1645,7 @@
       document.documentElement.lang = lang;
       applyStaticI18n();
       renderCurrentView();
+      renderChatDrawer();
       requestAnimationFrame(() => updateNavIndicator(true));
     }
 
@@ -1428,8 +1654,6 @@
       document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
       document.querySelectorAll('#sidebarLangGroup button').forEach(b => b.classList.toggle('active', b.dataset.lang === currentLang));
       $('quickPromptInput').placeholder = t('quickPh');
-      $('aiModalPromptInput').placeholder = t('aiFillPh');
-      $('aiFillBtn').innerHTML = `${ICON.spark}<span>${t('aiFillBtn')}</span>`;
       $('formTitle').placeholder = t('formTitlePh');
       $('formContent').placeholder = t('formContentPh');
       $('formReasonLabel').innerHTML = `${ICON.bulb}<span>${t('formReasonLbl')}</span>`;
@@ -1444,6 +1668,11 @@
       $('sprintHint').textContent = t('sprintHint');
       $('sprintResetBtn').textContent = t('sprintReset');
       $('confirmCancelBtn').textContent = t('cancel');
+      if ($('chatTitleLabel')) $('chatTitleLabel').textContent = t('chatTitle');
+      if ($('chatClearBtn')) $('chatClearBtn').textContent = t('chatClear');
+      if ($('chatContextLabel')) $('chatContextLabel').textContent = t('chatContextToggle');
+      if ($('chatInput')) $('chatInput').placeholder = t('chatPlaceholder');
+      if ($('chatSendBtn') && !isChatLoading) $('chatSendBtn').textContent = t('chatSend');
     }
 
     // ==========================================
@@ -1572,6 +1801,7 @@
       try { localStorage.setItem('mindnote_notes_v2', JSON.stringify(notes.filter(n => !n.isOptimistic))); }
       catch (e) { showToast('⚠️ Storage full, please export backup'); }
       renderCurrentView();
+      if (typeof chatOpen !== 'undefined' && chatOpen) renderChatDrawer();
     }
 
     // ==========================================
@@ -1776,36 +2006,216 @@
     }
 
     // ==========================================
-    // 4. Hybrid AI Engine (0-Token Filter + Gemini 3.8 Flash + Timeout)
+    // 4. Hybrid AI Engine (Dynamic Models + Auto-Fallback Chain + Language-Adaptive Prompt)
     // ==========================================
     const DEFAULT_MODEL = 'gemini-3.8-flash';
-    const getStoredGeminiKey = () => localStorage.getItem('mindnote_gemini_api_key') || '';
-    const getStoredModel = () => localStorage.getItem('mindnote_gemini_model') || DEFAULT_MODEL;
+    const DEFAULT_MODEL_LIST = ['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-4-hydrogen', 'gemini-4-neon'];
+    const FALLBACK_MODEL_CHAIN = ['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-4-hydrogen'];
+    const sanitizeApiKey = k => String(k || '').replace(/\s+/g, '');
+    const getStoredGeminiKey = () => sanitizeApiKey(localStorage.getItem('mindnote_gemini_api_key'));
 
-    async function callGeminiRaw(promptText, maxTokens = 380) {
+    function getCachedGeminiModels() {
+      try {
+        const raw = localStorage.getItem('mindnote_cached_models');
+        const parsed = raw ? JSON.parse(raw) : [];
+        if (Array.isArray(parsed) && parsed.length) {
+          return [...new Set(parsed.map(m => String(m || '').trim()).filter(Boolean))];
+        }
+      } catch (e) {}
+      return [];
+    }
+
+    function getSelectableModels() {
+      const cached = getCachedGeminiModels();
+      return [...new Set([...cached, ...DEFAULT_MODEL_LIST])];
+    }
+
+    function isValidModelName(name) {
+      const s = String(name || '').trim();
+      return /^[a-zA-Z0-9._-]{4,80}$/.test(s) && /gemini/i.test(s);
+    }
+
+    function getStoredModel() {
+      const raw = (localStorage.getItem('mindnote_gemini_model') || '').trim();
+      if (!isValidModelName(raw)) {
+        localStorage.setItem('mindnote_gemini_model', DEFAULT_MODEL);
+        return DEFAULT_MODEL;
+      }
+      return raw;
+    }
+
+    async function callGeminiSingleModel(model, contents, generationConfig, apiKey, timeoutMs = 15000) {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+      const payload = { contents, generationConfig };
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          signal: controller.signal,
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          const msg = data?.error?.message || res.statusText || `HTTP ${res.status}`;
+          return { ok: false, status: res.status, error: `${model} (${res.status}): ${msg}` };
+        }
+        const parts = data.candidates?.[0]?.content?.parts || [];
+        const text = parts.map(p => p?.text || '').join('').trim();
+        if (!text) {
+          const reason = data.candidates?.[0]?.finishReason || data.promptFeedback?.blockReason || 'Empty response';
+          return { ok: false, status: 200, error: `${model}: ${reason}` };
+        }
+        return { ok: true, text, model };
+      } catch (e) {
+        const msg = e?.name === 'AbortError' ? 'Request timed out' : (e?.message || 'Network error');
+        return { ok: false, status: 0, error: `${model}: ${msg}` };
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function callGeminiWithFallback(contents, generationConfig, { silent = false, timeoutMs = 15000 } = {}) {
+      const apiKey = getStoredGeminiKey();
+      if (!apiKey) return { ok: false, error: 'Missing API Key' };
+      const primary = getStoredModel();
+      const candidates = [primary, ...FALLBACK_MODEL_CHAIN.filter(m => m !== primary)];
+      let lastError = 'Unknown error';
+
+      for (const model of candidates) {
+        const res = await callGeminiSingleModel(model, contents, generationConfig, apiKey, timeoutMs);
+        if (res.ok) {
+          if (model !== primary) {
+            localStorage.setItem('mindnote_gemini_model', model);
+            if ($('chatModelBadge')) $('chatModelBadge').textContent = model;
+            if (!silent) showToast(`⚡ 自動切換至可用模型: ${model}`);
+          }
+          return res;
+        }
+        lastError = res.error;
+        if (/API_KEY_INVALID|API key not valid/i.test(lastError)) break;
+      }
+      if (!silent) showToast('⚠️ Gemini API 提示: ' + lastError);
+      return { ok: false, error: lastError };
+    }
+
+    async function callGeminiRaw(promptText, maxTokens = 1200) {
       const apiKey = getStoredGeminiKey();
       if (!apiKey) return null;
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(getStoredModel())}:generateContent`;
-      const payload = {
-        contents: [{ parts: [{ text: promptText }] }],
-        generationConfig: { temperature: 0.2, maxOutputTokens: maxTokens, thinkingConfig: { thinkingBudget: 0 }, responseMimeType: 'application/json' }
-      };
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 10000);
-      const doFetch = () => fetch(endpoint, {
-        method: 'POST', signal: controller.signal,
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-        body: JSON.stringify(payload)
-      });
+      const res = await callGeminiWithFallback(
+        [{ parts: [{ text: promptText }] }],
+        { temperature: 0.2, maxOutputTokens: maxTokens, responseMimeType: 'application/json' }
+      );
+      if (!res.ok) return null;
       try {
-        let res = await doFetch();
-        if (!res.ok && res.status === 400) { delete payload.generationConfig.thinkingConfig; res = await doFetch(); }
-        if (!res.ok) return null;
-        const data = await res.json();
-        const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
-        return text ? JSON.parse(text.replace(/^```json\s*|```$/g, '').trim()) : null;
-      } catch (e) { return null; }
-      finally { clearTimeout(timer); }
+        const cleaned = res.text.replace(/```json\s*/gi, '').replace(/```/g, '').trim();
+        const match = cleaned.match(/\{[\s\S]*\}/);
+        if (!match) throw new Error('No JSON object found in model output');
+        return JSON.parse(match[0]);
+      } catch (e) {
+        showToast('⚠️ Gemini API 提示: JSON 解析失敗 (' + (e?.message || 'format error') + ')');
+        return null;
+      }
+    }
+
+    let isRefreshingModels = false;
+    let isTestingModel = false;
+    let settingsApiStatus = null; // { type: 'ok'|'err', text: string }
+
+    async function fetchAvailableGeminiModels() {
+      const inputKey = $('geminiApiKeyInput') ? sanitizeApiKey($('geminiApiKeyInput').value) : getStoredGeminiKey();
+      if (!inputKey) {
+        showToast('⚠️ Gemini API 提示: 請先輸入 API Key');
+        return;
+      }
+      localStorage.setItem('mindnote_gemini_api_key', inputKey);
+      isRefreshingModels = true;
+      renderCurrentView();
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 12000);
+      try {
+        const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models', {
+          method: 'GET',
+          signal: controller.signal,
+          headers: { 'x-goog-api-key': inputKey }
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          const msg = data?.error?.message || res.statusText || `HTTP ${res.status}`;
+          throw new Error(msg);
+        }
+        const list = (data.models || [])
+          .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+          .map(m => String(m.name || '').replace(/^models\//, '').trim())
+          .filter(name => name && !/embedding|imagen|tts|live/i.test(name));
+        const unique = [...new Set(list)];
+        if (!unique.length) throw new Error('No compatible text models returned');
+        localStorage.setItem('mindnote_cached_models', JSON.stringify(unique));
+        settingsApiStatus = { type: 'ok', text: `已載入 ${unique.length} 個最新可用文字模型。` };
+        showToast(`🔄 已刷新 ${unique.length} 個模型`);
+      } catch (e) {
+        const msg = e?.name === 'AbortError' ? '連線超時' : (e?.message || '讀取失敗');
+        settingsApiStatus = { type: 'err', text: msg };
+        showToast('⚠️ Gemini API 提示: ' + msg);
+      } finally {
+        clearTimeout(timer);
+        isRefreshingModels = false;
+        renderCurrentView();
+      }
+    }
+
+    async function testAndAutoMatchGeminiModel() {
+      const inputKey = $('geminiApiKeyInput') ? sanitizeApiKey($('geminiApiKeyInput').value) : getStoredGeminiKey();
+      if (!inputKey) {
+        showToast('⚠️ Gemini API 提示: 請先輸入 API Key');
+        return;
+      }
+      localStorage.setItem('mindnote_gemini_api_key', inputKey);
+      const selected = $('geminiModelInput') ? $('geminiModelInput').value.trim() : getStoredModel();
+      const candidates = [
+        ...(isValidModelName(selected) ? [selected] : []),
+        ...FALLBACK_MODEL_CHAIN.filter(m => m !== selected)
+      ];
+
+      isTestingModel = true;
+      settingsApiStatus = null;
+      renderCurrentView();
+
+      let matched = null;
+      let lastError = 'No model responded';
+      for (const model of candidates) {
+        const res = await callGeminiSingleModel(
+          model,
+          [{ parts: [{ text: 'Respond with JSON: {"ok":true}' }] }],
+          { temperature: 0, maxOutputTokens: 64, responseMimeType: 'application/json' },
+          inputKey,
+          12000
+        );
+        if (res.ok) {
+          matched = model;
+          break;
+        }
+        lastError = res.error;
+        if (/API_KEY_INVALID|API key not valid/i.test(lastError)) break;
+      }
+
+      isTestingModel = false;
+      if (matched) {
+        localStorage.setItem('mindnote_gemini_model', matched);
+        const cached = getCachedGeminiModels();
+        if (!cached.includes(matched)) {
+          localStorage.setItem('mindnote_cached_models', JSON.stringify([matched, ...cached]));
+        }
+        settingsApiStatus = { type: 'ok', text: `✅ 測試成功！已自動設定可用模型：${matched}` };
+        playSuccessChime();
+        showToast(`✅ 可用模型已就緒：${matched}`);
+      } else {
+        settingsApiStatus = { type: 'err', text: `❌ 測試失敗：${lastError}` };
+        showToast('⚠️ Gemini API 提示: ' + lastError);
+      }
+      renderCurrentView();
+      renderChatDrawer();
     }
 
     function parseDueOffset(q) {
@@ -1835,7 +2245,7 @@
       const isAcad = /期中|期末|考|作業|作业|報告|报告|論文|论文|paper|研究|課|课|講義|讲义|生物|化學|化学|程式|實驗|实验|exam|study/i.test(q);
       const type = isAcad ? 'academic' : 'memo';
       let title = q.replace(/(今天|明天|後天|后天|今晚|明早|早上|下午|晚上|(下|這|这|本)?(週|周|星期|禮拜|礼拜)[一二三四五六日天]|下週|下周|之前|前)/g, '').trim() || q;
-      if (title.length > 22) title = title.slice(0, 21) + '…';
+      if (title.length > 26) title = title.slice(0, 25) + '…';
       return {
         type, title, content: '', reason: '',
         dueDate: getRelativeDateStr(parseDueOffset(q)),
@@ -1848,36 +2258,61 @@
       if (!forceAi && isSimpleShortTask(rawInput)) {
         return { ...localRuleEnginePlan(rawInput), usedAi: false };
       }
-      const prompt = `Today is ${todayStr()}. ${t('aiLangInstruction')} Convert "${rawInput}" to JSON: {"category":"academic|memo","clean_title":"concise action title without date words","detail":"optional 1-sentence note not repeating title","days":integer days from today,"steps":["step1","step2","step3"],"why":"short motivation","tags":["#tag"]}. Only output JSON.`;
-      const p = await callGeminiRaw(prompt, 360);
+      const prompt = [
+        `Today is ${todayStr()}. You are an ADHD-friendly task organizer.`,
+        `Rules:`,
+        `1. Language Adaptation: Automatically detect the primary language of the user's input and respond in the EXACT SAME language (if Traditional Chinese or Chinese-English mixed with Traditional characters, reply in Traditional Chinese; if Simplified Chinese or mixed Simplified, reply in Simplified Chinese; if pure English, reply in English). Never translate Chinese input into English.`,
+        `2. Voice STT Typo & Self-Correction Repair: Intelligently fix speech-to-text homophone typos, filler words, and self-corrections using context.`,
+        `   Example input: "期末考 遺傳學 在9點的時候 噢噢 不對 是10點 切特10-到12"`,
+        `   Example output: {"category":"academic","clean_title":"遺傳學期末考 (10:00–12:00)","detail":"考試時間為 10:00 至 12:00，考前重點複習與確認考場位置。","days":0,"why":"集中火力複習核心考點，穩拿學期關鍵成績。","steps":["整理遺傳學講義與歷屆考題重點","針對易錯章節進行限時練習","考前確認准考證、文具與 10:00 考場教室"],"tags":["#遺傳學","#期末考","#學術"]}`,
+        `3. Handle Chinese-English mixed sentences naturally (e.g. "明天下午跟 prof 討論 paper 的 western blot data" -> concise natural title + concrete steps).`,
+        `4. Category must strictly be "academic" (exams, classes, assignments, papers, research, lab study) or "memo" (daily errands, life, fitness, shopping, personal reminders).`,
+        `5. Output valid JSON ONLY matching: {"category":"academic|memo","clean_title":"string","detail":"1 concise sentence not repeating title","days":integer days from today,"why":"short practical motivation","steps":["concrete step 1","step 2","step 3"],"tags":["#tag1","#tag2"]}.`,
+        `User input: ${JSON.stringify(rawInput)}`
+      ].join('\n');
+
+      const p = await callGeminiRaw(prompt, 1200);
       if (!p) return { ...localRuleEnginePlan(rawInput), usedAi: false };
       const type = p.category === 'academic' ? 'academic' : 'memo';
       const days = Number.isFinite(+p.days) ? Math.max(0, Math.round(+p.days)) : parseDueOffset(rawInput);
       return {
         usedAi: true, type,
-        title: p.clean_title || rawInput.slice(0, 20),
+        title: p.clean_title || rawInput.slice(0, 26),
         content: (p.detail && p.detail !== p.clean_title) ? p.detail : '',
         reason: p.why || '',
         dueDate: getRelativeDateStr(days),
-        steps: (p.steps || []).slice(0, 5).map(s => ({ id: uid('s'), text: String(s), completed: false })),
+        steps: (p.steps || []).slice(0, 6).map(s => ({ id: uid('s'), text: String(s), completed: false })),
         tags: Array.isArray(p.tags) && p.tags.length ? p.tags.map(x => String(x).startsWith('#') ? String(x) : '#' + x).slice(0, 3) : []
       };
     }
 
+    // Button 1 & Enter key: Pure local 0-Token instant add
+    function executeQuickLocalAdd() {
+      const input = $('quickPromptInput');
+      const val = input.value.trim();
+      if (!val) { input.focus(); return; }
+      const p = localRuleEnginePlan(val);
+      if (quickSelectedType !== 'auto') p.type = quickSelectedType;
+      notes.unshift({ id: uid('note'), ...p, createdAt: new Date().toISOString(), completed: false, starred: false });
+      input.value = '';
+      saveState(); playTickChime();
+      showToast(`⚡ ${p.title} (0 Token)`);
+    }
+
+    // Button 2: Unconditional Gemini AI deep planning & STT cleanup
     async function executeAiQuickCapture() {
       const input = $('quickPromptInput');
       const val = input.value.trim();
       const btn = $('aiPlanBtn');
       if (!val || btn.disabled) { if (!val) input.focus(); return; }
 
-      // Fast 0-token path for simple short tasks
-      if (isSimpleShortTask(val) || !getStoredGeminiKey()) {
+      if (!getStoredGeminiKey()) {
         const p = localRuleEnginePlan(val);
         if (quickSelectedType !== 'auto') p.type = quickSelectedType;
         notes.unshift({ id: uid('note'), ...p, createdAt: new Date().toISOString(), completed: false, starred: false });
         input.value = '';
         saveState(); playTickChime();
-        showToast(`⚡ ${p.title} (0 Token)`);
+        showToast(t('needApiKeyToast'));
         return;
       }
 
@@ -1886,7 +2321,7 @@
       btn.disabled = true; btn.innerHTML = `${ICON.spinner}<span>${t('thinking')}</span>`;
 
       const tempId = 'temp-' + Date.now();
-      notes.unshift({ id: tempId, type: quickSelectedType === 'auto' ? 'memo' : quickSelectedType, title: val.slice(0, 22), completed: false, tags: [], steps: [], isOptimistic: true });
+      notes.unshift({ id: tempId, type: quickSelectedType === 'auto' ? 'memo' : quickSelectedType, title: val.slice(0, 24), completed: false, tags: [], steps: [], isOptimistic: true });
       renderCurrentView();
 
       try {
@@ -1896,8 +2331,9 @@
         const idx = notes.findIndex(n => n.id === tempId);
         if (idx !== -1) notes[idx] = finalNote; else notes.unshift(finalNote);
         input.value = '';
-        saveState(); playSuccessChime();
-        showToast(`✨ ${finalNote.title}`);
+        saveState();
+        if (p.usedAi) { playSuccessChime(); showToast(`✨ ${finalNote.title}`); }
+        else { playTickChime(); }
       } finally {
         const hadTemp = notes.some(n => n.id === tempId);
         if (hadTemp) {
@@ -1920,7 +2356,7 @@
       const summary = pending.slice(0, 12).map(n => ({ id: n.id, title: n.title, cat: n.type, due: n.dueDate || 'none', starred: n.starred, stepsLeft: (n.steps || []).filter(s => !s.completed).length }));
       const prompt = `Current local time: ${nowTime}, Date: ${todayStr()}. ${t('aiLangInstruction')} User has ADHD and doesn't know what to start right now. Pick the SINGLE best task from this list: ${JSON.stringify(summary)}. Return JSON ONLY: {"id":"chosen_id","reason":"1 short warm practical sentence explaining why do this right now"}.`;
 
-      const res = await callGeminiRaw(prompt, 180);
+      const res = await callGeminiRaw(prompt, 512);
       isAskingGemini = false;
       if (res && pending.some(n => n.id === res.id)) {
         aiPickResult = { id: res.id, reason: res.reason };
@@ -1956,9 +2392,9 @@
         ? `Break down this single step "${targetStep.text}" (from task "${note.title}") into 2-4 tiny concrete sub-steps.`
         : `Generate 3-5 concrete, actionable checklist steps for task "${note.title}" (${note.content || ''}).`;
       const refineNote = feedback ? ` User feedback on previous draft (${JSON.stringify(copilotState.drafts)}): "${feedback}". Adjust accordingly.` : '';
-      const prompt = `${t('aiLangInstruction')} ${baseContext}${refineNote} Return JSON ONLY: {"steps":["step1","step2","step3"]}.`;
+      const prompt = `Match the language of the task "${note.title}". ${baseContext}${refineNote} Return JSON ONLY: {"steps":["step1","step2","step3"]}.`;
 
-      const res = await callGeminiRaw(prompt, 320);
+      const res = await callGeminiRaw(prompt, 1200);
       if (res && Array.isArray(res.steps) && res.steps.length) {
         copilotState.drafts = res.steps.map(String);
       } else {
@@ -2460,6 +2896,8 @@
     // Settings View
     function renderSettingsView(container) {
       const currentKey = getStoredGeminiKey();
+      const currentModel = getStoredModel();
+      const modelOptions = [...new Set([currentModel, ...getSelectableModels()])];
       container.innerHTML = `
         <div class="page-head"><div><div class="eyebrow">${t('navSettings')}</div><h1 class="display">${t('settingsTitle')}</h1><p class="page-sub">${t('settingsSub')}</p></div></div>
 
@@ -2477,12 +2915,23 @@
           <label class="field-label">API Key</label>
           <input type="password" id="geminiApiKeyInput" value="${esc(currentKey)}" class="modal-input" placeholder="AIza…" autocomplete="off">
           <label class="field-label">Model</label>
-          <input id="geminiModelInput" value="${esc(getStoredModel())}" class="modal-input" placeholder="${DEFAULT_MODEL}">
+          <div class="row gap8 wrap" style="margin-bottom:12px;">
+            <select id="geminiModelInput" class="modal-input" style="flex:1; min-width:200px; margin-bottom:0;">
+              ${modelOptions.map(m => `<option value="${esc(m)}" ${m === currentModel ? 'selected' : ''}>${esc(m)}</option>`).join('')}
+            </select>
+            <button type="button" class="btn btn-outlined sm" onclick="fetchAvailableGeminiModels()" ${isRefreshingModels ? 'disabled' : ''}>
+              ${isRefreshingModels ? ICON.spinner : ''}<span>${isRefreshingModels ? t('refreshingModels') : t('refreshModels')}</span>
+            </button>
+            <button type="button" class="btn btn-tonal sm" onclick="testAndAutoMatchGeminiModel()" ${isTestingModel ? 'disabled' : ''}>
+              ${isTestingModel ? ICON.spinner : ''}<span>${isTestingModel ? t('testingModel') : t('testMatchModel')}</span>
+            </button>
+          </div>
           <div class="row gap8 wrap">
             <button class="btn btn-filled sm" onclick="saveGeminiApiKey()">${t('saveSettings')}</button>
-            ${currentKey ? `<button class="btn btn-danger-text sm" onclick="localStorage.removeItem('mindnote_gemini_api_key'); renderCurrentView();">${t('clearKey')}</button>` : ''}
+            ${currentKey ? `<button class="btn btn-danger-text sm" onclick="localStorage.removeItem('mindnote_gemini_api_key'); settingsApiStatus=null; renderCurrentView(); renderChatDrawer();">${t('clearKey')}</button>` : ''}
             <span class="cat-badge ${currentKey ? 'cat-memo' : ''}" style="margin-left:auto;">${currentKey ? '<span class="laser-dot"></span>' : ''}<span>${currentKey ? t('aiActive') : t('aiOffline')}</span></span>
           </div>
+          ${settingsApiStatus ? `<div class="api-status-box ${settingsApiStatus.type}">${esc(settingsApiStatus.text)}</div>` : ''}
         </section>
 
         <section class="panel">
@@ -2498,10 +2947,15 @@
     }
 
     function saveGeminiApiKey() {
-      const val = $('geminiApiKeyInput').value.trim(), model = $('geminiModelInput').value.trim() || DEFAULT_MODEL;
+      const val = sanitizeApiKey($('geminiApiKeyInput').value);
+      const rawModel = ($('geminiModelInput').value || '').trim();
+      const model = isValidModelName(rawModel) ? rawModel : DEFAULT_MODEL;
       val ? localStorage.setItem('mindnote_gemini_api_key', val) : localStorage.removeItem('mindnote_gemini_api_key');
       localStorage.setItem('mindnote_gemini_model', model);
-      showToast(`✨ Saved (${model})`); renderCurrentView();
+      settingsApiStatus = null;
+      showToast(`✨ Saved (${model})`);
+      renderCurrentView();
+      renderChatDrawer();
     }
     function exportJsonBackup() {
       const blob = new Blob([JSON.stringify({ notes: notes.filter(n => !n.isOptimistic), exportedAt: new Date().toISOString() }, null, 2)], { type: 'application/json' });
@@ -2603,11 +3057,11 @@
       saveState(); openLightboxModal(noteId);
     }
 
-    // Create / Edit Modal
+    // Create / Edit Modal (Clean Manual Full Form)
     let modalCategory = 'academic';
     function openNewModal(dateStr) {
       editingNoteId = null; $('modalFormHeading').textContent = t('formNew');
-      ['aiModalPromptInput', 'formTitle', 'formContent', 'formReason', 'formSteps', 'formTags'].forEach(id => $(id).value = '');
+      ['formTitle', 'formContent', 'formReason', 'formSteps', 'formTags'].forEach(id => $(id).value = '');
       $('formDueDate').value = typeof dateStr === 'string' ? dateStr : todayStr();
       setModalCategory(currentTab === 'memo' ? 'memo' : 'academic');
       openModal('createModal'); setTimeout(() => $('formTitle').focus(), 200);
@@ -2615,7 +3069,7 @@
     function openEditModal(id) {
       const n = notes.find(x => x.id === id); if (!n) return;
       editingNoteId = id; $('modalFormHeading').textContent = t('formEdit');
-      $('aiModalPromptInput').value = ''; $('formTitle').value = n.title; $('formContent').value = n.content || '';
+      $('formTitle').value = n.title; $('formContent').value = n.content || '';
       $('formReason').value = n.reason || ''; $('formSteps').value = (n.steps || []).map(s => s.text).join('\n');
       $('formDueDate').value = n.dueDate || ''; $('formTags').value = (n.tags || []).join(' ');
       setModalCategory(n.type); openModal('createModal');
@@ -2623,24 +3077,11 @@
     function openNewModalWithType(type) { openNewModal(); setModalCategory(type); }
     function openNewModalWithDraft() {
       const d = $('quickPromptInput').value.trim(); openNewModal();
-      $('aiModalPromptInput').value = d; $('formTitle').value = d;
+      $('formTitle').value = d;
       if (quickSelectedType !== 'auto') setModalCategory(quickSelectedType);
     }
     function closeNewModal() { closeModal('createModal'); }
     function setModalCategory(type) { modalCategory = type; ['academic', 'memo'].forEach(x => $(`modalType-${x}`).classList.toggle('selected', x === type)); }
-
-    async function fillModalViaAi() {
-      const val = $('aiModalPromptInput').value.trim(); if (!val) return;
-      const btn = $('aiFillBtn'), orig = btn.innerHTML;
-      btn.disabled = true; btn.innerHTML = `${ICON.spinner}<span>${t('thinking')}</span>`;
-      try {
-        const p = await smartPlanTask(val, true);
-        setModalCategory(p.type); $('formTitle').value = p.title; $('formContent').value = p.content;
-        $('formReason').value = p.reason; $('formDueDate').value = p.dueDate || todayStr();
-        $('formTags').value = (p.tags || []).join(' '); $('formSteps').value = (p.steps || []).map(s => s.text).join('\n');
-        playTickChime();
-      } finally { btn.disabled = false; btn.innerHTML = orig; }
-    }
 
     function saveNoteForm() {
       const title = $('formTitle').value.trim(); if (!title) { $('formTitle').focus(); return; }
@@ -2706,9 +3147,163 @@
     function resetSprintTimer() { clearInterval(sprintTimerInterval); sprintRunning = false; $('sprintRingWrap').classList.remove('running'); sprintSeconds = sprintTotal = 900; updateSprintDisplay(); $('sprintToggleBtn').textContent = t('sprintStart'); }
     function add5MinSprint() { sprintSeconds += 300; sprintTotal += 300; updateSprintDisplay(); }
 
+    // ==========================================
+    // 9.5 Floating Gemini Chat Drawer (Multi-Turn + Task Context)
+    // ==========================================
+    let chatOpen = false;
+    let chatHistory = []; // [{ id, role: 'user'|'model', text }]
+    let chatIncludeContext = true;
+    let isChatLoading = false;
+
+    function toggleChatDrawer() {
+      chatOpen = !chatOpen;
+      $('chatDrawer').classList.toggle('open', chatOpen);
+      $('chatFabBtn').classList.toggle('open', chatOpen);
+      if (chatOpen) {
+        renderChatDrawer();
+        setTimeout(() => { if ($('chatInput') && getStoredGeminiKey()) $('chatInput').focus(); }, 220);
+      }
+    }
+    function closeChatDrawer() {
+      chatOpen = false;
+      $('chatDrawer').classList.remove('open');
+      $('chatFabBtn').classList.remove('open');
+    }
+    function clearChatHistory() {
+      chatHistory = [];
+      renderChatDrawer();
+    }
+    function toggleChatContext(checked) {
+      chatIncludeContext = Boolean(checked);
+      renderChatDrawer();
+    }
+
+    function formatChatBubbleHtml(text) {
+      return esc(text)
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\n/g, '<br>');
+    }
+
+    function renderChatDrawer() {
+      const body = $('chatBody');
+      if (!body) return;
+      const hasKey = Boolean(getStoredGeminiKey());
+      const pendingCount = notes.filter(n => !n.completed && !n.isOptimistic).length;
+      if ($('chatModelBadge')) $('chatModelBadge').textContent = hasKey ? getStoredModel() : '';
+      if ($('chatContextCount')) $('chatContextCount').textContent = `(${pendingCount})`;
+      if ($('chatContextToggle')) $('chatContextToggle').checked = chatIncludeContext;
+      if ($('chatInput')) $('chatInput').disabled = !hasKey || isChatLoading;
+      if ($('chatSendBtn')) {
+        $('chatSendBtn').disabled = !hasKey || isChatLoading;
+        $('chatSendBtn').innerHTML = isChatLoading ? ICON.spinner : esc(t('chatSend'));
+      }
+
+      if (!hasKey) {
+        body.innerHTML = `
+          <div class="chat-welcome">
+            <div style="font-weight:700; color:var(--on-surface); font-size:15px;">${esc(t('chatNoKeyTitle'))}</div>
+            <div>${esc(t('chatNoKeyDesc'))}</div>
+            <button type="button" class="btn btn-filled sm" onclick="closeChatDrawer(); switchNavTab('settings');">${esc(t('chatGoSettings'))}</button>
+          </div>`;
+        return;
+      }
+
+      if (!chatHistory.length && !isChatLoading) {
+        body.innerHTML = `
+          <div class="chat-welcome">
+            <div>${esc(t('chatWelcome'))}</div>
+          </div>`;
+        return;
+      }
+
+      body.innerHTML = chatHistory.map(m => `
+        <div class="chat-msg-wrap ${m.role}">
+          <div class="chat-bubble">${formatChatBubbleHtml(m.text)}</div>
+          ${m.role === 'model' ? `<button type="button" class="chat-save-btn" onclick="saveChatReplyAsNote('${esc(m.id)}')">${esc(t('chatSaveAsNote'))}</button>` : ''}
+        </div>
+      `).join('') + (isChatLoading ? `
+        <div class="chat-msg-wrap model">
+          <div class="chat-bubble row gap8">${ICON.spinner}<span>${esc(t('thinking'))}…</span></div>
+        </div>` : '');
+      body.scrollTop = body.scrollHeight;
+    }
+
+    async function sendChatMessage() {
+      const input = $('chatInput');
+      const text = (input?.value || '').trim();
+      if (!text || isChatLoading) return;
+      if (!getStoredGeminiKey()) { renderChatDrawer(); return; }
+
+      chatHistory.push({ id: uid('cm'), role: 'user', text });
+      input.value = '';
+      isChatLoading = true;
+      renderChatDrawer();
+
+      const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
+      const pending = notes.filter(n => !n.completed && !n.isOptimistic).slice(0, 20);
+      const contextHeader = [
+        `[System Context — Today is ${todayStr()} ${nowTime}. You are MindNote's warm, concise ADHD productivity assistant. Always reply in the SAME language the user writes in (Traditional Chinese, Simplified Chinese, or English). Keep responses structured, practical, and easy to act on.]`,
+        chatIncludeContext
+          ? `[User's Current Active Tasks (${pending.length})]:\n` + (pending.length
+              ? pending.map((n, i) => `${i + 1}. [${n.type === 'academic' ? 'Academic' : 'Memo'}] ${n.title} (Due: ${n.dueDate || 'none'}${n.starred ? ', Starred' : ''})`).join('\n')
+              : '(No active tasks right now)')
+          : ''
+      ].filter(Boolean).join('\n');
+
+      const recent = chatHistory.slice(-14);
+      const contents = recent.map((m, idx) => ({
+        role: m.role,
+        parts: [{ text: idx === 0 && m.role === 'user' ? `${contextHeader}\n\n${m.text}` : m.text }]
+      }));
+
+      const res = await callGeminiWithFallback(contents, { temperature: 0.5, maxOutputTokens: 1200 }, { timeoutMs: 20000 });
+      isChatLoading = false;
+      if (res.ok) {
+        chatHistory.push({ id: uid('cm'), role: 'model', text: res.text });
+        playTickChime();
+      } else {
+        chatHistory.push({ id: uid('cm'), role: 'model', text: `⚠️ ${res.error}` });
+      }
+      renderChatDrawer();
+      if ($('chatInput')) $('chatInput').focus();
+    }
+
+    function saveChatReplyAsNote(msgId) {
+      const msg = chatHistory.find(m => m.id === msgId);
+      if (!msg || !msg.text) return;
+      const lines = msg.text.split('\n').map(l => l.replace(/^[\s•*\-\d.]+/, '').trim()).filter(Boolean);
+      const rawTitle = (lines[0] || msg.text).replace(/\*\*/g, '').trim();
+      const title = rawTitle.length > 34 ? rawTitle.slice(0, 33) + '…' : rawTitle;
+      const bulletSteps = msg.text.split('\n')
+        .filter(l => /^\s*(?:[-*•]|\d+[.)、])\s+/.test(l))
+        .map(l => l.replace(/^\s*(?:[-*•]|\d+[.)、])\s+/, '').replace(/\*\*/g, '').trim())
+        .filter(Boolean)
+        .slice(0, 6)
+        .map(text => ({ id: uid('s'), text, completed: false }));
+      const isAcad = /期中|期末|考|作業|作业|論文|论文|報告|报告|講義|讲义|讀書|读书|科目|研究|exam|study|paper/i.test(msg.text);
+      notes.unshift({
+        id: uid('note'),
+        type: isAcad ? 'academic' : 'memo',
+        title,
+        content: msg.text.replace(/\*\*/g, '').trim(),
+        reason: '',
+        createdAt: new Date().toISOString(),
+        dueDate: todayStr(),
+        starred: false,
+        completed: false,
+        tags: ['#Gemini'],
+        steps: bulletSteps
+      });
+      saveState();
+      playSuccessChime();
+      showToast(`✨ ${t('chatSavedToast')}`);
+      renderChatDrawer();
+    }
+
     // Keyboard shortcuts
     window.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
+        if (chatOpen) { closeChatDrawer(); return; }
         if ($('confirmModal').classList.contains('open')) { resolveConfirm(false); return; }
         ['lightboxModal', 'createModal', 'sprintModal'].forEach(id => {
           if ($(id).classList.contains('open')) {
@@ -2868,6 +3463,7 @@
       document.body.dataset.tab = currentTab;
       applyStaticI18n();
       renderCurrentView();
+      renderChatDrawer();
       requestAnimationFrame(() => updateNavIndicator(true));
       if (window.ResizeObserver && $('navRail')) {
         let lastW = 0, lastH = 0;
