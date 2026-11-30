@@ -446,6 +446,48 @@
     #quickTypeSelector { display: flex; gap: 4px; }
     #quickTypeSelector .fchip { height: 28px; padding: 0 10px; font-size: 12px; }
 
+    /* Gemini Voice Input States (Recording & Transcribing) */
+    #voiceBtn.recording {
+      background: var(--academic-bg);
+      color: var(--academic);
+      animation: voicePulse 1.4s ease-out infinite;
+    }
+    #voiceBtn.transcribing {
+      background: #EEF3FE;
+      color: var(--primary);
+      cursor: wait;
+    }
+    .voice-status-badge {
+      display: none; align-items: center; gap: 6px;
+      height: 28px; padding: 0 10px; border-radius: var(--r-full);
+      font-size: 12px; font-weight: 600; white-space: nowrap; flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .voice-status-badge.recording {
+      display: inline-flex;
+      background: var(--academic-bg); color: var(--academic-strong);
+      border: 1px solid var(--academic-border);
+    }
+    .voice-status-badge.transcribing {
+      display: inline-flex;
+      background: linear-gradient(135deg, #EEF3FE, #F5EEFF); color: var(--primary);
+      border: 1px solid #D3E3FD;
+    }
+    .voice-rec-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--academic);
+      animation: voiceDotBlink 1s ease-in-out infinite;
+    }
+    @keyframes voicePulse {
+      0%   { box-shadow: 0 0 0 0 rgba(225, 29, 72, .42); }
+      70%  { box-shadow: 0 0 0 9px rgba(225, 29, 72, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); }
+    }
+    @keyframes voiceDotBlink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .35; transform: scale(.8); }
+    }
+
     /* =========================================================
        Page Headers & Precision Geometric Stat Pedestals
        ========================================================= */
@@ -1066,6 +1108,7 @@
       .prompt-bar .kbd { display: none; }
       #quickTypeSelector { order: 3; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
       #quickTypeSelector::-webkit-scrollbar { display: none; }
+      .voice-status-badge { order: 2; width: 100%; justify-content: center; margin: 2px 0; }
       #voiceBtn { order: 4; width: 34px; height: 34px; }
       #quickAddBtn { order: 5; padding: 0 11px; }
       #aiPlanBtn { order: 6; padding: 0 12px; }
@@ -1311,7 +1354,8 @@
           <button type="button" class="fchip cat-memo" data-type="memo" onclick="setQuickType('memo')"><span class="dot"></span><span data-i18n="memoShort">備忘</span></button>
         </div>
 
-        <button id="voiceBtn" class="icon-btn" onclick="toggleVoiceInput()" title="Voice">
+        <span id="voiceStatusBadge" class="voice-status-badge" aria-live="polite"></span>
+        <button id="voiceBtn" class="icon-btn" onclick="toggleVoiceInput()" title="Gemini 語音輸入" aria-label="Gemini Voice Input">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg>
         </button>
         <button id="quickAddBtn" class="btn btn-outlined sm" onclick="executeQuickLocalAdd()">
@@ -1536,7 +1580,8 @@
         searchTitle: '搜尋與標籤', searchPh: '搜尋標題、內容或 #標籤…', searchRes: '搜尋結果', searchEmpty: '找不到相符的筆記',
         settingsTitle: '系統設定與 API', settingsSub: '配置 Gemini 免費 API Key、語系與本地備份。',
         langLabel: '介面語言', saveSettings: '儲存設定', clearKey: '清除 Key',
-        testSyncModels: '⚡ 測試並同步模型', testingSyncModels: '測試與同步中…',
+        testSyncModels: '⚡ 刷新並測試模型', testingSyncModels: '刷新與測試中…',
+        modelsSynced: n => `已同步 ${n} 個可用 Gemini 模型`,
         connSuccess: m => `✅ 連線成功（${m}）`,
         needApiKeyToast: '請先前往「設定」填入 Gemini API Key，已改用本地快速建立',
         aiActive: 'AI 已啟用（短句自動 0 Token）', aiOffline: '離線規則引擎',
@@ -1547,7 +1592,12 @@
         chatPlaceholder: '問問 Gemini（例：我今天該先做哪科？）', chatSend: '傳送',
         chatSaveAsNote: '＋ 轉存為筆記卡片', chatSavedToast: '已轉存為筆記卡片',
         chatNoKeyTitle: '尚未設定 Gemini API Key', chatNoKeyDesc: '前往設定頁面貼上免費 API Key，即可展開多輪對話與待辦規劃。',
-        chatGoSettings: '前往設定 API Key', chatWelcome: '嗨！我可以幫你整理讀書順序、拆解卡關任務，或討論任何靈感。'
+        chatGoSettings: '前往設定 API Key', chatWelcome: '嗨！我可以幫你整理讀書順序、拆解卡關任務，或討論任何靈感。',
+        voiceTitle: 'Gemini 語音輸入', voiceNeedKey: '請先至「設定」填入 Gemini API Key 才能使用語音輸入',
+        voiceNoMic: '此瀏覽器或非 HTTPS 環境不支援麥克風錄音', voiceMicDenied: '無法取得麥克風權限，請允許麥克風存取',
+        voiceRecording: sec => `錄音中 ${sec}`, voiceTapStop: '🎤 錄音中… 再次點擊麥克風結束並轉錄',
+        voiceTranscribing: '語音轉錄中…', voiceDone: m => `✨ 語音轉錄完成（${m}）`,
+        voiceTooShort: '錄音時間太短，未偵測到語音內容', voiceEmpty: '未能辨識出語音文字，請再試一次'
       },
       'zh-CN': {
         brandSub: '极简快速 · 有序行动', newNote: '快速新增笔记', navHome: '今日行动', navCat: '分类',
@@ -1584,7 +1634,8 @@
         searchTitle: '搜索与标签', searchPh: '搜索标题、内容或 #标签…', searchRes: '搜索结果', searchEmpty: '找不到相符的笔记',
         settingsTitle: '系统设置与 API', settingsSub: '配置 Gemini 免费 API Key、语言与本地备份。',
         langLabel: '界面语言', saveSettings: '保存设置', clearKey: '清除 Key',
-        testSyncModels: '⚡ 测试并同步模型', testingSyncModels: '测试与同步中…',
+        testSyncModels: '⚡ 刷新并测试模型', testingSyncModels: '刷新与测试中…',
+        modelsSynced: n => `已同步 ${n} 个可用 Gemini 模型`,
         connSuccess: m => `✅ 连接成功（${m}）`,
         needApiKeyToast: '请先前往「设置」填入 Gemini API Key，已改用本地快速创建',
         aiActive: 'AI 已启用（短句自动 0 Token）', aiOffline: '离线规则引擎',
@@ -1595,7 +1646,12 @@
         chatPlaceholder: '问问 Gemini（例：我今天该先做哪科？）', chatSend: '发送',
         chatSaveAsNote: '＋ 转存为笔记卡片', chatSavedToast: '已转存为笔记卡片',
         chatNoKeyTitle: '尚未设置 Gemini API Key', chatNoKeyDesc: '前往设置页面粘贴免费 API Key，即可开始多轮对话与待办规划。',
-        chatGoSettings: '前往设置 API Key', chatWelcome: '嗨！我可以帮你安排学习顺序、拆解卡壳任务，或讨论任何想法。'
+        chatGoSettings: '前往设置 API Key', chatWelcome: '嗨！我可以帮你安排学习顺序、拆解卡壳任务，或讨论任何想法。',
+        voiceTitle: 'Gemini 语音输入', voiceNeedKey: '请先到「设置」填入 Gemini API Key 才能使用语音输入',
+        voiceNoMic: '此浏览器或非 HTTPS 环境不支持麦克风录音', voiceMicDenied: '无法获取麦克风权限，请允许麦克风访问',
+        voiceRecording: sec => `录音中 ${sec}`, voiceTapStop: '🎤 录音中… 再次点击麦克风结束并转录',
+        voiceTranscribing: '语音转录中…', voiceDone: m => `✨ 语音转录完成（${m}）`,
+        voiceTooShort: '录音时间太短，未检测到语音内容', voiceEmpty: '未能识别出语音文字，请再试一次'
       },
       'en': {
         brandSub: 'Minimal · Action First', newNote: 'New Note', navHome: 'Today Flow', navCat: 'Categories',
@@ -1632,7 +1688,8 @@
         searchTitle: 'Search & Tags', searchPh: 'Search title, content, or #tags…', searchRes: 'Results', searchEmpty: 'No matching notes found',
         settingsTitle: 'Settings & API', settingsSub: 'Configure free Gemini API Key, language & local backup.',
         langLabel: 'Language', saveSettings: 'Save Settings', clearKey: 'Clear Key',
-        testSyncModels: '⚡ Test & Sync Models', testingSyncModels: 'Testing & Syncing…',
+        testSyncModels: '⚡ Refresh & Test Models', testingSyncModels: 'Refreshing & Testing…',
+        modelsSynced: n => `Synced ${n} available Gemini models`,
         connSuccess: m => `✅ Connected (${m})`,
         needApiKeyToast: 'Add a Gemini API Key in Settings first — saved locally instead',
         aiActive: 'AI Active (0-Token for short tasks)', aiOffline: 'Offline Rule Engine',
@@ -1643,7 +1700,12 @@
         chatPlaceholder: 'Ask Gemini (e.g., What should I study first tonight?)', chatSend: 'Send',
         chatSaveAsNote: '＋ Save as Note Card', chatSavedToast: 'Saved as a new note card',
         chatNoKeyTitle: 'Gemini API Key Required', chatNoKeyDesc: 'Paste your free Gemini API Key in Settings to start chatting with task context.',
-        chatGoSettings: 'Go to Settings', chatWelcome: 'Hi! Ask me to prioritize your tasks, plan tonight’s study order, or brainstorm ideas.'
+        chatGoSettings: 'Go to Settings', chatWelcome: 'Hi! Ask me to prioritize your tasks, plan tonight’s study order, or brainstorm ideas.',
+        voiceTitle: 'Gemini Voice Input', voiceNeedKey: 'Add a Gemini API Key in Settings to use voice input',
+        voiceNoMic: 'Microphone recording is unavailable in this browser or context', voiceMicDenied: 'Microphone permission denied',
+        voiceRecording: sec => `Rec ${sec}`, voiceTapStop: '🎤 Recording… Tap mic again to stop & transcribe',
+        voiceTranscribing: 'Transcribing voice…', voiceDone: m => `✨ Transcribed (${m})`,
+        voiceTooShort: 'Recording too short — no audio captured', voiceEmpty: 'No speech detected, please try again'
       }
     };
 
@@ -1685,6 +1747,10 @@
       $('sprintHint').textContent = t('sprintHint');
       $('sprintResetBtn').textContent = t('sprintReset');
       $('confirmCancelBtn').textContent = t('cancel');
+      if ($('voiceBtn')) {
+        $('voiceBtn').title = t('voiceTitle');
+        $('voiceBtn').setAttribute('aria-label', t('voiceTitle'));
+      }
       if ($('chatTitleLabel')) $('chatTitleLabel').textContent = t('chatTitle');
       if ($('chatClearBtn')) $('chatClearBtn').textContent = t('chatClear');
       if ($('chatContextLabel')) $('chatContextLabel').textContent = t('chatContextToggle');
@@ -2029,20 +2095,61 @@
     }
 
     // ==========================================
-    // 4. Hybrid AI Engine (Dynamic Models + Auto-Fallback Chain + Language-Adaptive Prompt)
+    // 4. 100% Gemini API Engine (Dynamic Filtered Models + Memory Preference + Multimodal Support)
     // ==========================================
-    const DEFAULT_MODEL = 'gemini-3.8-flash';
-    const DEFAULT_MODEL_LIST = ['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-4-hydrogen', 'gemini-4-neon'];
-    const FALLBACK_MODEL_CHAIN = ['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-4-hydrogen'];
+    const DEFAULT_MODEL = 'gemini-2.5-flash';
+    const DEFAULT_MODEL_LIST = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.5-pro', 'gemini-2.0-flash'];
+    const EXCLUDED_MODEL_RE = /(gemma|embedding|aqa|imagen|veo|tts|audio|vision|exp)/i;
+    const SNAPSHOT_SUFFIX_RE = /-\d{3}$/;
     const sanitizeApiKey = k => String(k || '').replace(/\s+/g, '');
     const getStoredGeminiKey = () => sanitizeApiKey(localStorage.getItem('mindnote_gemini_api_key'));
+
+    function isCleanGeminiModel(name) {
+      const n = String(name || '').replace(/^models\//, '').trim();
+      if (!/^gemini-/i.test(n)) return false;
+      if (!/^[a-zA-Z0-9._-]{6,80}$/.test(n)) return false;
+      if (EXCLUDED_MODEL_RE.test(n)) return false;
+      if (SNAPSHOT_SUFFIX_RE.test(n)) return false;
+      return true;
+    }
+
+    function sortCleanModels(list) {
+      const parseVer = s => {
+        const m = s.match(/^gemini-(\d+(?:\.\d+)?)/i);
+        return m ? parseFloat(m[1]) : 0;
+      };
+      const tierScore = s => {
+        if (/flash/i.test(s) && !/lite/i.test(s) && !/preview/i.test(s)) return 0;
+        if (/flash/i.test(s) && !/lite/i.test(s)) return 1;
+        if (/flash-lite/i.test(s)) return 2;
+        if (/pro/i.test(s) && !/preview/i.test(s)) return 3;
+        if (/pro/i.test(s)) return 4;
+        return 5;
+      };
+      return [...new Set(list)].sort((a, b) => {
+        const vd = parseVer(b) - parseVer(a);
+        if (vd !== 0) return vd;
+        const td = tierScore(a) - tierScore(b);
+        if (td !== 0) return td;
+        return a.localeCompare(b);
+      });
+    }
+
+    function pickPreferredModel(list) {
+      if (!Array.isArray(list) || !list.length) return DEFAULT_MODEL;
+      if (list.includes(DEFAULT_MODEL)) return DEFAULT_MODEL;
+      const stableFlash = list.find(m => /flash/i.test(m) && !/lite/i.test(m));
+      if (stableFlash) return stableFlash;
+      const anyFlash = list.find(m => /flash/i.test(m));
+      return anyFlash || list[0];
+    }
 
     function getCachedGeminiModels() {
       try {
         const raw = localStorage.getItem('mindnote_cached_models');
         const parsed = raw ? JSON.parse(raw) : [];
         if (Array.isArray(parsed) && parsed.length) {
-          return [...new Set(parsed.map(m => String(m || '').trim()).filter(Boolean))];
+          return sortCleanModels(parsed.map(m => String(m || '').replace(/^models\//, '').trim()).filter(isCleanGeminiModel));
         }
       } catch (e) {}
       return [];
@@ -2050,21 +2157,67 @@
 
     function getSelectableModels() {
       const cached = getCachedGeminiModels();
-      return [...new Set([...cached, ...DEFAULT_MODEL_LIST])];
-    }
-
-    function isValidModelName(name) {
-      const s = String(name || '').trim();
-      return /^[a-zA-Z0-9._-]{4,80}$/.test(s) && /gemini/i.test(s);
+      return cached.length ? cached : [...DEFAULT_MODEL_LIST];
     }
 
     function getStoredModel() {
-      const raw = (localStorage.getItem('mindnote_gemini_model') || '').trim();
-      if (!isValidModelName(raw)) {
-        localStorage.setItem('mindnote_gemini_model', DEFAULT_MODEL);
-        return DEFAULT_MODEL;
+      const raw = (localStorage.getItem('mindnote_gemini_model') || '').replace(/^models\//, '').trim();
+      if (!isCleanGeminiModel(raw)) {
+        const fallback = pickPreferredModel(getSelectableModels());
+        localStorage.setItem('mindnote_gemini_model', fallback);
+        return fallback;
       }
       return raw;
+    }
+
+    async function fetchCleanGeminiModels(apiKey, { silent = true, preferredModel = '' } = {}) {
+      const key = sanitizeApiKey(apiKey);
+      if (!key) return { ok: false, error: 'Missing API Key', models: [] };
+
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 12000);
+      try {
+        const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models', {
+          method: 'GET',
+          signal: controller.signal,
+          headers: { 'x-goog-api-key': key }
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          const msg = data?.error?.message || res.statusText || `HTTP ${res.status}`;
+          if (!silent) showToast('⚠️ Gemini API 提示: ' + msg);
+          return { ok: false, status: res.status, error: msg, models: [] };
+        }
+        const rawModels = Array.isArray(data.models) ? data.models : [];
+        const cleanList = sortCleanModels(
+          rawModels
+            .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+            .map(m => String(m.name || '').replace(/^models\//, '').trim())
+            .filter(isCleanGeminiModel)
+        );
+        if (!cleanList.length) {
+          const errMsg = 'No compatible Gemini generateContent models found';
+          if (!silent) showToast('⚠️ Gemini API 提示: ' + errMsg);
+          return { ok: false, error: errMsg, models: [] };
+        }
+
+        localStorage.setItem('mindnote_cached_models', JSON.stringify(cleanList));
+
+        // Respect user's saved model preference whenever it exists in the fetched list
+        const savedPref = String(preferredModel || localStorage.getItem('mindnote_gemini_model') || '').replace(/^models\//, '').trim();
+        const selectedModel = cleanList.includes(savedPref) ? savedPref : pickPreferredModel(cleanList);
+        localStorage.setItem('mindnote_gemini_model', selectedModel);
+
+        if (currentTab === 'settings') renderCurrentView();
+        renderChatDrawer();
+        return { ok: true, models: cleanList, selectedModel };
+      } catch (e) {
+        const msg = e?.name === 'AbortError' ? 'Request timed out' : (e?.message || 'Network error');
+        if (!silent) showToast('⚠️ Gemini API 提示: ' + msg);
+        return { ok: false, error: msg, models: [] };
+      } finally {
+        clearTimeout(timer);
+      }
     }
 
     async function callGeminiSingleModel(model, contents, generationConfig, apiKey, timeoutMs = 15000) {
@@ -2111,9 +2264,9 @@
       let lastError = primaryRes.error;
       const shouldFallback = [400, 404, 429].includes(primaryRes.status) && !/API_KEY_INVALID|API key not valid/i.test(lastError);
 
-      // Only attempt temporary single-request fallback on 400 / 404 / 429; NEVER overwrite user's saved model preference
+      // Temporary single-request fallback on 400 / 404 / 429 from clean selectable models; NEVER overwrite user's saved model
       if (shouldFallback) {
-        const fallbacks = FALLBACK_MODEL_CHAIN.filter(m => m !== primary);
+        const fallbacks = getSelectableModels().filter(m => m !== primary).slice(0, 2);
         for (const model of fallbacks) {
           const res = await callGeminiSingleModel(model, contents, generationConfig, apiKey, timeoutMs);
           if (res.ok) return res;
@@ -2149,8 +2302,8 @@
     let settingsApiStatus = null; // { type: 'ok'|'err', text: string }
 
     function onModelSelectChange(modelVal) {
-      const clean = String(modelVal || '').trim();
-      if (!isValidModelName(clean)) return;
+      const clean = String(modelVal || '').replace(/^models\//, '').trim();
+      if (!isCleanGeminiModel(clean)) return;
       localStorage.setItem('mindnote_gemini_model', clean);
       settingsApiStatus = null;
       if ($('chatModelBadge') && getStoredGeminiKey()) $('chatModelBadge').textContent = clean;
@@ -2165,39 +2318,29 @@
       }
       localStorage.setItem('mindnote_gemini_api_key', inputKey);
 
-      const selectedModel = $('geminiModelInput') ? $('geminiModelInput').value.trim() : getStoredModel();
-      const targetModel = isValidModelName(selectedModel) ? selectedModel : getStoredModel();
-      localStorage.setItem('mindnote_gemini_model', targetModel);
+      const dropdownModel = $('geminiModelInput') ? $('geminiModelInput').value.trim() : getStoredModel();
+      if (isCleanGeminiModel(dropdownModel)) {
+        localStorage.setItem('mindnote_gemini_model', dropdownModel);
+      }
 
       isTestingSync = true;
       settingsApiStatus = null;
       renderCurrentView();
 
-      // 1. Silently sync available text models from official endpoint while preserving user's selected model
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 12000);
-      try {
-        const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models', {
-          method: 'GET',
-          signal: controller.signal,
-          headers: { 'x-goog-api-key': inputKey }
-        });
-        const data = await res.json().catch(() => ({}));
-        if (res.ok && Array.isArray(data.models)) {
-          const list = data.models
-            .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
-            .map(m => String(m.name || '').replace(/^models\//, '').trim())
-            .filter(name => name && !/embedding|imagen|tts|live/i.test(name));
-          const unique = [...new Set(list)];
-          if (unique.length) localStorage.setItem('mindnote_cached_models', JSON.stringify(unique));
-        }
-      } catch (e) {
-        // Silent sync failure does not block testing the selected model
-      } finally {
-        clearTimeout(timer);
+      // 1. Dynamically fetch and strictly filter clean Gemini models, keeping user's saved selection if present
+      const syncRes = await fetchCleanGeminiModels(inputKey, { silent: true, preferredModel: dropdownModel });
+      if (!syncRes.ok) {
+        isTestingSync = false;
+        settingsApiStatus = { type: 'err', text: `❌ ${syncRes.error}` };
+        showToast('⚠️ Gemini API 提示: ' + syncRes.error);
+        renderCurrentView();
+        renderChatDrawer();
+        return;
       }
 
-      // 2. Directly test the user's currently selected model
+      const targetModel = syncRes.selectedModel || getStoredModel();
+
+      // 2. Directly verify the selected model with generateContent
       const testRes = await callGeminiSingleModel(
         targetModel,
         [{ parts: [{ text: 'Respond with JSON: {"ok":true}' }] }],
@@ -2208,10 +2351,10 @@
 
       isTestingSync = false;
       if (testRes.ok) {
-        const okText = t('connSuccess')(targetModel);
+        const okText = `${t('connSuccess')(targetModel)} · ${t('modelsSynced')(syncRes.models.length)}`;
         settingsApiStatus = { type: 'ok', text: okText };
         playSuccessChime();
-        showToast(okText);
+        showToast(t('connSuccess')(targetModel));
       } else {
         settingsApiStatus = { type: 'err', text: `❌ ${testRes.error}` };
         showToast('⚠️ Gemini API 提示: ' + testRes.error);
@@ -2354,45 +2497,36 @@
       }
     }
 
-    // Chrome-style "Ask Gemini" to pick 1 task right now
+    // Chrome-style "Ask Gemini" to pick 1 task right now (100% Gemini API)
     async function askGeminiWhatToDo() {
       const pending = notes.filter(n => !n.completed && !n.isOptimistic);
       if (!pending.length) { showToast(t('emptyFlow')); return; }
+      if (!getStoredGeminiKey()) { showToast(t('formAiStepsNeedKey')); return; }
       isAskingGemini = true;
       renderCurrentView();
 
       const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
-      const summary = pending.slice(0, 12).map(n => ({ id: n.id, title: n.title, cat: n.type, due: n.dueDate || 'none', starred: n.starred, stepsLeft: (n.steps || []).filter(s => !s.completed).length }));
+      const summary = pending.slice(0, 12).map(n => ({ id: n.id, title: n.title, cat: n.type, due: n.dueDate || 'none', dueTime: n.dueTime || '', starred: n.starred, stepsLeft: (n.steps || []).filter(s => !s.completed).length }));
       const prompt = `Current local time: ${nowTime}, Date: ${todayStr()}. ${t('aiLangInstruction')} User has ADHD and doesn't know what to start right now. Pick the SINGLE best task from this list: ${JSON.stringify(summary)}. Return JSON ONLY: {"id":"chosen_id","reason":"1 short warm practical sentence explaining why do this right now"}.`;
 
       const res = await callGeminiRaw(prompt, 512);
       isAskingGemini = false;
       if (res && pending.some(n => n.id === res.id)) {
         aiPickResult = { id: res.id, reason: res.reason };
-      } else {
-        // Offline smart fallback
-        const best = sortNotes(pending, 'due')[0];
-        aiPickResult = {
-          id: best.id,
-          reason: currentLang === 'en'
-            ? `Start with "${best.title}" — it's your closest priority right now.`
-            : currentLang === 'zh-CN'
-              ? `先动手「${best.title}」吧，这是目前时间最紧迫的一件事，解决掉会轻松很多。`
-              : `先動手「${best.title}」吧，這是目前時間最緊迫的一件事，解決掉會輕鬆很多。`
-        };
+        playTickChime();
       }
-      playTickChime();
       renderCurrentView();
     }
 
     // ==========================================
-    // 5. Interactive AI Step Co-pilot inside Lightbox
+    // 5. Interactive AI Step Co-pilot inside Lightbox (100% Gemini API)
     // ==========================================
     let copilotState = null; // { noteId, targetStepId|null, drafts: string[], loading: boolean }
 
     async function openAiStepCopilot(noteId, targetStepId = null, feedback = '') {
       const note = notes.find(n => n.id === noteId);
       if (!note) return;
+      if (!getStoredGeminiKey()) { showToast(t('formAiStepsNeedKey')); return; }
       const targetStep = targetStepId ? (note.steps || []).find(s => s.id === targetStepId) : null;
       copilotState = { noteId, targetStepId, drafts: copilotState?.drafts || [], loading: true };
       renderLightboxCopilot();
@@ -2406,15 +2540,10 @@
       const res = await callGeminiRaw(prompt, 1200);
       if (res && Array.isArray(res.steps) && res.steps.length) {
         copilotState.drafts = res.steps.map(String);
+        copilotState.loading = false;
       } else {
-        const label = targetStep ? targetStep.text : note.title;
-        copilotState.drafts = currentLang === 'en'
-          ? [`Open materials for "${label}"`, `Draft first 20% quickly`, `Review & wrap up`]
-          : currentLang === 'zh-CN'
-            ? [`打开「${label}」需要的档案或讲义`, `先完成最简单的前 20% 内容`, `检查重点并收尾`]
-            : [`打開「${label}」需要的檔案或講義`, `先完成最簡單的前 20% 內容`, `檢查重點並收尾`];
+        copilotState = null;
       }
-      copilotState.loading = false;
       renderLightboxCopilot();
     }
 
@@ -2482,27 +2611,242 @@
     }
 
     // ==========================================
-    // 6. Voice Input
+    // 6. 100% Gemini API Multimodal Voice Input (MediaRecorder -> Base64 -> generateContent)
     // ==========================================
-    let isListening = false, recognitionInstance = null;
-    function setVoiceUi(on) { const b = $('voiceBtn'); b.style.background = on ? 'var(--academic-bg)' : ''; b.style.color = on ? 'var(--academic)' : ''; }
-    function toggleVoiceInput() {
-      const R = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!R) { showToast('Browser does not support SpeechRecognition'); return; }
-      if (isListening && recognitionInstance) { recognitionInstance.stop(); return; }
-      try {
-        recognitionInstance = new R();
-        recognitionInstance.continuous = true; recognitionInstance.interimResults = true;
-        recognitionInstance.lang = currentLang === 'en' ? 'en-US' : currentLang;
-        recognitionInstance.onstart = () => { isListening = true; setVoiceUi(true); haptic(15); showToast('🎤 Listening…'); };
-        recognitionInstance.onresult = e => {
-          let txt = '';
-          for (let i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal) txt += e.results[i][0].transcript;
-          if (txt) { const inp = $('quickPromptInput'); inp.value = (inp.value ? inp.value + ' ' : '') + txt; }
+    const VOICE_MIC_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg>';
+    const VOICE_STOP_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="3"/></svg>';
+
+    let isRecordingVoice = false;
+    let isTranscribingVoice = false;
+    let voiceMediaRecorder = null;
+    let voiceMediaStream = null;
+    let voiceAudioChunks = [];
+    let voiceRecTimer = null;
+    let voiceMaxTimer = null;
+    let voiceRecSeconds = 0;
+
+    function formatVoiceDuration(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${pad(m)}:${pad(s)}`;
+    }
+
+    function normalizeAudioMimeType(rawMime) {
+      const base = String(rawMime || '').split(';')[0].trim().toLowerCase();
+      if (!base) return 'audio/webm';
+      if (base === 'video/webm') return 'audio/webm';
+      if (base === 'video/mp4') return 'audio/mp4';
+      return base;
+    }
+
+    function blobToBase64(blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          const res = String(reader.result || '');
+          const commaIdx = res.indexOf(',');
+          if (commaIdx === -1) return reject(new Error('Audio encoding failed'));
+          resolve(res.slice(commaIdx + 1));
         };
-        recognitionInstance.onerror = recognitionInstance.onend = () => { isListening = false; setVoiceUi(false); };
-        recognitionInstance.start();
-      } catch (e) { showToast('Microphone permission denied'); }
+        reader.onerror = () => reject(new Error('Failed to read audio'));
+        reader.readAsDataURL(blob);
+      });
+    }
+
+    function stopVoiceStream() {
+      clearInterval(voiceRecTimer); voiceRecTimer = null;
+      clearTimeout(voiceMaxTimer); voiceMaxTimer = null;
+      if (voiceMediaStream) {
+        try { voiceMediaStream.getTracks().forEach(track => track.stop()); } catch (e) {}
+        voiceMediaStream = null;
+      }
+    }
+
+    function updateVoiceUi(state = 'idle') {
+      const btn = $('voiceBtn');
+      const badge = $('voiceStatusBadge');
+      const bar = $('promptBar');
+      const inp = $('quickPromptInput');
+      if (!btn) return;
+
+      btn.classList.toggle('recording', state === 'recording');
+      btn.classList.toggle('transcribing', state === 'transcribing');
+      btn.disabled = state === 'transcribing';
+
+      if (state === 'recording') {
+        btn.innerHTML = VOICE_STOP_SVG;
+        if (badge) {
+          badge.className = 'voice-status-badge recording';
+          badge.innerHTML = `<span class="voice-rec-dot"></span><span>${esc(t('voiceRecording')(formatVoiceDuration(voiceRecSeconds)))}</span>`;
+        }
+        if (bar) bar.classList.remove('is-thinking');
+      } else if (state === 'transcribing') {
+        btn.innerHTML = ICON.spinner;
+        if (badge) {
+          badge.className = 'voice-status-badge transcribing';
+          badge.innerHTML = `${ICON.spinner}<span>${esc(t('voiceTranscribing'))}</span>`;
+        }
+        if (bar) bar.classList.add('is-thinking');
+        if (inp) inp.placeholder = t('voiceTranscribing');
+      } else {
+        btn.innerHTML = VOICE_MIC_SVG;
+        if (badge) {
+          badge.className = 'voice-status-badge';
+          badge.innerHTML = '';
+        }
+        if (bar && !$('aiPlanBtn')?.disabled) bar.classList.remove('is-thinking');
+        if (inp) inp.placeholder = t('quickPh');
+      }
+    }
+
+    async function transcribeVoiceBlob(blob, mimeType) {
+      if (!blob || blob.size < 400) {
+        showToast(t('voiceTooShort'));
+        updateVoiceUi('idle');
+        return;
+      }
+      isTranscribingVoice = true;
+      updateVoiceUi('transcribing');
+      showToast(`✨ ${t('voiceTranscribing')}`);
+
+      try {
+        const base64Audio = await blobToBase64(blob);
+        const cleanMime = normalizeAudioMimeType(mimeType || blob.type);
+        const contents = [{
+          parts: [
+            {
+              inlineData: {
+                mimeType: cleanMime,
+                data: base64Audio
+              }
+            },
+            {
+              text: '請精準轉錄這段語音內容為純文字。完整保留原本的語言與中英文夾雜專有名詞，自動修正明顯口語贅字、重複結巴或自我更正，直接輸出乾淨的轉錄文字即可，不要加上任何前綴、說明或引號。'
+            }
+          ]
+        }];
+
+        const res = await callGeminiWithFallback(
+          contents,
+          { temperature: 0.1, maxOutputTokens: 1024 },
+          { timeoutMs: 30000 }
+        );
+
+        if (res.ok) {
+          const transcript = res.text.replace(/^["'「『]+|["'」』]+$/g, '').trim();
+          if (transcript) {
+            const inp = $('quickPromptInput');
+            if (inp) {
+              inp.value = inp.value.trim() ? `${inp.value.trim()} ${transcript}` : transcript;
+              inp.focus();
+            }
+            playTickChime();
+            showToast(t('voiceDone')(res.model));
+          } else {
+            showToast(t('voiceEmpty'));
+          }
+        }
+      } catch (e) {
+        showToast('⚠️ Gemini API 提示: ' + (e?.message || 'Voice transcription failed'));
+      } finally {
+        isTranscribingVoice = false;
+        updateVoiceUi('idle');
+      }
+    }
+
+    async function toggleVoiceInput() {
+      if (isTranscribingVoice) return;
+
+      // If currently recording, stop and trigger Gemini transcription
+      if (isRecordingVoice && voiceMediaRecorder) {
+        isRecordingVoice = false;
+        try {
+          if (voiceMediaRecorder.state !== 'inactive') voiceMediaRecorder.stop();
+        } catch (e) {
+          stopVoiceStream();
+          updateVoiceUi('idle');
+        }
+        return;
+      }
+
+      if (!getStoredGeminiKey()) {
+        showToast(t('voiceNeedKey'));
+        return;
+      }
+      if (!navigator.mediaDevices?.getUserMedia || typeof window.MediaRecorder === 'undefined') {
+        showToast(t('voiceNoMic'));
+        return;
+      }
+
+      try {
+        voiceMediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      } catch (e) {
+        showToast(t('voiceMicDenied'));
+        return;
+      }
+
+      const preferredMimes = [
+        'audio/webm;codecs=opus',
+        'audio/webm',
+        'audio/mp4',
+        'audio/ogg;codecs=opus',
+        'audio/wav'
+      ];
+      const chosenMime = preferredMimes.find(m =>
+        typeof MediaRecorder.isTypeSupported === 'function' && MediaRecorder.isTypeSupported(m)
+      ) || '';
+
+      try {
+        voiceAudioChunks = [];
+        voiceMediaRecorder = chosenMime
+          ? new MediaRecorder(voiceMediaStream, { mimeType: chosenMime })
+          : new MediaRecorder(voiceMediaStream);
+
+        const actualMime = voiceMediaRecorder.mimeType || chosenMime || 'audio/webm';
+
+        voiceMediaRecorder.ondataavailable = e => {
+          if (e.data && e.data.size > 0) voiceAudioChunks.push(e.data);
+        };
+        voiceMediaRecorder.onerror = () => {
+          isRecordingVoice = false;
+          stopVoiceStream();
+          updateVoiceUi('idle');
+          showToast(t('voiceMicDenied'));
+        };
+        voiceMediaRecorder.onstop = () => {
+          isRecordingVoice = false;
+          stopVoiceStream();
+          const blob = new Blob(voiceAudioChunks, { type: actualMime });
+          voiceAudioChunks = [];
+          voiceMediaRecorder = null;
+          transcribeVoiceBlob(blob, actualMime);
+        };
+
+        voiceRecSeconds = 0;
+        isRecordingVoice = true;
+        voiceMediaRecorder.start(250);
+        haptic(15);
+        updateVoiceUi('recording');
+        showToast(t('voiceTapStop'));
+
+        voiceRecTimer = setInterval(() => {
+          voiceRecSeconds++;
+          if (isRecordingVoice) updateVoiceUi('recording');
+        }, 1000);
+
+        // Auto-stop safety cap at 90s to keep payload fast and responsive
+        voiceMaxTimer = setTimeout(() => {
+          if (isRecordingVoice && voiceMediaRecorder && voiceMediaRecorder.state !== 'inactive') {
+            isRecordingVoice = false;
+            voiceMediaRecorder.stop();
+          }
+        }, 90000);
+      } catch (e) {
+        isRecordingVoice = false;
+        stopVoiceStream();
+        updateVoiceUi('idle');
+        showToast(t('voiceNoMic'));
+      }
     }
 
     // ==========================================
@@ -2960,14 +3304,19 @@
 
     function saveGeminiApiKey() {
       const val = sanitizeApiKey($('geminiApiKeyInput').value);
-      const rawModel = ($('geminiModelInput').value || '').trim();
-      const model = isValidModelName(rawModel) ? rawModel : DEFAULT_MODEL;
-      val ? localStorage.setItem('mindnote_gemini_api_key', val) : localStorage.removeItem('mindnote_gemini_api_key');
+      const rawModel = ($('geminiModelInput').value || '').replace(/^models\//, '').trim();
+      const model = isCleanGeminiModel(rawModel) ? rawModel : pickPreferredModel(getSelectableModels());
+      if (val) {
+        localStorage.setItem('mindnote_gemini_api_key', val);
+      } else {
+        localStorage.removeItem('mindnote_gemini_api_key');
+      }
       localStorage.setItem('mindnote_gemini_model', model);
       settingsApiStatus = null;
       showToast(`✨ Saved (${model})`);
       renderCurrentView();
       renderChatDrawer();
+      if (val) fetchCleanGeminiModels(val, { silent: true, preferredModel: model });
     }
     function exportJsonBackup() {
       const blob = new Blob([JSON.stringify({ notes: notes.filter(n => !n.isOptimistic), exportedAt: new Date().toISOString() }, null, 2)], { type: 'application/json' });
@@ -3596,6 +3945,10 @@
       applyStaticI18n();
       renderCurrentView();
       renderChatDrawer();
+      const existingKey = getStoredGeminiKey();
+      if (existingKey) {
+        fetchCleanGeminiModels(existingKey, { silent: true });
+      }
       requestAnimationFrame(() => updateNavIndicator(true));
       if (window.ResizeObserver && $('navRail')) {
         let lastW = 0, lastH = 0;
