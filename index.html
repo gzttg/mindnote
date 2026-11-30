@@ -280,13 +280,19 @@
 
     .brand-row { display: flex; align-items: center; justify-content: space-between; padding: 0 4px; }
     .brand-logo {
-      width: 40px; height: 40px; border-radius: 14px;
-      background: var(--surface-card); color: var(--primary);
-      display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-1);
-      transition: transform .5s var(--spring), border-radius .5s var(--spring);
+      width: 40px; height: 40px; border-radius: 13px;
+      background: radial-gradient(circle at 35% 28%, #1C2238 0%, #0D101C 68%, #07080F 100%);
+      border: 1px solid rgba(99, 102, 241, .28);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 3px 12px rgba(79, 70, 229, .24), inset 0 1px 0 rgba(255, 255, 255, .18);
+      transition: transform .5s var(--spring), border-radius .5s var(--spring), box-shadow .3s var(--ease);
     }
-    .brand-logo:hover { transform: rotate(-12deg) scale(1.06); border-radius: 50%; }
-    .brand-logo svg { fill: url(#gemGradBrand); stroke: none; }
+    .brand-logo:hover {
+      transform: rotate(-12deg) scale(1.06);
+      border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(88, 101, 255, .38), inset 0 1px 0 rgba(255, 255, 255, .26);
+    }
+    .brand-logo svg { display: block; transition: transform .5s var(--spring); }
     .brand-name { font-size: 18px; font-weight: 700; letter-spacing: -.01em; }
     .brand-sub { font-size: 11px; color: var(--muted); }
 
@@ -1134,8 +1140,8 @@
   </style>
 </head>
 <body data-tab="home">
-  <!-- Shared SVG gradients -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- Shared SVG gradients & unified MindNote Möbius Triangle Logo Symbol -->
+  <svg width="0" height="0" style="position:absolute; overflow:hidden;" aria-hidden="true">
     <defs>
       <linearGradient id="gemGradBrand" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0%" stop-color="#4285F4"/>
@@ -1147,7 +1153,71 @@
         <stop offset="55%" stop-color="#9B72CB"/>
         <stop offset="100%" stop-color="#D96570"/>
       </linearGradient>
+      <filter id="mobiusBlueGlow" x="-40%" y="-40%" width="180%" height="180%">
+        <feGaussianBlur stdDeviation="4.5"/>
+      </filter>
+      <filter id="mobiusRimGlow" x="-25%" y="-25%" width="150%" height="150%">
+        <feGaussianBlur stdDeviation="1.4" result="b"/>
+        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <radialGradient id="mobiusCoreA" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#7DD3FC" stop-opacity=".95"/>
+        <stop offset="45%" stop-color="#5865FF" stop-opacity=".85"/>
+        <stop offset="100%" stop-color="#312E81" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="mobiusMetalTR" x1="38" y1="18" x2="98" y2="74" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#93C5FD"/>
+        <stop offset="16%" stop-color="#EEF2FF"/>
+        <stop offset="44%" stop-color="#B8C0D9"/>
+        <stop offset="72%" stop-color="#6A7394"/>
+        <stop offset="90%" stop-color="#E5E9F7"/>
+        <stop offset="100%" stop-color="#6366F1"/>
+      </linearGradient>
+      <linearGradient id="mobiusMetalB" x1="98" y1="68" x2="26" y2="96" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#4F46E5"/>
+        <stop offset="22%" stop-color="#8C95B8"/>
+        <stop offset="52%" stop-color="#D9DFEF"/>
+        <stop offset="78%" stop-color="#6E789B"/>
+        <stop offset="100%" stop-color="#818CF8"/>
+      </linearGradient>
+      <linearGradient id="mobiusMetalL" x1="22" y1="88" x2="50" y2="22" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#6366F1"/>
+        <stop offset="20%" stop-color="#6B7496"/>
+        <stop offset="50%" stop-color="#E2E7F5"/>
+        <stop offset="82%" stop-color="#8A93B5"/>
+        <stop offset="100%" stop-color="#DCE6FF"/>
+      </linearGradient>
+      <linearGradient id="mobiusInnerBlue" x1="30" y1="26" x2="94" y2="86" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#60A5FA"/>
+        <stop offset="48%" stop-color="#4F46E5"/>
+        <stop offset="100%" stop-color="#312E81"/>
+      </linearGradient>
+      <linearGradient id="mobiusEdge" x1="22" y1="22" x2="100" y2="96" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FFFFFF"/>
+        <stop offset="35%" stop-color="#BFDBFE"/>
+        <stop offset="68%" stop-color="#FFFFFF"/>
+        <stop offset="100%" stop-color="#818CF8"/>
+      </linearGradient>
     </defs>
+    <symbol id="mindnoteLogoSvg" viewBox="0 0 120 120" fill="none">
+      <g filter="url(#mobiusBlueGlow)">
+        <ellipse cx="47" cy="35" rx="11" ry="13" fill="url(#mobiusCoreA)"/>
+        <ellipse cx="87" cy="70" rx="13" ry="11" fill="url(#mobiusCoreA)"/>
+        <ellipse cx="36" cy="83" rx="13" ry="10" fill="url(#mobiusCoreA)"/>
+      </g>
+      <path d="M44 24 C51 24 55 37 52 46 C46 57 38 71 38 80 C31 74 35 50 44 24 Z" fill="url(#mobiusInnerBlue)" opacity=".92"/>
+      <path d="M96 63 C101 72 92 82 78 82 C68 79 62 72 56 71 C70 62 86 60 96 63 Z" fill="url(#mobiusInnerBlue)" opacity=".92"/>
+      <path d="M27 84 C34 95 52 94 64 84 C52 84 42 82 37 77 C32 76 28 79 27 84 Z" fill="url(#mobiusInnerBlue)" opacity=".9"/>
+      <path d="M41 24 C54 19 67 28 78 40 C90 52 103 58 98 73 C94 82 84 78 87 71 C90 64 78 62 67 59 C56 56 54 38 46 27 C44 25 42 24 41 24 Z" fill="url(#mobiusMetalTR)"/>
+      <path d="M98 71 C97 85 80 88 62 93 C44 98 30 98 25 87 C22 80 28 74 33 78 C36 81 36 88 44 88 C55 88 64 74 78 70 C88 67 96 65 98 71 Z" fill="url(#mobiusMetalB)"/>
+      <path d="M25 87 C21 76 26 56 30 41 C34 27 40 21 48 23 C54 25 46 31 46 39 C46 50 51 56 41 68 C34 76 28 84 31 90 C28 90 26 89 25 87 Z" fill="url(#mobiusMetalL)"/>
+      <g filter="url(#mobiusRimGlow)" stroke="url(#mobiusEdge)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M43 24 C56 20 68 30 80 42 C91 53 101 60 97 74 C93 83 80 86 64 91 C46 97 30 97 25 86 C21 76 26 57 30 42 C34 29 39 24 44 24" opacity=".95"/>
+        <path d="M46 26 C53 36 56 54 68 59 C80 63 94 64 96 74" opacity=".9"/>
+        <path d="M93 78 C82 70 67 70 55 78 C43 87 33 93 26 86" opacity=".9"/>
+        <path d="M27 83 C32 72 44 65 46 52 C48 41 44 31 45 25" opacity=".88"/>
+      </g>
+    </symbol>
   </svg>
 
   <!-- ================= Sidebar ================= -->
@@ -1155,7 +1225,7 @@
     <div class="brand-row">
       <div class="row gap12">
         <div class="brand-logo">
-          <svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 2c.6 4.9 4.1 9 9 10-4.9.6-9 4.1-10 9-.6-4.9-4.1-9-9-10 4.9-.6 9-4.1 10-9z"/></svg>
+          <svg width="30" height="30" viewBox="0 0 120 120" fill="none"><use href="#mindnoteLogoSvg"/></svg>
         </div>
         <div class="sidebar-hide">
           <div class="brand-name">MindNote</div>
@@ -1229,84 +1299,7 @@
     <div class="prompt-bar" id="promptBar">
       <div class="prompt-bar-inner">
         <div class="prompt-spark" onclick="$('quickPromptInput').focus()" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 120 120" fill="none">
-            <defs>
-              <filter id="mobiusBlueGlow" x="-40%" y="-40%" width="180%" height="180%">
-                <feGaussianBlur stdDeviation="4.5"/>
-              </filter>
-              <filter id="mobiusRimGlow" x="-25%" y="-25%" width="150%" height="150%">
-                <feGaussianBlur stdDeviation="1.4" result="b"/>
-                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-              </filter>
-              <radialGradient id="mobiusCoreA" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#7DD3FC" stop-opacity=".95"/>
-                <stop offset="45%" stop-color="#5865FF" stop-opacity=".85"/>
-                <stop offset="100%" stop-color="#312E81" stop-opacity="0"/>
-              </radialGradient>
-              <linearGradient id="mobiusMetalTR" x1="38" y1="18" x2="98" y2="74" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#93C5FD"/>
-                <stop offset="16%" stop-color="#EEF2FF"/>
-                <stop offset="44%" stop-color="#B8C0D9"/>
-                <stop offset="72%" stop-color="#6A7394"/>
-                <stop offset="90%" stop-color="#E5E9F7"/>
-                <stop offset="100%" stop-color="#6366F1"/>
-              </linearGradient>
-              <linearGradient id="mobiusMetalB" x1="98" y1="68" x2="26" y2="96" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#4F46E5"/>
-                <stop offset="22%" stop-color="#8C95B8"/>
-                <stop offset="52%" stop-color="#D9DFEF"/>
-                <stop offset="78%" stop-color="#6E789B"/>
-                <stop offset="100%" stop-color="#818CF8"/>
-              </linearGradient>
-              <linearGradient id="mobiusMetalL" x1="22" y1="88" x2="50" y2="22" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#6366F1"/>
-                <stop offset="20%" stop-color="#6B7496"/>
-                <stop offset="50%" stop-color="#E2E7F5"/>
-                <stop offset="82%" stop-color="#8A93B5"/>
-                <stop offset="100%" stop-color="#DCE6FF"/>
-              </linearGradient>
-              <linearGradient id="mobiusInnerBlue" x1="30" y1="26" x2="94" y2="86" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#60A5FA"/>
-                <stop offset="48%" stop-color="#4F46E5"/>
-                <stop offset="100%" stop-color="#312E81"/>
-              </linearGradient>
-              <linearGradient id="mobiusEdge" x1="22" y1="22" x2="100" y2="96" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#FFFFFF"/>
-                <stop offset="35%" stop-color="#BFDBFE"/>
-                <stop offset="68%" stop-color="#FFFFFF"/>
-                <stop offset="100%" stop-color="#818CF8"/>
-              </linearGradient>
-            </defs>
-
-            <!-- Inner cobalt-blue plasma glow pockets -->
-            <g filter="url(#mobiusBlueGlow)">
-              <ellipse cx="47" cy="35" rx="11" ry="13" fill="url(#mobiusCoreA)"/>
-              <ellipse cx="87" cy="70" rx="13" ry="11" fill="url(#mobiusCoreA)"/>
-              <ellipse cx="36" cy="83" rx="13" ry="10" fill="url(#mobiusCoreA)"/>
-            </g>
-
-            <!-- Recessed inner cobalt ribbon undersides -->
-            <path d="M44 24 C51 24 55 37 52 46 C46 57 38 71 38 80 C31 74 35 50 44 24 Z" fill="url(#mobiusInnerBlue)" opacity=".92"/>
-            <path d="M96 63 C101 72 92 82 78 82 C68 79 62 72 56 71 C70 62 86 60 96 63 Z" fill="url(#mobiusInnerBlue)" opacity=".92"/>
-            <path d="M27 84 C34 95 52 94 64 84 C52 84 42 82 37 77 C32 76 28 79 27 84 Z" fill="url(#mobiusInnerBlue)" opacity=".9"/>
-
-            <!-- Lobe 1: Top-Left Crown sweeping smoothly to Right Apex -->
-            <path d="M41 24 C54 19 67 28 78 40 C90 52 103 58 98 73 C94 82 84 78 87 71 C90 64 78 62 67 59 C56 56 54 38 46 27 C44 25 42 24 41 24 Z" fill="url(#mobiusMetalTR)"/>
-
-            <!-- Lobe 2: Right Apex folding across Bottom to Bottom-Left -->
-            <path d="M98 71 C97 85 80 88 62 93 C44 98 30 98 25 87 C22 80 28 74 33 78 C36 81 36 88 44 88 C55 88 64 74 78 70 C88 67 96 65 98 71 Z" fill="url(#mobiusMetalB)"/>
-
-            <!-- Lobe 3: Bottom-Left sweeping up Left Flank to Top-Left Crown -->
-            <path d="M25 87 C21 76 26 56 30 41 C34 27 40 21 48 23 C54 25 46 31 46 39 C46 50 51 56 41 68 C34 76 28 84 31 90 C28 90 26 89 25 87 Z" fill="url(#mobiusMetalL)"/>
-
-            <!-- Crisp luminous Möbius edge ridges -->
-            <g filter="url(#mobiusRimGlow)" stroke="url(#mobiusEdge)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M43 24 C56 20 68 30 80 42 C91 53 101 60 97 74 C93 83 80 86 64 91 C46 97 30 97 25 86 C21 76 26 57 30 42 C34 29 39 24 44 24" opacity=".95"/>
-              <path d="M46 26 C53 36 56 54 68 59 C80 63 94 64 96 74" opacity=".9"/>
-              <path d="M93 78 C82 70 67 70 55 78 C43 87 33 93 26 86" opacity=".9"/>
-              <path d="M27 83 C32 72 44 65 46 52 C48 41 44 31 45 25" opacity=".88"/>
-            </g>
-          </svg>
+          <svg width="26" height="26" viewBox="0 0 120 120" fill="none"><use href="#mindnoteLogoSvg"/></svg>
         </div>
         <input id="quickPromptInput" class="floating-input" autocomplete="off"
                onkeydown="if(event.key==='Enter' && !event.isComposing) executeQuickLocalAdd()">
@@ -1326,7 +1319,7 @@
           <span data-i18n="addBtn">新增</span>
         </button>
         <button id="aiPlanBtn" class="btn btn-ai sm" onclick="executeAiQuickCapture()">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.6 4.9 4.1 9 9 10-4.9.6-9 4.1-10 9-.6-4.9-4.1-9-9-10 4.9-.6 9-4.1 10-9z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 120 120" fill="none" style="filter:drop-shadow(0 1px 2px rgba(7,8,15,.4));"><use href="#mindnoteLogoSvg"/></svg>
           <span data-i18n="aiPlanBtn">AI 整理</span>
         </button>
         <button id="detailBtn" class="icon-btn" onclick="openNewModalWithDraft()" title="Full Form">
@@ -1394,7 +1387,10 @@
         <input id="formReason" class="modal-input">
       </div>
 
-      <label class="field-label" id="formStepsLabel"></label>
+      <div class="row gap8" style="justify-content:space-between; margin-bottom:6px;">
+        <label class="field-label" id="formStepsLabel" style="margin-bottom:0;"></label>
+        <button type="button" id="formAiStepsBtn" class="btn btn-ask-gemini xs" onclick="generateFormStepsWithAi()"></button>
+      </div>
       <textarea id="formSteps" class="modal-input" rows="3"></textarea>
 
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
@@ -1403,9 +1399,14 @@
           <input type="date" id="formDueDate" class="modal-input">
         </div>
         <div>
-          <label class="field-label" id="formTagsLabel"></label>
-          <input id="formTags" class="modal-input" placeholder="#生物 #作業">
+          <label class="field-label" id="formDueTimeLabel"></label>
+          <input type="time" id="formDueTime" class="modal-input">
         </div>
+      </div>
+
+      <div>
+        <label class="field-label" id="formTagsLabel"></label>
+        <input id="formTags" class="modal-input" placeholder="#生物 #作業">
       </div>
 
       <div class="row gap8" style="justify-content:flex-end; margin-top:6px;">
@@ -1522,7 +1523,11 @@
         formTitlePh: '標題（具體動作）', formContentPh: '詳細內容或備註（選填）',
         formReasonLbl: '為什麼要做？（選填）', formReasonPh: '一句話提醒自己好處或代價…',
         formStepsLbl: '執行步驟（每行一步）', formStepsPh: '打開講義\n劃出重點\n完成習題 1~3',
-        formDueLbl: '目標日期', formTagsLbl: '標籤（空格分隔）',
+        formAiStepsBtn: '問問 AI', formAiStepsLoading: '生成步驟中…',
+        formAiStepsNeedTitle: '請先填寫標題，AI 才能幫你規劃步驟',
+        formAiStepsNeedKey: '請先至「設定」填入 Gemini API Key',
+        formAiStepsDone: '已為這項任務生成專屬步驟',
+        formDueLbl: '目標日期', formDueTimeLbl: '目標時間（選填）', formTagsLbl: '標籤（空格分隔）',
         sprintSubRun: '專注中', sprintSubPause: '已暫停', sprintSubDone: '衝刺完成',
         sprintHint: '不追求完美，只求動起來。撐過前幾分鐘就會進入狀態。', sprintReset: '重設', sprintStart: '開始衝刺', sprintPause: '暫停', sprintResume: '繼續', sprintMarkDone: '標記任務完成',
         catAcademicDesc: '考試、作業、論文與研究。', catMemoDesc: '日常雜事、運動、聯絡與提醒。',
@@ -1531,8 +1536,8 @@
         searchTitle: '搜尋與標籤', searchPh: '搜尋標題、內容或 #標籤…', searchRes: '搜尋結果', searchEmpty: '找不到相符的筆記',
         settingsTitle: '系統設定與 API', settingsSub: '配置 Gemini 免費 API Key、語系與本地備份。',
         langLabel: '介面語言', saveSettings: '儲存設定', clearKey: '清除 Key',
-        refreshModels: '🔄 刷新模型列表', refreshingModels: '刷新中…',
-        testMatchModel: '⚡ 測試並自動匹配可用模型', testingModel: '測試中…',
+        testSyncModels: '⚡ 測試並同步模型', testingSyncModels: '測試與同步中…',
+        connSuccess: m => `✅ 連線成功（${m}）`,
         needApiKeyToast: '請先前往「設定」填入 Gemini API Key，已改用本地快速建立',
         aiActive: 'AI 已啟用（短句自動 0 Token）', aiOffline: '離線規則引擎',
         backupTitle: '本地資料與備份', exportJson: '匯出 JSON 備份', importJson: '匯入 JSON 備份', resetDemo: '重設示範資料',
@@ -1566,7 +1571,11 @@
         formTitlePh: '标题（具体动作）', formContentPh: '详细内容或备注（选填）',
         formReasonLbl: '为什么要做？（选填）', formReasonPh: '一句话提醒自己好处或代价…',
         formStepsLbl: '执行步骤（每行一步）', formStepsPh: '打开讲义\n划出重点\n完成习题 1~3',
-        formDueLbl: '目标日期', formTagsLbl: '标签（空格分隔）',
+        formAiStepsBtn: '问问 AI', formAiStepsLoading: '生成步骤中…',
+        formAiStepsNeedTitle: '请先填写标题，AI 才能帮你规划步骤',
+        formAiStepsNeedKey: '请先到「设置」填入 Gemini API Key',
+        formAiStepsDone: '已为这项任务生成专属步骤',
+        formDueLbl: '目标日期', formDueTimeLbl: '目标时间（选填）', formTagsLbl: '标签（空格分隔）',
         sprintSubRun: '专注中', sprintSubPause: '已暂停', sprintSubDone: '冲刺完成',
         sprintHint: '不追求完美，只求动起来。撑过前几分钟就会进入状态。', sprintReset: '重设', sprintStart: '开始冲刺', sprintPause: '暂停', sprintResume: '继续', sprintMarkDone: '标记任务完成',
         catAcademicDesc: '考试、作业、论文与研究。', catMemoDesc: '日常杂事、运动、联络与提醒。',
@@ -1575,8 +1584,8 @@
         searchTitle: '搜索与标签', searchPh: '搜索标题、内容或 #标签…', searchRes: '搜索结果', searchEmpty: '找不到相符的笔记',
         settingsTitle: '系统设置与 API', settingsSub: '配置 Gemini 免费 API Key、语言与本地备份。',
         langLabel: '界面语言', saveSettings: '保存设置', clearKey: '清除 Key',
-        refreshModels: '🔄 刷新模型列表', refreshingModels: '刷新中…',
-        testMatchModel: '⚡ 测试并自动匹配可用模型', testingModel: '测试中…',
+        testSyncModels: '⚡ 测试并同步模型', testingSyncModels: '测试与同步中…',
+        connSuccess: m => `✅ 连接成功（${m}）`,
         needApiKeyToast: '请先前往「设置」填入 Gemini API Key，已改用本地快速创建',
         aiActive: 'AI 已启用（短句自动 0 Token）', aiOffline: '离线规则引擎',
         backupTitle: '本地数据与备份', exportJson: '导出 JSON 备份', importJson: '导入 JSON 备份', resetDemo: '重设示范数据',
@@ -1610,7 +1619,11 @@
         formTitlePh: 'Title (concrete action)', formContentPh: 'Details or notes (optional)',
         formReasonLbl: 'Why do this? (optional)', formReasonPh: 'One-line motivation or cost of delay…',
         formStepsLbl: 'Steps (one per line)', formStepsPh: 'Open slides\nHighlight key concepts\nFinish Q1-Q3',
-        formDueLbl: 'Due Date', formTagsLbl: 'Tags (space separated)',
+        formAiStepsBtn: 'Ask AI', formAiStepsLoading: 'Drafting…',
+        formAiStepsNeedTitle: 'Enter a title first so AI can draft steps',
+        formAiStepsNeedKey: 'Add a Gemini API Key in Settings first',
+        formAiStepsDone: 'Action steps generated for this task',
+        formDueLbl: 'Due Date', formDueTimeLbl: 'Due Time (optional)', formTagsLbl: 'Tags (space separated)',
         sprintSubRun: 'Focusing', sprintSubPause: 'Paused', sprintSubDone: 'Sprint Done',
         sprintHint: 'Progress over perfection. Just get past the first 2 minutes.', sprintReset: 'Reset', sprintStart: 'Start', sprintPause: 'Pause', sprintResume: 'Resume', sprintMarkDone: 'Complete Task',
         catAcademicDesc: 'Exams, assignments, papers & research.', catMemoDesc: 'Errands, workouts, emails & reminders.',
@@ -1619,8 +1632,8 @@
         searchTitle: 'Search & Tags', searchPh: 'Search title, content, or #tags…', searchRes: 'Results', searchEmpty: 'No matching notes found',
         settingsTitle: 'Settings & API', settingsSub: 'Configure free Gemini API Key, language & local backup.',
         langLabel: 'Language', saveSettings: 'Save Settings', clearKey: 'Clear Key',
-        refreshModels: '🔄 Refresh Models', refreshingModels: 'Refreshing…',
-        testMatchModel: '⚡ Test & Auto-Match Model', testingModel: 'Testing…',
+        testSyncModels: '⚡ Test & Sync Models', testingSyncModels: 'Testing & Syncing…',
+        connSuccess: m => `✅ Connected (${m})`,
         needApiKeyToast: 'Add a Gemini API Key in Settings first — saved locally instead',
         aiActive: 'AI Active (0-Token for short tasks)', aiOffline: 'Offline Rule Engine',
         backupTitle: 'Local Data & Backup', exportJson: 'Export JSON', importJson: 'Import JSON', resetDemo: 'Reset Demo Data',
@@ -1660,7 +1673,11 @@
       $('formReason').placeholder = t('formReasonPh');
       $('formStepsLabel').textContent = t('formStepsLbl');
       $('formSteps').placeholder = t('formStepsPh');
+      if ($('formAiStepsBtn') && !isGeneratingFormSteps) {
+        $('formAiStepsBtn').innerHTML = `${ICON.spark}<span>${esc(t('formAiStepsBtn'))}</span>`;
+      }
       $('formDueLabel').textContent = t('formDueLbl');
+      if ($('formDueTimeLabel')) $('formDueTimeLabel').textContent = t('formDueTimeLbl');
       $('formTagsLabel').textContent = t('formTagsLbl');
       $('formCancelBtn').textContent = t('cancel');
       $('formSaveBtn').textContent = t('save');
@@ -1744,9 +1761,9 @@
         ]
       },
       {
-        id: 'note-3', type: 'memo', title: '健身訓練 (18:00)',
+        id: 'note-3', type: 'memo', title: '健身訓練',
         content: '胸肩與核心訓練，完成 3 組臥推與 15 分鐘划船機有氧。',
-        createdAt: new Date(Date.now() - 3600000 * 8).toISOString(), dueDate: getRelativeDateStr(0),
+        createdAt: new Date(Date.now() - 3600000 * 8).toISOString(), dueDate: getRelativeDateStr(0), dueTime: '18:00',
         starred: false, completed: false, tags: ['#健身', '#習慣'],
         reason: '運動能有效緩解長時間讀書造成的專注力疲乏。',
         steps: [
@@ -1757,7 +1774,7 @@
       {
         id: 'note-4', type: 'academic', title: '準備下週論文簡報',
         content: '整理論文《Single-cell RNA sequencing》，製作 10 頁投影片。',
-        createdAt: new Date(Date.now() - 3600000 * 24).toISOString(), dueDate: getRelativeDateStr(10),
+        createdAt: new Date(Date.now() - 3600000 * 24).toISOString(), dueDate: getRelativeDateStr(10), dueTime: '',
         starred: false, completed: false, tags: ['#簡報', '#學術'],
         reason: '提前完成能有充裕時間預演。',
         steps: [
@@ -1766,6 +1783,11 @@
         ]
       }
     ];
+
+    function normalizeDueTime(raw) {
+      const m = String(raw || '').trim().match(/^([01]?\d|2[0-3]):([0-5]\d)$/);
+      return m ? `${pad(Number(m[1]))}:${m[2]}` : '';
+    }
 
     const cloneDefaults = () => JSON.parse(JSON.stringify(DEFAULT_NOTES));
     function normalizeNote(n) {
@@ -1778,6 +1800,7 @@
         content: String(n?.content || ''),
         createdAt: n?.createdAt || new Date().toISOString(),
         dueDate: n?.dueDate || '',
+        dueTime: normalizeDueTime(n?.dueTime),
         starred: Boolean(n?.starred),
         completed: Boolean(n?.completed),
         reason: String(n?.reason || ''),
@@ -2079,33 +2102,36 @@
     async function callGeminiWithFallback(contents, generationConfig, { silent = false, timeoutMs = 15000 } = {}) {
       const apiKey = getStoredGeminiKey();
       if (!apiKey) return { ok: false, error: 'Missing API Key' };
-      const primary = getStoredModel();
-      const candidates = [primary, ...FALLBACK_MODEL_CHAIN.filter(m => m !== primary)];
-      let lastError = 'Unknown error';
 
-      for (const model of candidates) {
-        const res = await callGeminiSingleModel(model, contents, generationConfig, apiKey, timeoutMs);
-        if (res.ok) {
-          if (model !== primary) {
-            localStorage.setItem('mindnote_gemini_model', model);
-            if ($('chatModelBadge')) $('chatModelBadge').textContent = model;
-            if (!silent) showToast(`⚡ 自動切換至可用模型: ${model}`);
-          }
-          return res;
+      // Always prioritize the user's selected model first
+      const primary = getStoredModel();
+      const primaryRes = await callGeminiSingleModel(primary, contents, generationConfig, apiKey, timeoutMs);
+      if (primaryRes.ok) return primaryRes;
+
+      let lastError = primaryRes.error;
+      const shouldFallback = [400, 404, 429].includes(primaryRes.status) && !/API_KEY_INVALID|API key not valid/i.test(lastError);
+
+      // Only attempt temporary single-request fallback on 400 / 404 / 429; NEVER overwrite user's saved model preference
+      if (shouldFallback) {
+        const fallbacks = FALLBACK_MODEL_CHAIN.filter(m => m !== primary);
+        for (const model of fallbacks) {
+          const res = await callGeminiSingleModel(model, contents, generationConfig, apiKey, timeoutMs);
+          if (res.ok) return res;
+          lastError = res.error;
+          if (/API_KEY_INVALID|API key not valid/i.test(lastError)) break;
         }
-        lastError = res.error;
-        if (/API_KEY_INVALID|API key not valid/i.test(lastError)) break;
       }
+
       if (!silent) showToast('⚠️ Gemini API 提示: ' + lastError);
       return { ok: false, error: lastError };
     }
 
-    async function callGeminiRaw(promptText, maxTokens = 1200) {
+    async function callGeminiRaw(promptText, maxTokens = 1200, temperature = 0.2) {
       const apiKey = getStoredGeminiKey();
       if (!apiKey) return null;
       const res = await callGeminiWithFallback(
         [{ parts: [{ text: promptText }] }],
-        { temperature: 0.2, maxOutputTokens: maxTokens, responseMimeType: 'application/json' }
+        { temperature, maxOutputTokens: maxTokens, responseMimeType: 'application/json' }
       );
       if (!res.ok) return null;
       try {
@@ -2119,19 +2145,35 @@
       }
     }
 
-    let isRefreshingModels = false;
-    let isTestingModel = false;
+    let isTestingSync = false;
     let settingsApiStatus = null; // { type: 'ok'|'err', text: string }
 
-    async function fetchAvailableGeminiModels() {
+    function onModelSelectChange(modelVal) {
+      const clean = String(modelVal || '').trim();
+      if (!isValidModelName(clean)) return;
+      localStorage.setItem('mindnote_gemini_model', clean);
+      settingsApiStatus = null;
+      if ($('chatModelBadge') && getStoredGeminiKey()) $('chatModelBadge').textContent = clean;
+      showToast(`✨ Model: ${clean}`);
+    }
+
+    async function testAndSyncGeminiModels() {
       const inputKey = $('geminiApiKeyInput') ? sanitizeApiKey($('geminiApiKeyInput').value) : getStoredGeminiKey();
       if (!inputKey) {
         showToast('⚠️ Gemini API 提示: 請先輸入 API Key');
         return;
       }
       localStorage.setItem('mindnote_gemini_api_key', inputKey);
-      isRefreshingModels = true;
+
+      const selectedModel = $('geminiModelInput') ? $('geminiModelInput').value.trim() : getStoredModel();
+      const targetModel = isValidModelName(selectedModel) ? selectedModel : getStoredModel();
+      localStorage.setItem('mindnote_gemini_model', targetModel);
+
+      isTestingSync = true;
+      settingsApiStatus = null;
       renderCurrentView();
+
+      // 1. Silently sync available text models from official endpoint while preserving user's selected model
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 12000);
       try {
@@ -2141,78 +2183,38 @@
           headers: { 'x-goog-api-key': inputKey }
         });
         const data = await res.json().catch(() => ({}));
-        if (!res.ok) {
-          const msg = data?.error?.message || res.statusText || `HTTP ${res.status}`;
-          throw new Error(msg);
+        if (res.ok && Array.isArray(data.models)) {
+          const list = data.models
+            .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+            .map(m => String(m.name || '').replace(/^models\//, '').trim())
+            .filter(name => name && !/embedding|imagen|tts|live/i.test(name));
+          const unique = [...new Set(list)];
+          if (unique.length) localStorage.setItem('mindnote_cached_models', JSON.stringify(unique));
         }
-        const list = (data.models || [])
-          .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
-          .map(m => String(m.name || '').replace(/^models\//, '').trim())
-          .filter(name => name && !/embedding|imagen|tts|live/i.test(name));
-        const unique = [...new Set(list)];
-        if (!unique.length) throw new Error('No compatible text models returned');
-        localStorage.setItem('mindnote_cached_models', JSON.stringify(unique));
-        settingsApiStatus = { type: 'ok', text: `已載入 ${unique.length} 個最新可用文字模型。` };
-        showToast(`🔄 已刷新 ${unique.length} 個模型`);
       } catch (e) {
-        const msg = e?.name === 'AbortError' ? '連線超時' : (e?.message || '讀取失敗');
-        settingsApiStatus = { type: 'err', text: msg };
-        showToast('⚠️ Gemini API 提示: ' + msg);
+        // Silent sync failure does not block testing the selected model
       } finally {
         clearTimeout(timer);
-        isRefreshingModels = false;
-        renderCurrentView();
-      }
-    }
-
-    async function testAndAutoMatchGeminiModel() {
-      const inputKey = $('geminiApiKeyInput') ? sanitizeApiKey($('geminiApiKeyInput').value) : getStoredGeminiKey();
-      if (!inputKey) {
-        showToast('⚠️ Gemini API 提示: 請先輸入 API Key');
-        return;
-      }
-      localStorage.setItem('mindnote_gemini_api_key', inputKey);
-      const selected = $('geminiModelInput') ? $('geminiModelInput').value.trim() : getStoredModel();
-      const candidates = [
-        ...(isValidModelName(selected) ? [selected] : []),
-        ...FALLBACK_MODEL_CHAIN.filter(m => m !== selected)
-      ];
-
-      isTestingModel = true;
-      settingsApiStatus = null;
-      renderCurrentView();
-
-      let matched = null;
-      let lastError = 'No model responded';
-      for (const model of candidates) {
-        const res = await callGeminiSingleModel(
-          model,
-          [{ parts: [{ text: 'Respond with JSON: {"ok":true}' }] }],
-          { temperature: 0, maxOutputTokens: 64, responseMimeType: 'application/json' },
-          inputKey,
-          12000
-        );
-        if (res.ok) {
-          matched = model;
-          break;
-        }
-        lastError = res.error;
-        if (/API_KEY_INVALID|API key not valid/i.test(lastError)) break;
       }
 
-      isTestingModel = false;
-      if (matched) {
-        localStorage.setItem('mindnote_gemini_model', matched);
-        const cached = getCachedGeminiModels();
-        if (!cached.includes(matched)) {
-          localStorage.setItem('mindnote_cached_models', JSON.stringify([matched, ...cached]));
-        }
-        settingsApiStatus = { type: 'ok', text: `✅ 測試成功！已自動設定可用模型：${matched}` };
+      // 2. Directly test the user's currently selected model
+      const testRes = await callGeminiSingleModel(
+        targetModel,
+        [{ parts: [{ text: 'Respond with JSON: {"ok":true}' }] }],
+        { temperature: 0, maxOutputTokens: 64, responseMimeType: 'application/json' },
+        inputKey,
+        12000
+      );
+
+      isTestingSync = false;
+      if (testRes.ok) {
+        const okText = t('connSuccess')(targetModel);
+        settingsApiStatus = { type: 'ok', text: okText };
         playSuccessChime();
-        showToast(`✅ 可用模型已就緒：${matched}`);
+        showToast(okText);
       } else {
-        settingsApiStatus = { type: 'err', text: `❌ 測試失敗：${lastError}` };
-        showToast('⚠️ Gemini API 提示: ' + lastError);
+        settingsApiStatus = { type: 'err', text: `❌ ${testRes.error}` };
+        showToast('⚠️ Gemini API 提示: ' + testRes.error);
       }
       renderCurrentView();
       renderChatDrawer();
@@ -2233,6 +2235,11 @@
       return 0;
     }
 
+    function extractLocalDueTime(q) {
+      const m = String(q || '').match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
+      return m ? `${pad(Number(m[1]))}:${m[2]}` : '';
+    }
+
     // 0-Token Short-Task Detection
     function isSimpleShortTask(q) {
       const clean = q.trim();
@@ -2249,6 +2256,7 @@
       return {
         type, title, content: '', reason: '',
         dueDate: getRelativeDateStr(parseDueOffset(q)),
+        dueTime: extractLocalDueTime(q),
         tags: [isAcad ? (currentLang === 'en' ? '#Academic' : '#學術') : (currentLang === 'en' ? '#Memo' : '#備忘')],
         steps: []
       };
@@ -2259,28 +2267,29 @@
         return { ...localRuleEnginePlan(rawInput), usedAi: false };
       }
       const prompt = [
-        `Today is ${todayStr()}. You are an ADHD-friendly task organizer.`,
-        `Rules:`,
-        `1. Language Adaptation: Automatically detect the primary language of the user's input and respond in the EXACT SAME language (if Traditional Chinese or Chinese-English mixed with Traditional characters, reply in Traditional Chinese; if Simplified Chinese or mixed Simplified, reply in Simplified Chinese; if pure English, reply in English). Never translate Chinese input into English.`,
-        `2. Voice STT Typo & Self-Correction Repair: Intelligently fix speech-to-text homophone typos, filler words, and self-corrections using context.`,
-        `   Example input: "期末考 遺傳學 在9點的時候 噢噢 不對 是10點 切特10-到12"`,
-        `   Example output: {"category":"academic","clean_title":"遺傳學期末考 (10:00–12:00)","detail":"考試時間為 10:00 至 12:00，考前重點複習與確認考場位置。","days":0,"why":"集中火力複習核心考點，穩拿學期關鍵成績。","steps":["整理遺傳學講義與歷屆考題重點","針對易錯章節進行限時練習","考前確認准考證、文具與 10:00 考場教室"],"tags":["#遺傳學","#期末考","#學術"]}`,
-        `3. Handle Chinese-English mixed sentences naturally (e.g. "明天下午跟 prof 討論 paper 的 western blot data" -> concise natural title + concrete steps).`,
-        `4. Category must strictly be "academic" (exams, classes, assignments, papers, research, lab study) or "memo" (daily errands, life, fitness, shopping, personal reminders).`,
-        `5. Output valid JSON ONLY matching: {"category":"academic|memo","clean_title":"string","detail":"1 concise sentence not repeating title","days":integer days from today,"why":"short practical motivation","steps":["concrete step 1","step 2","step 3"],"tags":["#tag1","#tag2"]}.`,
+        `Today is ${todayStr()}. You are a smart, flexible, ADHD-friendly personal assistant.`,
+        `Guidelines:`,
+        `1. Language Adaptation: Automatically detect the user's input language and respond naturally in the exact same language (if Chinese-English mixed, reply in natural Chinese while keeping English terms; if pure English, reply in English).`,
+        `2. Voice STT Repair: Intelligently fix speech-to-text homophone typos, spoken filler words, and self-corrections using context (e.g., if someone says "9點…不對是10點 切特10-到12", understand it smoothly as 10:00–12:00).`,
+        `3. Natural & Unscripted Output: Freely craft a crisp title, helpful optional detail, brief authentic motivation ("why"), and 2-5 genuinely useful steps tailored specifically to this task's context. Avoid repetitive boilerplate phrasing or starting every task with the same stock sentence.`,
+        `4. Due Time Extraction: If the input specifies a clock time (such as 10:00, 18:30, or the start time of a range like 10:00–12:00), return it in 24-hour "HH:MM" format in "due_time"; otherwise return "".`,
+        `5. Category must strictly be "academic" (exams, classes, assignments, papers, research, lab study) or "memo" (daily errands, life, fitness, shopping, personal reminders).`,
+        `6. Output valid JSON ONLY matching: {"category":"academic|memo","clean_title":"string","detail":"string","days":integer,"due_time":"HH:MM or empty string","why":"string","steps":["..."],"tags":["#tag1","#tag2"]}.`,
         `User input: ${JSON.stringify(rawInput)}`
       ].join('\n');
 
-      const p = await callGeminiRaw(prompt, 1200);
+      const p = await callGeminiRaw(prompt, 1200, 0.45);
       if (!p) return { ...localRuleEnginePlan(rawInput), usedAi: false };
       const type = p.category === 'academic' ? 'academic' : 'memo';
       const days = Number.isFinite(+p.days) ? Math.max(0, Math.round(+p.days)) : parseDueOffset(rawInput);
+      const dueTime = normalizeDueTime(p.due_time) || extractLocalDueTime(rawInput);
       return {
         usedAi: true, type,
         title: p.clean_title || rawInput.slice(0, 26),
         content: (p.detail && p.detail !== p.clean_title) ? p.detail : '',
         reason: p.why || '',
         dueDate: getRelativeDateStr(days),
+        dueTime,
         steps: (p.steps || []).slice(0, 6).map(s => ({ id: uid('s'), text: String(s), completed: false })),
         tags: Array.isArray(p.tags) && p.tags.length ? p.tags.map(x => String(x).startsWith('#') ? String(x) : '#' + x).slice(0, 3) : []
       };
@@ -2327,7 +2336,7 @@
       try {
         const p = await smartPlanTask(val, true);
         if (quickSelectedType !== 'auto') p.type = quickSelectedType;
-        const finalNote = { id: uid('note'), type: p.type, title: p.title, content: p.content, reason: p.reason, createdAt: new Date().toISOString(), dueDate: p.dueDate, completed: false, starred: false, tags: p.tags, steps: p.steps };
+        const finalNote = { id: uid('note'), type: p.type, title: p.title, content: p.content, reason: p.reason, createdAt: new Date().toISOString(), dueDate: p.dueDate, dueTime: p.dueTime || '', completed: false, starred: false, tags: p.tags, steps: p.steps };
         const idx = notes.findIndex(n => n.id === tempId);
         if (idx !== -1) notes[idx] = finalNote; else notes.unshift(finalNote);
         input.value = '';
@@ -2502,13 +2511,14 @@
     const catLabel = (type, full = false) => type === 'academic' ? t(full ? 'catAcademic' : 'academicShort') : t(full ? 'catMemo' : 'memoShort');
     const catChip = (type, full = false) => `<span class="cat-badge cat-${type}"><span class="laser-dot"></span><span>${catLabel(type, full)}</span></span>`;
 
-    function getDueBadgeHtml(dueDate) {
+    function getDueBadgeHtml(dueDate, dueTime = '') {
+      const tm = normalizeDueTime(dueTime);
       const d = daysUntil(dueDate);
-      if (d === null) return '';
-      if (d < 0) return `<span class="chip due-over">${t('dueOver')(-d)}</span>`;
-      if (d === 0) return `<span class="chip due-today">${t('dueToday')}</span>`;
-      if (d === 1) return `<span class="chip due-tmr">${t('dueTmr')}</span>`;
-      return `<span class="chip due-later">${t('dueLater')(d)}</span>`;
+      if (d === null) return tm ? `<span class="chip due-later">${esc(tm)}</span>` : '';
+      if (d < 0) return `<span class="chip due-over">${t('dueOver')(-d)}${tm ? ` · ${esc(tm)}` : ''}</span>`;
+      if (d === 0) return `<span class="chip due-today">${t('dueToday')}${tm ? ` ${esc(tm)}` : ''}</span>`;
+      if (d === 1) return `<span class="chip due-tmr">${t('dueTmr')}${tm ? ` · ${esc(tm)}` : ''}</span>`;
+      return `<span class="chip due-later">${t('dueLater')(d)}${tm ? ` · ${esc(tm)}` : ''}</span>`;
     }
 
     function stepProgressHtml(n) {
@@ -2534,10 +2544,15 @@
       const fullMatch = raw.match(/^(\d{4})-(\d{2})-(\d{2})(?:[T\s](\d{1,2}):(\d{2}))?/);
       if (fullMatch) {
         const yr = Number(fullMatch[1]), mo = Number(fullMatch[2]) - 1, dy = Number(fullMatch[3]);
+        const cleanDueTime = normalizeDueTime(n?.dueTime);
+        if (cleanDueTime) {
+          const [hh, mm] = cleanDueTime.split(':').map(Number);
+          return new Date(yr, mo, dy, hh, mm, 0, 0).getTime();
+        }
         if (fullMatch[4] !== undefined) {
           return new Date(yr, mo, dy, Number(fullMatch[4]), Number(fullMatch[5]), 0, 0).getTime();
         }
-        const timeMatch = String(n?.dueTime || n?.title || '').match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
+        const timeMatch = String(n?.title || '').match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
         if (timeMatch) {
           return new Date(yr, mo, dy, Number(timeMatch[1]), Number(timeMatch[2]), 0, 0).getTime();
         }
@@ -2589,7 +2604,7 @@
               ${catChip(n.type)}
             </div>
             <div class="row gap6">
-              ${n.completed ? '' : getDueBadgeHtml(n.dueDate)}
+              ${n.completed ? '' : getDueBadgeHtml(n.dueDate, n.dueTime)}
               <button class="icon-btn sm star-btn ${n.starred ? 'on' : ''}" onclick="event.stopPropagation(); toggleStar('${esc(n.id)}')" style="color:${n.starred ? '#F59E0B' : 'var(--muted)'}">${ICON.star}</button>
             </div>
           </div>
@@ -2765,7 +2780,7 @@
               <div class="list-item cat-${n.type} ${pickedNote?.id === n.id ? 'ai-picked' : ''}" style="--i:${i}">
                 <label class="round-check" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleNoteComplete('${esc(n.id)}')"><span></span></label>
                 <div class="li-main" onclick="openLightboxModal('${esc(n.id)}')">
-                  <div class="row gap8" style="min-width:0;">${catChip(n.type)}<span class="meta-sep">·</span><span class="li-title">${esc(n.title)}</span>${getDueBadgeHtml(n.dueDate)}</div>
+                  <div class="row gap8" style="min-width:0;">${catChip(n.type)}<span class="meta-sep">·</span><span class="li-title">${esc(n.title)}</span>${getDueBadgeHtml(n.dueDate, n.dueTime)}</div>
                   ${n.steps?.length ? `<div class="li-sub">${t('stepProgress')} ${n.steps.filter(s => s.completed).length}/${n.steps.length}</div>` : ''}
                 </div>
                 <div class="li-actions">
@@ -2916,14 +2931,11 @@
           <input type="password" id="geminiApiKeyInput" value="${esc(currentKey)}" class="modal-input" placeholder="AIza…" autocomplete="off">
           <label class="field-label">Model</label>
           <div class="row gap8 wrap" style="margin-bottom:12px;">
-            <select id="geminiModelInput" class="modal-input" style="flex:1; min-width:200px; margin-bottom:0;">
+            <select id="geminiModelInput" class="modal-input" style="flex:1; min-width:200px; margin-bottom:0;" onchange="onModelSelectChange(this.value)">
               ${modelOptions.map(m => `<option value="${esc(m)}" ${m === currentModel ? 'selected' : ''}>${esc(m)}</option>`).join('')}
             </select>
-            <button type="button" class="btn btn-outlined sm" onclick="fetchAvailableGeminiModels()" ${isRefreshingModels ? 'disabled' : ''}>
-              ${isRefreshingModels ? ICON.spinner : ''}<span>${isRefreshingModels ? t('refreshingModels') : t('refreshModels')}</span>
-            </button>
-            <button type="button" class="btn btn-tonal sm" onclick="testAndAutoMatchGeminiModel()" ${isTestingModel ? 'disabled' : ''}>
-              ${isTestingModel ? ICON.spinner : ''}<span>${isTestingModel ? t('testingModel') : t('testMatchModel')}</span>
+            <button type="button" class="btn btn-tonal sm" onclick="testAndSyncGeminiModels()" ${isTestingSync ? 'disabled' : ''}>
+              ${isTestingSync ? ICON.spinner : ''}<span>${isTestingSync ? t('testingSyncModels') : t('testSyncModels')}</span>
             </button>
           </div>
           <div class="row gap8 wrap">
@@ -2995,7 +3007,8 @@
       if (copilotState?.noteId !== id) copilotState = null;
 
       $('lightboxTitle').textContent = note.title;
-      $('lightboxBadge').innerHTML = `<div class="row gap8 wrap">${catChip(note.type, true)}${note.dueDate ? '<span class="meta-sep">·</span>' : ''}${getDueBadgeHtml(note.dueDate)}</div>`;
+      const lbDue = getDueBadgeHtml(note.dueDate, note.dueTime);
+      $('lightboxBadge').innerHTML = `<div class="row gap8 wrap">${catChip(note.type, true)}${lbDue ? '<span class="meta-sep">·</span>' + lbDue : ''}</div>`;
       $('lightboxContentBox').innerHTML = (note.content && note.content !== note.title) ? `<div class="callout neutral">${esc(note.content)}</div>` : '';
       $('lightboxReasonBox').innerHTML = note.reason ? `<div class="callout purple"><div class="callout-title">${ICON.bulb}<span>${t('formReasonLbl')}</span></div><div>${esc(note.reason)}</div></div>` : '';
 
@@ -3057,11 +3070,12 @@
       saveState(); openLightboxModal(noteId);
     }
 
-    // Create / Edit Modal (Clean Manual Full Form)
+    // Create / Edit Modal (Clean Manual Full Form + Due Time + Ask AI Workflow)
     let modalCategory = 'academic';
+    let isGeneratingFormSteps = false;
     function openNewModal(dateStr) {
       editingNoteId = null; $('modalFormHeading').textContent = t('formNew');
-      ['formTitle', 'formContent', 'formReason', 'formSteps', 'formTags'].forEach(id => $(id).value = '');
+      ['formTitle', 'formContent', 'formReason', 'formSteps', 'formDueTime', 'formTags'].forEach(id => $(id).value = '');
       $('formDueDate').value = typeof dateStr === 'string' ? dateStr : todayStr();
       setModalCategory(currentTab === 'memo' ? 'memo' : 'academic');
       openModal('createModal'); setTimeout(() => $('formTitle').focus(), 200);
@@ -3071,22 +3085,82 @@
       editingNoteId = id; $('modalFormHeading').textContent = t('formEdit');
       $('formTitle').value = n.title; $('formContent').value = n.content || '';
       $('formReason').value = n.reason || ''; $('formSteps').value = (n.steps || []).map(s => s.text).join('\n');
-      $('formDueDate').value = n.dueDate || ''; $('formTags').value = (n.tags || []).join(' ');
+      $('formDueDate').value = n.dueDate || ''; $('formDueTime').value = normalizeDueTime(n.dueTime);
+      $('formTags').value = (n.tags || []).join(' ');
       setModalCategory(n.type); openModal('createModal');
     }
     function openNewModalWithType(type) { openNewModal(); setModalCategory(type); }
     function openNewModalWithDraft() {
       const d = $('quickPromptInput').value.trim(); openNewModal();
       $('formTitle').value = d;
+      const extractedTime = extractLocalDueTime(d);
+      if (extractedTime) $('formDueTime').value = extractedTime;
       if (quickSelectedType !== 'auto') setModalCategory(quickSelectedType);
     }
     function closeNewModal() { closeModal('createModal'); }
     function setModalCategory(type) { modalCategory = type; ['academic', 'memo'].forEach(x => $(`modalType-${x}`).classList.toggle('selected', x === type)); }
 
+    async function generateFormStepsWithAi() {
+      if (isGeneratingFormSteps) return;
+      const title = ($('formTitle')?.value || '').trim();
+      if (!title) {
+        showToast(t('formAiStepsNeedTitle'));
+        $('formTitle')?.focus();
+        return;
+      }
+      if (!getStoredGeminiKey()) {
+        showToast(t('formAiStepsNeedKey'));
+        return;
+      }
+      const details = ($('formContent')?.value || '').trim();
+      const dueDate = ($('formDueDate')?.value || '').trim();
+      const dueTime = normalizeDueTime($('formDueTime')?.value);
+      const existingSteps = ($('formSteps')?.value || '').trim();
+      const btn = $('formAiStepsBtn');
+
+      isGeneratingFormSteps = true;
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = `${ICON.spinner}<span>${esc(t('formAiStepsLoading'))}</span>`;
+      }
+
+      try {
+        const prompt = [
+          `Today is ${todayStr()}. You are a smart ADHD-friendly workflow planner.`,
+          `Task title: ${JSON.stringify(title)}`,
+          details ? `Details: ${JSON.stringify(details)}` : '',
+          dueDate ? `Due date: ${dueDate}${dueTime ? ' ' + dueTime : ''}` : (dueTime ? `Due time: ${dueTime}` : ''),
+          existingSteps ? `Existing draft steps (refine, improve, or expand upon them naturally):\n${existingSteps}` : '',
+          `Rules:`,
+          `1. Match the exact language of the task title/details (Traditional Chinese, Simplified Chinese, Chinese-English mixed, or English).`,
+          `2. Generate 3 to 5 concrete, natural, actionable workflow steps tailored specifically to this task — avoid generic filler steps.`,
+          `3. Output valid JSON ONLY: {"steps":["step 1","step 2","step 3"]}.`
+        ].filter(Boolean).join('\n');
+
+        const res = await callGeminiRaw(prompt, 1000, 0.45);
+        if (res && Array.isArray(res.steps) && res.steps.length) {
+          const cleanSteps = res.steps.map(s => String(s || '').trim()).filter(Boolean).slice(0, 6);
+          if (cleanSteps.length) {
+            $('formSteps').value = cleanSteps.join('\n');
+            playTickChime();
+            showToast(`✨ ${t('formAiStepsDone')}`);
+            $('formSteps').focus();
+          }
+        }
+      } finally {
+        isGeneratingFormSteps = false;
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = `${ICON.spark}<span>${esc(t('formAiStepsBtn'))}</span>`;
+        }
+      }
+    }
+
     function saveNoteForm() {
       const title = $('formTitle').value.trim(); if (!title) { $('formTitle').focus(); return; }
       let content = $('formContent').value.trim(); if (content === title) content = '';
       const reason = $('formReason').value.trim(), dueDate = $('formDueDate').value;
+      const dueTime = normalizeDueTime($('formDueTime')?.value);
       const tags = $('formTags').value.trim().split(/[\s,，]+/).filter(Boolean).map(x => x.startsWith('#') ? x : '#' + x);
       const stepLines = $('formSteps').value.split('\n').map(s => s.trim()).filter(Boolean);
 
@@ -3095,10 +3169,10 @@
           if (n.id !== editingNoteId) return n;
           const old = n.steps || [];
           const steps = stepLines.map(text => old.find(s => s.text === text) || { id: uid('s'), text, completed: false });
-          return { ...n, type: modalCategory, title, content, reason, dueDate, tags, steps };
+          return { ...n, type: modalCategory, title, content, reason, dueDate, dueTime, tags, steps };
         });
       } else {
-        notes.unshift({ id: uid('note'), type: modalCategory, title, content, reason, createdAt: new Date().toISOString(), dueDate, starred: false, completed: false, tags, steps: stepLines.map(text => ({ id: uid('s'), text, completed: false })) });
+        notes.unshift({ id: uid('note'), type: modalCategory, title, content, reason, createdAt: new Date().toISOString(), dueDate, dueTime, starred: false, completed: false, tags, steps: stepLines.map(text => ({ id: uid('s'), text, completed: false })) });
       }
       saveState(); closeNewModal(); playTickChime();
     }
@@ -3289,6 +3363,7 @@
         reason: '',
         createdAt: new Date().toISOString(),
         dueDate: todayStr(),
+        dueTime: '',
         starred: false,
         completed: false,
         tags: ['#Gemini'],
@@ -3351,10 +3426,7 @@
       const ctx = canvas.getContext('2d');
       if (!ctx) return '';
 
-      // Full-bleed soft background for maskable safety + crisp rounded tile
-      const bgGrad = ctx.createLinearGradient(0, 0, size, size);
-      bgGrad.addColorStop(0, '#FFFFFF');
-      bgGrad.addColorStop(1, '#EEF3FC');
+      // Deep Obsidian rounded-square background (#1C2238 -> #0D101C -> #07080F)
       const r = size * 0.22;
       ctx.beginPath();
       ctx.moveTo(r, 0);
@@ -3363,46 +3435,106 @@
       ctx.arcTo(0, size, 0, 0, r);
       ctx.arcTo(0, 0, size, 0, r);
       ctx.closePath();
+
+      const bgGrad = ctx.createRadialGradient(size * 0.35, size * 0.28, size * 0.04, size * 0.5, size * 0.5, size * 0.78);
+      bgGrad.addColorStop(0, '#1C2238');
+      bgGrad.addColorStop(0.68, '#0D101C');
+      bgGrad.addColorStop(1, '#07080F');
       ctx.fillStyle = bgGrad;
       ctx.fill();
 
-      // Subtle ambient radial halo behind the emblem
-      const halo = ctx.createRadialGradient(size * 0.5, size * 0.5, size * 0.05, size * 0.5, size * 0.5, size * 0.42);
-      halo.addColorStop(0, 'rgba(155, 114, 203, 0.20)');
-      halo.addColorStop(0.55, 'rgba(66, 133, 244, 0.12)');
-      halo.addColorStop(1, 'rgba(248, 250, 253, 0)');
-      ctx.fillStyle = halo;
-      ctx.fill();
-
-      // Hairline border
-      ctx.lineWidth = Math.max(2, size * 0.008);
-      ctx.strokeStyle = 'rgba(66, 133, 244, 0.14)';
+      // Subtle indigo hairline rim
+      ctx.lineWidth = Math.max(2, size * 0.012);
+      ctx.strokeStyle = 'rgba(99, 102, 241, 0.32)';
       ctx.stroke();
 
-      // MindNote 4-point Gemini sparkle star (blue -> purple -> pink gradient)
-      const cx = size * 0.5, cy = size * 0.5;
-      const arm = size * 0.30;
-      const ctrl = size * 0.045;
-      const starGrad = ctx.createLinearGradient(cx - arm, cy - arm, cx + arm, cy + arm);
-      starGrad.addColorStop(0, '#4285F4');
-      starGrad.addColorStop(0.55, '#9B72CB');
-      starGrad.addColorStop(1, '#D96570');
-
+      // Draw exact 3D Silver-Blue Metallic Möbius Triangle scaled from 120x120 vector space
       ctx.save();
-      ctx.shadowColor = 'rgba(155, 114, 203, 0.28)';
-      ctx.shadowBlur = size * 0.045;
-      ctx.shadowOffsetY = size * 0.014;
-      ctx.beginPath();
-      ctx.moveTo(cx, cy - arm);
-      ctx.quadraticCurveTo(cx + ctrl, cy - ctrl, cx + arm, cy);
-      ctx.quadraticCurveTo(cx + ctrl, cy + ctrl, cx, cy + arm);
-      ctx.quadraticCurveTo(cx - ctrl, cy + ctrl, cx - arm, cy);
-      ctx.quadraticCurveTo(cx - ctrl, cy - ctrl, cx, cy - arm);
-      ctx.closePath();
-      ctx.fillStyle = starGrad;
-      ctx.fill();
-      ctx.restore();
+      const padMargin = size * 0.06;
+      const scale = (size - padMargin * 2) / 120;
+      ctx.translate(padMargin, padMargin);
+      ctx.scale(scale, scale);
 
+      // Inner cobalt-blue plasma glow pockets
+      const drawPlasmaGlow = (cx, cy, rad) => {
+        const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, rad);
+        g.addColorStop(0, 'rgba(125, 211, 252, 0.92)');
+        g.addColorStop(0.45, 'rgba(88, 101, 255, 0.78)');
+        g.addColorStop(1, 'rgba(49, 46, 129, 0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+        ctx.fill();
+      };
+      drawPlasmaGlow(47, 35, 19);
+      drawPlasmaGlow(87, 70, 20);
+      drawPlasmaGlow(36, 83, 19);
+
+      // Recessed inner cobalt ribbon undersides
+      const innerBlue = ctx.createLinearGradient(30, 26, 94, 86);
+      innerBlue.addColorStop(0, '#60A5FA');
+      innerBlue.addColorStop(0.48, '#4F46E5');
+      innerBlue.addColorStop(1, '#312E81');
+      ctx.fillStyle = innerBlue;
+      ctx.globalAlpha = 0.92;
+      ctx.fill(new Path2D('M44 24 C51 24 55 37 52 46 C46 57 38 71 38 80 C31 74 35 50 44 24 Z'));
+      ctx.fill(new Path2D('M96 63 C101 72 92 82 78 82 C68 79 62 72 56 71 C70 62 86 60 96 63 Z'));
+      ctx.globalAlpha = 0.9;
+      ctx.fill(new Path2D('M27 84 C34 95 52 94 64 84 C52 84 42 82 37 77 C32 76 28 79 27 84 Z'));
+      ctx.globalAlpha = 1;
+
+      // Lobe 1: Top-Left Crown -> Right Apex
+      const metalTR = ctx.createLinearGradient(38, 18, 98, 74);
+      metalTR.addColorStop(0, '#93C5FD');
+      metalTR.addColorStop(0.16, '#EEF2FF');
+      metalTR.addColorStop(0.44, '#B8C0D9');
+      metalTR.addColorStop(0.72, '#6A7394');
+      metalTR.addColorStop(0.9, '#E5E9F7');
+      metalTR.addColorStop(1, '#6366F1');
+      ctx.fillStyle = metalTR;
+      ctx.fill(new Path2D('M41 24 C54 19 67 28 78 40 C90 52 103 58 98 73 C94 82 84 78 87 71 C90 64 78 62 67 59 C56 56 54 38 46 27 C44 25 42 24 41 24 Z'));
+
+      // Lobe 2: Right Apex -> Bottom-Left
+      const metalB = ctx.createLinearGradient(98, 68, 26, 96);
+      metalB.addColorStop(0, '#4F46E5');
+      metalB.addColorStop(0.22, '#8C95B8');
+      metalB.addColorStop(0.52, '#D9DFEF');
+      metalB.addColorStop(0.78, '#6E789B');
+      metalB.addColorStop(1, '#818CF8');
+      ctx.fillStyle = metalB;
+      ctx.fill(new Path2D('M98 71 C97 85 80 88 62 93 C44 98 30 98 25 87 C22 80 28 74 33 78 C36 81 36 88 44 88 C55 88 64 74 78 70 C88 67 96 65 98 71 Z'));
+
+      // Lobe 3: Bottom-Left -> Top-Left Crown
+      const metalL = ctx.createLinearGradient(22, 88, 50, 22);
+      metalL.addColorStop(0, '#6366F1');
+      metalL.addColorStop(0.2, '#6B7496');
+      metalL.addColorStop(0.5, '#E2E7F5');
+      metalL.addColorStop(0.82, '#8A93B5');
+      metalL.addColorStop(1, '#DCE6FF');
+      ctx.fillStyle = metalL;
+      ctx.fill(new Path2D('M25 87 C21 76 26 56 30 41 C34 27 40 21 48 23 C54 25 46 31 46 39 C46 50 51 56 41 68 C34 76 28 84 31 90 C28 90 26 89 25 87 Z'));
+
+      // Luminous silver-blue Möbius edge ridges
+      const edgeGrad = ctx.createLinearGradient(22, 22, 100, 96);
+      edgeGrad.addColorStop(0, '#FFFFFF');
+      edgeGrad.addColorStop(0.35, '#BFDBFE');
+      edgeGrad.addColorStop(0.68, '#FFFFFF');
+      edgeGrad.addColorStop(1, '#818CF8');
+      ctx.strokeStyle = edgeGrad;
+      ctx.lineWidth = 1.9;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.shadowColor = 'rgba(147, 197, 253, 0.72)';
+      ctx.shadowBlur = size * 0.018;
+      ctx.globalAlpha = 0.95;
+      ctx.stroke(new Path2D('M43 24 C56 20 68 30 80 42 C91 53 101 60 97 74 C93 83 80 86 64 91 C46 97 30 97 25 86 C21 76 26 57 30 42 C34 29 39 24 44 24'));
+      ctx.globalAlpha = 0.9;
+      ctx.stroke(new Path2D('M46 26 C53 36 56 54 68 59 C80 63 94 64 96 74'));
+      ctx.stroke(new Path2D('M93 78 C82 70 67 70 55 78 C43 87 33 93 26 86'));
+      ctx.globalAlpha = 0.88;
+      ctx.stroke(new Path2D('M27 83 C32 72 44 65 46 52 C48 41 44 31 45 25'));
+
+      ctx.restore();
       return canvas.toDataURL('image/png');
     }
 
