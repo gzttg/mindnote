@@ -2,7 +2,7 @@
 <html lang="zh-TW">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#F8FAFD">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -118,7 +118,7 @@
     /* =========================================================
        Buttons & Chrome-style Ask Gemini Pill
        ========================================================= */
-    .btn, .fchip, .icon-btn, .check-pill, .btn-send-up {
+    .btn, .fchip, .icon-btn, .check-pill, .btn-send-up, .btn-ai-mobius {
       transition: transform .42s cubic-bezier(0.34, 1.78, 0.64, 1),
                   border-radius .35s cubic-bezier(0.34, 1.56, 0.64, 1),
                   background-color .2s ease, box-shadow .22s ease, color .2s ease;
@@ -135,7 +135,8 @@
     .btn:active:not(:disabled),
     .fchip:active:not(:disabled),
     .check-pill:active:not(:disabled),
-    .btn-send-up:active:not(:disabled) {
+    .btn-send-up:active:not(:disabled),
+    .btn-ai-mobius:active:not(:disabled) {
       transform: scale(0.90);
       border-radius: 14px;
     }
@@ -396,7 +397,7 @@
     #main-container { flex: 1; padding: 20px 34px 60px; max-width: 1360px; margin: 0 auto; width: 100%; min-width: 0; }
 
     .prompt-bar {
-      position: sticky; top: 12px; z-index: 15;
+      position: sticky; top: 12px; z-index: 25;
       isolation: isolate;
       overflow: visible;
       border-radius: 26px;
@@ -408,22 +409,26 @@
       position: relative; z-index: 1;
       width: 100%; max-width: 100%;
       overflow: hidden; box-sizing: border-box;
-      background: rgba(255, 255, 255, .94);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-radius: 26px;
-      border: 1px solid rgba(15, 23, 42, .08);
-      padding: 12px 14px 10px;
-      display: flex; flex-direction: column; align-items: stretch; gap: 8px;
+      display: flex; flex-direction: row; align-items: center; gap: 8px;
+      padding: 6px 10px; border-radius: 26px;
+      background: rgba(255, 255, 255, .95);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(15, 23, 42, .09);
       box-shadow: 0 4px 18px rgba(15, 23, 42, .06);
-      transition: box-shadow .28s var(--ease), background-color .25s var(--ease), border-color .25s var(--ease);
+      transition: padding .26s ease, border-radius .26s ease, box-shadow .26s ease, background-color .25s var(--ease), border-color .25s var(--ease);
+    }
+    .prompt-bar.is-expanded .prompt-bar-inner {
+      flex-direction: column; align-items: stretch; gap: 8px;
+      padding: 12px 14px 10px; border-radius: 24px;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, .10);
     }
     .prompt-bar:focus-within .prompt-bar-inner {
       border-color: rgba(11, 87, 208, .32);
-      box-shadow: 0 8px 26px rgba(11, 87, 208, .12);
+      box-shadow: 0 8px 28px rgba(11, 87, 208, .12);
     }
 
-    .prompt-top-row {
+    .prompt-main-row {
       display: flex; align-items: flex-start; gap: 10px; width: 100%;
     }
 
@@ -447,16 +452,37 @@
     .prompt-spark:hover svg {
       transform: rotate(-16deg) scale(1.08);
     }
-    .prompt-bar.is-thinking .prompt-spark svg { animation: spin 1.5s linear infinite; }
 
     .floating-input {
       flex: 1; width: 100%; min-width: 0;
-      min-height: 46px; max-height: 140px;
+      min-height: 50px; max-height: 140px;
       border: none; outline: none; resize: none; overflow-y: auto;
       font-size: 15px; line-height: 1.5; padding: 2px 2px;
       background: transparent; color: var(--on-surface);
     }
     .floating-input::placeholder { color: var(--muted); }
+    .prompt-bar:not(.is-expanded) .floating-input {
+      flex: 1; min-width: 0; height: 36px; min-height: 36px; max-height: 36px;
+      padding: 6px 4px; line-height: 24px; white-space: nowrap; overflow: hidden;
+    }
+    .prompt-bar:not(.is-expanded) .prompt-cats,
+    .prompt-bar:not(.is-expanded) #aiPlanBtn,
+    .prompt-bar:not(.is-expanded) #detailBtn,
+    .prompt-bar:not(.is-expanded) .kbd,
+    .prompt-bar:not(.is-expanded) .attachment-strip:empty {
+      display: none !important;
+    }
+    .prompt-bar:not(.is-expanded) .prompt-main-row,
+    .prompt-bar:not(.is-expanded) .prompt-toolbar,
+    .prompt-bar:not(.is-expanded) .prompt-tools-left,
+    .prompt-bar:not(.is-expanded) .prompt-tools-right,
+    .prompt-bar:not(.is-expanded) .attach-wrap { display: contents; }
+    .prompt-bar:not(.is-expanded) .prompt-spark { order: 0; margin-top: 0; }
+    .prompt-bar:not(.is-expanded) #attachBtn { order: 1; }
+    .prompt-bar:not(.is-expanded) .floating-input { order: 2; }
+    .prompt-bar:not(.is-expanded) #voiceBtn { order: 3; }
+    .prompt-bar:not(.is-expanded) .btn-send-up { order: 4; }
+
     .kbd {
       font-size: 11px; color: var(--muted); border: 1px solid rgba(15, 23, 42, .12);
       border-radius: 6px; padding: 0 6px; line-height: 18px; margin-top: 6px;
@@ -519,6 +545,16 @@
       background: var(--surface-dim); color: var(--on-surface);
     }
     .attach-btn:hover { background: #E3EAF5; }
+    #attachBtn svg, #chatAttachBtn svg {
+      transition: transform .36s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    #attachBtn.open, #chatAttachBtn.open {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    #attachBtn.open svg, #chatAttachBtn.open svg {
+      transform: rotate(45deg);
+    }
     .attach-menu {
       position: absolute; left: 0; top: calc(100% + 8px); z-index: 40;
       min-width: 204px; padding: 6px;
@@ -539,34 +575,63 @@
     }
     .attach-menu-item:hover { background: var(--surface-dim); }
 
-    /* Circular Gradient Up-Arrow Send Button */
+    /* Minimal Solid Up-Arrow Local Send Button & Obsidian Möbius AI Button */
     .btn-send-up {
       position: relative; overflow: hidden; isolation: isolate;
-      width: 38px; height: 38px; border-radius: 50%; border: none;
-      background: var(--gemini); background-size: 160% 100%; color: #fff;
+      width: 34px; height: 34px; padding: 0; border-radius: 50%; border: none;
+      background: var(--on-surface); color: #fff;
       display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(155, 114, 203, .30);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, .14);
     }
     .btn-send-up:hover:not(:disabled) {
-      background-position: 100% 0;
-      box-shadow: 0 6px 18px rgba(155, 114, 203, .42);
+      background: #0F172A;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, .22);
       transform: translateY(-1px);
     }
     .btn-send-up:disabled { opacity: .45; cursor: not-allowed; }
+
+    .btn-ai-mobius {
+      position: relative; overflow: hidden; isolation: isolate;
+      width: 34px; height: 34px; padding: 0; border-radius: 11px;
+      background: radial-gradient(circle at 35% 28%, #1C2238 0%, #0D101C 68%, #07080F 100%);
+      border: 1px solid rgba(99, 102, 241, .32);
+      box-shadow: 0 2px 10px rgba(79, 70, 229, .24), inset 0 1px 0 rgba(255, 255, 255, .18);
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .btn-ai-mobius:hover:not(:disabled) {
+      box-shadow: 0 4px 16px rgba(88, 101, 255, .40), inset 0 1px 0 rgba(255, 255, 255, .26);
+      transform: translateY(-1px);
+    }
+    .btn-ai-mobius:hover:not(:disabled) svg { transform: rotate(-16deg) scale(1.08); }
+    .btn-ai-mobius:disabled { opacity: .88; cursor: wait; }
+    .btn-ai-mobius svg {
+      width: 24px; height: 24px; display: block;
+      transition: transform .45s var(--spring);
+    }
+    .btn-ai-mobius.is-thinking svg,
+    .prompt-bar.is-thinking .btn-ai-mobius svg,
+    .prompt-bar.is-thinking .prompt-spark svg {
+      animation: spin 1.5s linear infinite !important;
+    }
 
     @media (min-width: 769px) {
       #main-container::before {
         content: "";
         position: fixed;
         top: 0; left: 0; right: 0;
-        height: 146px; /* 頂部間距 + Gemini 兩層輸入框高度 + 下緣窄漸變區 */
-        background: linear-gradient(to bottom, var(--surface) 0%, var(--surface) 84%, rgba(248, 250, 253, 0) 100%);
+        height: 84px; /* 預設單行極簡膠囊高度 + 下緣窄漸變區 */
+        background: linear-gradient(to bottom, var(--surface) 0%, var(--surface) 76%, rgba(248, 250, 253, 0) 100%);
         backdrop-filter: blur(8px);
         -webkit-backdrop-filter: blur(8px);
-        -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 86%, transparent 100%);
-        mask-image: linear-gradient(to bottom, #000 0%, #000 86%, transparent 100%);
+        -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%);
+        mask-image: linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%);
         pointer-events: none;
-        z-index: 14; /* 位於側邊欄 (20) 與輸入框 (15) 之下，捲動內容之上 */
+        transition: height .26s ease;
+        z-index: 14; /* 位於側邊欄 (20) 與輸入框 (25) 之下，捲動內容之上 */
+      }
+      body.prompt-expanded #main-container::before {
+        height: 148px;
       }
     }
 
@@ -1177,6 +1242,10 @@
     }
     .chat-save-btn:hover { background: var(--primary-container); }
     .chat-save-btn:active { transform: scale(.94); }
+    .chat-model-caption {
+      font-size: 11px; color: var(--muted); padding-left: 2px;
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
 
     .chat-foot {
       padding: 10px 12px;
@@ -1252,7 +1321,7 @@
         content: "";
         position: fixed;
         left: 0; right: 0; bottom: 0;
-        height: calc(228px + env(safe-area-inset-bottom));
+        height: calc(176px + env(safe-area-inset-bottom));
         background: linear-gradient(
           to top,
           var(--surface) 0%,
@@ -1265,10 +1334,14 @@
         -webkit-mask-image: linear-gradient(to top, #000 0%, #000 68%, transparent 100%);
         mask-image: linear-gradient(to top, #000 0%, #000 68%, transparent 100%);
         pointer-events: none;
+        transition: height .24s ease;
         z-index: 19;
       }
+      body.prompt-expanded #main-container::after {
+        height: calc(228px + env(safe-area-inset-bottom));
+      }
       .fab { display: none !important; }
-      #main-container { padding: 14px 14px calc(232px + env(safe-area-inset-bottom)); }
+      #main-container { padding: 14px 14px calc(184px + env(safe-area-inset-bottom)); }
 
       /* Clean Settings View on Mobile */
       body[data-tab="settings"] .prompt-bar,
@@ -1278,24 +1351,43 @@
         display: none !important;
       }
 
-      /* Mobile Gemini Conversational Large Prompt Bar (Raised Above Bottom Nav) */
+      /* Mobile Keyboard / Focus: Hide Bottom Nav & Scrim, Dock Prompt Bar Above Keyboard */
+      body.prompt-active #sidebar,
+      body.keyboard-open #sidebar,
+      body.prompt-active #main-container::after,
+      body.keyboard-open #main-container::after {
+        display: none !important;
+      }
+      body.prompt-active .prompt-bar,
+      body.keyboard-open .prompt-bar {
+        bottom: calc(10px + env(safe-area-inset-bottom)) !important;
+      }
+
+      /* Mobile Prompt Bar (Idle Single-Row Capsule -> Expanded 2-Row Box) */
       .prompt-bar {
         position: fixed;
         top: auto;
         bottom: calc(82px + env(safe-area-inset-bottom));
         left: 10px; right: 10px;
         margin: 0; z-index: 25;
+        transition: bottom .22s var(--ease);
       }
       .prompt-bar-inner {
-        padding: 10px 10px 8px !important;
-        border-radius: 24px !important;
+        padding: 6px 8px;
+        border-radius: 26px;
         gap: 6px;
         background: rgba(255, 255, 255, .96);
         box-shadow: 0 8px 28px rgba(15, 23, 42, .12), 0 0 0 1px rgba(15, 23, 42, .07);
       }
-      .prompt-top-row .prompt-spark { display: none; }
+      .prompt-bar.is-expanded .prompt-bar-inner {
+        padding: 10px 10px 8px !important;
+        border-radius: 24px !important;
+        gap: 6px;
+      }
+      .prompt-main-row .prompt-spark { display: none; }
       .prompt-bar .kbd { display: none; }
-      .floating-input { min-height: 46px; max-height: 140px; font-size: 14.5px; }
+      .prompt-bar.is-expanded .floating-input { min-height: 50px; max-height: 140px; font-size: 14.5px; }
+      .prompt-bar:not(.is-expanded) .floating-input { font-size: 14.5px; }
       .prompt-bar > #promptAttachMenu { left: 10px; top: auto; bottom: calc(100% + 8px); }
       .prompt-toolbar { gap: 4px; }
       .prompt-tools-left, .prompt-tools-right { gap: 4px; }
@@ -1308,11 +1400,10 @@
         height: 28px !important; padding: 0 9px !important; font-size: 11.5px !important;
         flex-shrink: 0; white-space: nowrap;
       }
-      .prompt-toolbar .btn-add-local,
-      .prompt-toolbar #localAddBtn {
-        height: 30px !important; padding: 0 10px !important; font-size: 11.5px !important;
-        flex-shrink: 0; white-space: nowrap;
+      .prompt-toolbar .btn-ai-mobius {
+        width: 32px !important; height: 32px !important; border-radius: 10px !important; padding: 0 !important; flex-shrink: 0;
       }
+      .prompt-toolbar .btn-ai-mobius svg { width: 22px; height: 22px; }
       .prompt-toolbar .btn-send-up {
         width: 34px !important; height: 34px !important; padding: 0 !important; flex-shrink: 0;
       }
@@ -1431,14 +1522,20 @@
         display: none;
       }
 
-      /* 懸浮 Gemini 聊天按鈕在手機版上移避開底部大輸入框，輸入框啟用時平滑隱藏 */
+      /* 懸浮 Gemini 聊天按鈕在手機版上移避開底部輸入框，輸入框啟用或鍵盤開啟時平滑隱藏 */
       .chat-fab, #chatFabBtn {
-        right: 16px; bottom: calc(204px + env(safe-area-inset-bottom)) !important;
+        right: 16px; bottom: calc(146px + env(safe-area-inset-bottom)) !important;
         width: 48px; height: 48px; z-index: 35;
-        transition: transform .25s cubic-bezier(0.2, 0, 0, 1), opacity .22s ease;
+        transition: transform .25s cubic-bezier(0.2, 0, 0, 1), opacity .22s ease, bottom .24s ease;
+      }
+      body.prompt-expanded .chat-fab,
+      body.prompt-expanded #chatFabBtn {
+        bottom: calc(204px + env(safe-area-inset-bottom)) !important;
       }
       body.prompt-active .chat-fab,
-      body.prompt-active #chatFabBtn {
+      body.prompt-active #chatFabBtn,
+      body.keyboard-open .chat-fab,
+      body.keyboard-open #chatFabBtn {
         opacity: 0 !important;
         transform: scale(0.65) translateY(12px) !important;
         pointer-events: none !important;
@@ -1453,7 +1550,7 @@
         z-index: 65;
       }
       .chat-drawer.open { transform: translateY(0); }
-      #appToast { bottom: calc(206px + env(safe-area-inset-bottom)); }
+      #appToast { bottom: calc(150px + env(safe-area-inset-bottom)); }
     }
   </style>
 </head>
@@ -1622,11 +1719,11 @@
         <span id="voiceStatusBadge" class="voice-status-badge" aria-live="polite"></span>
         <div id="promptAttachmentStrip" class="attachment-strip"></div>
 
-        <div class="prompt-top-row">
+        <div class="prompt-main-row">
           <div class="prompt-spark" onclick="$('quickPromptInput').focus()" aria-hidden="true">
             <svg width="26" height="26" viewBox="0 0 120 120" fill="none"><use href="#mindnoteLogoSvg"/></svg>
           </div>
-          <textarea id="quickPromptInput" class="floating-input" rows="2" name="mindnote_capture_field"
+          <textarea id="quickPromptInput" class="floating-input" rows="1" name="mindnote_capture_field"
                     autocomplete="off" autocorrect="on"
                     data-lpignore="true" data-1p-ignore="true" data-form-type="other"
                     oninput="autoResizeTextarea(this); syncPromptHasText();"
@@ -1637,38 +1734,37 @@
         <div class="prompt-toolbar">
           <div class="prompt-tools-left">
             <div class="attach-wrap">
-              <button type="button" id="attachBtn" class="icon-btn attach-btn" onmousedown="event.preventDefault()" onclick="toggleAttachMenu('prompt', event)" title="附加檔案" aria-label="Attach files">
+              <button type="button" id="attachBtn" class="icon-btn attach-btn" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" onclick="toggleAttachMenu('prompt', event)" title="附加檔案" aria-label="Attach files">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
               </button>
             </div>
-            <div id="quickTypeSelector">
-              <button type="button" class="fchip cat-academic" data-type="academic" onmousedown="event.preventDefault()" onclick="setQuickType('academic')"><span class="dot"></span><span data-i18n="academicShort">學術</span></button>
-              <button type="button" class="fchip cat-memo" data-type="memo" onmousedown="event.preventDefault()" onclick="setQuickType('memo')"><span class="dot"></span><span data-i18n="memoShort">備忘</span></button>
+            <div id="quickTypeSelector" class="prompt-cats">
+              <button type="button" class="fchip cat-academic" data-type="academic" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" onclick="setQuickType('academic')"><span class="dot"></span><span data-i18n="academicShort">學術</span></button>
+              <button type="button" class="fchip cat-memo" data-type="memo" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" onclick="setQuickType('memo')"><span class="dot"></span><span data-i18n="memoShort">備忘</span></button>
             </div>
           </div>
 
           <div class="prompt-tools-right">
-            <button type="button" id="voiceBtn" class="icon-btn voice-btn" onmousedown="event.preventDefault()" onclick="toggleUnifiedVoice('quickPromptInput', 'voiceBtn')" title="Gemini 語音輸入" aria-label="Gemini Voice Input">
+            <button type="button" id="voiceBtn" class="icon-btn voice-btn" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" onclick="toggleUnifiedVoice('quickPromptInput', 'voiceBtn')" title="Gemini 語音輸入" aria-label="Gemini Voice Input">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg>
             </button>
-            <button type="button" id="quickAddBtn" class="btn btn-outlined sm btn-add-local" onmousedown="event.preventDefault()" onclick="executeQuickLocalAdd()">
-              <span>＋</span>
-              <span data-i18n="addBtn">新增</span>
+            <button type="button" id="aiPlanBtn" class="btn-ai-mobius rp" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" onclick="executeAiQuickCapture()" title="AI 整理" aria-label="AI Plan">
+              <svg width="24" height="24" viewBox="0 0 120 120" fill="none"><use href="#mindnoteLogoSvg"/></svg>
             </button>
-            <button type="button" id="detailBtn" class="icon-btn" onmousedown="event.preventDefault()" onclick="openNewModalWithDraft()" title="Full Form" aria-label="Full Form">
+            <button type="button" id="detailBtn" class="icon-btn" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" onclick="openNewModalWithDraft()" title="Full Form" aria-label="Full Form">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/></svg>
             </button>
-            <button type="button" id="aiPlanBtn" class="btn-send-up rp" onmousedown="event.preventDefault()" onclick="executeAiQuickCapture()" title="AI 整理" aria-label="AI Plan & Send">
+            <button type="button" id="localAddBtn" class="btn-send-up rp" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" onclick="executeQuickLocalAdd()" title="快速記錄（0 Token）" aria-label="Quick Save">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
             </button>
           </div>
         </div>
       </div>
       <div id="promptAttachMenu" class="attach-menu" onclick="event.stopPropagation()">
-        <button type="button" class="attach-menu-item" onclick="closeAllAttachMenus(); $('promptImageInput').click();">
+        <button type="button" class="attach-menu-item" onpointerdown="event.preventDefault()" onclick="closeAllAttachMenus(); $('promptImageInput').click();">
           <span>🖼️</span><span data-i18n="attachImage">圖片 / 拍照</span>
         </button>
-        <button type="button" class="attach-menu-item" onclick="closeAllAttachMenus(); $('promptFileInput').click();">
+        <button type="button" class="attach-menu-item" onpointerdown="event.preventDefault()" onclick="closeAllAttachMenus(); $('promptFileInput').click();">
           <span>📄</span><span data-i18n="attachFile">文件 / PDF / 雲端檔案</span>
         </button>
       </div>
@@ -1845,7 +1941,7 @@
                   onkeydown="handleChatKeydown(event)"></textarea>
         <div class="chat-toolbar">
           <div class="attach-wrap">
-            <button type="button" id="chatAttachBtn" class="icon-btn attach-btn" onmousedown="event.preventDefault()" onclick="toggleAttachMenu('chat', event)" title="附加檔案" aria-label="Attach files">
+            <button type="button" id="chatAttachBtn" class="icon-btn attach-btn" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" onclick="toggleAttachMenu('chat', event)" title="附加檔案" aria-label="Attach files">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
             </button>
             <div id="chatAttachMenu" class="attach-menu upward" onclick="event.stopPropagation()">
@@ -1912,7 +2008,11 @@
         searchTitle: '搜尋與標籤', searchPh: '搜尋標題、內容或 #標籤…', searchRes: '搜尋結果', searchEmpty: '找不到相符的筆記',
         settingsTitle: '系統設定與 API', settingsSub: '配置 Gemini 免費 API Key、語系與本地備份。',
         langLabel: '介面語言', saveSettings: '儲存設定', clearKey: '清除 Key',
-        testSyncModels: '⚡ 刷新並測試模型', testingSyncModels: '刷新與測試中…',
+        testSyncModels: '刷新並測試模型', testingSyncModels: '刷新與測試中…',
+        liteModelLabel: '快速工具模型（語音轉錄 / 快速建卡 / 拆解步驟）',
+        chatModelLabel: '深度智慧模型（AI 對話 / 科學化日程規劃 / 任務推薦）',
+        localSendTitle: '快速記錄（0 Token）',
+        generatedByModel: m => `已使用 ${m} 生成`,
         modelsSynced: n => `已同步 ${n} 個可用 Gemini 模型`,
         connSuccess: m => `✅ 連線成功（${m}）`,
         needApiKeyToast: '請先前往「設定」填入 Gemini API Key，已改用本地快速建立',
@@ -1967,7 +2067,11 @@
         searchTitle: '搜索与标签', searchPh: '搜索标题、内容或 #标签…', searchRes: '搜索结果', searchEmpty: '找不到相符的笔记',
         settingsTitle: '系统设置与 API', settingsSub: '配置 Gemini 免费 API Key、语言与本地备份。',
         langLabel: '界面语言', saveSettings: '保存设置', clearKey: '清除 Key',
-        testSyncModels: '⚡ 刷新并测试模型', testingSyncModels: '刷新与测试中…',
+        testSyncModels: '刷新并测试模型', testingSyncModels: '刷新与测试中…',
+        liteModelLabel: '快速工具模型（语音转录 / 快速建卡 / 拆解步骤）',
+        chatModelLabel: '深度智慧模型（AI 对话 / 科学化日程规划 / 任务推荐）',
+        localSendTitle: '快速记录（0 Token）',
+        generatedByModel: m => `已使用 ${m} 生成`,
         modelsSynced: n => `已同步 ${n} 个可用 Gemini 模型`,
         connSuccess: m => `✅ 连接成功（${m}）`,
         needApiKeyToast: '请先前往「设置」填入 Gemini API Key，已改用本地快速创建',
@@ -2022,7 +2126,11 @@
         searchTitle: 'Search & Tags', searchPh: 'Search title, content, or #tags…', searchRes: 'Results', searchEmpty: 'No matching notes found',
         settingsTitle: 'Settings & API', settingsSub: 'Configure free Gemini API Key, language & local backup.',
         langLabel: 'Language', saveSettings: 'Save Settings', clearKey: 'Clear Key',
-        testSyncModels: '⚡ Refresh & Test Models', testingSyncModels: 'Refreshing & Testing…',
+        testSyncModels: 'Refresh & Test Models', testingSyncModels: 'Refreshing & Testing…',
+        liteModelLabel: 'Fast Utility Model (Voice Calibration / Quick Capture / Steps)',
+        chatModelLabel: 'Deep Intelligence Model (AI Chat / Scientific Planning / Task Picks)',
+        localSendTitle: 'Quick Save (0 Token)',
+        generatedByModel: m => `Generated with ${m}`,
         modelsSynced: n => `Synced ${n} available Gemini models`,
         connSuccess: m => `✅ Connected (${m})`,
         needApiKeyToast: 'Add a Gemini API Key in Settings first — saved locally instead',
@@ -2095,6 +2203,10 @@
       if ($('aiPlanBtn')) {
         $('aiPlanBtn').title = t('aiPlanBtn');
         $('aiPlanBtn').setAttribute('aria-label', t('aiPlanBtn'));
+      }
+      if ($('localAddBtn')) {
+        $('localAddBtn').title = t('localSendTitle');
+        $('localAddBtn').setAttribute('aria-label', t('localSendTitle'));
       }
       if ($('chatTitleLabel')) $('chatTitleLabel').textContent = t('chatTitle');
       if ($('chatClearBtn')) $('chatClearBtn').textContent = t('chatClear');
@@ -2248,7 +2360,7 @@
     // 2. Motion: Enhanced Ripple, Particles, Audio, Toast, Confirm
     // ==========================================
     let lastPointer = { x: innerWidth / 2, y: innerHeight / 2 };
-    const RIPPLE_SEL = '.btn, .icon-btn, .btn-send-up, .nav-item, .card, .fchip, .list-item, .check-pill, .step-row, .cal-cell, .fab, .rp';
+    const RIPPLE_SEL = '.btn, .icon-btn, .btn-send-up, .btn-ai-mobius, .nav-item, .card, .fchip, .list-item, .check-pill, .step-row, .cal-cell, .fab, .rp';
     document.addEventListener('pointerdown', e => {
       lastPointer = { x: e.clientX, y: e.clientY };
       const el = e.target.closest(RIPPLE_SEL);
@@ -2479,15 +2591,21 @@
 
     function autoResizeTextarea(el, maxH = 140) {
       if (!el) return;
+      if (el.id === 'quickPromptInput' && !$('promptBar')?.classList.contains('is-expanded')) {
+        el.style.height = '';
+        return;
+      }
       el.style.height = 'auto';
+      const minH = el.id === 'chatInput' ? 36 : 50;
       const nextH = Math.min(el.scrollHeight, maxH);
-      el.style.height = `${Math.max(nextH, el.id === 'chatInput' ? 36 : 46)}px`;
+      el.style.height = `${Math.max(nextH, minH)}px`;
     }
 
     function handlePromptKeydown(e) {
       if (e.key === 'Enter' && !e.isComposing && !e.shiftKey && window.innerWidth > 768) {
         e.preventDefault();
-        executeAiQuickCapture();
+        if (e.metaKey || e.ctrlKey) executeAiQuickCapture();
+        else executeQuickLocalAdd();
       }
     }
 
@@ -2500,16 +2618,27 @@
 
     function closeAllAttachMenus() {
       document.querySelectorAll('.attach-menu.open').forEach(m => m.classList.remove('open'));
+      document.querySelectorAll('#attachBtn.open, #chatAttachBtn.open').forEach(b => b.classList.remove('open'));
+      syncPromptHasText();
     }
 
     function toggleAttachMenu(scope, e) {
-      if (e) e.stopPropagation();
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
       const menuId = scope === 'chat' ? 'chatAttachMenu' : 'promptAttachMenu';
+      const btnId = scope === 'chat' ? 'chatAttachBtn' : 'attachBtn';
       const menu = $(menuId);
+      const btn = $(btnId);
       if (!menu) return;
       const willOpen = !menu.classList.contains('open');
       closeAllAttachMenus();
-      if (willOpen) menu.classList.add('open');
+      if (willOpen) {
+        menu.classList.add('open');
+        if (btn) btn.classList.add('open');
+        if (scope === 'prompt') syncPromptHasText();
+      }
     }
 
     document.addEventListener('click', e => {
@@ -2592,7 +2721,7 @@
             ? `<img class="attach-thumb" src="${a.dataUrl}" alt="">`
             : `<span class="attach-file-ico">${ICON.fileDoc}</span>`}
           <span class="attach-name">${esc(a.name)}</span>
-          <button type="button" class="attach-rm" onclick="removeAttachment('${scope}','${esc(a.id)}')" aria-label="Remove">✕</button>
+          <button type="button" class="attach-rm" onpointerdown="event.preventDefault()" onclick="removeAttachment('${scope}','${esc(a.id)}')" aria-label="Remove">✕</button>
         </span>`).join('');
     }
 
@@ -2613,13 +2742,30 @@
       const bar = $('promptBar');
       const inp = $('quickPromptInput');
       if (!bar || !inp) return;
-      const hasContent = inp.value.trim().length > 0 || (pendingAttachments.prompt?.length > 0);
+      const hasText = inp.value.trim().length > 0;
+      const hasAtt = (pendingAttachments.prompt?.length || 0) > 0;
+      const hasContent = hasText || hasAtt;
+      const isFocused = document.activeElement === inp;
+      const isMenuOpen = Boolean($('promptAttachMenu')?.classList.contains('open'));
+      const isVoiceActive = typeof voiceState !== 'undefined' && voiceState.targetInputId === 'quickPromptInput' && (voiceState.recording || voiceState.transcribing);
+      const isBusy = bar.classList.contains('is-thinking') || isVoiceActive;
+      const shouldExpand = hasContent || isFocused || isMenuOpen || isBusy;
+
       bar.classList.toggle('has-text', hasContent);
-      if (hasContent) {
+      bar.classList.toggle('is-expanded', shouldExpand);
+      document.body.classList.toggle('prompt-expanded', shouldExpand);
+
+      if (shouldExpand) {
+        autoResizeTextarea(inp);
+      } else {
+        inp.style.height = '';
+      }
+
+      if (isFocused) {
         document.body.classList.add('prompt-active');
-      } else if (!bar.contains(document.activeElement)) {
+      } else {
         document.body.classList.remove('prompt-active');
-        if (promptFocusPushed) {
+        if (!shouldExpand && promptFocusPushed) {
           promptFocusPushed = false;
           popOverlayHistoryIfNeeded();
         }
@@ -2633,6 +2779,9 @@
       inp.addEventListener('focus', () => {
         clearTimeout(promptBlurTimer);
         document.body.classList.add('prompt-active');
+        if (bar) bar.classList.add('is-expanded');
+        document.body.classList.add('prompt-expanded');
+        autoResizeTextarea(inp);
         if (window.innerWidth <= 768 && !promptFocusPushed) {
           promptFocusPushed = true;
           pushOverlayHistory('prompt');
@@ -2641,17 +2790,52 @@
       inp.addEventListener('blur', () => {
         clearTimeout(promptBlurTimer);
         promptBlurTimer = setTimeout(() => {
-          const inBar = bar && bar.contains(document.activeElement);
-          const hasContent = inp.value.trim().length > 0 || (pendingAttachments.prompt?.length > 0);
-          if (!inBar && !hasContent) {
+          const hasText = inp.value.trim().length > 0;
+          const hasAtt = (pendingAttachments.prompt?.length || 0) > 0;
+          const isMenuOpen = Boolean($('promptAttachMenu')?.classList.contains('open'));
+          const isVoiceActive = typeof voiceState !== 'undefined' && voiceState.targetInputId === 'quickPromptInput' && (voiceState.recording || voiceState.transcribing);
+          const isBusy = Boolean(bar?.classList.contains('is-thinking')) || isVoiceActive;
+          const stillFocused = document.activeElement === inp;
+
+          if (!stillFocused) {
             document.body.classList.remove('prompt-active');
+          }
+          if (!stillFocused && !hasText && !hasAtt && !isMenuOpen && !isBusy) {
+            if (bar) bar.classList.remove('is-expanded');
+            document.body.classList.remove('prompt-expanded');
+            inp.style.height = '';
             if (promptFocusPushed) {
               promptFocusPushed = false;
               popOverlayHistoryIfNeeded();
             }
           }
-        }, 120);
+        }, 150);
       });
+
+      // Monitor mobile soft keyboard height via visualViewport
+      if (window.visualViewport) {
+        let baseViewportHeight = window.innerHeight;
+        const syncKeyboardOpen = () => {
+          if (window.innerWidth > 768) {
+            document.body.classList.remove('keyboard-open');
+            return;
+          }
+          const vvH = window.visualViewport.height;
+          if (!document.activeElement || !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) {
+            if (vvH > baseViewportHeight) baseViewportHeight = vvH;
+          }
+          const kbOpen = vvH < window.innerHeight * 0.8 || (baseViewportHeight > 0 && vvH < baseViewportHeight * 0.8);
+          document.body.classList.toggle('keyboard-open', kbOpen);
+        };
+        window.visualViewport.addEventListener('resize', syncKeyboardOpen);
+        window.visualViewport.addEventListener('scroll', syncKeyboardOpen);
+        window.addEventListener('orientationchange', () => {
+          setTimeout(() => {
+            baseViewportHeight = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+            syncKeyboardOpen();
+          }, 260);
+        });
+      }
     }
 
     function updateNavCounts() {
@@ -2665,10 +2849,11 @@
     }
 
     // ==========================================
-    // 4. 100% Gemini API Engine (Dynamic Filtered Models + Memory Preference + Multimodal Support)
+    // 4. Dual-Model Gemini API Engine (Lite Utility vs. High-Intelligence Chat/Planning)
     // ==========================================
-    const DEFAULT_MODEL = 'gemini-2.5-flash';
-    const DEFAULT_MODEL_LIST = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.5-pro', 'gemini-2.0-flash'];
+    const DEFAULT_LITE_MODEL = 'gemini-2.5-flash-lite';
+    const DEFAULT_CHAT_MODEL = 'gemini-2.5-pro';
+    const DEFAULT_MODEL_LIST = ['gemini-2.5-pro', 'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
     const EXCLUDED_MODEL_RE = /(gemma|embedding|aqa|imagen|veo|tts|audio|vision|exp)/i;
     const SNAPSHOT_SUFFIX_RE = /-\d{3}$/;
     const sanitizeApiKey = k => String(k || '').replace(/\s+/g, '');
@@ -2689,12 +2874,13 @@
         return m ? parseFloat(m[1]) : 0;
       };
       const tierScore = s => {
-        if (/flash/i.test(s) && !/lite/i.test(s) && !/preview/i.test(s)) return 0;
-        if (/flash/i.test(s) && !/lite/i.test(s)) return 1;
-        if (/flash-lite/i.test(s)) return 2;
-        if (/pro/i.test(s) && !/preview/i.test(s)) return 3;
-        if (/pro/i.test(s)) return 4;
-        return 5;
+        if (/4-hydrogen|4-neon/i.test(s)) return 0;
+        if (/pro/i.test(s) && !/preview/i.test(s)) return 1;
+        if (/pro/i.test(s)) return 2;
+        if (/flash/i.test(s) && !/lite/i.test(s) && !/preview/i.test(s)) return 3;
+        if (/flash/i.test(s) && !/lite/i.test(s)) return 4;
+        if (/lite/i.test(s)) return 5;
+        return 6;
       };
       return [...new Set(list)].sort((a, b) => {
         const vd = parseVer(b) - parseVer(a);
@@ -2705,13 +2891,28 @@
       });
     }
 
-    function pickPreferredModel(list) {
-      if (!Array.isArray(list) || !list.length) return DEFAULT_MODEL;
-      if (list.includes(DEFAULT_MODEL)) return DEFAULT_MODEL;
-      const stableFlash = list.find(m => /flash/i.test(m) && !/lite/i.test(m));
-      if (stableFlash) return stableFlash;
+    function pickDefaultLiteModel(list) {
+      if (!Array.isArray(list) || !list.length) return DEFAULT_LITE_MODEL;
+      const preferredLite = list.find(m => /lite/i.test(m) && /(3\.5|2\.5|2\.0)/i.test(m));
+      if (preferredLite) return preferredLite;
+      const anyLite = list.find(m => /lite/i.test(m));
+      if (anyLite) return anyLite;
+      const fastFlash = list.find(m => /(3\.5-flash|2\.5-flash|2\.0-flash)/i.test(m));
+      if (fastFlash) return fastFlash;
       const anyFlash = list.find(m => /flash/i.test(m));
       return anyFlash || list[0];
+    }
+
+    function pickDefaultChatModel(list) {
+      if (!Array.isArray(list) || !list.length) return DEFAULT_CHAT_MODEL;
+      const flagships = list.find(m => /4-hydrogen|4-neon/i.test(m));
+      if (flagships) return flagships;
+      const smartFlash = list.find(m => /3\.8-flash/i.test(m));
+      if (smartFlash) return smartFlash;
+      const proModel = list.find(m => /pro/i.test(m));
+      if (proModel) return proModel;
+      const nonLite = list.find(m => !/lite/i.test(m));
+      return nonLite || list[0];
     }
 
     function getCachedGeminiModels() {
@@ -2730,17 +2931,27 @@
       return cached.length ? cached : [...DEFAULT_MODEL_LIST];
     }
 
-    function getStoredModel() {
-      const raw = (localStorage.getItem('mindnote_gemini_model') || '').replace(/^models\//, '').trim();
-      if (!isCleanGeminiModel(raw)) {
-        const fallback = pickPreferredModel(getSelectableModels());
-        localStorage.setItem('mindnote_gemini_model', fallback);
-        return fallback;
-      }
-      return raw;
+    function getStoredLiteModel() {
+      const raw = (localStorage.getItem('mindnote_model_lite') || '').replace(/^models\//, '').trim();
+      if (isCleanGeminiModel(raw)) return raw;
+      const fallback = pickDefaultLiteModel(getSelectableModels());
+      localStorage.setItem('mindnote_model_lite', fallback);
+      return fallback;
     }
 
-    async function fetchCleanGeminiModels(apiKey, { silent = true, preferredModel = '' } = {}) {
+    function getStoredChatModel() {
+      const raw = (localStorage.getItem('mindnote_model_chat') || '').replace(/^models\//, '').trim();
+      if (isCleanGeminiModel(raw)) return raw;
+      const fallback = pickDefaultChatModel(getSelectableModels());
+      localStorage.setItem('mindnote_model_chat', fallback);
+      return fallback;
+    }
+
+    function getStoredModel(role = 'lite') {
+      return role === 'chat' ? getStoredChatModel() : getStoredLiteModel();
+    }
+
+    async function fetchCleanGeminiModels(apiKey, { silent = true, preferredLite = '', preferredChat = '' } = {}) {
       const key = sanitizeApiKey(apiKey);
       if (!key) return { ok: false, error: 'Missing API Key', models: [] };
 
@@ -2755,7 +2966,7 @@
         const data = await res.json().catch(() => ({}));
         if (!res.ok) {
           const msg = data?.error?.message || res.statusText || `HTTP ${res.status}`;
-          if (!silent) showToast('⚠️ Gemini API 提示: ' + msg);
+          if (!silent) showToast('⚠️ Gemini API 提示: ' + msg, 'api');
           return { ok: false, status: res.status, error: msg, models: [] };
         }
         const rawModels = Array.isArray(data.models) ? data.models : [];
@@ -2767,23 +2978,26 @@
         );
         if (!cleanList.length) {
           const errMsg = 'No compatible Gemini generateContent models found';
-          if (!silent) showToast('⚠️ Gemini API 提示: ' + errMsg);
+          if (!silent) showToast('⚠️ Gemini API 提示: ' + errMsg, 'api');
           return { ok: false, error: errMsg, models: [] };
         }
 
         localStorage.setItem('mindnote_cached_models', JSON.stringify(cleanList));
 
-        // Respect user's saved model preference whenever it exists in the fetched list
-        const savedPref = String(preferredModel || localStorage.getItem('mindnote_gemini_model') || '').replace(/^models\//, '').trim();
-        const selectedModel = cleanList.includes(savedPref) ? savedPref : pickPreferredModel(cleanList);
-        localStorage.setItem('mindnote_gemini_model', selectedModel);
+        // Strictly preserve user's saved selection for BOTH lite & chat models whenever present
+        const savedLite = String(preferredLite || localStorage.getItem('mindnote_model_lite') || '').replace(/^models\//, '').trim();
+        const savedChat = String(preferredChat || localStorage.getItem('mindnote_model_chat') || '').replace(/^models\//, '').trim();
+        const liteModel = cleanList.includes(savedLite) ? savedLite : pickDefaultLiteModel(cleanList);
+        const chatModel = cleanList.includes(savedChat) ? savedChat : pickDefaultChatModel(cleanList);
+        localStorage.setItem('mindnote_model_lite', liteModel);
+        localStorage.setItem('mindnote_model_chat', chatModel);
 
         if (currentTab === 'settings') renderCurrentView();
         renderChatDrawer();
-        return { ok: true, models: cleanList, selectedModel };
+        return { ok: true, models: cleanList, liteModel, chatModel };
       } catch (e) {
         const msg = e?.name === 'AbortError' ? 'Request timed out' : (e?.message || 'Network error');
-        if (!silent) showToast('⚠️ Gemini API 提示: ' + msg);
+        if (!silent) showToast('⚠️ Gemini API 提示: ' + msg, 'api');
         return { ok: false, error: msg, models: [] };
       } finally {
         clearTimeout(timer);
@@ -2822,21 +3036,25 @@
       }
     }
 
-    async function callGeminiWithFallback(contents, generationConfig, { silent = false, timeoutMs = 15000 } = {}) {
+    async function callGeminiWithFallback(contents, generationConfig, { silent = false, timeoutMs = 15000, role = 'lite' } = {}) {
       const apiKey = getStoredGeminiKey();
       if (!apiKey) return { ok: false, error: 'Missing API Key' };
 
-      // Always prioritize the user's selected model first
-      const primary = getStoredModel();
+      // Always prioritize the user's selected model for this role (lite vs. chat)
+      const primary = getStoredModel(role);
       const primaryRes = await callGeminiSingleModel(primary, contents, generationConfig, apiKey, timeoutMs);
       if (primaryRes.ok) return primaryRes;
 
       let lastError = primaryRes.error;
       const shouldFallback = [400, 404, 429].includes(primaryRes.status) && !/API_KEY_INVALID|API key not valid/i.test(lastError);
 
-      // Temporary single-request fallback on 400 / 404 / 429 from clean selectable models; NEVER overwrite user's saved model
+      // Independent single-request fallback on 400 / 404 / 429; NEVER overwrite user's saved model preferences
       if (shouldFallback) {
-        const fallbacks = getSelectableModels().filter(m => m !== primary).slice(0, 2);
+        const all = getSelectableModels().filter(m => m !== primary);
+        const preferredPool = role === 'lite'
+          ? [...all.filter(m => /lite|flash/i.test(m)), ...all.filter(m => !/lite|flash/i.test(m))]
+          : [...all.filter(m => !/lite/i.test(m)), ...all.filter(m => /lite/i.test(m))];
+        const fallbacks = [...new Set(preferredPool)].slice(0, 2);
         for (const model of fallbacks) {
           const res = await callGeminiSingleModel(model, contents, generationConfig, apiKey, timeoutMs);
           if (res.ok) return res;
@@ -2845,38 +3063,46 @@
         }
       }
 
-      if (!silent) showToast('⚠️ Gemini API 提示: ' + lastError);
+      if (!silent) showToast('⚠️ Gemini API 提示: ' + lastError, 'api');
       return { ok: false, error: lastError };
     }
 
-    async function callGeminiRaw(promptText, maxTokens = 1200, temperature = 0.2, extraParts = []) {
+    async function callGeminiJsonWithMeta(promptText, maxTokens = 1200, temperature = 0.2, extraParts = [], role = 'lite') {
       const apiKey = getStoredGeminiKey();
       if (!apiKey) return null;
       const res = await callGeminiWithFallback(
         [{ parts: [...(extraParts || []), { text: promptText }] }],
         { temperature, maxOutputTokens: maxTokens, responseMimeType: 'application/json' },
-        { silent: true }
+        { silent: true, role }
       );
       if (!res.ok) return null;
       try {
         const cleaned = res.text.replace(/```json\s*/gi, '').replace(/```/g, '').trim();
         const match = cleaned.match(/\{[\s\S]*\}/);
         if (!match) throw new Error('No JSON object found in model output');
-        return JSON.parse(match[0]);
+        return { data: JSON.parse(match[0]), model: res.model };
       } catch (e) {
         return null;
       }
     }
 
+    async function callGeminiRaw(promptText, maxTokens = 1200, temperature = 0.2, extraParts = [], role = 'lite') {
+      const res = await callGeminiJsonWithMeta(promptText, maxTokens, temperature, extraParts, role);
+      return res ? res.data : null;
+    }
+
     let isTestingSync = false;
     let settingsApiStatus = null; // { type: 'ok'|'err', text: string }
 
-    function onModelSelectChange(modelVal) {
+    function onDualModelSelectChange(role, modelVal) {
       const clean = String(modelVal || '').replace(/^models\//, '').trim();
       if (!isCleanGeminiModel(clean)) return;
-      localStorage.setItem('mindnote_gemini_model', clean);
+      const key = role === 'chat' ? 'mindnote_model_chat' : 'mindnote_model_lite';
+      localStorage.setItem(key, clean);
       settingsApiStatus = null;
-      if ($('chatModelBadge') && getStoredGeminiKey()) $('chatModelBadge').textContent = clean;
+      if (role === 'chat' && $('chatModelBadge') && getStoredGeminiKey()) {
+        $('chatModelBadge').textContent = clean;
+      }
     }
 
     async function testAndSyncGeminiModels() {
@@ -2887,17 +3113,21 @@
       }
       localStorage.setItem('mindnote_gemini_api_key', inputKey);
 
-      const dropdownModel = $('geminiModelInput') ? $('geminiModelInput').value.trim() : getStoredModel();
-      if (isCleanGeminiModel(dropdownModel)) {
-        localStorage.setItem('mindnote_gemini_model', dropdownModel);
-      }
+      const dropdownLite = $('geminiLiteModelInput') ? $('geminiLiteModelInput').value.trim() : getStoredLiteModel();
+      const dropdownChat = $('geminiChatModelInput') ? $('geminiChatModelInput').value.trim() : getStoredChatModel();
+      if (isCleanGeminiModel(dropdownLite)) localStorage.setItem('mindnote_model_lite', dropdownLite);
+      if (isCleanGeminiModel(dropdownChat)) localStorage.setItem('mindnote_model_chat', dropdownChat);
 
       isTestingSync = true;
       settingsApiStatus = null;
       renderCurrentView();
 
-      // 1. Dynamically fetch and strictly filter clean Gemini models, keeping user's saved selection if present
-      const syncRes = await fetchCleanGeminiModels(inputKey, { silent: true, preferredModel: dropdownModel });
+      // 1. Dynamically fetch clean models once and preserve BOTH user selections
+      const syncRes = await fetchCleanGeminiModels(inputKey, {
+        silent: true,
+        preferredLite: dropdownLite,
+        preferredChat: dropdownChat
+      });
       if (!syncRes.ok) {
         isTestingSync = false;
         settingsApiStatus = { type: 'err', text: `❌ ${syncRes.error}` };
@@ -2907,26 +3137,30 @@
         return;
       }
 
-      const targetModel = syncRes.selectedModel || getStoredModel();
+      const targetLite = syncRes.liteModel || getStoredLiteModel();
+      const targetChat = syncRes.chatModel || getStoredChatModel();
 
-      // 2. Directly verify the selected model with generateContent
-      const testRes = await callGeminiSingleModel(
-        targetModel,
-        [{ parts: [{ text: 'Respond with JSON: {"ok":true}' }] }],
-        { temperature: 0, maxOutputTokens: 64, responseMimeType: 'application/json' },
-        inputKey,
-        12000
-      );
+      // 2. Verify both lite & chat models independently (deduped if identical)
+      const pingCfg = { temperature: 0, maxOutputTokens: 64, responseMimeType: 'application/json' };
+      const pingBody = [{ parts: [{ text: 'Respond with JSON: {"ok":true}' }] }];
+      const liteRes = await callGeminiSingleModel(targetLite, pingBody, pingCfg, inputKey, 12000);
+      const chatRes = targetChat === targetLite
+        ? liteRes
+        : await callGeminiSingleModel(targetChat, pingBody, pingCfg, inputKey, 12000);
 
       isTestingSync = false;
-      if (testRes.ok) {
-        const okText = `${t('connSuccess')(targetModel)} · ${t('modelsSynced')(syncRes.models.length)}`;
+      if (liteRes.ok && chatRes.ok) {
+        const summary = targetLite === targetChat
+          ? t('generatedByModel')(liteRes.model)
+          : `${t('generatedByModel')(`${liteRes.model} / ${chatRes.model}`)}`;
+        const okText = `✅ ${summary} · ${t('modelsSynced')(syncRes.models.length)}`;
         settingsApiStatus = { type: 'ok', text: okText };
         playSuccessChime();
-        showToast(t('connSuccess')(targetModel), 'api');
+        showToast(summary, 'api');
       } else {
-        settingsApiStatus = { type: 'err', text: `❌ ${testRes.error}` };
-        showToast('⚠️ Gemini API 提示: ' + testRes.error, 'api');
+        const errs = [!liteRes.ok ? liteRes.error : '', !chatRes.ok && targetChat !== targetLite ? chatRes.error : ''].filter(Boolean).join(' | ');
+        settingsApiStatus = { type: 'err', text: `❌ ${errs}` };
+        showToast('⚠️ Gemini API 提示: ' + errs, 'api');
       }
       renderCurrentView();
       renderChatDrawer();
@@ -2977,7 +3211,7 @@
     async function smartPlanTask(rawInput, forceAi = false, attachments = []) {
       const hasAttachments = Array.isArray(attachments) && attachments.length > 0;
       if (!forceAi && !hasAttachments && isSimpleShortTask(rawInput)) {
-        return { ...localRuleEnginePlan(rawInput), usedAi: false };
+        return { ...localRuleEnginePlan(rawInput), usedAi: false, modelUsed: '' };
       }
       const { parts: attParts, textContext } = buildGeminiPartsFromAttachments(attachments);
       const fallbackText = rawInput || (attachments.map(a => a.name).join(', ') || 'Attached Note');
@@ -2994,13 +3228,14 @@
         `User input: ${JSON.stringify(rawInput || 'Please analyze the attached file(s) and create an actionable MindNote card.')}${textContext}`
       ].join('\n');
 
-      const p = await callGeminiRaw(prompt, 1200, 0.45, attParts);
-      if (!p) return { ...localRuleEnginePlan(fallbackText), usedAi: false };
+      const res = await callGeminiJsonWithMeta(prompt, 1200, 0.45, attParts, 'lite');
+      const p = res?.data;
+      if (!p) return { ...localRuleEnginePlan(fallbackText), usedAi: false, modelUsed: '' };
       const type = p.category === 'academic' ? 'academic' : 'memo';
       const days = Number.isFinite(+p.days) ? Math.max(0, Math.round(+p.days)) : parseDueOffset(fallbackText);
       const dueTime = normalizeDueTime(p.due_time) || extractLocalDueTime(fallbackText);
       return {
-        usedAi: true, type,
+        usedAi: true, modelUsed: res.model, type,
         title: p.clean_title || fallbackText.slice(0, 26),
         content: (p.detail && p.detail !== p.clean_title) ? p.detail : '',
         reason: p.why || '',
@@ -3011,7 +3246,7 @@
       };
     }
 
-    // Button 1: Pure local 0-Token instant add
+    // Button 1 (↑ Up-Arrow) & Desktop Enter: Pure local 0-Token instant add
     function executeQuickLocalAdd() {
       const input = $('quickPromptInput');
       const val = input.value.trim();
@@ -3026,28 +3261,32 @@
       }
       notes.unshift({ id: uid('note'), ...p, createdAt: new Date().toISOString(), completed: false, starred: false });
       input.value = '';
-      autoResizeTextarea(input);
       pendingAttachments.prompt = [];
       renderAttachmentStrip('prompt');
+      if (window.innerWidth <= 768) input.blur();
       syncPromptHasText();
       saveState(); playTickChime();
     }
 
-    // Button 2 (↑ Up-Arrow) & Desktop Enter: Multimodal Gemini AI capture
+    // Button 2 (Möbius Triangle AI Button): Multimodal Gemini Lite AI capture with spinning Möbius logo
     async function executeAiQuickCapture() {
       const input = $('quickPromptInput');
       const val = input.value.trim();
       const atts = [...(pendingAttachments.prompt || [])];
       const btn = $('aiPlanBtn');
+      const bar = $('promptBar');
       if ((!val && !atts.length) || btn.disabled) { if (!val && !atts.length) input.focus(); return; }
 
       if (!getStoredGeminiKey()) {
+        showToast(t('needApiKeyToast'), 'api');
         executeQuickLocalAdd();
         return;
       }
 
-      input.readOnly = true; $('promptBar').classList.add('is-thinking');
-      btn.disabled = true; btn.innerHTML = ICON.spinner;
+      input.readOnly = true;
+      bar.classList.add('is-thinking');
+      btn.classList.add('is-thinking');
+      btn.disabled = true;
 
       const previewLabel = val ? val.slice(0, 24) : (atts[0]?.name || t('thinking'));
       const tempId = 'temp-' + Date.now();
@@ -3061,30 +3300,36 @@
         const idx = notes.findIndex(n => n.id === tempId);
         if (idx !== -1) notes[idx] = finalNote; else notes.unshift(finalNote);
         input.value = '';
-        autoResizeTextarea(input);
         pendingAttachments.prompt = [];
         renderAttachmentStrip('prompt');
-        syncPromptHasText();
         saveState();
-        if (p.usedAi) playSuccessChime();
-        else playTickChime();
+        if (p.usedAi) {
+          playSuccessChime();
+          if (p.modelUsed) showToast(t('generatedByModel')(p.modelUsed), 'api');
+        } else {
+          playTickChime();
+        }
       } finally {
         const hadTemp = notes.some(n => n.id === tempId);
         if (hadTemp) {
           notes = notes.filter(n => n.id !== tempId);
           renderCurrentView();
         }
-        input.readOnly = false; $('promptBar').classList.remove('is-thinking');
-        btn.disabled = false; btn.innerHTML = ICON.arrowUp;
+        input.readOnly = false;
+        bar.classList.remove('is-thinking');
+        btn.classList.remove('is-thinking');
+        btn.disabled = false;
         if (window.innerWidth > 768) input.focus();
+        else input.blur();
+        syncPromptHasText();
       }
     }
 
-    // Chrome-style "Ask Gemini" to pick 1 task right now (100% Gemini API)
+    // Chrome-style "Ask Gemini" to pick 1 task right now (Uses High-Intelligence Chat Model)
     async function askGeminiWhatToDo() {
       const pending = notes.filter(n => !n.completed && !n.isOptimistic);
       if (!pending.length) { showToast(t('emptyFlow')); return; }
-      if (!getStoredGeminiKey()) { showToast(t('formAiStepsNeedKey')); return; }
+      if (!getStoredGeminiKey()) { showToast(t('formAiStepsNeedKey'), 'api'); return; }
       isAskingGemini = true;
       renderCurrentView();
 
@@ -3092,24 +3337,25 @@
       const summary = pending.slice(0, 12).map(n => ({ id: n.id, title: n.title, cat: n.type, due: n.dueDate || 'none', dueTime: n.dueTime || '', starred: n.starred, stepsLeft: (n.steps || []).filter(s => !s.completed).length }));
       const prompt = `Current local time: ${nowTime}, Date: ${todayStr()}. ${t('aiLangInstruction')} User has ADHD and doesn't know what to start right now. Pick the SINGLE best task from this list: ${JSON.stringify(summary)}. Return JSON ONLY: {"id":"chosen_id","reason":"1 short warm practical sentence explaining why do this right now"}.`;
 
-      const res = await callGeminiRaw(prompt, 512);
+      const res = await callGeminiJsonWithMeta(prompt, 512, 0.3, [], 'chat');
       isAskingGemini = false;
-      if (res && pending.some(n => n.id === res.id)) {
-        aiPickResult = { id: res.id, reason: res.reason };
+      if (res?.data && pending.some(n => n.id === res.data.id)) {
+        aiPickResult = { id: res.data.id, reason: res.data.reason, modelUsed: res.model };
         playTickChime();
+        if (res.model) showToast(t('generatedByModel')(res.model), 'api');
       }
       renderCurrentView();
     }
 
     // ==========================================
-    // 5. Interactive AI Step Co-pilot inside Lightbox (100% Gemini API)
+    // 5. Interactive AI Step Co-pilot inside Lightbox (Uses Fast Lite Tool Model)
     // ==========================================
     let copilotState = null; // { noteId, targetStepId|null, drafts: string[], loading: boolean }
 
     async function openAiStepCopilot(noteId, targetStepId = null, feedback = '') {
       const note = notes.find(n => n.id === noteId);
       if (!note) return;
-      if (!getStoredGeminiKey()) { showToast(t('formAiStepsNeedKey')); return; }
+      if (!getStoredGeminiKey()) { showToast(t('formAiStepsNeedKey'), 'api'); return; }
       const targetStep = targetStepId ? (note.steps || []).find(s => s.id === targetStepId) : null;
       copilotState = { noteId, targetStepId, drafts: copilotState?.drafts || [], loading: true };
       renderLightboxCopilot();
@@ -3120,10 +3366,11 @@
       const refineNote = feedback ? ` User feedback on previous draft (${JSON.stringify(copilotState.drafts)}): "${feedback}". Adjust accordingly.` : '';
       const prompt = `Match the language of the task "${note.title}". ${baseContext}${refineNote} Return JSON ONLY: {"steps":["step1","step2","step3"]}.`;
 
-      const res = await callGeminiRaw(prompt, 1200);
-      if (res && Array.isArray(res.steps) && res.steps.length) {
-        copilotState.drafts = res.steps.map(String);
+      const res = await callGeminiJsonWithMeta(prompt, 1200, 0.3, [], 'lite');
+      if (res?.data && Array.isArray(res.data.steps) && res.data.steps.length) {
+        copilotState.drafts = res.data.steps.map(String);
         copilotState.loading = false;
+        if (res.model) showToast(t('generatedByModel')(res.model), 'api');
       } else {
         copilotState = null;
       }
@@ -3316,6 +3563,7 @@
         if (bar && !$('aiPlanBtn')?.disabled) bar.classList.remove('is-thinking');
         if (inp) inp.placeholder = isPrompt ? t('quickPh') : t('chatPlaceholder');
       }
+      if (isPrompt) syncPromptHasText();
     }
 
     async function calibrateVoiceWithGemini(blob, mimeType, targetInputId, baseText) {
@@ -3346,7 +3594,7 @@
         const res = await callGeminiWithFallback(
           contents,
           { temperature: 0.1, maxOutputTokens: 1024 },
-          { silent: true, timeoutMs: 30000 }
+          { silent: true, timeoutMs: 30000, role: 'lite' }
         );
 
         if (res.ok) {
@@ -3359,6 +3607,7 @@
               if (targetInputId === 'quickPromptInput') syncPromptHasText();
             }
             playTickChime();
+            if (res.model) showToast(t('generatedByModel')(res.model), 'api');
           }
         }
       } catch (e) {
@@ -3761,7 +4010,7 @@
           ${pickedNote ? `
             <div class="gemini-advice-banner">
               <div class="gemini-advice-text">
-                <b>${ICON.spark} Gemini：</b><span>${esc(aiPickResult.reason)}</span>
+                <b>${ICON.spark} Gemini：</b><span>${esc(aiPickResult.reason)}</span>${aiPickResult.modelUsed ? `<span class="hint">(${esc(t('generatedByModel')(aiPickResult.modelUsed))})</span>` : ''}
               </div>
               <div class="row gap6">
                 <button class="btn btn-filled xs" onclick="openLightboxModal('${esc(pickedNote.id)}')">${t('openCard')}</button>
@@ -3913,11 +4162,14 @@
       $('searchResults').innerHTML = `<div class="card-grid">${filtered.length ? filtered.map((n, i) => renderCompactCardHtml(n, i)).join('') : `<div class="empty"><div class="empty-icon">${ICON.search}</div><div>${t('searchEmpty')}</div></div>`}</div>`;
     }
 
-    // Settings View
+    // Settings View (Dual-Model Selector: Fast Lite Utility Model vs. Deep Chat Planning Model)
     function renderSettingsView(container) {
       const currentKey = getStoredGeminiKey();
-      const currentModel = getStoredModel();
-      const modelOptions = [...new Set([currentModel, ...getSelectableModels()])];
+      const currentLiteModel = getStoredLiteModel();
+      const currentChatModel = getStoredChatModel();
+      const baseList = getSelectableModels();
+      const liteOptions = [...new Set([currentLiteModel, ...baseList])];
+      const chatOptions = [...new Set([currentChatModel, ...baseList])];
       container.innerHTML = `
         <div class="page-head"><div><div class="eyebrow">${t('navSettings')}</div><h1 class="display">${t('settingsTitle')}</h1><p class="page-sub">${t('settingsSub')}</p></div></div>
 
@@ -3934,15 +4186,22 @@
           <div class="panel-title" style="margin-bottom:8px;"><span style="color:#9B72CB">${ICON.spark}</span> Google Gemini API</div>
           <label class="field-label">API Key</label>
           <input type="text" id="geminiApiKeyInput" value="${esc(currentKey)}" class="modal-input" placeholder="AIza…" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" style="-webkit-text-security: disc;">
-          <label class="field-label">Model</label>
+
+          <label class="field-label" for="geminiLiteModelInput">${esc(t('liteModelLabel'))}</label>
+          <select id="geminiLiteModelInput" class="modal-input" onchange="onDualModelSelectChange('lite', this.value)">
+            ${liteOptions.map(m => `<option value="${esc(m)}" ${m === currentLiteModel ? 'selected' : ''}>${esc(m)}</option>`).join('')}
+          </select>
+
+          <label class="field-label" for="geminiChatModelInput">${esc(t('chatModelLabel'))}</label>
           <div class="row gap8 wrap" style="margin-bottom:12px;">
-            <select id="geminiModelInput" class="modal-input" style="flex:1; min-width:200px; margin-bottom:0;" onchange="onModelSelectChange(this.value)">
-              ${modelOptions.map(m => `<option value="${esc(m)}" ${m === currentModel ? 'selected' : ''}>${esc(m)}</option>`).join('')}
+            <select id="geminiChatModelInput" class="modal-input" style="flex:1; min-width:200px; margin-bottom:0;" onchange="onDualModelSelectChange('chat', this.value)">
+              ${chatOptions.map(m => `<option value="${esc(m)}" ${m === currentChatModel ? 'selected' : ''}>${esc(m)}</option>`).join('')}
             </select>
             <button type="button" class="btn btn-tonal sm" onclick="testAndSyncGeminiModels()" ${isTestingSync ? 'disabled' : ''}>
               ${isTestingSync ? ICON.spinner : ''}<span>${isTestingSync ? t('testingSyncModels') : t('testSyncModels')}</span>
             </button>
           </div>
+
           <div class="row gap8 wrap">
             <button class="btn btn-filled sm" onclick="saveGeminiApiKey()">${t('saveSettings')}</button>
             ${currentKey ? `<button class="btn btn-danger-text sm" onclick="localStorage.removeItem('mindnote_gemini_api_key'); settingsApiStatus=null; renderCurrentView(); renderChatDrawer();">${t('clearKey')}</button>` : ''}
@@ -3965,19 +4224,22 @@
 
     function saveGeminiApiKey() {
       const val = sanitizeApiKey($('geminiApiKeyInput').value);
-      const rawModel = ($('geminiModelInput').value || '').replace(/^models\//, '').trim();
-      const model = isCleanGeminiModel(rawModel) ? rawModel : pickPreferredModel(getSelectableModels());
+      const rawLite = ($('geminiLiteModelInput')?.value || '').replace(/^models\//, '').trim();
+      const rawChat = ($('geminiChatModelInput')?.value || '').replace(/^models\//, '').trim();
+      const liteModel = isCleanGeminiModel(rawLite) ? rawLite : pickDefaultLiteModel(getSelectableModels());
+      const chatModel = isCleanGeminiModel(rawChat) ? rawChat : pickDefaultChatModel(getSelectableModels());
       if (val) {
         localStorage.setItem('mindnote_gemini_api_key', val);
       } else {
         localStorage.removeItem('mindnote_gemini_api_key');
       }
-      localStorage.setItem('mindnote_gemini_model', model);
+      localStorage.setItem('mindnote_model_lite', liteModel);
+      localStorage.setItem('mindnote_model_chat', chatModel);
       settingsApiStatus = null;
-      showToast(`✨ Saved (${model})`);
+      showToast(`✅ ${liteModel} / ${chatModel}`, 'api');
       renderCurrentView();
       renderChatDrawer();
-      if (val) fetchCleanGeminiModels(val, { silent: true, preferredModel: model });
+      if (val) fetchCleanGeminiModels(val, { silent: true, preferredLite: liteModel, preferredChat: chatModel });
     }
     function exportJsonBackup() {
       const blob = new Blob([JSON.stringify({ notes: notes.filter(n => !n.isOptimistic), exportedAt: new Date().toISOString() }, null, 2)], { type: 'application/json' });
@@ -4161,13 +4423,13 @@
           `3. Output valid JSON ONLY: {"steps":["step 1","step 2","step 3"]}.`
         ].filter(Boolean).join('\n');
 
-        const res = await callGeminiRaw(prompt, 1000, 0.45);
-        if (res && Array.isArray(res.steps) && res.steps.length) {
-          const cleanSteps = res.steps.map(s => String(s || '').trim()).filter(Boolean).slice(0, 6);
+        const res = await callGeminiJsonWithMeta(prompt, 1000, 0.45, [], 'lite');
+        if (res?.data && Array.isArray(res.data.steps) && res.data.steps.length) {
+          const cleanSteps = res.data.steps.map(s => String(s || '').trim()).filter(Boolean).slice(0, 6);
           if (cleanSteps.length) {
             $('formSteps').value = cleanSteps.join('\n');
             playTickChime();
-            showToast(`✨ ${t('formAiStepsDone')}`);
+            if (res.model) showToast(t('generatedByModel')(res.model), 'api');
             $('formSteps').focus();
           }
         }
@@ -4294,7 +4556,7 @@
       if (!body) return;
       const hasKey = Boolean(getStoredGeminiKey());
       const pendingCount = notes.filter(n => !n.completed && !n.isOptimistic).length;
-      if ($('chatModelBadge')) $('chatModelBadge').textContent = hasKey ? getStoredModel() : '';
+      if ($('chatModelBadge')) $('chatModelBadge').textContent = hasKey ? getStoredChatModel() : '';
       if ($('chatContextCount')) $('chatContextCount').textContent = `(${pendingCount})`;
       if ($('chatContextToggle')) $('chatContextToggle').checked = chatIncludeContext;
       if ($('chatInput')) $('chatInput').disabled = !hasKey || isChatLoading;
@@ -4334,7 +4596,11 @@
         return `
         <div class="chat-msg-wrap ${m.role}">
           <div class="chat-bubble">${attHtml}${m.text ? formatChatBubbleHtml(m.text) : ''}</div>
-          ${m.role === 'model' ? `<button type="button" class="chat-save-btn" onclick="saveChatReplyAsNote('${esc(m.id)}')">${esc(t('chatSaveAsNote'))}</button>` : ''}
+          ${m.role === 'model' ? `
+            <div class="chat-model-caption">
+              <button type="button" class="chat-save-btn" onclick="saveChatReplyAsNote('${esc(m.id)}')">${esc(t('chatSaveAsNote'))}</button>
+              ${m.modelUsed ? `<span>${esc(t('generatedByModel')(m.modelUsed))}</span>` : ''}
+            </div>` : ''}
         </div>`;
       }).join('') + (isChatLoading ? `
         <div class="chat-msg-wrap model">
@@ -4361,10 +4627,10 @@
       const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
       const pending = notes.filter(n => !n.completed && !n.isOptimistic).slice(0, 20);
       const contextHeader = [
-        `[System Context — Today is ${todayStr()} ${nowTime}. You are MindNote's warm, concise ADHD productivity assistant. Always reply in the SAME language the user writes in (Traditional Chinese, Simplified Chinese, or English). Keep responses structured, practical, and easy to act on.]`,
+        `[System Context — Today is ${todayStr()} ${nowTime}. 請扮演高效能且具備科學時間管理思維的 AI 規劃助手。結合精力曲線、番茄鐘／專注塊、間隔重複與任務優先級原則，根據用戶提供的實際待辦與剩餘時間，給出務實、可立刻執行的具體日程建議與對話回覆。Always reply in the SAME language the user writes in (Traditional Chinese, Simplified Chinese, or English).]`,
         chatIncludeContext
           ? `[User's Current Active Tasks (${pending.length})]:\n` + (pending.length
-              ? pending.map((n, i) => `${i + 1}. [${n.type === 'academic' ? 'Academic' : 'Memo'}] ${n.title} (Due: ${n.dueDate || 'none'}${n.starred ? ', Starred' : ''})`).join('\n')
+              ? pending.map((n, i) => `${i + 1}. [${n.type === 'academic' ? 'Academic' : 'Memo'}] ${n.title} (Due: ${n.dueDate || 'none'}${n.dueTime ? ' ' + n.dueTime : ''}${n.starred ? ', Starred' : ''}${n.steps?.length ? `, Steps: ${n.steps.filter(s => s.completed).length}/${n.steps.length}` : ''})`).join('\n')
               : '(No active tasks right now)')
           : ''
       ].filter(Boolean).join('\n');
@@ -4380,10 +4646,11 @@
         };
       });
 
-      const res = await callGeminiWithFallback(contents, { temperature: 0.5, maxOutputTokens: 1200 }, { silent: true, timeoutMs: 25000 });
+      const res = await callGeminiWithFallback(contents, { temperature: 0.5, maxOutputTokens: 1500 }, { silent: true, timeoutMs: 28000, role: 'chat' });
       isChatLoading = false;
       if (res.ok) {
-        chatHistory.push({ id: uid('cm'), role: 'model', text: res.text });
+        chatHistory.push({ id: uid('cm'), role: 'model', text: res.text, modelUsed: res.model });
+        if ($('chatModelBadge') && res.model) $('chatModelBadge').textContent = res.model;
         playTickChime();
       } else {
         chatHistory.push({ id: uid('cm'), role: 'model', text: `⚠️ ${res.error}` });
@@ -4703,12 +4970,13 @@
         return;
       }
 
-      // 3. 其次取消輸入框 focus
+      // 3. 其次取消輸入框 focus 並收合極簡膠囊
       const quickInput = $('quickPromptInput');
       if (document.activeElement === quickInput || document.body.classList.contains('prompt-active')) {
         promptFocusPushed = false;
         if (quickInput) quickInput.blur();
         document.body.classList.remove('prompt-active');
+        syncPromptHasText();
         return;
       }
 
