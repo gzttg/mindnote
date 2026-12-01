@@ -398,6 +398,7 @@
     .prompt-bar {
       position: sticky; top: 12px; z-index: 15;
       isolation: isolate;
+      overflow: visible;
       border-radius: 26px;
       margin-bottom: 20px;
     }
@@ -405,6 +406,8 @@
 
     .prompt-bar-inner {
       position: relative; z-index: 1;
+      width: 100%; max-width: 100%;
+      overflow: hidden; box-sizing: border-box;
       background: rgba(255, 255, 255, .94);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
@@ -462,11 +465,19 @@
     }
 
     .prompt-toolbar {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      width: 100%; min-width: 0;
       padding-top: 2px;
     }
-    .prompt-toolbar-left, .prompt-toolbar-right {
-      display: flex; align-items: center; gap: 6px; min-width: 0;
+    .prompt-tools-left {
+      display: flex; align-items: center; gap: 5px;
+      flex: 1; min-width: 0;
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .prompt-tools-left::-webkit-scrollbar { display: none; }
+    .prompt-tools-right {
+      display: flex; align-items: center; gap: 5px;
+      flex-shrink: 0;
     }
     #quickTypeSelector { display: flex; gap: 5px; flex-shrink: 0; }
     #quickTypeSelector .fchip { height: 30px; padding: 0 11px; font-size: 12px; flex-shrink: 0; white-space: nowrap; }
@@ -516,6 +527,7 @@
       box-shadow: 0 12px 32px rgba(15, 23, 42, .14);
       display: none; flex-direction: column; gap: 2px;
     }
+    .prompt-bar > #promptAttachMenu { left: 14px; top: calc(100% + 8px); }
     .attach-menu.open { display: flex; animation: rise .18s var(--ease-out); }
     .attach-menu.upward { top: auto; bottom: calc(100% + 8px); }
     .attach-menu-item {
@@ -1234,41 +1246,76 @@
       .nav-indicator { border-radius: 14px; }
       .nav-item .nav-count { display: none; }
 
-      /* Mobile: remove top fade scrim & redundant FAB, reserve bottom space for thumb prompt bar + nav */
+      /* Mobile: remove top fade scrim, add smooth bottom fade-blur scrim around floating prompt bar + nav */
       #main-container::before { display: none !important; }
+      #main-container::after {
+        content: "";
+        position: fixed;
+        left: 0; right: 0; bottom: 0;
+        height: calc(228px + env(safe-area-inset-bottom));
+        background: linear-gradient(
+          to top,
+          var(--surface) 0%,
+          rgba(248, 250, 253, 0.96) 52%,
+          rgba(248, 250, 253, 0.72) 76%,
+          rgba(248, 250, 253, 0) 100%
+        );
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        -webkit-mask-image: linear-gradient(to top, #000 0%, #000 68%, transparent 100%);
+        mask-image: linear-gradient(to top, #000 0%, #000 68%, transparent 100%);
+        pointer-events: none;
+        z-index: 19;
+      }
       .fab { display: none !important; }
-      #main-container { padding: 14px 14px calc(214px + env(safe-area-inset-bottom)); }
+      #main-container { padding: 14px 14px calc(232px + env(safe-area-inset-bottom)); }
 
       /* Clean Settings View on Mobile */
       body[data-tab="settings"] .prompt-bar,
       body[data-tab="settings"] #main-container::before,
+      body[data-tab="settings"] #main-container::after,
       body[data-tab="settings"] .fab {
         display: none !important;
       }
 
-      /* Mobile Gemini Conversational Large Prompt Bar (Thumb-Zone Docked) */
+      /* Mobile Gemini Conversational Large Prompt Bar (Raised Above Bottom Nav) */
       .prompt-bar {
         position: fixed;
         top: auto;
-        bottom: calc(68px + env(safe-area-inset-bottom));
+        bottom: calc(82px + env(safe-area-inset-bottom));
         left: 10px; right: 10px;
         margin: 0; z-index: 25;
       }
       .prompt-bar-inner {
-        padding: 10px 12px 9px; border-radius: 26px; gap: 6px;
+        padding: 10px 10px 8px !important;
+        border-radius: 24px !important;
+        gap: 6px;
         background: rgba(255, 255, 255, .96);
         box-shadow: 0 8px 28px rgba(15, 23, 42, .12), 0 0 0 1px rgba(15, 23, 42, .07);
       }
       .prompt-top-row .prompt-spark { display: none; }
       .prompt-bar .kbd { display: none; }
       .floating-input { min-height: 46px; max-height: 140px; font-size: 14.5px; }
-      .prompt-bar .attach-menu { top: auto; bottom: calc(100% + 10px); }
+      .prompt-bar > #promptAttachMenu { left: 10px; top: auto; bottom: calc(100% + 8px); }
       .prompt-toolbar { gap: 4px; }
-      .prompt-toolbar-left, .prompt-toolbar-right { gap: 5px; }
+      .prompt-tools-left, .prompt-tools-right { gap: 4px; }
       #quickTypeSelector { gap: 4px; }
-      #quickTypeSelector .fchip { height: 30px; padding: 0 9px; font-size: 11.5px; }
-      #voiceBtn { width: 34px; height: 34px; flex-shrink: 0; }
-      #quickAddBtn { height: 32px; padding: 0 10px; font-size: 12px; flex-shrink: 0; }
+      .prompt-toolbar #attachBtn,
+      .prompt-toolbar #voiceBtn {
+        width: 32px !important; height: 32px !important; padding: 0 !important; flex-shrink: 0;
+      }
+      .prompt-toolbar .fchip {
+        height: 28px !important; padding: 0 9px !important; font-size: 11.5px !important;
+        flex-shrink: 0; white-space: nowrap;
+      }
+      .prompt-toolbar .btn-add-local,
+      .prompt-toolbar #localAddBtn {
+        height: 30px !important; padding: 0 10px !important; font-size: 11.5px !important;
+        flex-shrink: 0; white-space: nowrap;
+      }
+      .prompt-toolbar .btn-send-up {
+        width: 34px !important; height: 34px !important; padding: 0 !important; flex-shrink: 0;
+      }
       #detailBtn { display: none; }
 
       .display { font-size: 24px; }
@@ -1386,7 +1433,7 @@
 
       /* 懸浮 Gemini 聊天按鈕在手機版上移避開底部大輸入框，輸入框啟用時平滑隱藏 */
       .chat-fab, #chatFabBtn {
-        right: 16px; bottom: calc(188px + env(safe-area-inset-bottom)) !important;
+        right: 16px; bottom: calc(204px + env(safe-area-inset-bottom)) !important;
         width: 48px; height: 48px; z-index: 35;
         transition: transform .25s cubic-bezier(0.2, 0, 0, 1), opacity .22s ease;
       }
@@ -1406,7 +1453,7 @@
         z-index: 65;
       }
       .chat-drawer.open { transform: translateY(0); }
-      #appToast { bottom: calc(192px + env(safe-area-inset-bottom)); }
+      #appToast { bottom: calc(206px + env(safe-area-inset-bottom)); }
     }
   </style>
 </head>
@@ -1588,19 +1635,11 @@
         </div>
 
         <div class="prompt-toolbar">
-          <div class="prompt-toolbar-left">
+          <div class="prompt-tools-left">
             <div class="attach-wrap">
               <button type="button" id="attachBtn" class="icon-btn attach-btn" onmousedown="event.preventDefault()" onclick="toggleAttachMenu('prompt', event)" title="附加檔案" aria-label="Attach files">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
               </button>
-              <div id="promptAttachMenu" class="attach-menu" onclick="event.stopPropagation()">
-                <button type="button" class="attach-menu-item" onclick="closeAllAttachMenus(); $('promptImageInput').click();">
-                  <span>🖼️</span><span data-i18n="attachImage">圖片 / 拍照</span>
-                </button>
-                <button type="button" class="attach-menu-item" onclick="closeAllAttachMenus(); $('promptFileInput').click();">
-                  <span>📄</span><span data-i18n="attachFile">文件 / PDF / 雲端檔案</span>
-                </button>
-              </div>
             </div>
             <div id="quickTypeSelector">
               <button type="button" class="fchip cat-academic" data-type="academic" onmousedown="event.preventDefault()" onclick="setQuickType('academic')"><span class="dot"></span><span data-i18n="academicShort">學術</span></button>
@@ -1608,11 +1647,11 @@
             </div>
           </div>
 
-          <div class="prompt-toolbar-right">
+          <div class="prompt-tools-right">
             <button type="button" id="voiceBtn" class="icon-btn voice-btn" onmousedown="event.preventDefault()" onclick="toggleUnifiedVoice('quickPromptInput', 'voiceBtn')" title="Gemini 語音輸入" aria-label="Gemini Voice Input">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg>
             </button>
-            <button type="button" id="quickAddBtn" class="btn btn-outlined sm" onmousedown="event.preventDefault()" onclick="executeQuickLocalAdd()">
+            <button type="button" id="quickAddBtn" class="btn btn-outlined sm btn-add-local" onmousedown="event.preventDefault()" onclick="executeQuickLocalAdd()">
               <span>＋</span>
               <span data-i18n="addBtn">新增</span>
             </button>
@@ -1624,6 +1663,14 @@
             </button>
           </div>
         </div>
+      </div>
+      <div id="promptAttachMenu" class="attach-menu" onclick="event.stopPropagation()">
+        <button type="button" class="attach-menu-item" onclick="closeAllAttachMenus(); $('promptImageInput').click();">
+          <span>🖼️</span><span data-i18n="attachImage">圖片 / 拍照</span>
+        </button>
+        <button type="button" class="attach-menu-item" onclick="closeAllAttachMenus(); $('promptFileInput').click();">
+          <span>📄</span><span data-i18n="attachFile">文件 / PDF / 雲端檔案</span>
+        </button>
       </div>
     </div>
 
@@ -2466,7 +2513,7 @@
     }
 
     document.addEventListener('click', e => {
-      if (!e.target.closest('.attach-wrap')) closeAllAttachMenus();
+      if (!e.target.closest('.attach-wrap') && !e.target.closest('.attach-menu')) closeAllAttachMenus();
     });
 
     function readFileAsDataUrl(file) {
