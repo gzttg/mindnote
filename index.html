@@ -1471,7 +1471,7 @@
     .chat-toolbar-right { display: flex; align-items: center; gap: 6px; }
     .chat-toolbar .btn-send-up { width: 34px; height: 34px; }
 
-    /* Gemini Live Voice Button & Immersive Overlay inside Chat Drawer */
+    /* Gemini Live In-Place Voice Button, Google 4-Color Breathing Glow & Dividers */
     .chat-live-btn {
       width: 34px; height: 34px; border-radius: 50%; border: none;
       background: linear-gradient(135deg, rgba(66, 133, 244, .12), rgba(155, 114, 203, .14));
@@ -1488,89 +1488,64 @@
     .chat-live-btn:active:not(:disabled) { transform: scale(.93); }
     .chat-live-btn:disabled { opacity: .45; cursor: not-allowed; }
     .chat-live-btn.active {
-      background: linear-gradient(135deg, #2563EB, #7C3AED);
+      background: linear-gradient(135deg, #EF4444, #DC2626);
       color: #fff;
-      box-shadow: 0 4px 16px rgba(99, 102, 241, .38);
+      box-shadow: 0 4px 16px rgba(239, 68, 68, .42);
+    }
+    .chat-live-btn.active:hover:not(:disabled) {
+      background: linear-gradient(135deg, #DC2626, #B91C1C);
+      box-shadow: 0 6px 18px rgba(220, 38, 38, .48);
     }
 
-    .chat-live-overlay {
-      position: absolute; inset: 0; z-index: 25;
-      background: radial-gradient(circle at 50% 34%, rgba(30, 58, 138, .97) 0%, rgba(15, 23, 42, .98) 68%, #090D18 100%);
-      color: #F8FAFC;
-      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-      padding: 20px 22px calc(24px + env(safe-area-inset-bottom));
-      opacity: 0; pointer-events: none;
-      transform: scale(.96);
-      transition: opacity .28s ease, transform .34s cubic-bezier(0.22, 1, 0.36, 1);
+    @keyframes googleLiveBreathe {
+      0%, 100% {
+        box-shadow:
+          0 0 12px 2px rgba(66, 133, 244, 0.45),
+          0 0 24px 4px rgba(234, 67, 53, 0.25),
+          inset 0 0 10px rgba(251, 188, 5, 0.18);
+        border-color: #4285F4;
+      }
+      33% {
+        box-shadow:
+          0 0 18px 4px rgba(234, 67, 53, 0.50),
+          0 0 32px 6px rgba(251, 188, 5, 0.30),
+          inset 0 0 12px rgba(52, 168, 83, 0.20);
+        border-color: #EA4335;
+      }
+      66% {
+        box-shadow:
+          0 0 20px 5px rgba(52, 168, 83, 0.48),
+          0 0 34px 8px rgba(66, 133, 244, 0.32),
+          inset 0 0 12px rgba(66, 133, 244, 0.20);
+        border-color: #34A853;
+      }
     }
-    .chat-live-overlay.open {
-      opacity: 1; pointer-events: auto; transform: scale(1);
+    .chat-drawer.is-live-active .chat-input-wrap {
+      border-width: 2px;
+      background: #fff;
+      animation: googleLiveBreathe 2.8s ease-in-out infinite;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
     }
-    .live-top-bar {
-      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    .live-divider {
+      display: flex; align-items: center; gap: 10px;
+      margin: 14px 0; color: #94A3B8; font-size: 12px; font-weight: 500;
+      user-select: none;
     }
-    .live-pill {
-      display: inline-flex; align-items: center; gap: 7px;
-      padding: 5px 12px; border-radius: 99px;
-      background: rgba(255, 255, 255, .10);
-      border: 1px solid rgba(147, 197, 253, .22);
-      font-size: 12px; font-weight: 600; color: #DBEAFE;
-      max-width: 78%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    .live-divider::before, .live-divider::after {
+      content: ""; flex: 1; height: 1px; background: #CBD5E1;
     }
-    .live-dot {
-      width: 7px; height: 7px; border-radius: 50%; background: #60A5FA;
-      box-shadow: 0 0 10px #60A5FA;
-      animation: voiceDotBlink 1.2s ease-in-out infinite;
+    .chat-ai-model-tag {
+      font-size: 11px; color: #64748B; font-weight: 600;
+      margin: 0 0 4px 4px; display: inline-flex; align-items: center; gap: 5px;
     }
-    .chat-live-overlay[data-state="speaking"] .live-dot { background: #A78BFA; box-shadow: 0 0 10px #A78BFA; }
-    .chat-live-overlay[data-state="thinking"] .live-dot { background: #38BDF8; box-shadow: 0 0 10px #38BDF8; }
-
-    .live-stage {
-      flex: 1; width: 100%; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; gap: 22px;
-      cursor: pointer; user-select: none; text-align: center;
+    .chat-system-notice {
+      align-self: center; max-width: 92%;
+      padding: 7px 12px; border-radius: 12px;
+      background: rgba(239, 68, 68, .08);
+      border: 1px solid rgba(239, 68, 68, .22);
+      color: #B91C1C; font-size: 12px; line-height: 1.5;
+      text-align: center; word-break: break-word;
     }
-    .live-orb {
-      width: 128px; height: 128px; border-radius: 50%;
-      background: radial-gradient(circle at 38% 32%, rgba(96, 165, 250, .42), rgba(124, 58, 237, .28) 58%, rgba(15, 23, 42, .1) 100%);
-      border: 1px solid rgba(147, 197, 253, .30);
-      box-shadow: 0 0 46px rgba(59, 130, 246, .34), inset 0 0 28px rgba(139, 92, 246, .28);
-      display: flex; align-items: center; justify-content: center; gap: 9px;
-      transition: transform .16s ease, box-shadow .22s ease;
-    }
-    .live-bar {
-      width: 8px; height: 22px; border-radius: 99px;
-      background: linear-gradient(180deg, #93C5FD 0%, #60A5FA 52%, #A78BFA 100%);
-      box-shadow: 0 0 14px rgba(147, 197, 253, .55);
-      transition: height .09s ease-out;
-    }
-    .live-bar.mid { height: 34px; }
-    .live-status-text {
-      font-size: 14px; font-weight: 600; color: #E2E8F0; letter-spacing: .01em;
-    }
-    .live-subtitle-box {
-      width: 100%; max-height: 128px; overflow-y: auto;
-      padding: 10px 14px; border-radius: 16px;
-      background: rgba(255, 255, 255, .07);
-      border: 1px solid rgba(255, 255, 255, .10);
-      font-size: 13.5px; line-height: 1.55; color: #F1F5F9;
-      text-align: left;
-    }
-    .live-hint {
-      font-size: 11.5px; color: rgba(203, 213, 225, .75);
-    }
-    .live-controls {
-      display: flex; align-items: center; justify-content: center; gap: 18px;
-    }
-    .live-hangup-btn {
-      width: 56px; height: 56px; border-radius: 50%; border: none;
-      background: linear-gradient(135deg, #EF4444, #DC2626); color: #fff;
-      display: inline-flex; align-items: center; justify-content: center;
-      box-shadow: 0 10px 26px rgba(220, 38, 38, .42);
-      cursor: pointer; transition: transform .25s var(--spring), box-shadow .2s ease;
-    }
-    .live-hangup-btn:hover { transform: scale(1.07); box-shadow: 0 14px 30px rgba(220, 38, 38, .52); }
-    .live-hangup-btn:active { transform: scale(.93); }
 
     @keyframes spin { to { transform: rotate(360deg); } }
 
@@ -2275,7 +2250,7 @@
     <div class="chat-foot">
       <input type="file" id="chatImageInput" accept="image/*" multiple style="display:none" onchange="handleAttachmentFiles('chat', this.files); this.value='';">
       <input type="file" id="chatFileInput" accept=".pdf,.txt,.md,.csv,.json,image/*" multiple style="display:none" onchange="handleAttachmentFiles('chat', this.files); this.value='';">
-      <div class="chat-composer">
+      <div class="chat-composer chat-input-wrap">
         <span id="chatVoiceBadge" class="voice-status-badge" aria-live="polite"></span>
         <div id="chatAttachmentStrip" class="attachment-strip"></div>
         <textarea id="chatInput" class="chat-input" rows="1" autocomplete="off"
@@ -2312,31 +2287,6 @@
             </button>
           </div>
         </div>
-      </div>
-    </div>
-
-    <!-- Gemini Live Voice Overlay -->
-    <div id="chatLiveOverlay" class="chat-live-overlay" data-state="idle" aria-hidden="true">
-      <div class="live-top-bar">
-        <span class="live-pill"><span class="live-dot"></span><span id="liveModeBadge">Gemini Live</span></span>
-        <button type="button" class="icon-btn sm" style="color:#E2E8F0; background:rgba(255,255,255,.1);" onclick="stopLiveVoiceSession()" aria-label="Close Live">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </button>
-      </div>
-      <div class="live-stage" onclick="interruptLiveAi()">
-        <div id="liveOrb" class="live-orb">
-          <span id="liveBar1" class="live-bar"></span>
-          <span id="liveBar2" class="live-bar mid"></span>
-          <span id="liveBar3" class="live-bar"></span>
-        </div>
-        <div id="liveStatusText" class="live-status-text">Listening…</div>
-        <div id="liveSubtitleBox" class="live-subtitle-box" style="display:none;"></div>
-        <div id="liveInterruptHint" class="live-hint">點擊畫面可隨時打斷 AI 說話</div>
-      </div>
-      <div class="live-controls">
-        <button type="button" class="live-hangup-btn" onclick="stopLiveVoiceSession()" title="掛斷 Live 對話" aria-label="Hang up Live voice">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </button>
       </div>
     </div>
   </aside>
@@ -2683,10 +2633,9 @@
         $('chatSendBtn').setAttribute('aria-label', t('chatSend'));
       }
       if ($('chatLiveBtn')) {
-        $('chatLiveBtn').title = t('liveBtnTitle');
+        $('chatLiveBtn').title = (typeof liveSession !== 'undefined' && liveSession.active) ? '結束 Live 對話' : t('liveBtnTitle');
         $('chatLiveBtn').setAttribute('aria-label', t('liveBtnTitle'));
       }
-      if ($('liveInterruptHint')) $('liveInterruptHint').textContent = t('liveHintTap');
       if (typeof updateSyncCloudButtons === 'function') updateSyncCloudButtons();
     }
 
@@ -2821,13 +2770,22 @@
       notes = (Array.isArray(parsed) ? parsed : cloneDefaults()).filter(n => n && !n.isOptimistic).map(normalizeNote);
     } catch (e) { notes = cloneDefaults().map(normalizeNote); }
 
-    function saveState(options = {}) {
-      const triggerSync = options.triggerSync !== false;
+    function commitLocalChange(options = {}) {
+      const opts = (options && typeof options === 'object') ? options : {};
+      if (opts.noteId) {
+        const nowIso = new Date().toISOString();
+        notes = notes.map(n => n.id === opts.noteId ? { ...n, updatedAt: nowIso } : n);
+      }
+      const triggerSync = opts.triggerSync !== false;
       try { localStorage.setItem('mindnote_notes_v2', JSON.stringify(notes.filter(n => !n.isOptimistic))); }
       catch (e) { showToast('⚠️ Storage full, please export backup'); }
       renderCurrentView();
       if (typeof chatOpen !== 'undefined' && chatOpen) renderChatDrawer();
       if (triggerSync && typeof scheduleAutoSync === 'function') scheduleAutoSync();
+    }
+
+    function saveState(options = {}) {
+      commitLocalChange(options);
     }
 
     // ==========================================
@@ -2841,13 +2799,15 @@
     const GH_LAST_SYNC_KEY = 'mindnote_gh_last_sync';
     const DELETED_IDS_KEY = 'mindnote_deleted_ids';
     const TOMBSTONE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+    const GH_AUTO_PULL_COOLDOWN_MS = 10000;
 
     let ghSyncStatus = 'unconfigured'; // 'unconfigured' | 'synced' | 'syncing' | 'offline'
     let ghSyncInFlight = false;
     let ghAutoSyncTimer = null;
     let ghSyncLastError = '';
+    let lastAutoPullAt = 0;
 
-    const sanitizeGhToken = k => String(k || '').replace(/\s+/g, '');
+    const sanitizeGhToken = k => String(k || '').trim().replace(/\s+/g, '');
     const getGhToken = () => sanitizeGhToken(localStorage.getItem(GH_TOKEN_KEY));
     const getGhGistId = () => String(localStorage.getItem(GH_GIST_ID_KEY) || '').trim();
     const isGhAutoSyncEnabled = () => localStorage.getItem(GH_AUTO_SYNC_KEY) !== '0';
@@ -3020,15 +2980,28 @@
         }, 180);
         return;
       }
-      syncWithGitHubGist({ manual: true });
+      clearTimeout(ghAutoSyncTimer);
+      ghAutoSyncTimer = null;
+      syncWithGitHubGist({ manual: true, force: true });
     }
 
     function scheduleAutoSync() {
       if (!getGhToken() || !isGhAutoSyncEnabled()) return;
       clearTimeout(ghAutoSyncTimer);
       ghAutoSyncTimer = setTimeout(() => {
+        ghAutoSyncTimer = null;
         syncWithGitHubGist({ manual: false });
       }, 2000);
+    }
+
+    function triggerAutoPullSync(source = '') {
+      if (!getGhToken() || !isGhAutoSyncEnabled()) return false;
+      if (!navigator.onLine || ghSyncInFlight) return false;
+      const now = Date.now();
+      if (source !== 'boot' && (now - lastAutoPullAt) < GH_AUTO_PULL_COOLDOWN_MS) return false;
+      lastAutoPullAt = now;
+      syncWithGitHubGist({ manual: false });
+      return true;
     }
 
     async function ghApiFetch(url, token, options = {}) {
@@ -3168,7 +3141,7 @@
           const optimistic = notes.filter(n => n && n.isOptimistic);
           notes = [...optimistic, ...merged.notes];
           saveDeletedIds(merged.deletedIds);
-          saveState({ triggerSync: false });
+          commitLocalChange({ triggerSync: false });
         } else {
           saveDeletedIds(merged.deletedIds);
         }
@@ -3197,6 +3170,7 @@
         }
 
         localStorage.setItem(GH_LAST_SYNC_KEY, new Date().toISOString());
+        lastAutoPullAt = Date.now();
         ghSyncStatus = 'synced';
         if (manual) playTickChime();
         return { ok: true };
@@ -3419,7 +3393,7 @@
       recordDeletedIds([...selectedNoteIds]);
       notes = notes.filter(n => !selectedNoteIds.has(n.id));
       selectedNoteIds.clear();
-      saveState();
+      commitLocalChange();
       showToast(`🗑 -${c}`);
     }
     async function deleteNote(id) {
@@ -3429,7 +3403,7 @@
       notes = notes.filter(x => x.id !== id);
       if (aiPickResult?.id === id) aiPickResult = null;
       closeLightboxModal();
-      saveState();
+      commitLocalChange();
     }
 
     function updateNavIndicator(instant = false) {
@@ -4541,7 +4515,7 @@
       renderAttachmentStrip('prompt');
       if (window.innerWidth <= 768) input.blur();
       syncPromptHasText();
-      saveState(); playTickChime();
+      commitLocalChange(); playTickChime();
     }
 
     // Button 2 (Möbius Triangle AI Button): Multimodal Gemini Lite AI capture with spinning Möbius logo
@@ -4579,7 +4553,7 @@
         input.value = '';
         pendingAttachments.prompt = [];
         renderAttachmentStrip('prompt');
-        saveState();
+        commitLocalChange();
         if (p.usedAi) {
           playSuccessChime();
           if (p.modelUsed) showToast(t('generatedByModel')(p.modelUsed), 'api');
@@ -4714,7 +4688,7 @@
         return { ...n, steps: [...old, ...clean], updatedAt: nowIso };
       });
       copilotState = null;
-      saveState(); playSuccessChime();
+      commitLocalChange(); playSuccessChime();
       openLightboxModal(noteId);
     }
 
@@ -5654,7 +5628,7 @@
           const d = JSON.parse(ev.target.result);
           if (Array.isArray(d.notes)) {
             notes = d.notes.filter(n => n && !n.isOptimistic).map(normalizeNote);
-            saveState();
+            commitLocalChange();
             showToast('✅ Imported');
           }
         } catch (err) { showToast('⚠️ Invalid JSON'); }
@@ -5664,7 +5638,7 @@
     }
     async function resetToDefaults() {
       if (!(await askConfirm(t('resetDemo'), t('resetDemo') + '?'))) return;
-      notes = cloneDefaults(); saveState();
+      notes = cloneDefaults(); commitLocalChange();
     }
 
     // ==========================================
@@ -5741,23 +5715,23 @@
         allDone = steps.length > 0 && steps.every(s => s.completed) && !n.completed;
         return { ...n, steps, updatedAt: nowIso };
       });
-      haptic(8); playTickChime(); saveState(); openLightboxModal(noteId);
+      haptic(8); playTickChime(); commitLocalChange(); openLightboxModal(noteId);
       if (allDone) { burst(); playSuccessChime(); }
     }
     function updateStepText(noteId, stepId, text) {
       const nowIso = new Date().toISOString();
       notes = notes.map(n => n.id !== noteId ? n : { ...n, steps: n.steps.map(s => s.id === stepId ? { ...s, text: text.trim() || s.text } : s), updatedAt: nowIso });
-      saveState();
+      commitLocalChange();
     }
     function deleteStepItem(noteId, stepId) {
       const nowIso = new Date().toISOString();
       notes = notes.map(n => n.id !== noteId ? n : { ...n, steps: n.steps.filter(s => s.id !== stepId), updatedAt: nowIso });
-      saveState(); openLightboxModal(noteId);
+      commitLocalChange(); openLightboxModal(noteId);
     }
     function addManualStep(noteId, text) {
       const nowIso = new Date().toISOString();
       notes = notes.map(n => n.id !== noteId ? n : { ...n, steps: [...(n.steps || []), { id: uid('s'), text, completed: false }], updatedAt: nowIso });
-      saveState(); openLightboxModal(noteId);
+      commitLocalChange(); openLightboxModal(noteId);
     }
 
     // Create / Edit Modal (Clean Manual Full Form + Custom 12h AM/PM Picker + Ask AI Workflow)
@@ -5944,7 +5918,7 @@
       } else {
         notes.unshift({ id: uid('note'), type: modalCategory, title, content, reason, createdAt: nowIso, updatedAt: nowIso, dueDate, dueTime, starred: false, completed: false, tags, steps: stepLines.map(text => ({ id: uid('s'), text, completed: false })) });
       }
-      saveState(); closeNewModal(); playTickChime();
+      commitLocalChange(); closeNewModal(); playTickChime();
     }
 
     function toggleNoteComplete(id) {
@@ -5955,9 +5929,9 @@
       if (nowDone && aiPickResult?.id === id) aiPickResult = null;
       haptic(nowDone ? 18 : 8);
       if (nowDone) { burst(pos.x, pos.y); playSuccessChime(); showToast(`🎉 ${n.title}`); }
-      setTimeout(saveState, nowDone ? 160 : 0);
+      setTimeout(() => commitLocalChange(), nowDone ? 160 : 0);
     }
-    function toggleStar(id) { const nowIso = new Date().toISOString(); notes = notes.map(n => n.id === id ? { ...n, starred: !n.starred, updatedAt: nowIso } : n); haptic(6); saveState(); }
+    function toggleStar(id) { const nowIso = new Date().toISOString(); notes = notes.map(n => n.id === id ? { ...n, starred: !n.starred, updatedAt: nowIso } : n); haptic(6); commitLocalChange(); }
 
     // 15-Minute Sprint Timer
     const RING_C = 552.92;
@@ -6007,14 +5981,14 @@
         const raw = sessionStorage.getItem(CHAT_SESSION_KEY);
         const parsed = raw ? JSON.parse(raw) : [];
         if (Array.isArray(parsed)) {
-          chatHistory = parsed.filter(m => m && (m.role === 'user' || m.role === 'model')).slice(-40);
+          chatHistory = parsed.filter(m => m && (m.role === 'user' || m.role === 'model' || m.role === 'divider' || m.role === 'system')).slice(-60);
         }
       } catch (e) {}
     }
 
     function saveChatHistorySession() {
       try {
-        const compact = chatHistory.slice(-40).map(m => ({
+        const compact = chatHistory.slice(-60).map(m => ({
           id: m.id,
           role: m.role,
           text: m.text || '',
@@ -6165,20 +6139,31 @@
         .replace(/\n/g, '<br>');
     }
 
+    const LIVE_WAVE_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+      <line x1="6.5" y1="8.5" x2="6.5" y2="15.5"/>
+      <line x1="12" y1="4.5" x2="12" y2="19.5"/>
+      <line x1="17.5" y1="8.5" x2="17.5" y2="15.5"/>
+    </svg>`;
+    const LIVE_STOP_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>`;
+
     function renderChatDrawer() {
       const body = $('chatBody');
       if (!body) return;
       const hasKey = Boolean(getStoredGeminiKey());
       const pendingCount = notes.filter(n => !n.completed && !n.isOptimistic).length;
-      if ($('chatModelBadge')) $('chatModelBadge').textContent = hasKey ? getStoredChatModel() : '';
+      const drawer = $('chatDrawer');
+      if (drawer) drawer.classList.toggle('is-live-active', liveSession.active);
+      if ($('chatModelBadge')) $('chatModelBadge').textContent = hasKey ? (liveSession.active ? liveSession.modelName : getStoredChatModel()) : '';
       if ($('chatContextCount')) $('chatContextCount').textContent = `(${pendingCount})`;
       if ($('chatContextToggle')) $('chatContextToggle').checked = chatIncludeContext;
       if ($('chatInput')) $('chatInput').disabled = !hasKey || isChatLoading;
       if ($('chatAttachBtn')) $('chatAttachBtn').disabled = !hasKey || isChatLoading;
-      if ($('chatVoiceBtn')) $('chatVoiceBtn').disabled = !hasKey || isChatLoading;
+      if ($('chatVoiceBtn')) $('chatVoiceBtn').disabled = !hasKey || isChatLoading || liveSession.active;
       if ($('chatLiveBtn')) {
         $('chatLiveBtn').disabled = !hasKey;
         $('chatLiveBtn').classList.toggle('active', liveSession.active);
+        $('chatLiveBtn').innerHTML = liveSession.active ? LIVE_STOP_SVG : LIVE_WAVE_SVG;
+        $('chatLiveBtn').title = liveSession.active ? '結束 Live 對話' : t('liveBtnTitle');
       }
       if ($('chatSendBtn')) {
         $('chatSendBtn').disabled = !hasKey || isChatLoading;
@@ -6204,6 +6189,12 @@
       }
 
       body.innerHTML = chatHistory.map(m => {
+        if (m.role === 'divider') {
+          return `<div class="live-divider">${esc(m.text)}</div>`;
+        }
+        if (m.role === 'system') {
+          return `<div class="chat-system-notice">${esc(m.text)}</div>`;
+        }
         const attHtml = (m.attachments && m.attachments.length)
           ? `<div class="chat-msg-attachments">${m.attachments.map(a =>
               a.kind === 'image' && a.dataUrl
@@ -6211,13 +6202,16 @@
                 : `<span class="chat-msg-att-pill">📄 ${esc(a.name)}</span>`
             ).join('')}</div>`
           : '';
+        const modelTagHtml = (m.role === 'model' && m.modelUsed)
+          ? `<div class="chat-ai-model-tag">${esc(m.modelUsed)}</div>`
+          : '';
         return `
         <div class="chat-msg-wrap ${m.role}">
+          ${modelTagHtml}
           <div class="chat-bubble">${attHtml}${m.text ? formatChatBubbleHtml(m.text) : ''}</div>
           ${m.role === 'model' ? `
             <div class="chat-model-caption">
               <button type="button" class="chat-save-btn" onclick="saveChatReplyAsNote('${esc(m.id)}')">${esc(t('chatSaveAsNote'))}</button>
-              ${m.modelUsed ? `<span>${esc(t('generatedByModel')(m.modelUsed))}</span>` : ''}
             </div>` : ''}
         </div>`;
       }).join('') + (isChatLoading ? `
@@ -6257,7 +6251,7 @@
       renderChatDrawer();
 
       const contextHeader = buildChatSystemContextHeader();
-      const recent = chatHistory.slice(-14);
+      const recent = chatHistory.filter(m => m.role === 'user' || m.role === 'model').slice(-14);
       const contents = recent.map((m, idx) => {
         const { parts: attParts, textContext } = buildGeminiPartsFromAttachments(m.attachments || []);
         const baseMsgText = m.text || (attParts.length ? 'Please analyze the attached file(s).' : '');
@@ -6283,270 +6277,253 @@
     }
 
     // ==========================================
-    // 9.6 Gemini Live Real-Time Voice Engine (WebSocket Bidi + Seamless Continuous Fallback)
+    // 9.6 Native End-to-End Gemini Live Engine (BidiGenerateContent WebSocket Audio-to-Audio)
     // ==========================================
     const liveSession = {
       active: false,
-      mode: 'idle', // 'ws' | 'fallback' | 'idle'
-      state: 'idle', // 'connecting' | 'listening' | 'thinking' | 'speaking'
       ws: null,
       wsReady: false,
+      hadError: false,
+      userInitiatedClose: false,
       stream: null,
       audioCtx: null,
-      analyser: null,
+      sourceNode: null,
+      workletNode: null,
+      workletUrl: '',
       processor: null,
+      silentGain: null,
       playCtx: null,
       nextPlayTime: 0,
-      activeSources: [],
-      recognition: null,
-      rafId: null,
-      wsTextBuffer: '',
+      activeAudioSources: [],
       modelName: '',
-      restartTimer: null
+      currentUserMsgId: null,
+      currentAiMsgId: null
     };
 
-    function setLiveOverlayState(state, statusLabel = '', subtitle = null) {
-      liveSession.state = state;
-      const overlay = $('chatLiveOverlay');
-      if (overlay) overlay.dataset.state = state;
-      if ($('liveStatusText') && statusLabel) $('liveStatusText').textContent = statusLabel;
-      const subBox = $('liveSubtitleBox');
-      if (subBox && subtitle !== null) {
-        if (subtitle) {
-          subBox.style.display = 'block';
-          subBox.textContent = subtitle;
-          subBox.scrollTop = subBox.scrollHeight;
-        } else {
-          subBox.style.display = 'none';
-          subBox.textContent = '';
+    function downsampleTo16kInt16(float32Array, inputSampleRate, targetRate = 16000) {
+      if (!float32Array || !float32Array.length) return new Int16Array(0);
+      const inRate = Number(inputSampleRate) || targetRate;
+      if (Math.abs(inRate - targetRate) < 1) {
+        const out = new Int16Array(float32Array.length);
+        for (let i = 0; i < float32Array.length; i++) {
+          const s = Math.max(-1, Math.min(1, float32Array[i]));
+          out[i] = s < 0 ? Math.round(s * 0x8000) : Math.round(s * 0x7FFF);
         }
+        return out;
       }
-    }
-
-    function startLiveVisualizer() {
-      cancelAnimationFrame(liveSession.rafId);
-      const b1 = $('liveBar1'), b2 = $('liveBar2'), b3 = $('liveBar3'), orb = $('liveOrb');
-      const dataArr = liveSession.analyser ? new Uint8Array(liveSession.analyser.frequencyBinCount) : null;
-      const tick = () => {
-        if (!liveSession.active) return;
-        let level = 0;
-        if (liveSession.analyser && dataArr) {
-          liveSession.analyser.getByteFrequencyData(dataArr);
-          let sum = 0;
-          for (let i = 0; i < dataArr.length; i++) sum += dataArr[i];
-          level = (sum / dataArr.length) / 140;
-        }
-        const tNow = performance.now() / 160;
-        if (liveSession.state === 'speaking') {
-          level = Math.max(level, 0.38 + Math.abs(Math.sin(tNow)) * 0.45);
-        } else if (liveSession.state === 'thinking') {
-          level = 0.22 + Math.abs(Math.sin(tNow * 0.7)) * 0.22;
-        }
-        const clamped = Math.min(1, Math.max(0.05, level));
-        const hSide = Math.round(16 + clamped * 30 + Math.sin(tNow * 1.4) * 4);
-        const hMid = Math.round(24 + clamped * 44 + Math.cos(tNow * 1.2) * 5);
-        if (b1) b1.style.height = `${Math.max(14, hSide)}px`;
-        if (b2) b2.style.height = `${Math.max(20, hMid)}px`;
-        if (b3) b3.style.height = `${Math.max(14, Math.round(hSide * 0.92 + 3))}px`;
-        if (orb) orb.style.transform = `scale(${(1 + clamped * 0.08).toFixed(3)})`;
-        liveSession.rafId = requestAnimationFrame(tick);
-      };
-      liveSession.rafId = requestAnimationFrame(tick);
-    }
-
-    function floatTo16BitPcmBase64(float32Array, inputRate, targetRate = 16000) {
-      const ratio = inputRate / targetRate;
+      const ratio = inRate / targetRate;
       const outLen = Math.max(1, Math.floor(float32Array.length / ratio));
-      const buffer = new ArrayBuffer(outLen * 2);
-      const view = new DataView(buffer);
+      const out = new Int16Array(outLen);
+      const lastIdx = float32Array.length - 1;
       for (let i = 0; i < outLen; i++) {
-        const idx = Math.min(float32Array.length - 1, Math.floor(i * ratio));
-        const s = Math.max(-1, Math.min(1, float32Array[idx]));
-        view.setInt16(i * 2, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+        const pos = i * ratio;
+        const idx0 = Math.floor(pos);
+        const idx1 = Math.min(lastIdx, idx0 + 1);
+        const frac = pos - idx0;
+        const sample = float32Array[idx0] + (float32Array[idx1] - float32Array[idx0]) * frac;
+        const clamped = Math.max(-1, Math.min(1, sample));
+        out[i] = clamped < 0 ? Math.round(clamped * 0x8000) : Math.round(clamped * 0x7FFF);
       }
-      const bytes = new Uint8Array(buffer);
+      return out;
+    }
+
+    function int16ToBase64(int16Array) {
+      const buf = new ArrayBuffer(int16Array.length * 2);
+      const view = new DataView(buf);
+      for (let i = 0; i < int16Array.length; i++) {
+        view.setInt16(i * 2, int16Array[i], true); // Little-Endian
+      }
+      const bytes = new Uint8Array(buf);
       let bin = '';
-      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      const chunk = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunk) {
+        bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+      }
       return btoa(bin);
     }
 
+    function sendLiveMicFloat32Chunk(float32Array, inputSampleRate) {
+      if (!liveSession.active || !liveSession.wsReady || !liveSession.ws || liveSession.ws.readyState !== 1) return;
+      if (!float32Array || !float32Array.length) return;
+      const pcm16 = downsampleTo16kInt16(float32Array, inputSampleRate, 16000);
+      if (!pcm16.length) return;
+      const base64Pcm = int16ToBase64(pcm16);
+      try {
+        liveSession.ws.send(JSON.stringify({
+          realtimeInput: {
+            mediaChunks: [{ mimeType: 'audio/pcm;rate=16000', data: base64Pcm }]
+          }
+        }));
+      } catch (err) {}
+    }
+
+    function clearLiveAudioQueue() {
+      liveSession.activeAudioSources.forEach(src => {
+        try { src.onended = null; src.stop(); } catch (e) {}
+      });
+      liveSession.activeAudioSources = [];
+      liveSession.nextPlayTime = liveSession.playCtx ? liveSession.playCtx.currentTime : 0;
+    }
+
     function playPcm24kBase64(base64Str) {
+      if (!liveSession.active || !base64Str) return;
       try {
         const A = window.AudioContext || window.webkitAudioContext;
         if (!A) return;
-        if (!liveSession.playCtx) liveSession.playCtx = new A({ sampleRate: 24000 });
-        if (liveSession.playCtx.state === 'suspended') liveSession.playCtx.resume();
+        if (!liveSession.playCtx) {
+          liveSession.playCtx = new A({ sampleRate: 24000 });
+          liveSession.nextPlayTime = liveSession.playCtx.currentTime;
+        }
+        if (liveSession.playCtx.state === 'suspended') {
+          liveSession.playCtx.resume().catch(() => {});
+        }
         const bin = atob(base64Str);
-        const len = Math.floor(bin.length / 2);
-        if (!len) return;
-        const float32 = new Float32Array(len);
-        for (let i = 0; i < len; i++) {
+        const sampleCount = Math.floor(bin.length / 2);
+        if (!sampleCount) return;
+        const float32 = new Float32Array(sampleCount);
+        for (let i = 0; i < sampleCount; i++) {
           let val = (bin.charCodeAt(i * 2 + 1) << 8) | bin.charCodeAt(i * 2);
           if (val >= 0x8000) val -= 0x10000;
-          float32[i] = val / 0x8000;
+          float32[i] = val / 32768;
         }
-        const buf = liveSession.playCtx.createBuffer(1, len, 24000);
+        const buf = liveSession.playCtx.createBuffer(1, sampleCount, 24000);
         buf.getChannelData(0).set(float32);
         const src = liveSession.playCtx.createBufferSource();
         src.buffer = buf;
         src.connect(liveSession.playCtx.destination);
-        const now = liveSession.playCtx.currentTime;
-        const startAt = Math.max(now + 0.01, liveSession.nextPlayTime);
+        const startAt = Math.max(liveSession.playCtx.currentTime, liveSession.nextPlayTime);
         src.start(startAt);
         liveSession.nextPlayTime = startAt + buf.duration;
-        liveSession.activeSources.push(src);
+        liveSession.activeAudioSources.push(src);
         src.onended = () => {
-          liveSession.activeSources = liveSession.activeSources.filter(s => s !== src);
-          if (!liveSession.activeSources.length && liveSession.active && liveSession.mode === 'ws') {
-            setLiveOverlayState('listening', t('liveListening'));
-          }
+          liveSession.activeAudioSources = liveSession.activeAudioSources.filter(s => s !== src);
         };
       } catch (e) {}
     }
 
-    function stopLiveAudioPlayback() {
-      try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
-      liveSession.activeSources.forEach(src => { try { src.stop(); } catch (e) {} });
-      liveSession.activeSources = [];
-      liveSession.nextPlayTime = 0;
-    }
-
-    function interruptLiveAi() {
-      if (!liveSession.active) return;
-      if (liveSession.state === 'speaking') {
-        stopLiveAudioPlayback();
-        haptic(8);
-        setLiveOverlayState('listening', t('liveListening'));
-        if (liveSession.mode === 'fallback') startContinuousFallbackListen();
-      }
-    }
-
-    function startContinuousFallbackListen() {
-      if (!liveSession.active || liveSession.mode !== 'fallback') return;
-      clearTimeout(liveSession.restartTimer);
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) {
-        setLiveOverlayState('listening', t('voiceNoMic'));
-        return;
-      }
-      if (liveSession.recognition) {
-        try { liveSession.recognition.onresult = null; liveSession.recognition.onend = null; liveSession.recognition.onerror = null; liveSession.recognition.stop(); } catch (e) {}
-        liveSession.recognition = null;
-      }
-
-      const rec = new SR();
-      rec.lang = currentLang === 'en' ? 'en-US' : currentLang === 'zh-CN' ? 'zh-CN' : 'zh-TW';
-      rec.continuous = false;
-      rec.interimResults = true;
-      let finalBuf = '';
-      let interimBuf = '';
-
-      rec.onstart = () => {
-        if (liveSession.active) setLiveOverlayState('listening', t('liveListening'));
-      };
-      rec.onresult = ev => {
-        if (!liveSession.active) return;
-        interimBuf = '';
-        for (let i = ev.resultIndex; i < ev.results.length; i++) {
-          const chunk = ev.results[i]?.[0]?.transcript || '';
-          if (ev.results[i].isFinal) finalBuf += chunk;
-          else interimBuf += chunk;
-        }
-        const preview = cleanTranscribedText(finalBuf + interimBuf);
-        if (preview) setLiveOverlayState('listening', t('liveListening'), preview);
-      };
-      rec.onerror = ev => {
-        if (!liveSession.active) return;
-        if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') {
-          showToast(t('voiceMicDenied'), 'api');
-          stopLiveVoiceSession();
-        }
-      };
-      rec.onend = async () => {
-        if (!liveSession.active || liveSession.mode !== 'fallback') return;
-        const spoken = cleanTranscribedText(finalBuf || interimBuf);
-        if (!spoken) {
-          liveSession.restartTimer = setTimeout(() => startContinuousFallbackListen(), 320);
-          return;
-        }
-        await handleLiveFallbackTurn(spoken);
-      };
-
-      liveSession.recognition = rec;
-      try { rec.start(); } catch (e) {
-        liveSession.restartTimer = setTimeout(() => startContinuousFallbackListen(), 500);
-      }
-    }
-
-    async function handleLiveFallbackTurn(userText) {
-      if (!liveSession.active) return;
-      setLiveOverlayState('thinking', t('liveThinking'), userText);
-      chatHistory.push({ id: uid('cm'), role: 'user', text: userText, attachments: [] });
+    function appendLiveSystemNotice(text) {
+      if (!text) return;
+      chatHistory.push({ id: uid('sys'), role: 'system', text: String(text) });
       saveChatHistorySession();
       renderChatDrawer();
+    }
 
-      const contextHeader = buildChatSystemContextHeader() + '\n[Voice Conversation Style: Reply concisely in 1-3 spoken sentences without markdown tables or code blocks.]';
-      const recent = chatHistory.slice(-12);
-      const contents = recent.map((m, idx) => ({
-        role: m.role,
-        parts: [{ text: (idx === 0 && m.role === 'user') ? `${contextHeader}\n\n${m.text}` : m.text }]
-      }));
-
-      const res = await callGeminiWithFallback(contents, { temperature: 0.55, maxOutputTokens: 600 }, { silent: true, timeoutMs: 22000, role: 'chat' });
-      if (!liveSession.active) return;
-
-      if (!res.ok) {
-        setLiveOverlayState('listening', t('liveListening'), `⚠️ ${res.error}`);
-        liveSession.restartTimer = setTimeout(() => startContinuousFallbackListen(), 1200);
-        return;
+    function appendLiveTranscriptBubble(role, chunk) {
+      const piece = String(chunk || '');
+      if (!piece) return;
+      if (role === 'user') {
+        liveSession.currentAiMsgId = null;
+        let msg = liveSession.currentUserMsgId
+          ? chatHistory.find(m => m.id === liveSession.currentUserMsgId)
+          : null;
+        if (!msg) {
+          msg = { id: uid('liveu'), role: 'user', text: piece, attachments: [], isLive: true };
+          chatHistory.push(msg);
+          liveSession.currentUserMsgId = msg.id;
+        } else {
+          msg.text += piece;
+        }
+      } else {
+        liveSession.currentUserMsgId = null;
+        let msg = liveSession.currentAiMsgId
+          ? chatHistory.find(m => m.id === liveSession.currentAiMsgId)
+          : null;
+        if (!msg) {
+          msg = { id: uid('livea'), role: 'model', text: piece, modelUsed: liveSession.modelName, isLive: true };
+          chatHistory.push(msg);
+          liveSession.currentAiMsgId = msg.id;
+        } else {
+          msg.text += piece;
+        }
       }
-
-      const replyText = res.text;
-      chatHistory.push({ id: uid('cm'), role: 'model', text: replyText, modelUsed: res.model });
-      saveChatHistorySession();
       renderChatDrawer();
+    }
 
-      const spokenClean = replyText.replace(/[*#`_~]/g, '').replace(/\s+/g, ' ').trim();
-      setLiveOverlayState('speaking', t('liveSpeaking'), replyText);
+    async function setupLiveMicCapture(stream) {
+      const A = window.AudioContext || window.webkitAudioContext;
+      if (!A) throw new Error('Web Audio API unavailable');
+      const audioCtx = new A();
+      if (audioCtx.state === 'suspended') {
+        await audioCtx.resume().catch(() => {});
+      }
+      liveSession.audioCtx = audioCtx;
+      const srcNode = audioCtx.createMediaStreamSource(stream);
+      liveSession.sourceNode = srcNode;
 
-      if (window.speechSynthesis && spokenClean) {
+      const silentGain = audioCtx.createGain();
+      silentGain.gain.value = 0;
+      silentGain.connect(audioCtx.destination);
+      liveSession.silentGain = silentGain;
+
+      // Prefer AudioWorklet via Blob URL, fallback cleanly to ScriptProcessorNode
+      if (audioCtx.audioWorklet && typeof AudioWorkletNode !== 'undefined') {
         try {
-          window.speechSynthesis.cancel();
-          const utter = new SpeechSynthesisUtterance(spokenClean);
-          utter.lang = /[\u4e00-\u9fff]/.test(spokenClean) ? (currentLang === 'zh-CN' ? 'zh-CN' : 'zh-TW') : 'en-US';
-          utter.rate = 1.05;
-          utter.onend = () => {
-            if (liveSession.active && liveSession.mode === 'fallback') {
-              setLiveOverlayState('listening', t('liveListening'));
-              liveSession.restartTimer = setTimeout(() => startContinuousFallbackListen(), 260);
+          const workletCode = `
+            class MindNotePcmCaptureProcessor extends AudioWorkletProcessor {
+              constructor() {
+                super();
+                this._buf = new Float32Array(2048);
+                this._offset = 0;
+              }
+              process(inputs) {
+                const input = inputs[0] && inputs[0][0];
+                if (!input) return true;
+                let readPos = 0;
+                while (readPos < input.length) {
+                  const take = Math.min(input.length - readPos, this._buf.length - this._offset);
+                  this._buf.set(input.subarray(readPos, readPos + take), this._offset);
+                  this._offset += take;
+                  readPos += take;
+                  if (this._offset >= this._buf.length) {
+                    const out = this._buf.slice();
+                    this.port.postMessage(out, [out.buffer]);
+                    this._offset = 0;
+                  }
+                }
+                return true;
+              }
+            }
+            registerProcessor('mindnote-pcm-capture', MindNotePcmCaptureProcessor);
+          `;
+          const blobUrl = URL.createObjectURL(new Blob([workletCode], { type: 'application/javascript' }));
+          liveSession.workletUrl = blobUrl;
+          await audioCtx.audioWorklet.addModule(blobUrl);
+          if (!liveSession.active || liveSession.audioCtx !== audioCtx) return;
+          const workletNode = new AudioWorkletNode(audioCtx, 'mindnote-pcm-capture', {
+            numberOfInputs: 1,
+            numberOfOutputs: 1,
+            channelCount: 1
+          });
+          workletNode.port.onmessage = ev => {
+            if (ev.data instanceof Float32Array) {
+              sendLiveMicFloat32Chunk(ev.data, audioCtx.sampleRate);
             }
           };
-          utter.onerror = () => {
-            if (liveSession.active && liveSession.mode === 'fallback') {
-              liveSession.restartTimer = setTimeout(() => startContinuousFallbackListen(), 360);
-            }
-          };
-          window.speechSynthesis.speak(utter);
+          srcNode.connect(workletNode);
+          workletNode.connect(silentGain);
+          liveSession.workletNode = workletNode;
           return;
-        } catch (e) {}
+        } catch (workletErr) {
+          if (liveSession.workletUrl) {
+            try { URL.revokeObjectURL(liveSession.workletUrl); } catch (e) {}
+            liveSession.workletUrl = '';
+          }
+        }
       }
-      liveSession.restartTimer = setTimeout(() => startContinuousFallbackListen(), 1000);
-    }
 
-    function switchLiveToFallbackMode() {
-      if (!liveSession.active) return;
-      if (liveSession.ws) {
-        try { liveSession.ws.onclose = null; liveSession.ws.onerror = null; liveSession.ws.close(); } catch (e) {}
-        liveSession.ws = null;
+      if (typeof audioCtx.createScriptProcessor === 'function') {
+        const proc = audioCtx.createScriptProcessor(4096, 1, 1);
+        proc.onaudioprocess = ev => {
+          const ch = ev.inputBuffer.getChannelData(0);
+          sendLiveMicFloat32Chunk(ch, audioCtx.sampleRate);
+        };
+        srcNode.connect(proc);
+        proc.connect(silentGain);
+        liveSession.processor = proc;
+        return;
       }
-      if (liveSession.processor) {
-        try { liveSession.processor.disconnect(); } catch (e) {}
-        liveSession.processor = null;
-      }
-      liveSession.mode = 'fallback';
-      if ($('liveModeBadge')) $('liveModeBadge').textContent = `${t('liveFallbackNote')} · ${getStoredChatModel()}`;
-      setLiveOverlayState('listening', t('liveListening'));
-      startContinuousFallbackListen();
+
+      throw new Error('No supported PCM audio capture node available');
     }
 
     async function startLiveVoiceSession() {
@@ -6556,168 +6533,207 @@
         return;
       }
       if (liveSession.active) return;
+      if (typeof voiceState !== 'undefined' && voiceState.active) stopUnifiedVoice();
 
       liveSession.active = true;
       liveSession.wsReady = false;
-      liveSession.wsTextBuffer = '';
+      liveSession.hadError = false;
+      liveSession.userInitiatedClose = false;
       liveSession.modelName = getStoredLiveModel();
-      const useNativeWs = isNativeLiveModel(liveSession.modelName);
+      liveSession.currentUserMsgId = null;
+      liveSession.currentAiMsgId = null;
 
-      const overlay = $('chatLiveOverlay');
-      if (overlay) {
-        overlay.classList.add('open');
-        overlay.setAttribute('aria-hidden', 'false');
-      }
-      if ($('chatLiveBtn')) $('chatLiveBtn').classList.add('active');
-      if ($('liveModeBadge')) {
-        $('liveModeBadge').textContent = useNativeWs
-          ? `Gemini Live · ${liveSession.modelName}`
-          : `${t('liveFallbackNote')} · ${getStoredChatModel()}`;
-      }
-      setLiveOverlayState('connecting', t('liveConnecting'), '');
-      pushOverlayHistory('live');
+      chatHistory.push({ id: uid('div'), role: 'divider', text: 'live對話' });
+      saveChatHistorySession();
+      renderChatDrawer();
 
-      // Acquire mic for reactive waveform (and PCM streaming when using WebSocket)
+      // 1. Pre-warm playback AudioContext inside user gesture
       try {
-        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-          liveSession.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-          const A = window.AudioContext || window.webkitAudioContext;
-          if (A) {
-            liveSession.audioCtx = new A();
-            const srcNode = liveSession.audioCtx.createMediaStreamSource(liveSession.stream);
-            liveSession.analyser = liveSession.audioCtx.createAnalyser();
-            liveSession.analyser.fftSize = 128;
-            srcNode.connect(liveSession.analyser);
-            if (useNativeWs && typeof liveSession.audioCtx.createScriptProcessor === 'function') {
-              const proc = liveSession.audioCtx.createScriptProcessor(4096, 1, 1);
-              proc.onaudioprocess = ev => {
-                if (!liveSession.active || liveSession.mode !== 'ws' || !liveSession.wsReady || !liveSession.ws || liveSession.ws.readyState !== 1) return;
-                const ch = ev.inputBuffer.getChannelData(0);
-                const b64 = floatTo16BitPcmBase64(ch, liveSession.audioCtx.sampleRate, 16000);
-                try {
-                  liveSession.ws.send(JSON.stringify({
-                    realtimeInput: { mediaChunks: [{ mimeType: 'audio/pcm;rate=16000', data: b64 }] }
-                  }));
-                } catch (err) {}
-              };
-              srcNode.connect(proc);
-              proc.connect(liveSession.audioCtx.destination);
-              liveSession.processor = proc;
-            }
-          }
+        const A = window.AudioContext || window.webkitAudioContext;
+        if (A && !liveSession.playCtx) {
+          liveSession.playCtx = new A({ sampleRate: 24000 });
+          liveSession.nextPlayTime = liveSession.playCtx.currentTime;
         }
-      } catch (err) {
-        showToast(t('voiceMicDenied'), 'api');
-        stopLiveVoiceSession();
-        return;
-      }
+        if (liveSession.playCtx && liveSession.playCtx.state === 'suspended') {
+          liveSession.playCtx.resume().catch(() => {});
+        }
+      } catch (e) {}
 
-      startLiveVisualizer();
-
-      if (!useNativeWs) {
-        switchLiveToFallbackMode();
-        return;
-      }
-
-      // Engine A: Native Gemini Live WebSocket (BidiGenerateContent) with automatic seamless fallback
-      liveSession.mode = 'ws';
-      const wsUrl = `wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=${encodeURIComponent(apiKey)}`;
+      // 2. Request Microphone & initialize 16kHz PCM pipeline
       try {
-        const ws = new WebSocket(wsUrl);
-        liveSession.ws = ws;
-        const handshakeGuard = setTimeout(() => {
-          if (liveSession.active && liveSession.mode === 'ws' && !liveSession.wsReady) {
-            switchLiveToFallbackMode();
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          throw new Error('此瀏覽器不支援麥克風存取 (getUserMedia)');
+        }
+        const stream = await navigator.mediaDevices.getUserMedia({
+          audio: {
+            echoCancellation: true,
+            noiseSuppression: true,
+            autoGainControl: true,
+            channelCount: 1
           }
-        }, 4000);
+        });
+        if (!liveSession.active) {
+          stream.getTracks().forEach(tr => tr.stop());
+          return;
+        }
+        liveSession.stream = stream;
+        await setupLiveMicCapture(stream);
+        if (!liveSession.active) return;
+      } catch (err) {
+        appendLiveSystemNotice(`⚠️ 無法啟動麥克風：${err?.message || t('voiceMicDenied')}`);
+        stopLiveVoiceSession(true);
+        return;
+      }
 
-        ws.onopen = () => {
-          if (!liveSession.active) { try { ws.close(); } catch (e) {} return; }
+      // 3. Open Native Gemini Live BidiGenerateContent WebSocket
+      const wsUrl = `wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=${encodeURIComponent(apiKey)}`;
+      let ws;
+      try {
+        ws = new WebSocket(wsUrl);
+      } catch (err) {
+        appendLiveSystemNotice(`⚠️ 無法建立 Gemini Live WebSocket 連線：${err?.message || err}`);
+        stopLiveVoiceSession(true);
+        return;
+      }
+      liveSession.ws = ws;
+
+      ws.onopen = () => {
+        if (!liveSession.active || ws !== liveSession.ws) {
+          try { ws.close(); } catch (e) {}
+          return;
+        }
+        try {
           ws.send(JSON.stringify({
             setup: {
               model: `models/${liveSession.modelName}`,
               generationConfig: { responseModalities: ['AUDIO'] },
-              systemInstruction: { parts: [{ text: buildChatSystemContextHeader() }] }
+              systemInstruction: { parts: [{ text: buildChatSystemContextHeader() }] },
+              inputAudioTranscription: {},
+              outputAudioTranscription: {}
             }
           }));
-        };
+        } catch (sendErr) {
+          appendLiveSystemNotice(`⚠️ 傳送 Live Setup 失敗：${sendErr?.message || sendErr}`);
+          stopLiveVoiceSession(true);
+        }
+      };
 
-        ws.onmessage = async ev => {
-          if (!liveSession.active) return;
-          try {
-            const raw = ev.data instanceof Blob ? await ev.data.text() : String(ev.data || '');
-            const msg = JSON.parse(raw);
-            if (msg.setupComplete) {
-              clearTimeout(handshakeGuard);
-              liveSession.wsReady = true;
-              setLiveOverlayState('listening', t('liveListening'));
-              return;
-            }
-            const sc = msg.serverContent;
-            if (sc?.interrupted) {
-              stopLiveAudioPlayback();
-              setLiveOverlayState('listening', t('liveListening'));
-            }
-            const parts = sc?.modelTurn?.parts || [];
-            for (const p of parts) {
-              if (p?.inlineData?.data && /audio\/pcm/i.test(p.inlineData.mimeType || '')) {
-                setLiveOverlayState('speaking', t('liveSpeaking'));
-                playPcm24kBase64(p.inlineData.data);
-              }
-              if (p?.text) {
-                liveSession.wsTextBuffer += p.text;
-                setLiveOverlayState('speaking', t('liveSpeaking'), liveSession.wsTextBuffer);
-              }
-            }
-            if (sc?.outputTranscription?.text) {
-              liveSession.wsTextBuffer += sc.outputTranscription.text;
-              setLiveOverlayState('speaking', t('liveSpeaking'), liveSession.wsTextBuffer);
-            }
-            if (sc?.turnComplete && liveSession.wsTextBuffer.trim()) {
-              chatHistory.push({ id: uid('cm'), role: 'model', text: liveSession.wsTextBuffer.trim(), modelUsed: liveSession.modelName });
-              liveSession.wsTextBuffer = '';
-              saveChatHistorySession();
-              renderChatDrawer();
-            }
-          } catch (e) {}
-        };
+      ws.onmessage = async ev => {
+        if (!liveSession.active || ws !== liveSession.ws) return;
+        let raw = '';
+        try {
+          raw = ev.data instanceof Blob ? await ev.data.text() : String(ev.data || '');
+        } catch (readErr) {
+          return;
+        }
+        if (!raw) return;
+        let msg;
+        try { msg = JSON.parse(raw); } catch (parseErr) { return; }
 
-        ws.onerror = () => {
-          clearTimeout(handshakeGuard);
-          if (liveSession.active && !liveSession.wsReady) switchLiveToFallbackMode();
-        };
-        ws.onclose = () => {
-          clearTimeout(handshakeGuard);
-          if (liveSession.active && liveSession.mode === 'ws') {
-            if (!liveSession.wsReady) switchLiveToFallbackMode();
-            else stopLiveVoiceSession();
+        if (msg.error) {
+          liveSession.hadError = true;
+          const errMsg = msg.error.message || JSON.stringify(msg.error);
+          appendLiveSystemNotice(`⚠️ Gemini Live 錯誤 (${msg.error.code || 'API'}): ${errMsg}`);
+          stopLiveVoiceSession(true);
+          return;
+        }
+
+        if (msg.setupComplete) {
+          liveSession.wsReady = true;
+          playTickChime();
+          return;
+        }
+
+        const sc = msg.serverContent;
+        if (!sc) return;
+
+        // Native Barge-in: immediately halt scheduled AI playback when user interrupts
+        if (sc.interrupted === true) {
+          clearLiveAudioQueue();
+          liveSession.currentAiMsgId = null;
+        }
+
+        // User speech live transcription (right-side bubble)
+        if (sc.inputTranscription && sc.inputTranscription.text) {
+          appendLiveTranscriptBubble('user', sc.inputTranscription.text);
+        }
+
+        // AI audio chunks (24kHz PCM) & optional direct text parts
+        const parts = sc.modelTurn?.parts || [];
+        for (const p of parts) {
+          if (p?.inlineData?.data && /audio\/pcm/i.test(p.inlineData.mimeType || '')) {
+            playPcm24kBase64(p.inlineData.data);
           }
-        };
-      } catch (e) {
-        switchLiveToFallbackMode();
-      }
+          if (p?.text && !sc.outputTranscription?.text) {
+            appendLiveTranscriptBubble('model', p.text);
+          }
+        }
+
+        // AI speech live transcription (left-side bubble with model tag)
+        if (sc.outputTranscription && sc.outputTranscription.text) {
+          appendLiveTranscriptBubble('model', sc.outputTranscription.text);
+        }
+
+        if (sc.turnComplete) {
+          liveSession.currentUserMsgId = null;
+          liveSession.currentAiMsgId = null;
+          saveChatHistorySession();
+        }
+      };
+
+      ws.onerror = () => {
+        if (ws !== liveSession.ws) return;
+        liveSession.hadError = true;
+      };
+
+      ws.onclose = ev => {
+        if (ws !== liveSession.ws) return;
+        const wasUnexpected = !liveSession.userInitiatedClose && (!liveSession.wsReady || ev.code !== 1000 || liveSession.hadError);
+        if (wasUnexpected && liveSession.active) {
+          const reasonPart = ev.reason ? ` — ${ev.reason}` : '';
+          appendLiveSystemNotice(`⚠️ Gemini Live 連線中斷 (code: ${ev.code || 'unknown'}${reasonPart})。目前模型：${liveSession.modelName}`);
+        }
+        if (liveSession.active) {
+          stopLiveVoiceSession(true);
+        }
+      };
     }
 
-    function stopLiveVoiceSession(fromPopstate = false) {
+    function stopLiveVoiceSession(fromSystemOrDrawer = false) {
       const wasActive = liveSession.active;
+      liveSession.userInitiatedClose = !fromSystemOrDrawer;
       liveSession.active = false;
-      liveSession.mode = 'idle';
       liveSession.wsReady = false;
-      clearTimeout(liveSession.restartTimer);
-      cancelAnimationFrame(liveSession.rafId);
-      stopLiveAudioPlayback();
+      liveSession.hadError = false;
+      liveSession.currentUserMsgId = null;
+      liveSession.currentAiMsgId = null;
+
+      clearLiveAudioQueue();
 
       if (liveSession.ws) {
-        try { liveSession.ws.onclose = null; liveSession.ws.onerror = null; liveSession.ws.close(); } catch (e) {}
+        const wsRef = liveSession.ws;
         liveSession.ws = null;
+        try { wsRef.onopen = null; wsRef.onmessage = null; wsRef.onerror = null; wsRef.onclose = null; wsRef.close(1000, 'Live ended'); } catch (e) {}
       }
-      if (liveSession.recognition) {
-        try { liveSession.recognition.onresult = null; liveSession.recognition.onend = null; liveSession.recognition.onerror = null; liveSession.recognition.stop(); } catch (e) {}
-        liveSession.recognition = null;
+      if (liveSession.workletNode) {
+        try { liveSession.workletNode.port.onmessage = null; liveSession.workletNode.disconnect(); } catch (e) {}
+        liveSession.workletNode = null;
+      }
+      if (liveSession.workletUrl) {
+        try { URL.revokeObjectURL(liveSession.workletUrl); } catch (e) {}
+        liveSession.workletUrl = '';
       }
       if (liveSession.processor) {
-        try { liveSession.processor.disconnect(); } catch (e) {}
+        try { liveSession.processor.onaudioprocess = null; liveSession.processor.disconnect(); } catch (e) {}
         liveSession.processor = null;
+      }
+      if (liveSession.sourceNode) {
+        try { liveSession.sourceNode.disconnect(); } catch (e) {}
+        liveSession.sourceNode = null;
+      }
+      if (liveSession.silentGain) {
+        try { liveSession.silentGain.disconnect(); } catch (e) {}
+        liveSession.silentGain = null;
       }
       if (liveSession.stream) {
         try { liveSession.stream.getTracks().forEach(tr => tr.stop()); } catch (e) {}
@@ -6731,23 +6747,12 @@
         try { liveSession.playCtx.close(); } catch (e) {}
         liveSession.playCtx = null;
       }
-      liveSession.analyser = null;
 
-      if (liveSession.wsTextBuffer.trim()) {
-        chatHistory.push({ id: uid('cm'), role: 'model', text: liveSession.wsTextBuffer.trim(), modelUsed: liveSession.modelName });
-        liveSession.wsTextBuffer = '';
+      if (wasActive) {
+        chatHistory.push({ id: uid('div'), role: 'divider', text: 'live對話結束' });
         saveChatHistorySession();
       }
-
-      const overlay = $('chatLiveOverlay');
-      if (overlay) {
-        overlay.classList.remove('open');
-        overlay.setAttribute('aria-hidden', 'true');
-        overlay.dataset.state = 'idle';
-      }
-      if ($('chatLiveBtn')) $('chatLiveBtn').classList.remove('active');
       renderChatDrawer();
-      if (wasActive && !fromPopstate) popOverlayHistoryIfNeeded();
     }
 
     function toggleLiveVoiceSession() {
@@ -6784,7 +6789,7 @@
         tags: ['#Gemini'],
         steps: bulletSteps
       });
-      saveState();
+      commitLocalChange();
       playSuccessChime();
       showToast(`✨ ${t('chatSavedToast')}`);
       renderChatDrawer();
@@ -7069,13 +7074,14 @@
         }
       }
 
-      // 2. 優先關閉 Gemini Live 即時語音層，其次關閉懸浮 AI 聊天視窗（保留對話紀錄）
-      if (liveSession.active) {
-        stopLiveVoiceSession(true);
-        return;
-      }
+      // 2. 優先關閉懸浮 AI 聊天視窗（若正在進行 Live 則先中止通話並保留對話紀錄）
       const chatDrawer = document.querySelector('.chat-drawer.open, #chatDrawer.open');
       if (chatDrawer) {
+        if (liveSession.active) {
+          stopLiveVoiceSession(false);
+          pushOverlayHistory('chat');
+          return;
+        }
         closeChatDrawer(true);
         return;
       }
@@ -7135,18 +7141,19 @@
       if (existingKey) {
         fetchCleanGeminiModels(existingKey, { silent: true });
       }
-      if (getGhToken() && isGhAutoSyncEnabled()) {
-        syncWithGitHubGist({ manual: false });
-      }
+      triggerAutoPullSync('boot');
 
       document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible' && getGhToken() && isGhAutoSyncEnabled()) {
-          syncWithGitHubGist({ manual: false });
+        if (document.visibilityState === 'visible') {
+          triggerAutoPullSync('visibility');
         }
+      });
+      window.addEventListener('focus', () => {
+        triggerAutoPullSync('focus');
       });
       window.addEventListener('online', () => {
         updateSyncCloudButtons();
-        if (getGhToken() && isGhAutoSyncEnabled()) syncWithGitHubGist({ manual: false });
+        triggerAutoPullSync('online');
       });
       window.addEventListener('offline', () => {
         ghSyncStatus = 'offline';
