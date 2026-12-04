@@ -296,6 +296,7 @@
       border: 1px solid rgba(99, 102, 241, .28);
       display: flex; align-items: center; justify-content: center;
       box-shadow: 0 3px 12px rgba(79, 70, 229, .24), inset 0 1px 0 rgba(255, 255, 255, .18);
+      cursor: pointer; flex-shrink: 0;
       transition: transform .5s var(--spring), border-radius .5s var(--spring), box-shadow .3s var(--ease);
     }
     .brand-logo:hover {
@@ -303,9 +304,68 @@
       border-radius: 16px;
       box-shadow: 0 6px 18px rgba(88, 101, 255, .38), inset 0 1px 0 rgba(255, 255, 255, .26);
     }
+    .brand-logo:active { transform: rotate(-6deg) scale(.95); }
     .brand-logo svg { display: block; transition: transform .5s var(--spring); }
     .brand-name { font-size: 18px; font-weight: 700; letter-spacing: -.01em; }
     .brand-sub { font-size: 11px; color: var(--muted); }
+
+    /* Cloud Sync Status Button (Desktop Sidebar + Mobile Home Top-Right) */
+    .sync-cloud-btn {
+      width: 36px; height: 36px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: transparent; border: none; color: #94A3B8;
+      position: relative; flex-shrink: 0; cursor: pointer;
+      transition: background-color .2s var(--ease), transform .32s var(--spring), color .2s ease;
+    }
+    .sync-cloud-btn:hover { background: rgba(15, 23, 42, .06); transform: scale(1.06); }
+    .sync-cloud-btn:active { transform: scale(.92); }
+    .sync-cloud-btn svg { display: block; width: 22px; height: 22px; overflow: visible; }
+    .sync-cloud-btn.is-syncing svg { animation: cloudSyncPulse 1.3s ease-in-out infinite; }
+    .sync-cloud-btn .sync-spin-arc {
+      transform-origin: 12px 13px;
+      animation: spin .85s linear infinite;
+    }
+    @keyframes cloudSyncPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.09); opacity: .78; }
+    }
+    .home-eyebrow-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    #syncCloudMobileBtn { display: none; }
+
+    /* GitHub Gist Sync Panel Helpers */
+    .sync-link-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12.5px; font-weight: 600; color: var(--primary);
+      background: #EEF4FF; border: 1px solid rgba(11, 87, 208, .18);
+      padding: 6px 12px; border-radius: 12px; text-decoration: none;
+      margin: 2px 0 12px;
+      transition: background-color .2s ease, transform .25s var(--spring);
+    }
+    .sync-link-chip:hover { background: #E0ECFF; transform: translateY(-1px); }
+    .sync-meta-box {
+      display: flex; flex-direction: column; gap: 6px;
+      padding: 10px 12px; border-radius: 13px;
+      background: var(--surface); border: 1px solid rgba(15, 23, 42, .07);
+      font-size: 12px; color: var(--on-surface-variant);
+      margin-bottom: 12px;
+    }
+    .sync-meta-line {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .sync-gist-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px; color: var(--on-surface);
+      background: rgba(15, 23, 42, .05); padding: 2px 7px; border-radius: 6px;
+      max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .live-mode-tag {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 99px;
+      background: rgba(59, 130, 246, .10); color: #1D4ED8;
+      margin-left: 6px; vertical-align: middle;
+    }
 
     .compose-btn {
       height: 54px; border-radius: 18px; padding: 0 20px;
@@ -665,6 +725,14 @@
     .eyebrow { font-size: 12px; font-weight: 600; color: var(--primary); letter-spacing: .04em; margin-bottom: 4px; font-variant-numeric: tabular-nums; }
     .display { font-size: 28px; font-weight: 700; letter-spacing: -.015em; line-height: 1.25; text-wrap: balance; font-variant-numeric: tabular-nums; }
     .display .grad { background: var(--gemini); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .greeting-accent,
+    .hero-greeting-accent {
+      background: linear-gradient(125deg, #1E3A8A 0%, #3730A3 36%, #6D28D9 70%, #0369A1 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
     .page-sub { font-size: 13px; color: var(--on-surface-variant); margin-top: 4px; font-variant-numeric: tabular-nums; }
 
     .stat-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: flex-end; margin-left: auto; margin-bottom: 0; }
@@ -1207,11 +1275,27 @@
     .chat-fab.open { transform: rotate(90deg) scale(.95); }
     .chat-fab svg { fill: url(#gemGradBrand); transition: transform .4s var(--spring); }
 
+    .chat-fab-wave {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 54;
+      background: radial-gradient(circle, rgba(66, 133, 244, .34) 0%, rgba(155, 114, 203, .22) 48%, rgba(217, 101, 112, 0) 74%);
+      border: 1.5px solid rgba(99, 102, 241, .45);
+      transform: translate(-50%, -50%) scale(.4);
+      opacity: .92;
+      animation: chatFabWaveBloom .46s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes chatFabWaveBloom {
+      0%   { transform: translate(-50%, -50%) scale(.45); opacity: .92; }
+      100% { transform: translate(-50%, -50%) scale(4.6); opacity: 0; }
+    }
+
     .chat-drawer {
       position: fixed; right: 24px; bottom: 88px; z-index: 55;
-      width: 360px; max-width: calc(100vw - 32px);
-      height: 500px; max-height: calc(100vh - 114px);
-      background: rgba(255, 255, 255, .92);
+      width: 380px; min-width: 340px; max-width: 85vw;
+      height: 520px; min-height: 420px; max-height: 90vh;
+      background: rgba(255, 255, 255, .94);
       backdrop-filter: blur(22px) saturate(1.4);
       -webkit-backdrop-filter: blur(22px) saturate(1.4);
       border: 1px solid rgba(15, 23, 42, .09);
@@ -1219,14 +1303,43 @@
       box-shadow: 0 20px 54px rgba(15, 23, 42, .16), 0 4px 14px rgba(11, 87, 208, .08);
       display: flex; flex-direction: column; overflow: hidden;
       opacity: 0; pointer-events: none;
-      transform: translateY(18px) scale(.96);
+      transform: scale(.92);
       transform-origin: bottom right;
-      transition: opacity .28s var(--ease), transform .42s var(--spring);
+      clip-path: circle(22px at calc(100% - 26px) calc(100% - 26px));
+      transition:
+        clip-path .38s cubic-bezier(0.22, 1, 0.36, 1),
+        transform .38s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity .24s ease;
+      will-change: clip-path, transform, opacity;
     }
     .chat-drawer.open {
       opacity: 1; pointer-events: auto;
-      transform: translateY(0) scale(1);
+      transform: scale(1);
+      clip-path: circle(155% at calc(100% - 26px) calc(100% - 26px));
     }
+    .chat-drawer.resizing {
+      transition: none !important;
+      user-select: none;
+    }
+    /* Desktop invisible resize handles (left, top, top-left) */
+    .chat-resize-handle {
+      position: absolute; z-index: 12; touch-action: none;
+    }
+    .chat-resize-handle-w {
+      top: 14px; bottom: 14px; left: 0; width: 9px; cursor: ew-resize;
+    }
+    .chat-resize-handle-n {
+      top: 0; left: 14px; right: 14px; height: 9px; cursor: ns-resize;
+    }
+    .chat-resize-handle-nw {
+      top: 0; left: 0; width: 16px; height: 16px; cursor: nwse-resize;
+    }
+    .chat-resize-handle-nw::after {
+      content: ""; position: absolute; top: 5px; left: 5px;
+      width: 7px; height: 7px; border-top: 2px solid rgba(15, 23, 42, .18); border-left: 2px solid rgba(15, 23, 42, .18);
+      border-top-left-radius: 3px; opacity: 0; transition: opacity .2s ease;
+    }
+    .chat-drawer:hover .chat-resize-handle-nw::after { opacity: 1; }
     .chat-head {
       padding: 12px 12px 11px 16px;
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
@@ -1357,6 +1470,107 @@
     }
     .chat-toolbar-right { display: flex; align-items: center; gap: 6px; }
     .chat-toolbar .btn-send-up { width: 34px; height: 34px; }
+
+    /* Gemini Live Voice Button & Immersive Overlay inside Chat Drawer */
+    .chat-live-btn {
+      width: 34px; height: 34px; border-radius: 50%; border: none;
+      background: linear-gradient(135deg, rgba(66, 133, 244, .12), rgba(155, 114, 203, .14));
+      color: #1D4ED8;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; flex-shrink: 0;
+      transition: background-color .2s ease, transform .3s var(--spring), box-shadow .2s ease;
+    }
+    .chat-live-btn:hover:not(:disabled) {
+      background: linear-gradient(135deg, rgba(66, 133, 244, .22), rgba(155, 114, 203, .24));
+      transform: scale(1.06);
+      box-shadow: 0 4px 12px rgba(66, 133, 244, .20);
+    }
+    .chat-live-btn:active:not(:disabled) { transform: scale(.93); }
+    .chat-live-btn:disabled { opacity: .45; cursor: not-allowed; }
+    .chat-live-btn.active {
+      background: linear-gradient(135deg, #2563EB, #7C3AED);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(99, 102, 241, .38);
+    }
+
+    .chat-live-overlay {
+      position: absolute; inset: 0; z-index: 25;
+      background: radial-gradient(circle at 50% 34%, rgba(30, 58, 138, .97) 0%, rgba(15, 23, 42, .98) 68%, #090D18 100%);
+      color: #F8FAFC;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      padding: 20px 22px calc(24px + env(safe-area-inset-bottom));
+      opacity: 0; pointer-events: none;
+      transform: scale(.96);
+      transition: opacity .28s ease, transform .34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .chat-live-overlay.open {
+      opacity: 1; pointer-events: auto; transform: scale(1);
+    }
+    .live-top-bar {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .live-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 5px 12px; border-radius: 99px;
+      background: rgba(255, 255, 255, .10);
+      border: 1px solid rgba(147, 197, 253, .22);
+      font-size: 12px; font-weight: 600; color: #DBEAFE;
+      max-width: 78%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .live-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: #60A5FA;
+      box-shadow: 0 0 10px #60A5FA;
+      animation: voiceDotBlink 1.2s ease-in-out infinite;
+    }
+    .chat-live-overlay[data-state="speaking"] .live-dot { background: #A78BFA; box-shadow: 0 0 10px #A78BFA; }
+    .chat-live-overlay[data-state="thinking"] .live-dot { background: #38BDF8; box-shadow: 0 0 10px #38BDF8; }
+
+    .live-stage {
+      flex: 1; width: 100%; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 22px;
+      cursor: pointer; user-select: none; text-align: center;
+    }
+    .live-orb {
+      width: 128px; height: 128px; border-radius: 50%;
+      background: radial-gradient(circle at 38% 32%, rgba(96, 165, 250, .42), rgba(124, 58, 237, .28) 58%, rgba(15, 23, 42, .1) 100%);
+      border: 1px solid rgba(147, 197, 253, .30);
+      box-shadow: 0 0 46px rgba(59, 130, 246, .34), inset 0 0 28px rgba(139, 92, 246, .28);
+      display: flex; align-items: center; justify-content: center; gap: 9px;
+      transition: transform .16s ease, box-shadow .22s ease;
+    }
+    .live-bar {
+      width: 8px; height: 22px; border-radius: 99px;
+      background: linear-gradient(180deg, #93C5FD 0%, #60A5FA 52%, #A78BFA 100%);
+      box-shadow: 0 0 14px rgba(147, 197, 253, .55);
+      transition: height .09s ease-out;
+    }
+    .live-bar.mid { height: 34px; }
+    .live-status-text {
+      font-size: 14px; font-weight: 600; color: #E2E8F0; letter-spacing: .01em;
+    }
+    .live-subtitle-box {
+      width: 100%; max-height: 128px; overflow-y: auto;
+      padding: 10px 14px; border-radius: 16px;
+      background: rgba(255, 255, 255, .07);
+      border: 1px solid rgba(255, 255, 255, .10);
+      font-size: 13.5px; line-height: 1.55; color: #F1F5F9;
+      text-align: left;
+    }
+    .live-hint {
+      font-size: 11.5px; color: rgba(203, 213, 225, .75);
+    }
+    .live-controls {
+      display: flex; align-items: center; justify-content: center; gap: 18px;
+    }
+    .live-hangup-btn {
+      width: 56px; height: 56px; border-radius: 50%; border: none;
+      background: linear-gradient(135deg, #EF4444, #DC2626); color: #fff;
+      display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 10px 26px rgba(220, 38, 38, .42);
+      cursor: pointer; transition: transform .25s var(--spring), box-shadow .2s ease;
+    }
+    .live-hangup-btn:hover { transform: scale(1.07); box-shadow: 0 14px 30px rgba(220, 38, 38, .52); }
+    .live-hangup-btn:active { transform: scale(.93); }
 
     @keyframes spin { to { transform: rotate(360deg); } }
 
@@ -1633,16 +1847,30 @@
         transform: scale(0.65) translateY(12px) !important;
         pointer-events: none !important;
       }
+      #syncCloudMobileBtn { display: inline-flex; }
+      .chat-resize-handle { display: none !important; }
       .chat-drawer {
-        left: 0; right: 0; bottom: 0; width: 100%; max-width: 100vw;
-        height: 78vh; max-height: 78vh;
-        border-radius: 26px 26px 0 0;
+        position: fixed;
+        inset: 0 !important;
+        width: 100vw !important;
+        height: 100dvh !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        max-width: none !important;
+        max-height: none !important;
+        border-radius: 0 !important;
+        border: none;
+        padding-top: env(safe-area-inset-top);
         padding-bottom: env(safe-area-inset-bottom);
-        transform: translateY(100%);
-        transform-origin: bottom center;
-        z-index: 65;
+        transform: scale(.96);
+        transform-origin: bottom right;
+        clip-path: circle(24px at calc(100% - 40px) calc(100% - 170px));
+        z-index: 90 !important;
       }
-      .chat-drawer.open { transform: translateY(0); }
+      .chat-drawer.open {
+        transform: scale(1);
+        clip-path: circle(155% at calc(100% - 40px) calc(100% - 170px));
+      }
       #appToast { bottom: calc(150px + env(safe-area-inset-bottom)); }
     }
   </style>
@@ -1660,6 +1888,12 @@
         <stop offset="0%" stop-color="#4285F4"/>
         <stop offset="55%" stop-color="#9B72CB"/>
         <stop offset="100%" stop-color="#D96570"/>
+      </linearGradient>
+      <linearGradient id="syncCloudGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#4285F4"/>
+        <stop offset="36%" stop-color="#EA4335"/>
+        <stop offset="68%" stop-color="#FBBC05"/>
+        <stop offset="100%" stop-color="#34A853"/>
       </linearGradient>
       <filter id="mobiusBlueGlow" x="-40%" y="-40%" width="180%" height="180%">
         <feGaussianBlur stdDeviation="4.5"/>
@@ -1732,7 +1966,7 @@
   <aside id="sidebar">
     <div class="brand-row">
       <div class="row gap12">
-        <div class="brand-logo">
+        <div class="brand-logo" role="button" tabindex="0" onclick="toggleSidebar()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleSidebar();}" title="展開 / 收合側邊欄" aria-label="Toggle Sidebar">
           <svg width="30" height="30" viewBox="0 0 120 120" fill="none"><use href="#mindnoteLogoSvg"/></svg>
         </div>
         <div class="sidebar-hide">
@@ -1740,8 +1974,8 @@
           <div class="brand-sub" data-i18n="brandSub">極簡快速 · 有序行動</div>
         </div>
       </div>
-      <button class="icon-btn" onclick="toggleSidebar()" title="Toggle Sidebar">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="4"/><path d="M9 3v18"/></svg>
+      <button type="button" id="syncCloudDesktopBtn" class="icon-btn sync-cloud-btn is-unconfigured" onclick="handleCloudBtnClick()" title="雲端同步設定" aria-label="Cloud Sync">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a5 5 0 0 1-.8-9.94A6 6 0 0 1 19.7 11a4 4 0 0 1-2.2 8Z"/></svg>
       </button>
     </div>
 
@@ -2013,6 +2247,9 @@
   </button>
 
   <aside id="chatDrawer" class="chat-drawer" aria-label="Gemini AI Chat">
+    <div class="chat-resize-handle chat-resize-handle-w" data-resize="w" aria-hidden="true"></div>
+    <div class="chat-resize-handle chat-resize-handle-n" data-resize="n" aria-hidden="true"></div>
+    <div class="chat-resize-handle chat-resize-handle-nw" data-resize="nw" aria-hidden="true"></div>
     <div class="chat-head">
       <div class="chat-head-title">
         <svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 2c.6 4.9 4.1 9 9 10-4.9.6-9 4.1-10 9-.6-4.9-4.1-9-9-10 4.9-.6 9-4.1 10-9z"/></svg>
@@ -2063,11 +2300,43 @@
             <button type="button" id="chatVoiceBtn" class="icon-btn sm voice-btn" onmousedown="event.preventDefault()" onclick="toggleUnifiedVoice('chatInput', 'chatVoiceBtn')" title="Gemini 語音輸入" aria-label="Gemini Voice Input">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg>
             </button>
+            <button type="button" id="chatLiveBtn" class="chat-live-btn rp" onmousedown="event.preventDefault()" onclick="toggleLiveVoiceSession()" title="Gemini Live 即時語音" aria-label="Gemini Live">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                <line x1="6.5" y1="8.5" x2="6.5" y2="15.5"/>
+                <line x1="12" y1="4.5" x2="12" y2="19.5"/>
+                <line x1="17.5" y1="8.5" x2="17.5" y2="15.5"/>
+              </svg>
+            </button>
             <button type="button" id="chatSendBtn" class="btn-send-up rp" onmousedown="event.preventDefault()" onclick="sendChatMessage()" aria-label="Send">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
             </button>
           </div>
         </div>
+      </div>
+    </div>
+
+    <!-- Gemini Live Voice Overlay -->
+    <div id="chatLiveOverlay" class="chat-live-overlay" data-state="idle" aria-hidden="true">
+      <div class="live-top-bar">
+        <span class="live-pill"><span class="live-dot"></span><span id="liveModeBadge">Gemini Live</span></span>
+        <button type="button" class="icon-btn sm" style="color:#E2E8F0; background:rgba(255,255,255,.1);" onclick="stopLiveVoiceSession()" aria-label="Close Live">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="live-stage" onclick="interruptLiveAi()">
+        <div id="liveOrb" class="live-orb">
+          <span id="liveBar1" class="live-bar"></span>
+          <span id="liveBar2" class="live-bar mid"></span>
+          <span id="liveBar3" class="live-bar"></span>
+        </div>
+        <div id="liveStatusText" class="live-status-text">Listening…</div>
+        <div id="liveSubtitleBox" class="live-subtitle-box" style="display:none;"></div>
+        <div id="liveInterruptHint" class="live-hint">點擊畫面可隨時打斷 AI 說話</div>
+      </div>
+      <div class="live-controls">
+        <button type="button" class="live-hangup-btn" onclick="stopLiveVoiceSession()" title="掛斷 Live 對話" aria-label="Hang up Live voice">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
       </div>
     </div>
   </aside>
@@ -2138,7 +2407,35 @@
         voiceRecording: sec => `錄音中 ${sec}`, voiceTapStop: '🎤 錄音中… 再次點擊麥克風結束並轉錄',
         voiceTranscribing: 'Gemini 精準校對中…', voiceDone: m => `✨ 語音轉錄完成（${m}）`,
         voiceTooShort: '錄音時間太短，未偵測到語音內容', voiceEmpty: '未能辨識出語音文字，請再試一次',
-        attachImage: '圖片 / 拍照', attachFile: '文件 / PDF / 雲端檔案', attachTitle: '附加圖片或檔案'
+        attachImage: '圖片 / 拍照', attachFile: '文件 / PDF / 雲端檔案', attachTitle: '附加圖片或檔案',
+        liveModelLabel: '即時語音模型（Gemini Live 雙向語音）',
+        liveContinuousBadge: '連續語音模式',
+        liveBtnTitle: 'Gemini Live 即時語音對話',
+        liveListening: '正在聆聽…直接開口說話',
+        liveConnecting: '正在連線 Gemini Live…',
+        liveThinking: 'Gemini 思考中…',
+        liveSpeaking: 'Gemini 回覆中…（點畫面可打斷）',
+        liveHintTap: '點擊畫面可隨時打斷 AI 說話',
+        liveFallbackNote: '連續免持語音模式',
+        testingProgress: (done, total) => `正在測試 ${done}/${total}…`,
+        syncTitle: 'GitHub Gist 跨裝置自動同步',
+        syncTokenLabel: 'GitHub Personal Access Token（僅需 gist 權限）',
+        syncTokenLink: '前往 GitHub 一鍵領取安全 Token',
+        syncTokenNote: '僅勾選 gist 權限；各人使用自己的 GitHub 帳號，資料完全私密隔離。',
+        syncGistIdLabel: '已綁定私密 Gist ID',
+        syncUnbound: '尚未建立（首次同步將自動建立）',
+        syncUnbind: '解除綁定',
+        syncLastLabel: '最後同步時間',
+        syncNever: '尚未同步',
+        syncAutoLabel: '自動背景同步（修改後 2 秒靜默上傳）',
+        syncNowBtn: '立即同步',
+        syncSyncingBtn: '同步中…',
+        syncSaveBtn: '儲存同步設定',
+        syncClearToken: '清除 Token',
+        syncTipSynced: '雲端已同步（點擊立即手動同步）',
+        syncTipSyncing: '正在與 GitHub Gist 同步…',
+        syncTipOffline: '同步暫停或離線（點擊重試）',
+        syncTipUnconfigured: '尚未設定跨裝置同步（點擊前往設定）'
       },
       'zh-CN': {
         brandSub: '极简快速 · 有序行动', newNote: '快速新增笔记', navHome: '今日行动', navCat: '分类',
@@ -2199,7 +2496,35 @@
         voiceRecording: sec => `录音中 ${sec}`, voiceTapStop: '🎤 录音中… 再次点击麦克风结束并转录',
         voiceTranscribing: 'Gemini 精准校对中…', voiceDone: m => `✨ 语音转录完成（${m}）`,
         voiceTooShort: '录音时间太短，未检测到语音内容', voiceEmpty: '未能识别出语音文字，请再试一次',
-        attachImage: '图片 / 拍照', attachFile: '文件 / PDF / 云端文件', attachTitle: '附加图片或文件'
+        attachImage: '图片 / 拍照', attachFile: '文件 / PDF / 云端文件', attachTitle: '附加图片或文件',
+        liveModelLabel: '实时语音模型（Gemini Live 双向语音）',
+        liveContinuousBadge: '连续语音模式',
+        liveBtnTitle: 'Gemini Live 实时语音对话',
+        liveListening: '正在聆听…直接开口说话',
+        liveConnecting: '正在连接 Gemini Live…',
+        liveThinking: 'Gemini 思考中…',
+        liveSpeaking: 'Gemini 回复中…（点画面可打断）',
+        liveHintTap: '点击画面可随时打断 AI 说话',
+        liveFallbackNote: '连续免提语音模式',
+        testingProgress: (done, total) => `正在测试 ${done}/${total}…`,
+        syncTitle: 'GitHub Gist 跨设备自动同步',
+        syncTokenLabel: 'GitHub Personal Access Token（仅需 gist 权限）',
+        syncTokenLink: '前往 GitHub 一键领取安全 Token',
+        syncTokenNote: '仅勾选 gist 权限；每人使用自己的 GitHub 账号，数据完全私密隔离。',
+        syncGistIdLabel: '已绑定私密 Gist ID',
+        syncUnbound: '尚未创建（首次同步将自动创建）',
+        syncUnbind: '解除绑定',
+        syncLastLabel: '最后同步时间',
+        syncNever: '尚未同步',
+        syncAutoLabel: '自动后台同步（修改后 2 秒静默上传）',
+        syncNowBtn: '立即同步',
+        syncSyncingBtn: '同步中…',
+        syncSaveBtn: '保存同步设置',
+        syncClearToken: '清除 Token',
+        syncTipSynced: '云端已同步（点击立即手动同步）',
+        syncTipSyncing: '正在与 GitHub Gist 同步…',
+        syncTipOffline: '同步暂停或离线（点击重试）',
+        syncTipUnconfigured: '尚未配置跨设备同步（点击前往设置）'
       },
       'en': {
         brandSub: 'Minimal · Action First', newNote: 'New Note', navHome: 'Today Flow', navCat: 'Categories',
@@ -2260,7 +2585,35 @@
         voiceRecording: sec => `Rec ${sec}`, voiceTapStop: '🎤 Recording… Tap mic again to stop & transcribe',
         voiceTranscribing: 'Gemini calibrating…', voiceDone: m => `✨ Transcribed (${m})`,
         voiceTooShort: 'Recording too short — no audio captured', voiceEmpty: 'No speech detected, please try again',
-        attachImage: 'Image / Camera', attachFile: 'Files / PDF / Drive', attachTitle: 'Attach image or file'
+        attachImage: 'Image / Camera', attachFile: 'Files / PDF / Drive', attachTitle: 'Attach image or file',
+        liveModelLabel: 'Live Voice Model (Gemini Live Real-Time)',
+        liveContinuousBadge: 'Continuous Voice Mode',
+        liveBtnTitle: 'Gemini Live Voice Chat',
+        liveListening: 'Listening… speak naturally',
+        liveConnecting: 'Connecting to Gemini Live…',
+        liveThinking: 'Gemini is thinking…',
+        liveSpeaking: 'Gemini speaking… (tap to interrupt)',
+        liveHintTap: 'Tap anywhere to interrupt AI',
+        liveFallbackNote: 'Continuous Hands-Free Mode',
+        testingProgress: (done, total) => `Testing ${done}/${total}…`,
+        syncTitle: 'GitHub Gist Cross-Device Sync',
+        syncTokenLabel: 'GitHub Personal Access Token (gist scope only)',
+        syncTokenLink: 'Create secure GitHub Token',
+        syncTokenNote: 'Only check the gist scope. Each user uses their own GitHub account so data stays completely private.',
+        syncGistIdLabel: 'Bound Private Gist ID',
+        syncUnbound: 'Not created yet (auto-created on first sync)',
+        syncUnbind: 'Unbind',
+        syncLastLabel: 'Last Synced',
+        syncNever: 'Never synced',
+        syncAutoLabel: 'Auto background sync (silent push 2s after edits)',
+        syncNowBtn: 'Sync Now',
+        syncSyncingBtn: 'Syncing…',
+        syncSaveBtn: 'Save Sync Settings',
+        syncClearToken: 'Clear Token',
+        syncTipSynced: 'Cloud synced (click to sync now)',
+        syncTipSyncing: 'Syncing with GitHub Gist…',
+        syncTipOffline: 'Sync paused or offline (click to retry)',
+        syncTipUnconfigured: 'Cross-device sync not configured (click to set up)'
       }
     };
 
@@ -2329,6 +2682,12 @@
         $('chatSendBtn').title = t('chatSend');
         $('chatSendBtn').setAttribute('aria-label', t('chatSend'));
       }
+      if ($('chatLiveBtn')) {
+        $('chatLiveBtn').title = t('liveBtnTitle');
+        $('chatLiveBtn').setAttribute('aria-label', t('liveBtnTitle'));
+      }
+      if ($('liveInterruptHint')) $('liveInterruptHint').textContent = t('liveHintTap');
+      if (typeof updateSyncCloudButtons === 'function') updateSyncCloudButtons();
     }
 
     // ==========================================
@@ -2433,11 +2792,14 @@
       const safeId = String(n?.id || uid('note')).replace(/[^a-zA-Z0-9_-]/g, '') || uid('note');
       // Migrate legacy 'flow' notes smoothly into 'memo'
       const mappedType = n?.type === 'academic' ? 'academic' : 'memo';
+      const createdAt = n?.createdAt || new Date().toISOString();
+      const updatedAt = n?.updatedAt || createdAt;
       return {
         id: safeId, type: mappedType,
         title: String(n?.title || 'Untitled'),
         content: String(n?.content || ''),
-        createdAt: n?.createdAt || new Date().toISOString(),
+        createdAt,
+        updatedAt,
         dueDate: n?.dueDate || '',
         dueTime: normalizeDueTime(n?.dueTime),
         starred: Boolean(n?.starred),
@@ -2457,13 +2819,442 @@
       const saved = localStorage.getItem('mindnote_notes_v2');
       const parsed = saved ? JSON.parse(saved) : cloneDefaults();
       notes = (Array.isArray(parsed) ? parsed : cloneDefaults()).filter(n => n && !n.isOptimistic).map(normalizeNote);
-    } catch (e) { notes = cloneDefaults(); }
+    } catch (e) { notes = cloneDefaults().map(normalizeNote); }
 
-    function saveState() {
+    function saveState(options = {}) {
+      const triggerSync = options.triggerSync !== false;
       try { localStorage.setItem('mindnote_notes_v2', JSON.stringify(notes.filter(n => !n.isOptimistic))); }
       catch (e) { showToast('⚠️ Storage full, please export backup'); }
       renderCurrentView();
       if (typeof chatOpen !== 'undefined' && chatOpen) renderChatDrawer();
+      if (triggerSync && typeof scheduleAutoSync === 'function') scheduleAutoSync();
+    }
+
+    // ==========================================
+    // 1.5 GitHub Private Gist Cross-Device Auto-Sync & Cloud Status
+    // ==========================================
+    const GH_SYNC_DESC = 'MindNote_Sync_V1';
+    const GH_SYNC_FILE = 'mindnote_sync.json';
+    const GH_TOKEN_KEY = 'mindnote_gh_token';
+    const GH_GIST_ID_KEY = 'mindnote_gh_gist_id';
+    const GH_AUTO_SYNC_KEY = 'mindnote_gh_auto_sync';
+    const GH_LAST_SYNC_KEY = 'mindnote_gh_last_sync';
+    const DELETED_IDS_KEY = 'mindnote_deleted_ids';
+    const TOMBSTONE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+
+    let ghSyncStatus = 'unconfigured'; // 'unconfigured' | 'synced' | 'syncing' | 'offline'
+    let ghSyncInFlight = false;
+    let ghAutoSyncTimer = null;
+    let ghSyncLastError = '';
+
+    const sanitizeGhToken = k => String(k || '').replace(/\s+/g, '');
+    const getGhToken = () => sanitizeGhToken(localStorage.getItem(GH_TOKEN_KEY));
+    const getGhGistId = () => String(localStorage.getItem(GH_GIST_ID_KEY) || '').trim();
+    const isGhAutoSyncEnabled = () => localStorage.getItem(GH_AUTO_SYNC_KEY) !== '0';
+    const getGhLastSyncIso = () => String(localStorage.getItem(GH_LAST_SYNC_KEY) || '').trim();
+
+    function loadDeletedIds(nowMs = Date.now()) {
+      try {
+        const raw = localStorage.getItem(DELETED_IDS_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        const clean = {};
+        if (parsed && typeof parsed === 'object') {
+          for (const [id, ts] of Object.entries(parsed)) {
+            const num = Number(ts);
+            if (id && Number.isFinite(num) && (nowMs - num) <= TOMBSTONE_TTL_MS) {
+              clean[id] = num;
+            }
+          }
+        }
+        return clean;
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveDeletedIds(map) {
+      try { localStorage.setItem(DELETED_IDS_KEY, JSON.stringify(map || {})); } catch (e) {}
+    }
+
+    function recordDeletedIds(ids) {
+      const list = Array.isArray(ids) ? ids : [ids];
+      const now = Date.now();
+      const map = loadDeletedIds(now);
+      list.forEach(id => {
+        if (id && !String(id).startsWith('temp-')) map[String(id)] = now;
+      });
+      saveDeletedIds(map);
+    }
+
+    function parseNoteTimestampMs(note) {
+      const raw = note?.updatedAt || note?.createdAt || '';
+      const ms = Date.parse(raw);
+      return Number.isFinite(ms) ? ms : 0;
+    }
+
+    function mergeNotesAndTombstones(localNotes, localDeleted, remoteNotes, remoteDeleted, nowMs = Date.now()) {
+      const mergedDeleted = {};
+      const ingestDeleted = src => {
+        if (!src || typeof src !== 'object') return;
+        for (const [id, ts] of Object.entries(src)) {
+          const num = Number(ts);
+          if (!id || !Number.isFinite(num)) continue;
+          if ((nowMs - num) > TOMBSTONE_TTL_MS) continue;
+          if (!mergedDeleted[id] || num > mergedDeleted[id]) mergedDeleted[id] = num;
+        }
+      };
+      ingestDeleted(localDeleted);
+      ingestDeleted(remoteDeleted);
+
+      const localMap = new Map();
+      (Array.isArray(localNotes) ? localNotes : []).forEach(n => {
+        if (!n || n.isOptimistic) return;
+        const norm = normalizeNote(n);
+        localMap.set(norm.id, norm);
+      });
+
+      const remoteMap = new Map();
+      (Array.isArray(remoteNotes) ? remoteNotes : []).forEach(n => {
+        if (!n || n.isOptimistic) return;
+        const norm = normalizeNote(n);
+        remoteMap.set(norm.id, norm);
+      });
+
+      const allIds = new Set([...localMap.keys(), ...remoteMap.keys()]);
+      const merged = [];
+      for (const id of allIds) {
+        const lNote = localMap.get(id);
+        const rNote = remoteMap.get(id);
+        let winner = null;
+        if (lNote && rNote) {
+          winner = parseNoteTimestampMs(rNote) > parseNoteTimestampMs(lNote) ? rNote : lNote;
+        } else {
+          winner = lNote || rNote;
+        }
+        if (!winner) continue;
+        const delTs = mergedDeleted[id] || 0;
+        const winTs = parseNoteTimestampMs(winner);
+        if (delTs > winTs) continue;
+        merged.push(winner);
+      }
+
+      merged.sort((a, b) => {
+        const cb = Date.parse(b.createdAt || '') || 0;
+        const ca = Date.parse(a.createdAt || '') || 0;
+        return cb - ca;
+      });
+      return { notes: merged, deletedIds: mergedDeleted };
+    }
+
+    function buildSyncSignature(noteList, deletedMap) {
+      const cleanNotes = (Array.isArray(noteList) ? noteList : [])
+        .filter(n => n && !n.isOptimistic)
+        .map(normalizeNote)
+        .sort((a, b) => a.id.localeCompare(b.id));
+      const cleanDel = {};
+      Object.keys(deletedMap || {}).sort().forEach(k => { cleanDel[k] = Number(deletedMap[k]); });
+      return JSON.stringify({ notes: cleanNotes, deletedIds: cleanDel });
+    }
+
+    function renderCloudIconSvg(status) {
+      if (status === 'syncing') {
+        return `<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M17.5 18.8H8.6a4.8 4.8 0 0 1-.8-9.53A5.8 5.8 0 0 1 19.3 11a3.9 3.9 0 0 1-1.8 7.8Z" stroke="url(#syncCloudGrad)" stroke-width="1.9"/>
+          <path class="sync-spin-arc" d="M12 10.6a2.4 2.4 0 1 1-1.7.7" stroke="url(#syncCloudGrad)" stroke-width="1.8"/>
+        </svg>`;
+      }
+      if (status === 'synced') {
+        return `<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M17.5 18.8H8.6a4.8 4.8 0 0 1-.8-9.53A5.8 5.8 0 0 1 19.3 11a3.9 3.9 0 0 1-1.8 7.8Z" stroke="url(#syncCloudGrad)" stroke-width="1.9"/>
+        </svg>`;
+      }
+      if (status === 'offline') {
+        return `<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M17.4 16.5H8.5a4.4 4.4 0 0 1-.7-8.75A5.4 5.4 0 0 1 18.9 9.4a3.6 3.6 0 0 1-1.5 7.1Z" fill="#94A3B8" stroke="none"/>
+          <line x1="9.6" y1="18.6" x2="8.2" y2="21.4" stroke="#64748B" stroke-width="1.85"/>
+          <line x1="15.2" y1="18.6" x2="13.8" y2="21.4" stroke="#64748B" stroke-width="1.85"/>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M17.5 18.8H8.6a4.8 4.8 0 0 1-.8-9.53A5.8 5.8 0 0 1 19.3 11a3.9 3.9 0 0 1-1.8 7.8Z"/>
+      </svg>`;
+    }
+
+    function getEffectiveCloudStatus() {
+      if (!getGhToken()) return 'unconfigured';
+      if (ghSyncStatus === 'syncing') return 'syncing';
+      if (!navigator.onLine) return 'offline';
+      if (ghSyncStatus === 'offline') return 'offline';
+      return ghSyncStatus === 'synced' ? 'synced' : (getGhLastSyncIso() ? 'synced' : 'offline');
+    }
+
+    function getCloudStatusTitle(status) {
+      if (status === 'syncing') return t('syncTipSyncing');
+      if (status === 'synced') return t('syncTipSynced');
+      if (status === 'offline') return t('syncTipOffline');
+      return t('syncTipUnconfigured');
+    }
+
+    function updateSyncCloudButtons() {
+      const st = getEffectiveCloudStatus();
+      const svg = renderCloudIconSvg(st);
+      const tip = getCloudStatusTitle(st);
+      ['syncCloudDesktopBtn', 'syncCloudMobileBtn'].forEach(id => {
+        const btn = $(id);
+        if (!btn) return;
+        btn.classList.remove('is-synced', 'is-syncing', 'is-offline', 'is-unconfigured');
+        btn.classList.add('is-' + st);
+        btn.innerHTML = svg;
+        btn.title = tip;
+        btn.setAttribute('aria-label', tip);
+      });
+    }
+
+    function handleCloudBtnClick() {
+      haptic(8);
+      if (!getGhToken()) {
+        switchNavTab('settings');
+        setTimeout(() => {
+          const panel = $('githubSyncPanel');
+          if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 180);
+        return;
+      }
+      syncWithGitHubGist({ manual: true });
+    }
+
+    function scheduleAutoSync() {
+      if (!getGhToken() || !isGhAutoSyncEnabled()) return;
+      clearTimeout(ghAutoSyncTimer);
+      ghAutoSyncTimer = setTimeout(() => {
+        syncWithGitHubGist({ manual: false });
+      }, 2000);
+    }
+
+    async function ghApiFetch(url, token, options = {}) {
+      const headers = {
+        'Accept': 'application/vnd.github+json',
+        'Authorization': `Bearer ${token}`,
+        ...(options.body ? { 'Content-Type': 'application/json' } : {}),
+        ...(options.headers || {})
+      };
+      return fetch(url, { ...options, headers });
+    }
+
+    async function syncWithGitHubGist({ manual = false } = {}) {
+      const token = getGhToken();
+      if (!token) {
+        ghSyncStatus = 'unconfigured';
+        ghSyncLastError = '';
+        updateSyncCloudButtons();
+        return { ok: false, reason: 'no_token' };
+      }
+      if (!navigator.onLine) {
+        ghSyncStatus = 'offline';
+        ghSyncLastError = 'Offline';
+        updateSyncCloudButtons();
+        if (currentTab === 'settings') renderCurrentView();
+        return { ok: false, reason: 'offline' };
+      }
+      if (ghSyncInFlight) return { ok: false, reason: 'busy' };
+
+      ghSyncInFlight = true;
+      ghSyncStatus = 'syncing';
+      ghSyncLastError = '';
+      updateSyncCloudButtons();
+      if (currentTab === 'settings') renderCurrentView();
+
+      try {
+        let gistId = getGhGistId();
+        let gistObj = null;
+
+        // 1. Try cached Gist ID first
+        if (gistId) {
+          const res = await ghApiFetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}`, token);
+          if (res.ok) {
+            gistObj = await res.json();
+          } else if (res.status === 404) {
+            localStorage.removeItem(GH_GIST_ID_KEY);
+            gistId = '';
+          } else {
+            const errData = await res.json().catch(() => ({}));
+            throw new Error(errData?.message || `HTTP ${res.status}`);
+          }
+        }
+
+        // 2. If no bound Gist yet, search user's Gists for MindNote_Sync_V1
+        if (!gistObj) {
+          const listRes = await ghApiFetch('https://api.github.com/gists?per_page=100', token);
+          if (!listRes.ok) {
+            const errData = await listRes.json().catch(() => ({}));
+            throw new Error(errData?.message || `HTTP ${listRes.status}`);
+          }
+          const gists = await listRes.json();
+          const found = Array.isArray(gists)
+            ? gists.find(g => g?.description === GH_SYNC_DESC && g?.files && g.files[GH_SYNC_FILE])
+            : null;
+          if (found?.id) {
+            const detailRes = await ghApiFetch(`https://api.github.com/gists/${encodeURIComponent(found.id)}`, token);
+            if (!detailRes.ok) throw new Error(`HTTP ${detailRes.status}`);
+            gistObj = await detailRes.json();
+            gistId = gistObj.id;
+            localStorage.setItem(GH_GIST_ID_KEY, gistId);
+          }
+        }
+
+        const localReal = notes.filter(n => n && !n.isOptimistic).map(normalizeNote);
+        const localDel = loadDeletedIds();
+
+        // 3. First-time creation of private Gist
+        if (!gistObj) {
+          const initialPayload = {
+            version: 1,
+            updatedAt: new Date().toISOString(),
+            notes: localReal,
+            deletedIds: localDel
+          };
+          const createRes = await ghApiFetch('https://api.github.com/gists', token, {
+            method: 'POST',
+            body: JSON.stringify({
+              description: GH_SYNC_DESC,
+              public: false,
+              files: {
+                [GH_SYNC_FILE]: { content: JSON.stringify(initialPayload, null, 2) }
+              }
+            })
+          });
+          if (!createRes.ok) {
+            const errData = await createRes.json().catch(() => ({}));
+            throw new Error(errData?.message || `HTTP ${createRes.status}`);
+          }
+          const created = await createRes.json();
+          if (created?.id) localStorage.setItem(GH_GIST_ID_KEY, created.id);
+          localStorage.setItem(GH_LAST_SYNC_KEY, new Date().toISOString());
+          ghSyncStatus = 'synced';
+          if (manual) playTickChime();
+          return { ok: true, created: true };
+        }
+
+        // 4. Parse remote file (handle GitHub truncated large files via raw_url)
+        let rawContent = '';
+        const fileEntry = gistObj.files?.[GH_SYNC_FILE];
+        if (fileEntry) {
+          if (fileEntry.truncated && fileEntry.raw_url) {
+            const rawRes = await fetch(fileEntry.raw_url);
+            if (rawRes.ok) rawContent = await rawRes.text();
+          } else {
+            rawContent = String(fileEntry.content || '');
+          }
+        }
+
+        let remoteNotes = [];
+        let remoteDeleted = {};
+        if (rawContent.trim()) {
+          try {
+            const parsed = JSON.parse(rawContent);
+            if (Array.isArray(parsed.notes)) remoteNotes = parsed.notes;
+            if (parsed.deletedIds && typeof parsed.deletedIds === 'object') remoteDeleted = parsed.deletedIds;
+          } catch (e) {}
+        }
+
+        // 5. Merge per-card timestamps + deletion tombstones
+        const merged = mergeNotesAndTombstones(localReal, localDel, remoteNotes, remoteDeleted);
+        const localSig = buildSyncSignature(localReal, localDel);
+        const remoteSig = buildSyncSignature(remoteNotes, remoteDeleted);
+        const mergedSig = buildSyncSignature(merged.notes, merged.deletedIds);
+
+        // Update local state silently if changed
+        if (mergedSig !== localSig) {
+          const optimistic = notes.filter(n => n && n.isOptimistic);
+          notes = [...optimistic, ...merged.notes];
+          saveDeletedIds(merged.deletedIds);
+          saveState({ triggerSync: false });
+        } else {
+          saveDeletedIds(merged.deletedIds);
+        }
+
+        // Push back to Gist only if merged differs from remote
+        if (mergedSig !== remoteSig || !fileEntry) {
+          const nextPayload = {
+            version: 1,
+            updatedAt: new Date().toISOString(),
+            notes: merged.notes,
+            deletedIds: merged.deletedIds
+          };
+          const patchRes = await ghApiFetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}`, token, {
+            method: 'PATCH',
+            body: JSON.stringify({
+              description: GH_SYNC_DESC,
+              files: {
+                [GH_SYNC_FILE]: { content: JSON.stringify(nextPayload, null, 2) }
+              }
+            })
+          });
+          if (!patchRes.ok) {
+            const errData = await patchRes.json().catch(() => ({}));
+            throw new Error(errData?.message || `HTTP ${patchRes.status}`);
+          }
+        }
+
+        localStorage.setItem(GH_LAST_SYNC_KEY, new Date().toISOString());
+        ghSyncStatus = 'synced';
+        if (manual) playTickChime();
+        return { ok: true };
+      } catch (err) {
+        ghSyncStatus = 'offline';
+        ghSyncLastError = err?.message || 'Sync error';
+        return { ok: false, error: ghSyncLastError };
+      } finally {
+        ghSyncInFlight = false;
+        updateSyncCloudButtons();
+        if (currentTab === 'settings') renderCurrentView();
+      }
+    }
+
+    function saveGitHubSyncSettings() {
+      const val = $('githubTokenInput') ? sanitizeGhToken($('githubTokenInput').value) : getGhToken();
+      if (val) {
+        localStorage.setItem(GH_TOKEN_KEY, val);
+      } else {
+        localStorage.removeItem(GH_TOKEN_KEY);
+        ghSyncStatus = 'unconfigured';
+      }
+      ghSyncLastError = '';
+      updateSyncCloudButtons();
+      renderCurrentView();
+      if (val) syncWithGitHubGist({ manual: true });
+    }
+
+    function toggleGhAutoSync(checked) {
+      localStorage.setItem(GH_AUTO_SYNC_KEY, checked ? '1' : '0');
+      if (checked && getGhToken()) scheduleAutoSync();
+    }
+
+    function unbindGitHubGist() {
+      localStorage.removeItem(GH_GIST_ID_KEY);
+      localStorage.removeItem(GH_LAST_SYNC_KEY);
+      ghSyncLastError = '';
+      if (getGhToken()) ghSyncStatus = 'offline';
+      updateSyncCloudButtons();
+      renderCurrentView();
+    }
+
+    function clearGitHubToken() {
+      localStorage.removeItem(GH_TOKEN_KEY);
+      localStorage.removeItem(GH_GIST_ID_KEY);
+      localStorage.removeItem(GH_LAST_SYNC_KEY);
+      ghSyncStatus = 'unconfigured';
+      ghSyncLastError = '';
+      updateSyncCloudButtons();
+      renderCurrentView();
+    }
+
+    function formatSyncTimeDisplay(iso) {
+      if (!iso) return t('syncNever');
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return t('syncNever');
+      const loc = currentLang === 'en' ? 'en-US' : currentLang === 'zh-CN' ? 'zh-CN' : 'zh-TW';
+      return d.toLocaleString(loc, { month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true });
     }
 
     // ==========================================
@@ -2625,6 +3416,7 @@
       if (!selectedNoteIds.size) return;
       const c = selectedNoteIds.size;
       if (!(await askConfirm(t('deleteSel'), `${t('deleteSel')} ${c}?`, `${t('deleteSel')} (${c})`))) return;
+      recordDeletedIds([...selectedNoteIds]);
       notes = notes.filter(n => !selectedNoteIds.has(n.id));
       selectedNoteIds.clear();
       saveState();
@@ -2633,6 +3425,7 @@
     async function deleteNote(id) {
       const n = notes.find(x => x.id === id);
       if (!n || !(await askConfirm(t('del'), `「${n.title}」?`, t('del')))) return;
+      recordDeletedIds([id]);
       notes = notes.filter(x => x.id !== id);
       if (aiPickResult?.id === id) aiPickResult = null;
       closeLightboxModal();
@@ -3011,10 +3804,11 @@
     // ==========================================
     const DEFAULT_LITE_MODEL = 'gemini-2.5-flash-lite';
     const DEFAULT_CHAT_MODEL = 'gemini-2.5-pro';
+    const DEFAULT_LIVE_MODEL = 'gemini-2.5-flash-native-audio-preview-12-2025';
     const DEFAULT_MODEL_LIST = ['gemini-2.5-pro', 'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
-    const EXCLUDED_MODEL_RE = /(gemma|embedding|aqa|imagen|veo|tts|audio|vision|exp)/i;
-    const SNAPSHOT_SUFFIX_RE = /-\d{3}$/;
+    const EXCLUDED_MODEL_RE = /(embedding|imagen|veo|aqa)/i;
     const MODEL_STATUS_STORAGE_KEY = 'mindnote_model_status';
+    const MODEL_META_STORAGE_KEY = 'mindnote_cached_model_meta';
     const sanitizeApiKey = k => String(k || '').replace(/\s+/g, '');
     const getStoredGeminiKey = () => sanitizeApiKey(localStorage.getItem('mindnote_gemini_api_key'));
 
@@ -3044,29 +3838,65 @@
       } catch (e) {}
     }
 
+    function loadModelMetaMap() {
+      try {
+        const raw = localStorage.getItem(MODEL_META_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return (parsed && typeof parsed === 'object') ? parsed : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveModelMetaMap(metaMap) {
+      try { localStorage.setItem(MODEL_META_STORAGE_KEY, JSON.stringify(metaMap || {})); } catch (e) {}
+    }
+
     function isCleanGeminiModel(name) {
       const n = String(name || '').replace(/^models\//, '').trim();
-      if (!/^gemini-/i.test(n)) return false;
-      if (!/^[a-zA-Z0-9._-]{6,80}$/.test(n)) return false;
+      if (!/^[a-zA-Z0-9._-]{4,100}$/.test(n)) return false;
       if (EXCLUDED_MODEL_RE.test(n)) return false;
-      if (SNAPSHOT_SUFFIX_RE.test(n)) return false;
       return true;
     }
 
-    function rankModelQuality(modelId, mode = 'lite') {
+    function modelSupportsMethod(modelId, method, metaMap = loadModelMetaMap()) {
+      const meta = metaMap[modelId];
+      if (meta && Array.isArray(meta.methods)) return meta.methods.includes(method);
+      if (method === 'bidiGenerateContent') return /(live|native-audio)/i.test(String(modelId || ''));
+      return !/(live|native-audio)/i.test(String(modelId || ''));
+    }
+
+    function isNativeLiveModel(modelId, metaMap = loadModelMetaMap()) {
+      return modelSupportsMethod(modelId, 'bidiGenerateContent', metaMap);
+    }
+
+    function rankModelQuality(modelId, mode = 'lite', metaMap = loadModelMetaMap()) {
       const s = String(modelId || '').toLowerCase();
-      const verMatch = s.match(/^gemini-(\d+(?:\.\d+)?)/i);
+      const verMatch = s.match(/(?:gemini|gemma)-(\d+(?:\.\d+)?)/i);
       const ver = verMatch ? parseFloat(verMatch[1]) : 0;
-      const stableBonus = /preview|rc/i.test(s) ? 0 : 15;
+      const stableBonus = /preview|rc|exp/i.test(s) ? 0 : 15;
+      const isGemini = /^gemini-/i.test(s) ? 500 : 0;
+
+      if (mode === 'live') {
+        const hasBidi = modelSupportsMethod(modelId, 'bidiGenerateContent', metaMap);
+        let tier = 1000;
+        if (hasBidi && /native-audio|live/i.test(s)) tier = 7000;
+        else if (hasBidi) tier = 6000;
+        else if (/native-audio|live/i.test(s)) tier = 5500;
+        else if (/flash/i.test(s) && !/lite/i.test(s)) tier = 3000;
+        else if (/lite/i.test(s)) tier = 2000;
+        return tier + isGemini + ver * 100 + stableBonus;
+      }
 
       if (mode === 'chat') {
         let tier = 1500;
         if (/ultra/i.test(s)) tier = 6000;
         else if (/(?:^|[-_.])pro(?:$|[-_.])/i.test(s)) tier = 5000;
         else if (/hydrogen|neon/i.test(s)) tier = 4000;
-        else if (/flash/i.test(s) && !/lite/i.test(s)) tier = 2000;
-        else if (/lite/i.test(s)) tier = 1000;
-        return tier + ver * 100 + stableBonus;
+        else if (/flash/i.test(s) && !/lite/i.test(s)) tier = 2500;
+        else if (/lite/i.test(s)) tier = 1200;
+        if (/tts|audio|live|translate/i.test(s)) tier -= 1200;
+        return tier + isGemini + ver * 100 + stableBonus;
       }
 
       // mode === 'lite': flash-lite > lite > flash (newer version first) > others
@@ -3074,12 +3904,13 @@
       if (/flash-lite/i.test(s)) tier = 5000;
       else if (/lite/i.test(s)) tier = 4000;
       else if (/flash/i.test(s)) tier = 3000;
-      return tier + ver * 100 + stableBonus;
+      if (/tts|audio|live|translate/i.test(s)) tier -= 1200;
+      return tier + isGemini + ver * 100 + stableBonus;
     }
 
-    function sortModelsForRole(list, mode = 'chat') {
+    function sortModelsForRole(list, mode = 'chat', metaMap = loadModelMetaMap()) {
       return [...new Set(list)].sort((a, b) => {
-        const diff = rankModelQuality(b, mode) - rankModelQuality(a, mode);
+        const diff = rankModelQuality(b, mode, metaMap) - rankModelQuality(a, mode, metaMap);
         if (diff !== 0) return diff;
         return a.localeCompare(b);
       });
@@ -3087,16 +3918,6 @@
 
     function sortCleanModels(list) {
       return sortModelsForRole(list, 'chat');
-    }
-
-    function pickDefaultLiteModel(list) {
-      if (!Array.isArray(list) || !list.length) return DEFAULT_LITE_MODEL;
-      return sortModelsForRole(list, 'lite')[0] || DEFAULT_LITE_MODEL;
-    }
-
-    function pickDefaultChatModel(list) {
-      if (!Array.isArray(list) || !list.length) return DEFAULT_CHAT_MODEL;
-      return sortModelsForRole(list, 'chat')[0] || DEFAULT_CHAT_MODEL;
     }
 
     function getCachedGeminiModels() {
@@ -3110,9 +3931,40 @@
       return [];
     }
 
-    function getSelectableModels() {
+    function getAllCachedModels() {
       const cached = getCachedGeminiModels();
       return cached.length ? cached : [...DEFAULT_MODEL_LIST];
+    }
+
+    function getSelectableModels() {
+      const all = getAllCachedModels();
+      const meta = loadModelMetaMap();
+      const rest = all.filter(m => modelSupportsMethod(m, 'generateContent', meta));
+      return rest.length ? rest : all;
+    }
+
+    function getLiveSelectableModels() {
+      const all = getAllCachedModels();
+      const meta = loadModelMetaMap();
+      const nativeLive = all.filter(m => modelSupportsMethod(m, 'bidiGenerateContent', meta) || /(live|native-audio)/i.test(m));
+      const fastRest = all.filter(m => modelSupportsMethod(m, 'generateContent', meta) && !nativeLive.includes(m));
+      const combined = [...nativeLive, ...fastRest];
+      return sortModelsForRole(combined.length ? combined : all, 'live', meta);
+    }
+
+    function pickDefaultLiteModel(list) {
+      if (!Array.isArray(list) || !list.length) return DEFAULT_LITE_MODEL;
+      return sortModelsForRole(list, 'lite')[0] || DEFAULT_LITE_MODEL;
+    }
+
+    function pickDefaultChatModel(list) {
+      if (!Array.isArray(list) || !list.length) return DEFAULT_CHAT_MODEL;
+      return sortModelsForRole(list, 'chat')[0] || DEFAULT_CHAT_MODEL;
+    }
+
+    function pickDefaultLiveModel(list, metaMap = loadModelMetaMap()) {
+      if (!Array.isArray(list) || !list.length) return DEFAULT_MODEL_LIST[1] || DEFAULT_LIVE_MODEL;
+      return sortModelsForRole(list, 'live', metaMap)[0] || list[0];
     }
 
     function getStoredLiteModel() {
@@ -3131,69 +3983,113 @@
       return fallback;
     }
 
+    function getStoredLiveModel() {
+      const raw = (localStorage.getItem('mindnote_model_live') || '').replace(/^models\//, '').trim();
+      if (isCleanGeminiModel(raw)) return raw;
+      const fallback = pickDefaultLiveModel(getLiveSelectableModels());
+      localStorage.setItem('mindnote_model_live', fallback);
+      return fallback;
+    }
+
     function getStoredModel(role = 'lite') {
-      return role === 'chat' ? getStoredChatModel() : getStoredLiteModel();
+      if (role === 'chat') return getStoredChatModel();
+      if (role === 'live') return getStoredLiveModel();
+      return getStoredLiteModel();
     }
 
     function saveStoredModelForRole(role, modelId) {
       if (!isCleanGeminiModel(modelId)) return;
-      const key = role === 'chat' ? 'mindnote_model_chat' : 'mindnote_model_lite';
+      const key = role === 'chat' ? 'mindnote_model_chat' : role === 'live' ? 'mindnote_model_live' : 'mindnote_model_lite';
       localStorage.setItem(key, modelId);
       if (role === 'chat' && $('chatModelBadge') && getStoredGeminiKey()) {
         $('chatModelBadge').textContent = modelId;
       }
+      if (role === 'live' && $('geminiLiveModelInput')) {
+        $('geminiLiveModelInput').value = modelId;
+      }
     }
 
-    async function fetchCleanGeminiModels(apiKey, { silent = true, preferredLite = '', preferredChat = '' } = {}) {
+    async function fetchCleanGeminiModels(apiKey, { silent = true, preferredLite = '', preferredChat = '', preferredLive = '' } = {}) {
       const key = sanitizeApiKey(apiKey);
       if (!key) return { ok: false, error: 'Missing API Key', models: [] };
 
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 12000);
+      const collected = [];
+      const metaMap = {};
+      let pageToken = '';
+      let pageCount = 0;
+
       try {
-        const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models', {
-          method: 'GET',
-          signal: controller.signal,
-          headers: { 'x-goog-api-key': key }
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) {
-          const msg = data?.error?.message || res.statusText || `HTTP ${res.status}`;
-          if (!silent) showToast('⚠️ Gemini API 提示: ' + msg, 'api');
-          return { ok: false, status: res.status, error: msg, models: [] };
-        }
-        const rawModels = Array.isArray(data.models) ? data.models : [];
-        const cleanList = sortCleanModels(
-          rawModels
-            .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
-            .map(m => String(m.name || '').replace(/^models\//, '').trim())
-            .filter(isCleanGeminiModel)
-        );
-        if (!cleanList.length) {
-          const errMsg = 'No compatible Gemini generateContent models found';
+        do {
+          pageCount++;
+          const url = 'https://generativelanguage.googleapis.com/v1beta/models?pageSize=100'
+            + (pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : '');
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 14000);
+          let res, data;
+          try {
+            res = await fetch(url, {
+              method: 'GET',
+              signal: controller.signal,
+              headers: { 'x-goog-api-key': key }
+            });
+            data = await res.json().catch(() => ({}));
+          } finally {
+            clearTimeout(timer);
+          }
+
+          if (!res.ok) {
+            const msg = data?.error?.message || res.statusText || `HTTP ${res.status}`;
+            if (!silent) showToast('⚠️ Gemini API 提示: ' + msg, 'api');
+            return { ok: false, status: res.status, error: msg, models: [] };
+          }
+
+          const rawModels = Array.isArray(data.models) ? data.models : [];
+          for (const m of rawModels) {
+            const methods = Array.isArray(m.supportedGenerationMethods) ? m.supportedGenerationMethods : [];
+            const hasRest = methods.includes('generateContent');
+            const hasBidi = methods.includes('bidiGenerateContent');
+            if (!hasRest && !hasBidi) continue;
+            const id = String(m.name || '').replace(/^models\//, '').trim();
+            if (!isCleanGeminiModel(id)) continue;
+            collected.push(id);
+            metaMap[id] = { methods };
+          }
+          pageToken = typeof data.nextPageToken === 'string' ? data.nextPageToken : '';
+        } while (pageToken && pageCount < 12);
+
+        const allClean = sortModelsForRole(collected, 'chat', metaMap);
+        if (!allClean.length) {
+          const errMsg = 'No compatible Gemini models found';
           if (!silent) showToast('⚠️ Gemini API 提示: ' + errMsg, 'api');
           return { ok: false, error: errMsg, models: [] };
         }
 
-        localStorage.setItem('mindnote_cached_models', JSON.stringify(cleanList));
+        localStorage.setItem('mindnote_cached_models', JSON.stringify(allClean));
+        saveModelMetaMap(metaMap);
 
-        // Preserve user's saved selections when present in the clean model list
+        const restList = allClean.filter(m => modelSupportsMethod(m, 'generateContent', metaMap));
+        const usableRest = restList.length ? restList : allClean;
+        const liveList = getLiveSelectableModels();
+
         const savedLite = String(preferredLite || localStorage.getItem('mindnote_model_lite') || '').replace(/^models\//, '').trim();
         const savedChat = String(preferredChat || localStorage.getItem('mindnote_model_chat') || '').replace(/^models\//, '').trim();
-        const liteModel = cleanList.includes(savedLite) ? savedLite : pickDefaultLiteModel(cleanList);
-        const chatModel = cleanList.includes(savedChat) ? savedChat : pickDefaultChatModel(cleanList);
+        const savedLive = String(preferredLive || localStorage.getItem('mindnote_model_live') || '').replace(/^models\//, '').trim();
+
+        const liteModel = usableRest.includes(savedLite) ? savedLite : pickDefaultLiteModel(usableRest);
+        const chatModel = usableRest.includes(savedChat) ? savedChat : pickDefaultChatModel(usableRest);
+        const liveModel = liveList.includes(savedLive) ? savedLive : pickDefaultLiveModel(liveList, metaMap);
+
         localStorage.setItem('mindnote_model_lite', liteModel);
         localStorage.setItem('mindnote_model_chat', chatModel);
+        localStorage.setItem('mindnote_model_live', liveModel);
 
         if (currentTab === 'settings') renderCurrentView();
         renderChatDrawer();
-        return { ok: true, models: cleanList, liteModel, chatModel };
+        return { ok: true, models: allClean, restModels: usableRest, liveModels: liveList, metaMap, liteModel, chatModel, liveModel };
       } catch (e) {
         const msg = e?.name === 'AbortError' ? 'Request timed out' : (e?.message || 'Network error');
         if (!silent) showToast('⚠️ Gemini API 提示: ' + msg, 'api');
         return { ok: false, error: msg, models: [] };
-      } finally {
-        clearTimeout(timer);
       }
     }
 
@@ -3230,6 +4126,93 @@
       } finally {
         clearTimeout(timer);
       }
+    }
+
+    // Minimal-token REST probe for batch model verification (accepts HTTP 200 even if maxOutputTokens=1 returns MAX_TOKENS)
+    async function probeGeminiRestModel(model, apiKey, timeoutMs = 10000) {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+      const payload = {
+        contents: [{ parts: [{ text: '1' }] }],
+        generationConfig: { maxOutputTokens: 1 }
+      };
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          signal: controller.signal,
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          const msg = data?.error?.message || res.statusText || `HTTP ${res.status}`;
+          const isBadKey = /API_KEY_INVALID|API key not valid/i.test(msg);
+          if (!isBadKey) recordModelStatus(model, 'error', String(res.status));
+          return { ok: false, status: res.status, error: `${model} (${res.status}): ${msg}`, isBadKey };
+        }
+        if (data?.error) {
+          recordModelStatus(model, 'error', String(data.error.code || 'ERR'));
+          return { ok: false, status: Number(data.error.code) || 400, error: `${model}: ${data.error.message || 'Error'}` };
+        }
+        recordModelStatus(model, 'ok');
+        return { ok: true, model };
+      } catch (e) {
+        const code = e?.name === 'AbortError' ? 'TIMEOUT' : 'NET';
+        recordModelStatus(model, 'error', code);
+        return { ok: false, status: 0, error: `${model}: ${code}` };
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    // Fast WebSocket handshake probe for bidiGenerateContent-only Live models
+    function probeGeminiLiveWsModel(model, apiKey, timeoutMs = 2600) {
+      return new Promise(resolve => {
+        let settled = false;
+        let ws = null;
+        const finish = (ok, code = '') => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          try { if (ws && ws.readyState < 2) ws.close(); } catch (e) {}
+          recordModelStatus(model, ok ? 'ok' : 'error', ok ? '' : (code || 'WS'));
+          resolve({ ok, model, status: ok ? 200 : 400, error: ok ? '' : `${model} (${code || 'WS'})` });
+        };
+        const timer = setTimeout(() => finish(false, 'TIMEOUT'), timeoutMs);
+        try {
+          const wsUrl = `wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=${encodeURIComponent(apiKey)}`;
+          ws = new WebSocket(wsUrl);
+          ws.onopen = () => {
+            try {
+              ws.send(JSON.stringify({
+                setup: {
+                  model: `models/${model}`,
+                  generationConfig: { responseModalities: ['AUDIO'] }
+                }
+              }));
+            } catch (e) {
+              finish(false, 'WS');
+            }
+          };
+          ws.onmessage = async ev => {
+            try {
+              const raw = ev.data instanceof Blob ? await ev.data.text() : String(ev.data || '');
+              const msg = JSON.parse(raw);
+              if (msg.setupComplete) finish(true);
+              else if (msg.error) finish(false, String(msg.error.code || 'ERR'));
+            } catch (e) {
+              finish(true);
+            }
+          };
+          ws.onerror = () => finish(false, 'WS');
+          ws.onclose = ev => {
+            if (!settled) finish(false, ev?.code && ev.code !== 1000 ? String(ev.code) : 'WS');
+          };
+        } catch (e) {
+          finish(false, 'WS');
+        }
+      });
     }
 
     async function callGeminiWithFallback(contents, generationConfig, { silent = false, timeoutMs = 15000, role = 'lite' } = {}) {
@@ -3300,6 +4283,7 @@
 
     let isTestingSync = false;
     let isRefreshingModels = false;
+    let verifyProgress = { done: 0, total: 0 };
     let settingsApiStatus = null; // { type: 'ok'|'err', text: string }
 
     function onDualModelSelectChange(role, modelVal) {
@@ -3322,7 +4306,8 @@
       const syncRes = await fetchCleanGeminiModels(inputKey, {
         silent: true,
         preferredLite: getStoredLiteModel(),
-        preferredChat: getStoredChatModel()
+        preferredChat: getStoredChatModel(),
+        preferredLive: getStoredLiveModel()
       });
       isRefreshingModels = false;
       if (syncRes.ok) {
@@ -3336,6 +4321,7 @@
       renderChatDrawer();
     }
 
+    // Exhaustive batch verification across ALL fetched models (batches of 3, 180ms interval, never early-returning)
     async function verifyAndAutoSelectModels() {
       const inputKey = $('geminiApiKeyInput') ? sanitizeApiKey($('geminiApiKeyInput').value) : getStoredGeminiKey();
       if (!inputKey) {
@@ -3345,13 +4331,15 @@
       localStorage.setItem('mindnote_gemini_api_key', inputKey);
 
       isTestingSync = true;
+      verifyProgress = { done: 0, total: 0 };
       settingsApiStatus = null;
       renderCurrentView();
 
       const syncRes = await fetchCleanGeminiModels(inputKey, {
         silent: true,
         preferredLite: getStoredLiteModel(),
-        preferredChat: getStoredChatModel()
+        preferredChat: getStoredChatModel(),
+        preferredLive: getStoredLiveModel()
       });
       if (!syncRes.ok) {
         isTestingSync = false;
@@ -3362,63 +4350,85 @@
         return;
       }
 
-      const pingCfg = { temperature: 0, maxOutputTokens: 64, responseMimeType: 'application/json' };
-      const pingBody = [{ parts: [{ text: 'Respond with JSON: {"ok":true}' }] }];
-      const probeCache = new Map();
+      const allModels = [...syncRes.models];
+      const metaMap = syncRes.metaMap || loadModelMetaMap();
+      verifyProgress = { done: 0, total: allModels.length };
+      if (currentTab === 'settings') renderCurrentView();
 
-      const probeModel = async model => {
-        if (probeCache.has(model)) return probeCache.get(model);
-        const res = await callGeminiSingleModel(model, pingBody, pingCfg, inputKey, 12000);
-        probeCache.set(model, res);
-        return res;
-      };
+      const okSet = new Set();
+      let badKeyError = '';
+      const BATCH_SIZE = 3;
 
-      const verifyOrAutoDowngrade = async (role, currentModel) => {
-        const firstRes = await probeModel(currentModel);
-        if (firstRes.ok) {
+      for (let i = 0; i < allModels.length; i += BATCH_SIZE) {
+        const batch = allModels.slice(i, i + BATCH_SIZE);
+        const results = await Promise.all(batch.map(model => {
+          const supportsRest = modelSupportsMethod(model, 'generateContent', metaMap);
+          const supportsBidi = modelSupportsMethod(model, 'bidiGenerateContent', metaMap);
+          if (supportsRest) return probeGeminiRestModel(model, inputKey);
+          if (supportsBidi) return probeGeminiLiveWsModel(model, inputKey);
+          return probeGeminiRestModel(model, inputKey);
+        }));
+
+        for (const r of results) {
+          if (r.ok) okSet.add(r.model);
+          else if (r.isBadKey && !badKeyError) badKeyError = r.error;
+        }
+
+        verifyProgress = { done: Math.min(allModels.length, i + batch.length), total: allModels.length };
+        if (currentTab === 'settings') renderCurrentView();
+        if (badKeyError) break;
+        if (i + BATCH_SIZE < allModels.length) {
+          await new Promise(r => setTimeout(r, 180));
+        }
+      }
+
+      isTestingSync = false;
+
+      if (badKeyError) {
+        settingsApiStatus = { type: 'err', text: `❌ ${badKeyError}` };
+        showToast('⚠️ Gemini API 提示: ' + badKeyError, 'api');
+        renderCurrentView();
+        renderChatDrawer();
+        return;
+      }
+
+      const restGreen = syncRes.restModels.filter(m => okSet.has(m));
+      const liveGreen = syncRes.liveModels.filter(m => okSet.has(m));
+
+      const pickRoleBest = (role, currentModel, greenPool) => {
+        if (currentModel && greenPool.includes(currentModel)) {
           saveStoredModelForRole(role, currentModel);
           return { ok: true, model: currentModel, switchedFrom: '' };
         }
-        if (/API_KEY_INVALID|API key not valid/i.test(firstRes.error || '')) {
-          return { ok: false, error: firstRes.error };
+        const ranked = sortModelsForRole(greenPool, role, metaMap);
+        if (ranked.length) {
+          saveStoredModelForRole(role, ranked[0]);
+          return { ok: true, model: ranked[0], switchedFrom: currentModel && currentModel !== ranked[0] ? currentModel : '' };
         }
-        const rankedFallbacks = sortModelsForRole(syncRes.models.filter(m => m !== currentModel), role);
-        let lastErr = firstRes.error;
-        for (const candidate of rankedFallbacks.slice(0, 6)) {
-          const r = await probeModel(candidate);
-          if (r.ok) {
-            saveStoredModelForRole(role, candidate);
-            return { ok: true, model: candidate, switchedFrom: currentModel };
-          }
-          lastErr = r.error;
-          if (/API_KEY_INVALID|API key not valid/i.test(lastErr || '')) break;
-        }
-        return { ok: false, error: lastErr };
+        return { ok: false, model: currentModel, switchedFrom: '' };
       };
 
-      const liteOutcome = await verifyOrAutoDowngrade('lite', syncRes.liteModel || getStoredLiteModel());
-      const chatOutcome = await verifyOrAutoDowngrade('chat', syncRes.chatModel || getStoredChatModel());
+      const liteOutcome = pickRoleBest('lite', getStoredLiteModel(), restGreen);
+      const chatOutcome = pickRoleBest('chat', getStoredChatModel(), restGreen);
+      const liveOutcome = pickRoleBest('live', getStoredLiveModel(), liveGreen);
 
-      isTestingSync = false;
-      if (liteOutcome.ok && chatOutcome.ok) {
-        const pairLabel = liteOutcome.model === chatOutcome.model
-          ? liteOutcome.model
-          : `${liteOutcome.model} / ${chatOutcome.model}`;
-        const summary = t('generatedByModel')(pairLabel);
+      if (okSet.size > 0) {
+        const summary = `${okSet.size}/${allModels.length} OK · ${liteOutcome.model} / ${chatOutcome.model}`;
         const switchNotes = [
           liteOutcome.switchedFrom ? t('autoSwitchedModel')(liteOutcome.switchedFrom, liteOutcome.model) : '',
-          chatOutcome.switchedFrom ? t('autoSwitchedModel')(chatOutcome.switchedFrom, chatOutcome.model) : ''
+          chatOutcome.switchedFrom ? t('autoSwitchedModel')(chatOutcome.switchedFrom, chatOutcome.model) : '',
+          liveOutcome.switchedFrom ? t('autoSwitchedModel')(liveOutcome.switchedFrom, liveOutcome.model) : ''
         ].filter(Boolean).join(' · ');
         settingsApiStatus = {
           type: 'ok',
-          text: `✅ ${summary}${switchNotes ? ` (${switchNotes})` : ''} · ${t('modelsSynced')(syncRes.models.length)}`
+          text: `✅ ${summary}${switchNotes ? ` (${switchNotes})` : ''}`
         };
         playSuccessChime();
-        showToast(switchNotes || summary, 'api');
+        showToast(switchNotes || `✅ ${summary}`, 'api');
       } else {
-        const errs = [!liteOutcome.ok ? liteOutcome.error : '', !chatOutcome.ok ? chatOutcome.error : ''].filter(Boolean).join(' | ');
-        settingsApiStatus = { type: 'err', text: `❌ ${errs}` };
-        showToast('⚠️ Gemini API 提示: ' + errs, 'api');
+        const errMsg = `0/${allModels.length} models passed verification`;
+        settingsApiStatus = { type: 'err', text: `❌ ${errMsg}` };
+        showToast('⚠️ Gemini API 提示: ' + errMsg, 'api');
       }
       renderCurrentView();
       renderChatDrawer();
@@ -3524,7 +4534,8 @@
         const attNames = atts.map(a => `📎 ${a.name}`).join(' · ');
         p.content = p.content ? `${p.content}\n${attNames}` : attNames;
       }
-      notes.unshift({ id: uid('note'), ...p, createdAt: new Date().toISOString(), completed: false, starred: false });
+      const nowIso = new Date().toISOString();
+      notes.unshift({ id: uid('note'), ...p, createdAt: nowIso, updatedAt: nowIso, completed: false, starred: false });
       input.value = '';
       pendingAttachments.prompt = [];
       renderAttachmentStrip('prompt');
@@ -3561,7 +4572,8 @@
       try {
         const p = await smartPlanTask(val, true, atts);
         if (quickSelectedType !== 'auto') p.type = quickSelectedType;
-        const finalNote = { id: uid('note'), type: p.type, title: p.title, content: p.content, reason: p.reason, createdAt: new Date().toISOString(), dueDate: p.dueDate, dueTime: p.dueTime || '', completed: false, starred: false, tags: p.tags, steps: p.steps };
+        const nowIso = new Date().toISOString();
+        const finalNote = { id: uid('note'), type: p.type, title: p.title, content: p.content, reason: p.reason, createdAt: nowIso, updatedAt: nowIso, dueDate: p.dueDate, dueTime: p.dueTime || '', completed: false, starred: false, tags: p.tags, steps: p.steps };
         const idx = notes.findIndex(n => n.id === tempId);
         if (idx !== -1) notes[idx] = finalNote; else notes.unshift(finalNote);
         input.value = '';
@@ -3687,6 +4699,7 @@
       const { noteId, targetStepId, drafts } = copilotState;
       const clean = drafts.map(s => s.trim()).filter(Boolean).map(text => ({ id: uid('s'), text, completed: false }));
       if (!clean.length) return;
+      const nowIso = new Date().toISOString();
       notes = notes.map(n => {
         if (n.id !== noteId) return n;
         const old = n.steps || [];
@@ -3695,10 +4708,10 @@
           if (idx !== -1) {
             const next = [...old];
             next.splice(idx, 1, ...clean);
-            return { ...n, steps: next };
+            return { ...n, steps: next, updatedAt: nowIso };
           }
         }
-        return { ...n, steps: [...old, ...clean] };
+        return { ...n, steps: [...old, ...clean], updatedAt: nowIso };
       });
       copilotState = null;
       saveState(); playSuccessChime();
@@ -4236,11 +5249,18 @@
       currentViewIds = allSorted.map(n => n.id);
       const pickedNote = aiPickResult ? notes.find(n => n.id === aiPickResult.id && !n.completed) : null;
 
+      const cloudSt = getEffectiveCloudStatus();
+      const cloudTip = getCloudStatusTitle(cloudSt);
       container.innerHTML = `
         <div class="page-head home-page-head">
           <div class="home-greet">
-            <div class="eyebrow">${todayFormatted}</div>
-            <h1 class="display"><span class="grad">${gHead}</span>${currentLang === 'en' ? ', ' : '，'}${gTail}</h1>
+            <div class="home-eyebrow-row">
+              <div class="eyebrow" style="margin-bottom:0;">${todayFormatted}</div>
+              <button type="button" id="syncCloudMobileBtn" class="icon-btn sync-cloud-btn is-${cloudSt}" onclick="handleCloudBtnClick()" title="${esc(cloudTip)}" aria-label="${esc(cloudTip)}">
+                ${renderCloudIconSvg(cloudSt)}
+              </button>
+            </div>
+            <h1 class="display"><span class="grad greeting-accent hero-greeting-accent">${gHead}</span>${currentLang === 'en' ? ', ' : '，'}${gTail}</h1>
           </div>
           <div class="stat-row">
             <div class="stat" style="--i:0"><div class="stat-icon tone-amber">${ICON.statSun}</div><div class="stat-meta"><div class="stat-num">${dueToday}</div><div class="stat-label">${t('statToday')}</div></div></div>
@@ -4482,9 +5502,23 @@
       const currentKey = getStoredGeminiKey();
       const currentLiteModel = getStoredLiteModel();
       const currentChatModel = getStoredChatModel();
+      const currentLiveModel = getStoredLiveModel();
       const baseList = getSelectableModels();
+      const liveBaseList = getLiveSelectableModels();
       const liteOptions = sortModelsForRole([...new Set([currentLiteModel, ...baseList])], 'lite');
       const chatOptions = sortModelsForRole([...new Set([currentChatModel, ...baseList])], 'chat');
+      const liveOptions = sortModelsForRole([...new Set([currentLiveModel, ...liveBaseList])], 'live');
+      const liveIsNative = isNativeLiveModel(currentLiveModel);
+      const testBtnLabel = isTestingSync
+        ? (verifyProgress.total > 0 ? t('testingProgress')(verifyProgress.done, verifyProgress.total) : t('testingSyncModels'))
+        : t('testSyncModels');
+
+      const ghToken = getGhToken();
+      const ghGistId = getGhGistId();
+      const ghAuto = isGhAutoSyncEnabled();
+      const ghLastSync = formatSyncTimeDisplay(getGhLastSyncIso());
+      const ghStatus = getEffectiveCloudStatus();
+
       container.innerHTML = `
         <div class="page-head"><div><div class="eyebrow">${t('navSettings')}</div><h1 class="display">${t('settingsTitle')}</h1><p class="page-sub">${t('settingsSub')}</p></div></div>
 
@@ -4508,12 +5542,16 @@
           <label class="field-label">${esc(t('chatModelLabel'))}</label>
           ${renderCustomModelSelect('chat', currentChatModel, chatOptions)}
 
+          <label class="field-label">${esc(t('liveModelLabel'))}${!liveIsNative ? `<span class="live-mode-tag">${esc(t('liveContinuousBadge'))}</span>` : ''}</label>
+          <input type="hidden" id="geminiLiveModelInput" value="${esc(currentLiveModel)}">
+          ${renderCustomModelSelect('live', currentLiveModel, liveOptions)}
+
           <div class="model-actions-row">
             <button type="button" class="btn-refresh-icon" onclick="refreshModelListOnly()" ${isRefreshingModels || isTestingSync ? 'disabled' : ''}>
               ${isRefreshingModels ? ICON.spinner : ''}<span>${esc(isRefreshingModels ? t('refreshingModels') : t('refreshModelsList'))}</span>
             </button>
             <button type="button" class="btn btn-tonal sm" onclick="verifyAndAutoSelectModels()" ${isTestingSync || isRefreshingModels ? 'disabled' : ''}>
-              ${isTestingSync ? ICON.spinner : ''}<span>${esc(isTestingSync ? t('testingSyncModels') : t('testSyncModels'))}</span>
+              ${isTestingSync ? ICON.spinner : ''}<span>${esc(testBtnLabel)}</span>
             </button>
           </div>
 
@@ -4523,6 +5561,53 @@
             <span class="cat-badge ${currentKey ? 'cat-memo' : ''}" style="margin-left:auto;">${currentKey ? '<span class="laser-dot"></span>' : ''}<span>${currentKey ? t('aiActive') : t('aiOffline')}</span></span>
           </div>
           ${settingsApiStatus ? `<div class="api-status-box ${settingsApiStatus.type}">${esc(settingsApiStatus.text)}</div>` : ''}
+        </section>
+
+        <section class="panel" id="githubSyncPanel">
+          <div class="panel-head" style="margin-bottom:8px;">
+            <div class="panel-title">
+              <span style="display:inline-flex; width:22px; height:22px;">${renderCloudIconSvg(ghStatus)}</span>
+              <span>${esc(t('syncTitle'))}</span>
+            </div>
+          </div>
+
+          <label class="field-label">${esc(t('syncTokenLabel'))}</label>
+          <input type="text" id="githubTokenInput" value="${esc(ghToken)}" class="modal-input" placeholder="ghp_… / github_pat_…" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" style="-webkit-text-security: disc; margin-bottom:8px;">
+
+          <a class="sync-link-chip" href="https://github.com/settings/tokens/new?scopes=gist&description=MindNote_Sync" target="_blank" rel="noopener noreferrer">
+            <span>↗</span><span>${esc(t('syncTokenLink'))}</span>
+          </a>
+          <p class="hint" style="margin-bottom:12px; line-height:1.5;">${esc(t('syncTokenNote'))}</p>
+
+          <div class="sync-meta-box">
+            <div class="sync-meta-line">
+              <span>${esc(t('syncGistIdLabel'))}</span>
+              <span class="row gap6">
+                <span class="sync-gist-code">${esc(ghGistId || t('syncUnbound'))}</span>
+                ${ghGistId ? `<button type="button" class="btn btn-text xs" onclick="unbindGitHubGist()">${esc(t('syncUnbind'))}</button>` : ''}
+              </span>
+            </div>
+            <div class="sync-meta-line">
+              <span>${esc(t('syncLastLabel'))}</span>
+              <span style="font-weight:600; color:var(--on-surface);">${esc(ghLastSync)}</span>
+            </div>
+            <div class="sync-meta-line">
+              <label class="chat-switch" style="font-size:12px; color:var(--on-surface);">
+                <input type="checkbox" ${ghAuto ? 'checked' : ''} onchange="toggleGhAutoSync(this.checked)">
+                <span class="chat-switch-track"></span>
+                <span>${esc(t('syncAutoLabel'))}</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="row gap8 wrap">
+            <button type="button" class="btn btn-filled sm" onclick="saveGitHubSyncSettings()">${esc(t('syncSaveBtn'))}</button>
+            <button type="button" class="btn btn-tonal sm" onclick="syncWithGitHubGist({ manual: true })" ${!ghToken || ghSyncInFlight ? 'disabled' : ''}>
+              ${ghSyncInFlight ? ICON.spinner : ''}<span>${esc(ghSyncInFlight ? t('syncSyncingBtn') : t('syncNowBtn'))}</span>
+            </button>
+            ${ghToken ? `<button type="button" class="btn btn-danger-text sm" onclick="clearGitHubToken()">${esc(t('syncClearToken'))}</button>` : ''}
+          </div>
+          ${ghSyncLastError ? `<div class="api-status-box err">❌ ${esc(ghSyncLastError)}</div>` : ''}
         </section>
 
         <section class="panel">
@@ -4541,6 +5626,7 @@
       const val = sanitizeApiKey($('geminiApiKeyInput').value);
       const liteModel = getStoredLiteModel();
       const chatModel = getStoredChatModel();
+      const liveModel = getStoredLiveModel();
       if (val) {
         localStorage.setItem('mindnote_gemini_api_key', val);
       } else {
@@ -4548,11 +5634,12 @@
       }
       localStorage.setItem('mindnote_model_lite', liteModel);
       localStorage.setItem('mindnote_model_chat', chatModel);
+      localStorage.setItem('mindnote_model_live', liveModel);
       settingsApiStatus = null;
       showToast(`✅ ${liteModel} / ${chatModel}`, 'api');
       renderCurrentView();
       renderChatDrawer();
-      if (val) fetchCleanGeminiModels(val, { silent: true, preferredLite: liteModel, preferredChat: chatModel });
+      if (val) fetchCleanGeminiModels(val, { silent: true, preferredLite: liteModel, preferredChat: chatModel, preferredLive: liveModel });
     }
     function exportJsonBackup() {
       const blob = new Blob([JSON.stringify({ notes: notes.filter(n => !n.isOptimistic), exportedAt: new Date().toISOString() }, null, 2)], { type: 'application/json' });
@@ -4647,25 +5734,29 @@
 
     function toggleStepItem(noteId, stepId) {
       let allDone = false;
+      const nowIso = new Date().toISOString();
       notes = notes.map(n => {
         if (n.id !== noteId) return n;
         const steps = n.steps.map(s => s.id === stepId ? { ...s, completed: !s.completed } : s);
         allDone = steps.length > 0 && steps.every(s => s.completed) && !n.completed;
-        return { ...n, steps };
+        return { ...n, steps, updatedAt: nowIso };
       });
       haptic(8); playTickChime(); saveState(); openLightboxModal(noteId);
       if (allDone) { burst(); playSuccessChime(); }
     }
     function updateStepText(noteId, stepId, text) {
-      notes = notes.map(n => n.id !== noteId ? n : { ...n, steps: n.steps.map(s => s.id === stepId ? { ...s, text: text.trim() || s.text } : s) });
+      const nowIso = new Date().toISOString();
+      notes = notes.map(n => n.id !== noteId ? n : { ...n, steps: n.steps.map(s => s.id === stepId ? { ...s, text: text.trim() || s.text } : s), updatedAt: nowIso });
       saveState();
     }
     function deleteStepItem(noteId, stepId) {
-      notes = notes.map(n => n.id !== noteId ? n : { ...n, steps: n.steps.filter(s => s.id !== stepId) });
+      const nowIso = new Date().toISOString();
+      notes = notes.map(n => n.id !== noteId ? n : { ...n, steps: n.steps.filter(s => s.id !== stepId), updatedAt: nowIso });
       saveState(); openLightboxModal(noteId);
     }
     function addManualStep(noteId, text) {
-      notes = notes.map(n => n.id !== noteId ? n : { ...n, steps: [...(n.steps || []), { id: uid('s'), text, completed: false }] });
+      const nowIso = new Date().toISOString();
+      notes = notes.map(n => n.id !== noteId ? n : { ...n, steps: [...(n.steps || []), { id: uid('s'), text, completed: false }], updatedAt: nowIso });
       saveState(); openLightboxModal(noteId);
     }
 
@@ -4842,15 +5933,16 @@
       const tags = $('formTags').value.trim().split(/[\s,，]+/).filter(Boolean).map(x => x.startsWith('#') ? x : '#' + x);
       const stepLines = $('formSteps').value.split('\n').map(s => s.trim()).filter(Boolean);
 
+      const nowIso = new Date().toISOString();
       if (editingNoteId) {
         notes = notes.map(n => {
           if (n.id !== editingNoteId) return n;
           const old = n.steps || [];
           const steps = stepLines.map(text => old.find(s => s.text === text) || { id: uid('s'), text, completed: false });
-          return { ...n, type: modalCategory, title, content, reason, dueDate, dueTime, tags, steps };
+          return { ...n, type: modalCategory, title, content, reason, dueDate, dueTime, tags, steps, updatedAt: nowIso };
         });
       } else {
-        notes.unshift({ id: uid('note'), type: modalCategory, title, content, reason, createdAt: new Date().toISOString(), dueDate, dueTime, starred: false, completed: false, tags, steps: stepLines.map(text => ({ id: uid('s'), text, completed: false })) });
+        notes.unshift({ id: uid('note'), type: modalCategory, title, content, reason, createdAt: nowIso, updatedAt: nowIso, dueDate, dueTime, starred: false, completed: false, tags, steps: stepLines.map(text => ({ id: uid('s'), text, completed: false })) });
       }
       saveState(); closeNewModal(); playTickChime();
     }
@@ -4858,13 +5950,14 @@
     function toggleNoteComplete(id) {
       const n = notes.find(x => x.id === id); if (!n) return;
       const nowDone = !n.completed, pos = { ...lastPointer };
-      notes = notes.map(x => x.id === id ? { ...x, completed: nowDone } : x);
+      const nowIso = new Date().toISOString();
+      notes = notes.map(x => x.id === id ? { ...x, completed: nowDone, updatedAt: nowIso } : x);
       if (nowDone && aiPickResult?.id === id) aiPickResult = null;
       haptic(nowDone ? 18 : 8);
       if (nowDone) { burst(pos.x, pos.y); playSuccessChime(); showToast(`🎉 ${n.title}`); }
       setTimeout(saveState, nowDone ? 160 : 0);
     }
-    function toggleStar(id) { notes = notes.map(n => n.id === id ? { ...n, starred: !n.starred } : n); haptic(6); saveState(); }
+    function toggleStar(id) { const nowIso = new Date().toISOString(); notes = notes.map(n => n.id === id ? { ...n, starred: !n.starred, updatedAt: nowIso } : n); haptic(6); saveState(); }
 
     // 15-Minute Sprint Timer
     const RING_C = 552.92;
@@ -4902,16 +5995,143 @@
     // ==========================================
     // 9.5 Floating Gemini Chat Drawer (Multi-Turn + Task Context)
     // ==========================================
+    const CHAT_SESSION_KEY = 'mindnote_chat_history_session';
+    const CHAT_SIZE_KEY = 'mindnote_chat_size';
     let chatOpen = false;
     let chatHistory = []; // [{ id, role: 'user'|'model', text }]
     let chatIncludeContext = true;
     let isChatLoading = false;
+
+    function loadChatHistorySession() {
+      try {
+        const raw = sessionStorage.getItem(CHAT_SESSION_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        if (Array.isArray(parsed)) {
+          chatHistory = parsed.filter(m => m && (m.role === 'user' || m.role === 'model')).slice(-40);
+        }
+      } catch (e) {}
+    }
+
+    function saveChatHistorySession() {
+      try {
+        const compact = chatHistory.slice(-40).map(m => ({
+          id: m.id,
+          role: m.role,
+          text: m.text || '',
+          modelUsed: m.modelUsed || '',
+          attachments: Array.isArray(m.attachments)
+            ? m.attachments.map(a => ({
+                kind: a.kind,
+                name: a.name,
+                mimeType: a.mimeType,
+                dataUrl: (a.dataUrl && a.dataUrl.length < 120000) ? a.dataUrl : ''
+              }))
+            : []
+        }));
+        sessionStorage.setItem(CHAT_SESSION_KEY, JSON.stringify(compact));
+      } catch (e) {}
+    }
+
+    function spawnChatFabBloomWave() {
+      const fab = $('chatFabBtn');
+      if (!fab) return;
+      const r = fab.getBoundingClientRect();
+      if (!r.width && !r.height) return;
+      const wave = document.createElement('span');
+      wave.className = 'chat-fab-wave';
+      wave.style.width = `${Math.max(48, r.width)}px`;
+      wave.style.height = `${Math.max(48, r.height)}px`;
+      wave.style.left = `${r.left + r.width / 2}px`;
+      wave.style.top = `${r.top + r.height / 2}px`;
+      document.body.appendChild(wave);
+      setTimeout(() => wave.remove(), 520);
+    }
+
+    function applyDesktopChatSize() {
+      const drawer = $('chatDrawer');
+      if (!drawer) return;
+      if (window.innerWidth <= 768) {
+        drawer.style.width = '';
+        drawer.style.height = '';
+        return;
+      }
+      try {
+        const raw = localStorage.getItem(CHAT_SIZE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        const maxW = Math.round(window.innerWidth * 0.85);
+        const maxH = Math.round(window.innerHeight * 0.90);
+        if (Number.isFinite(parsed?.width)) {
+          drawer.style.width = `${Math.max(340, Math.min(maxW, Math.round(parsed.width)))}px`;
+        }
+        if (Number.isFinite(parsed?.height)) {
+          drawer.style.height = `${Math.max(420, Math.min(maxH, Math.round(parsed.height)))}px`;
+        }
+      } catch (e) {}
+    }
+
+    function initChatResizeHandles() {
+      const drawer = $('chatDrawer');
+      if (!drawer || drawer.dataset.resizeBound === '1') return;
+      drawer.dataset.resizeBound = '1';
+
+      drawer.querySelectorAll('.chat-resize-handle').forEach(handle => {
+        handle.addEventListener('pointerdown', e => {
+          if (window.innerWidth <= 768) return;
+          e.preventDefault();
+          e.stopPropagation();
+          const dir = handle.dataset.resize || 'nw';
+          const startX = e.clientX;
+          const startY = e.clientY;
+          const rect = drawer.getBoundingClientRect();
+          const startW = rect.width;
+          const startH = rect.height;
+
+          drawer.classList.add('resizing');
+          try { handle.setPointerCapture(e.pointerId); } catch (err) {}
+
+          const onMove = ev => {
+            const maxW = Math.round(window.innerWidth * 0.85);
+            const maxH = Math.round(window.innerHeight * 0.90);
+            if (dir.includes('w')) {
+              const nextW = Math.max(340, Math.min(maxW, Math.round(startW + (startX - ev.clientX))));
+              drawer.style.width = `${nextW}px`;
+            }
+            if (dir.includes('n')) {
+              const nextH = Math.max(420, Math.min(maxH, Math.round(startH + (startY - ev.clientY))));
+              drawer.style.height = `${nextH}px`;
+            }
+          };
+
+          const onUp = ev => {
+            drawer.classList.remove('resizing');
+            try { handle.releasePointerCapture(ev.pointerId); } catch (err) {}
+            handle.removeEventListener('pointermove', onMove);
+            handle.removeEventListener('pointerup', onUp);
+            handle.removeEventListener('pointercancel', onUp);
+            const finalRect = drawer.getBoundingClientRect();
+            try {
+              localStorage.setItem(CHAT_SIZE_KEY, JSON.stringify({
+                width: Math.round(finalRect.width),
+                height: Math.round(finalRect.height)
+              }));
+            } catch (err) {}
+          };
+
+          handle.addEventListener('pointermove', onMove);
+          handle.addEventListener('pointerup', onUp);
+          handle.addEventListener('pointercancel', onUp);
+        });
+      });
+    }
 
     function toggleChatDrawer() {
       if (chatOpen) {
         closeChatDrawer(false);
         return;
       }
+      spawnChatFabBloomWave();
+      applyDesktopChatSize();
       chatOpen = true;
       $('chatDrawer').classList.add('open');
       $('chatFabBtn').classList.add('open');
@@ -4919,6 +6139,7 @@
       renderChatDrawer();
     }
     function closeChatDrawer(fromPopstate = false) {
+      if (liveSession.active) stopLiveVoiceSession(true);
       const wasOpen = chatOpen || $('chatDrawer').classList.contains('open');
       chatOpen = false;
       closeAllAttachMenus();
@@ -4928,6 +6149,7 @@
     }
     function clearChatHistory() {
       chatHistory = [];
+      saveChatHistorySession();
       pendingAttachments.chat = [];
       renderAttachmentStrip('chat');
       renderChatDrawer();
@@ -4954,6 +6176,10 @@
       if ($('chatInput')) $('chatInput').disabled = !hasKey || isChatLoading;
       if ($('chatAttachBtn')) $('chatAttachBtn').disabled = !hasKey || isChatLoading;
       if ($('chatVoiceBtn')) $('chatVoiceBtn').disabled = !hasKey || isChatLoading;
+      if ($('chatLiveBtn')) {
+        $('chatLiveBtn').disabled = !hasKey;
+        $('chatLiveBtn').classList.toggle('active', liveSession.active);
+      }
       if ($('chatSendBtn')) {
         $('chatSendBtn').disabled = !hasKey || isChatLoading;
         $('chatSendBtn').innerHTML = isChatLoading ? ICON.spinner : ICON.arrowUp;
@@ -5001,6 +6227,19 @@
       body.scrollTop = body.scrollHeight;
     }
 
+    function buildChatSystemContextHeader() {
+      const nowTime = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
+      const pending = notes.filter(n => !n.completed && !n.isOptimistic).slice(0, 20);
+      return [
+        `[System Context — Today is ${todayStr()} ${nowTime}. 請扮演高效能且具備科學時間管理思維的 AI 規劃助手。結合精力曲線、番茄鐘／專注塊、間隔重複與任務優先級原則，根據用戶提供的實際待辦與剩餘時間，給出務實、可立刻執行的具體日程建議與對話回覆。所有時間請使用 12 小時制 AM/PM 表示。Always reply in the SAME language the user writes in (Traditional Chinese, Simplified Chinese, or English).]`,
+        chatIncludeContext
+          ? `[User's Current Active Tasks (${pending.length})]:\n` + (pending.length
+              ? pending.map((n, i) => `${i + 1}. [${n.type === 'academic' ? 'Academic' : 'Memo'}] ${n.title} (Due: ${n.dueDate || 'none'}${n.dueTime ? ' ' + formatTime12h(n.dueTime) : ''}${n.starred ? ', Starred' : ''}${n.steps?.length ? `, Steps: ${n.steps.filter(s => s.completed).length}/${n.steps.length}` : ''})`).join('\n')
+              : '(No active tasks right now)')
+          : ''
+      ].filter(Boolean).join('\n');
+    }
+
     async function sendChatMessage() {
       const input = $('chatInput');
       const text = (input?.value || '').trim();
@@ -5009,6 +6248,7 @@
       if (!getStoredGeminiKey()) { renderChatDrawer(); return; }
 
       chatHistory.push({ id: uid('cm'), role: 'user', text, attachments: atts });
+      saveChatHistorySession();
       input.value = '';
       autoResizeTextarea(input, 120);
       pendingAttachments.chat = [];
@@ -5016,17 +6256,7 @@
       isChatLoading = true;
       renderChatDrawer();
 
-      const nowTime = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
-      const pending = notes.filter(n => !n.completed && !n.isOptimistic).slice(0, 20);
-      const contextHeader = [
-        `[System Context — Today is ${todayStr()} ${nowTime}. 請扮演高效能且具備科學時間管理思維的 AI 規劃助手。結合精力曲線、番茄鐘／專注塊、間隔重複與任務優先級原則，根據用戶提供的實際待辦與剩餘時間，給出務實、可立刻執行的具體日程建議與對話回覆。所有時間請使用 12 小時制 AM/PM 表示。Always reply in the SAME language the user writes in (Traditional Chinese, Simplified Chinese, or English).]`,
-        chatIncludeContext
-          ? `[User's Current Active Tasks (${pending.length})]:\n` + (pending.length
-              ? pending.map((n, i) => `${i + 1}. [${n.type === 'academic' ? 'Academic' : 'Memo'}] ${n.title} (Due: ${n.dueDate || 'none'}${n.dueTime ? ' ' + formatTime12h(n.dueTime) : ''}${n.starred ? ', Starred' : ''}${n.steps?.length ? `, Steps: ${n.steps.filter(s => s.completed).length}/${n.steps.length}` : ''})`).join('\n')
-              : '(No active tasks right now)')
-          : ''
-      ].filter(Boolean).join('\n');
-
+      const contextHeader = buildChatSystemContextHeader();
       const recent = chatHistory.slice(-14);
       const contents = recent.map((m, idx) => {
         const { parts: attParts, textContext } = buildGeminiPartsFromAttachments(m.attachments || []);
@@ -5047,8 +6277,482 @@
       } else {
         chatHistory.push({ id: uid('cm'), role: 'model', text: `⚠️ ${res.error}` });
       }
+      saveChatHistorySession();
       renderChatDrawer();
       if (window.innerWidth > 768 && $('chatInput')) $('chatInput').focus();
+    }
+
+    // ==========================================
+    // 9.6 Gemini Live Real-Time Voice Engine (WebSocket Bidi + Seamless Continuous Fallback)
+    // ==========================================
+    const liveSession = {
+      active: false,
+      mode: 'idle', // 'ws' | 'fallback' | 'idle'
+      state: 'idle', // 'connecting' | 'listening' | 'thinking' | 'speaking'
+      ws: null,
+      wsReady: false,
+      stream: null,
+      audioCtx: null,
+      analyser: null,
+      processor: null,
+      playCtx: null,
+      nextPlayTime: 0,
+      activeSources: [],
+      recognition: null,
+      rafId: null,
+      wsTextBuffer: '',
+      modelName: '',
+      restartTimer: null
+    };
+
+    function setLiveOverlayState(state, statusLabel = '', subtitle = null) {
+      liveSession.state = state;
+      const overlay = $('chatLiveOverlay');
+      if (overlay) overlay.dataset.state = state;
+      if ($('liveStatusText') && statusLabel) $('liveStatusText').textContent = statusLabel;
+      const subBox = $('liveSubtitleBox');
+      if (subBox && subtitle !== null) {
+        if (subtitle) {
+          subBox.style.display = 'block';
+          subBox.textContent = subtitle;
+          subBox.scrollTop = subBox.scrollHeight;
+        } else {
+          subBox.style.display = 'none';
+          subBox.textContent = '';
+        }
+      }
+    }
+
+    function startLiveVisualizer() {
+      cancelAnimationFrame(liveSession.rafId);
+      const b1 = $('liveBar1'), b2 = $('liveBar2'), b3 = $('liveBar3'), orb = $('liveOrb');
+      const dataArr = liveSession.analyser ? new Uint8Array(liveSession.analyser.frequencyBinCount) : null;
+      const tick = () => {
+        if (!liveSession.active) return;
+        let level = 0;
+        if (liveSession.analyser && dataArr) {
+          liveSession.analyser.getByteFrequencyData(dataArr);
+          let sum = 0;
+          for (let i = 0; i < dataArr.length; i++) sum += dataArr[i];
+          level = (sum / dataArr.length) / 140;
+        }
+        const tNow = performance.now() / 160;
+        if (liveSession.state === 'speaking') {
+          level = Math.max(level, 0.38 + Math.abs(Math.sin(tNow)) * 0.45);
+        } else if (liveSession.state === 'thinking') {
+          level = 0.22 + Math.abs(Math.sin(tNow * 0.7)) * 0.22;
+        }
+        const clamped = Math.min(1, Math.max(0.05, level));
+        const hSide = Math.round(16 + clamped * 30 + Math.sin(tNow * 1.4) * 4);
+        const hMid = Math.round(24 + clamped * 44 + Math.cos(tNow * 1.2) * 5);
+        if (b1) b1.style.height = `${Math.max(14, hSide)}px`;
+        if (b2) b2.style.height = `${Math.max(20, hMid)}px`;
+        if (b3) b3.style.height = `${Math.max(14, Math.round(hSide * 0.92 + 3))}px`;
+        if (orb) orb.style.transform = `scale(${(1 + clamped * 0.08).toFixed(3)})`;
+        liveSession.rafId = requestAnimationFrame(tick);
+      };
+      liveSession.rafId = requestAnimationFrame(tick);
+    }
+
+    function floatTo16BitPcmBase64(float32Array, inputRate, targetRate = 16000) {
+      const ratio = inputRate / targetRate;
+      const outLen = Math.max(1, Math.floor(float32Array.length / ratio));
+      const buffer = new ArrayBuffer(outLen * 2);
+      const view = new DataView(buffer);
+      for (let i = 0; i < outLen; i++) {
+        const idx = Math.min(float32Array.length - 1, Math.floor(i * ratio));
+        const s = Math.max(-1, Math.min(1, float32Array[idx]));
+        view.setInt16(i * 2, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+      }
+      const bytes = new Uint8Array(buffer);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    function playPcm24kBase64(base64Str) {
+      try {
+        const A = window.AudioContext || window.webkitAudioContext;
+        if (!A) return;
+        if (!liveSession.playCtx) liveSession.playCtx = new A({ sampleRate: 24000 });
+        if (liveSession.playCtx.state === 'suspended') liveSession.playCtx.resume();
+        const bin = atob(base64Str);
+        const len = Math.floor(bin.length / 2);
+        if (!len) return;
+        const float32 = new Float32Array(len);
+        for (let i = 0; i < len; i++) {
+          let val = (bin.charCodeAt(i * 2 + 1) << 8) | bin.charCodeAt(i * 2);
+          if (val >= 0x8000) val -= 0x10000;
+          float32[i] = val / 0x8000;
+        }
+        const buf = liveSession.playCtx.createBuffer(1, len, 24000);
+        buf.getChannelData(0).set(float32);
+        const src = liveSession.playCtx.createBufferSource();
+        src.buffer = buf;
+        src.connect(liveSession.playCtx.destination);
+        const now = liveSession.playCtx.currentTime;
+        const startAt = Math.max(now + 0.01, liveSession.nextPlayTime);
+        src.start(startAt);
+        liveSession.nextPlayTime = startAt + buf.duration;
+        liveSession.activeSources.push(src);
+        src.onended = () => {
+          liveSession.activeSources = liveSession.activeSources.filter(s => s !== src);
+          if (!liveSession.activeSources.length && liveSession.active && liveSession.mode === 'ws') {
+            setLiveOverlayState('listening', t('liveListening'));
+          }
+        };
+      } catch (e) {}
+    }
+
+    function stopLiveAudioPlayback() {
+      try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
+      liveSession.activeSources.forEach(src => { try { src.stop(); } catch (e) {} });
+      liveSession.activeSources = [];
+      liveSession.nextPlayTime = 0;
+    }
+
+    function interruptLiveAi() {
+      if (!liveSession.active) return;
+      if (liveSession.state === 'speaking') {
+        stopLiveAudioPlayback();
+        haptic(8);
+        setLiveOverlayState('listening', t('liveListening'));
+        if (liveSession.mode === 'fallback') startContinuousFallbackListen();
+      }
+    }
+
+    function startContinuousFallbackListen() {
+      if (!liveSession.active || liveSession.mode !== 'fallback') return;
+      clearTimeout(liveSession.restartTimer);
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        setLiveOverlayState('listening', t('voiceNoMic'));
+        return;
+      }
+      if (liveSession.recognition) {
+        try { liveSession.recognition.onresult = null; liveSession.recognition.onend = null; liveSession.recognition.onerror = null; liveSession.recognition.stop(); } catch (e) {}
+        liveSession.recognition = null;
+      }
+
+      const rec = new SR();
+      rec.lang = currentLang === 'en' ? 'en-US' : currentLang === 'zh-CN' ? 'zh-CN' : 'zh-TW';
+      rec.continuous = false;
+      rec.interimResults = true;
+      let finalBuf = '';
+      let interimBuf = '';
+
+      rec.onstart = () => {
+        if (liveSession.active) setLiveOverlayState('listening', t('liveListening'));
+      };
+      rec.onresult = ev => {
+        if (!liveSession.active) return;
+        interimBuf = '';
+        for (let i = ev.resultIndex; i < ev.results.length; i++) {
+          const chunk = ev.results[i]?.[0]?.transcript || '';
+          if (ev.results[i].isFinal) finalBuf += chunk;
+          else interimBuf += chunk;
+        }
+        const preview = cleanTranscribedText(finalBuf + interimBuf);
+        if (preview) setLiveOverlayState('listening', t('liveListening'), preview);
+      };
+      rec.onerror = ev => {
+        if (!liveSession.active) return;
+        if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') {
+          showToast(t('voiceMicDenied'), 'api');
+          stopLiveVoiceSession();
+        }
+      };
+      rec.onend = async () => {
+        if (!liveSession.active || liveSession.mode !== 'fallback') return;
+        const spoken = cleanTranscribedText(finalBuf || interimBuf);
+        if (!spoken) {
+          liveSession.restartTimer = setTimeout(() => startContinuousFallbackListen(), 320);
+          return;
+        }
+        await handleLiveFallbackTurn(spoken);
+      };
+
+      liveSession.recognition = rec;
+      try { rec.start(); } catch (e) {
+        liveSession.restartTimer = setTimeout(() => startContinuousFallbackListen(), 500);
+      }
+    }
+
+    async function handleLiveFallbackTurn(userText) {
+      if (!liveSession.active) return;
+      setLiveOverlayState('thinking', t('liveThinking'), userText);
+      chatHistory.push({ id: uid('cm'), role: 'user', text: userText, attachments: [] });
+      saveChatHistorySession();
+      renderChatDrawer();
+
+      const contextHeader = buildChatSystemContextHeader() + '\n[Voice Conversation Style: Reply concisely in 1-3 spoken sentences without markdown tables or code blocks.]';
+      const recent = chatHistory.slice(-12);
+      const contents = recent.map((m, idx) => ({
+        role: m.role,
+        parts: [{ text: (idx === 0 && m.role === 'user') ? `${contextHeader}\n\n${m.text}` : m.text }]
+      }));
+
+      const res = await callGeminiWithFallback(contents, { temperature: 0.55, maxOutputTokens: 600 }, { silent: true, timeoutMs: 22000, role: 'chat' });
+      if (!liveSession.active) return;
+
+      if (!res.ok) {
+        setLiveOverlayState('listening', t('liveListening'), `⚠️ ${res.error}`);
+        liveSession.restartTimer = setTimeout(() => startContinuousFallbackListen(), 1200);
+        return;
+      }
+
+      const replyText = res.text;
+      chatHistory.push({ id: uid('cm'), role: 'model', text: replyText, modelUsed: res.model });
+      saveChatHistorySession();
+      renderChatDrawer();
+
+      const spokenClean = replyText.replace(/[*#`_~]/g, '').replace(/\s+/g, ' ').trim();
+      setLiveOverlayState('speaking', t('liveSpeaking'), replyText);
+
+      if (window.speechSynthesis && spokenClean) {
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(spokenClean);
+          utter.lang = /[\u4e00-\u9fff]/.test(spokenClean) ? (currentLang === 'zh-CN' ? 'zh-CN' : 'zh-TW') : 'en-US';
+          utter.rate = 1.05;
+          utter.onend = () => {
+            if (liveSession.active && liveSession.mode === 'fallback') {
+              setLiveOverlayState('listening', t('liveListening'));
+              liveSession.restartTimer = setTimeout(() => startContinuousFallbackListen(), 260);
+            }
+          };
+          utter.onerror = () => {
+            if (liveSession.active && liveSession.mode === 'fallback') {
+              liveSession.restartTimer = setTimeout(() => startContinuousFallbackListen(), 360);
+            }
+          };
+          window.speechSynthesis.speak(utter);
+          return;
+        } catch (e) {}
+      }
+      liveSession.restartTimer = setTimeout(() => startContinuousFallbackListen(), 1000);
+    }
+
+    function switchLiveToFallbackMode() {
+      if (!liveSession.active) return;
+      if (liveSession.ws) {
+        try { liveSession.ws.onclose = null; liveSession.ws.onerror = null; liveSession.ws.close(); } catch (e) {}
+        liveSession.ws = null;
+      }
+      if (liveSession.processor) {
+        try { liveSession.processor.disconnect(); } catch (e) {}
+        liveSession.processor = null;
+      }
+      liveSession.mode = 'fallback';
+      if ($('liveModeBadge')) $('liveModeBadge').textContent = `${t('liveFallbackNote')} · ${getStoredChatModel()}`;
+      setLiveOverlayState('listening', t('liveListening'));
+      startContinuousFallbackListen();
+    }
+
+    async function startLiveVoiceSession() {
+      const apiKey = getStoredGeminiKey();
+      if (!apiKey) {
+        showToast(t('voiceNeedKey'), 'api');
+        return;
+      }
+      if (liveSession.active) return;
+
+      liveSession.active = true;
+      liveSession.wsReady = false;
+      liveSession.wsTextBuffer = '';
+      liveSession.modelName = getStoredLiveModel();
+      const useNativeWs = isNativeLiveModel(liveSession.modelName);
+
+      const overlay = $('chatLiveOverlay');
+      if (overlay) {
+        overlay.classList.add('open');
+        overlay.setAttribute('aria-hidden', 'false');
+      }
+      if ($('chatLiveBtn')) $('chatLiveBtn').classList.add('active');
+      if ($('liveModeBadge')) {
+        $('liveModeBadge').textContent = useNativeWs
+          ? `Gemini Live · ${liveSession.modelName}`
+          : `${t('liveFallbackNote')} · ${getStoredChatModel()}`;
+      }
+      setLiveOverlayState('connecting', t('liveConnecting'), '');
+      pushOverlayHistory('live');
+
+      // Acquire mic for reactive waveform (and PCM streaming when using WebSocket)
+      try {
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          liveSession.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const A = window.AudioContext || window.webkitAudioContext;
+          if (A) {
+            liveSession.audioCtx = new A();
+            const srcNode = liveSession.audioCtx.createMediaStreamSource(liveSession.stream);
+            liveSession.analyser = liveSession.audioCtx.createAnalyser();
+            liveSession.analyser.fftSize = 128;
+            srcNode.connect(liveSession.analyser);
+            if (useNativeWs && typeof liveSession.audioCtx.createScriptProcessor === 'function') {
+              const proc = liveSession.audioCtx.createScriptProcessor(4096, 1, 1);
+              proc.onaudioprocess = ev => {
+                if (!liveSession.active || liveSession.mode !== 'ws' || !liveSession.wsReady || !liveSession.ws || liveSession.ws.readyState !== 1) return;
+                const ch = ev.inputBuffer.getChannelData(0);
+                const b64 = floatTo16BitPcmBase64(ch, liveSession.audioCtx.sampleRate, 16000);
+                try {
+                  liveSession.ws.send(JSON.stringify({
+                    realtimeInput: { mediaChunks: [{ mimeType: 'audio/pcm;rate=16000', data: b64 }] }
+                  }));
+                } catch (err) {}
+              };
+              srcNode.connect(proc);
+              proc.connect(liveSession.audioCtx.destination);
+              liveSession.processor = proc;
+            }
+          }
+        }
+      } catch (err) {
+        showToast(t('voiceMicDenied'), 'api');
+        stopLiveVoiceSession();
+        return;
+      }
+
+      startLiveVisualizer();
+
+      if (!useNativeWs) {
+        switchLiveToFallbackMode();
+        return;
+      }
+
+      // Engine A: Native Gemini Live WebSocket (BidiGenerateContent) with automatic seamless fallback
+      liveSession.mode = 'ws';
+      const wsUrl = `wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=${encodeURIComponent(apiKey)}`;
+      try {
+        const ws = new WebSocket(wsUrl);
+        liveSession.ws = ws;
+        const handshakeGuard = setTimeout(() => {
+          if (liveSession.active && liveSession.mode === 'ws' && !liveSession.wsReady) {
+            switchLiveToFallbackMode();
+          }
+        }, 4000);
+
+        ws.onopen = () => {
+          if (!liveSession.active) { try { ws.close(); } catch (e) {} return; }
+          ws.send(JSON.stringify({
+            setup: {
+              model: `models/${liveSession.modelName}`,
+              generationConfig: { responseModalities: ['AUDIO'] },
+              systemInstruction: { parts: [{ text: buildChatSystemContextHeader() }] }
+            }
+          }));
+        };
+
+        ws.onmessage = async ev => {
+          if (!liveSession.active) return;
+          try {
+            const raw = ev.data instanceof Blob ? await ev.data.text() : String(ev.data || '');
+            const msg = JSON.parse(raw);
+            if (msg.setupComplete) {
+              clearTimeout(handshakeGuard);
+              liveSession.wsReady = true;
+              setLiveOverlayState('listening', t('liveListening'));
+              return;
+            }
+            const sc = msg.serverContent;
+            if (sc?.interrupted) {
+              stopLiveAudioPlayback();
+              setLiveOverlayState('listening', t('liveListening'));
+            }
+            const parts = sc?.modelTurn?.parts || [];
+            for (const p of parts) {
+              if (p?.inlineData?.data && /audio\/pcm/i.test(p.inlineData.mimeType || '')) {
+                setLiveOverlayState('speaking', t('liveSpeaking'));
+                playPcm24kBase64(p.inlineData.data);
+              }
+              if (p?.text) {
+                liveSession.wsTextBuffer += p.text;
+                setLiveOverlayState('speaking', t('liveSpeaking'), liveSession.wsTextBuffer);
+              }
+            }
+            if (sc?.outputTranscription?.text) {
+              liveSession.wsTextBuffer += sc.outputTranscription.text;
+              setLiveOverlayState('speaking', t('liveSpeaking'), liveSession.wsTextBuffer);
+            }
+            if (sc?.turnComplete && liveSession.wsTextBuffer.trim()) {
+              chatHistory.push({ id: uid('cm'), role: 'model', text: liveSession.wsTextBuffer.trim(), modelUsed: liveSession.modelName });
+              liveSession.wsTextBuffer = '';
+              saveChatHistorySession();
+              renderChatDrawer();
+            }
+          } catch (e) {}
+        };
+
+        ws.onerror = () => {
+          clearTimeout(handshakeGuard);
+          if (liveSession.active && !liveSession.wsReady) switchLiveToFallbackMode();
+        };
+        ws.onclose = () => {
+          clearTimeout(handshakeGuard);
+          if (liveSession.active && liveSession.mode === 'ws') {
+            if (!liveSession.wsReady) switchLiveToFallbackMode();
+            else stopLiveVoiceSession();
+          }
+        };
+      } catch (e) {
+        switchLiveToFallbackMode();
+      }
+    }
+
+    function stopLiveVoiceSession(fromPopstate = false) {
+      const wasActive = liveSession.active;
+      liveSession.active = false;
+      liveSession.mode = 'idle';
+      liveSession.wsReady = false;
+      clearTimeout(liveSession.restartTimer);
+      cancelAnimationFrame(liveSession.rafId);
+      stopLiveAudioPlayback();
+
+      if (liveSession.ws) {
+        try { liveSession.ws.onclose = null; liveSession.ws.onerror = null; liveSession.ws.close(); } catch (e) {}
+        liveSession.ws = null;
+      }
+      if (liveSession.recognition) {
+        try { liveSession.recognition.onresult = null; liveSession.recognition.onend = null; liveSession.recognition.onerror = null; liveSession.recognition.stop(); } catch (e) {}
+        liveSession.recognition = null;
+      }
+      if (liveSession.processor) {
+        try { liveSession.processor.disconnect(); } catch (e) {}
+        liveSession.processor = null;
+      }
+      if (liveSession.stream) {
+        try { liveSession.stream.getTracks().forEach(tr => tr.stop()); } catch (e) {}
+        liveSession.stream = null;
+      }
+      if (liveSession.audioCtx) {
+        try { liveSession.audioCtx.close(); } catch (e) {}
+        liveSession.audioCtx = null;
+      }
+      if (liveSession.playCtx) {
+        try { liveSession.playCtx.close(); } catch (e) {}
+        liveSession.playCtx = null;
+      }
+      liveSession.analyser = null;
+
+      if (liveSession.wsTextBuffer.trim()) {
+        chatHistory.push({ id: uid('cm'), role: 'model', text: liveSession.wsTextBuffer.trim(), modelUsed: liveSession.modelName });
+        liveSession.wsTextBuffer = '';
+        saveChatHistorySession();
+      }
+
+      const overlay = $('chatLiveOverlay');
+      if (overlay) {
+        overlay.classList.remove('open');
+        overlay.setAttribute('aria-hidden', 'true');
+        overlay.dataset.state = 'idle';
+      }
+      if ($('chatLiveBtn')) $('chatLiveBtn').classList.remove('active');
+      renderChatDrawer();
+      if (wasActive && !fromPopstate) popOverlayHistoryIfNeeded();
+    }
+
+    function toggleLiveVoiceSession() {
+      if (liveSession.active) stopLiveVoiceSession(false);
+      else startLiveVoiceSession();
     }
 
     function saveChatReplyAsNote(msgId) {
@@ -5064,13 +6768,15 @@
         .slice(0, 6)
         .map(text => ({ id: uid('s'), text, completed: false }));
       const isAcad = /期中|期末|考|作業|作业|論文|论文|報告|报告|講義|讲义|讀書|读书|科目|研究|exam|study|paper/i.test(msg.text);
+      const nowIso = new Date().toISOString();
       notes.unshift({
         id: uid('note'),
         type: isAcad ? 'academic' : 'memo',
         title,
         content: msg.text.replace(/\*\*/g, '').trim(),
         reason: '',
-        createdAt: new Date().toISOString(),
+        createdAt: nowIso,
+        updatedAt: nowIso,
         dueDate: todayStr(),
         dueTime: '',
         starred: false,
@@ -5087,6 +6793,7 @@
     // Keyboard shortcuts
     window.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
+        if (liveSession.active) { stopLiveVoiceSession(); return; }
         if (document.querySelector('.custom-select.open')) { closeAllCustomSelects(); return; }
         if (document.querySelector('.attach-menu.open')) { closeAllAttachMenus(); return; }
         if (chatOpen) { closeChatDrawer(); return; }
@@ -5362,7 +7069,11 @@
         }
       }
 
-      // 2. 其次關閉懸浮 AI 聊天視窗（若有開啟）
+      // 2. 優先關閉 Gemini Live 即時語音層，其次關閉懸浮 AI 聊天視窗（保留對話紀錄）
+      if (liveSession.active) {
+        stopLiveVoiceSession(true);
+        return;
+      }
       const chatDrawer = document.querySelector('.chat-drawer.open, #chatDrawer.open');
       if (chatDrawer) {
         closeChatDrawer(true);
@@ -5411,14 +7122,37 @@
       initExitBackGuard();
       initFormTimePickerOptions();
       initPromptBarFocusHandlers();
+      loadChatHistorySession();
+      initChatResizeHandles();
+      applyDesktopChatSize();
       document.body.dataset.tab = currentTab;
       applyStaticI18n();
       renderCurrentView();
       renderChatDrawer();
+      updateSyncCloudButtons();
+
       const existingKey = getStoredGeminiKey();
       if (existingKey) {
         fetchCleanGeminiModels(existingKey, { silent: true });
       }
+      if (getGhToken() && isGhAutoSyncEnabled()) {
+        syncWithGitHubGist({ manual: false });
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && getGhToken() && isGhAutoSyncEnabled()) {
+          syncWithGitHubGist({ manual: false });
+        }
+      });
+      window.addEventListener('online', () => {
+        updateSyncCloudButtons();
+        if (getGhToken() && isGhAutoSyncEnabled()) syncWithGitHubGist({ manual: false });
+      });
+      window.addEventListener('offline', () => {
+        ghSyncStatus = 'offline';
+        updateSyncCloudButtons();
+      });
+
       requestAnimationFrame(() => updateNavIndicator(true));
       if (window.ResizeObserver && $('navRail')) {
         let lastW = 0, lastH = 0;
@@ -5429,7 +7163,10 @@
           updateNavIndicator(Date.now() > navGlideUntil);
         }).observe($('navRail'));
       }
-      window.addEventListener('resize', () => updateNavIndicator(Date.now() > navGlideUntil));
+      window.addEventListener('resize', () => {
+        applyDesktopChatSize();
+        updateNavIndicator(Date.now() > navGlideUntil);
+      });
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(() => updateNavIndicator(Date.now() > navGlideUntil));
       }
