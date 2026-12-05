@@ -1500,31 +1500,36 @@
     @keyframes googleLiveBreathe {
       0%, 100% {
         box-shadow:
-          0 0 12px 2px rgba(66, 133, 244, 0.45),
-          0 0 24px 4px rgba(234, 67, 53, 0.25),
-          inset 0 0 10px rgba(251, 188, 5, 0.18);
+          0 0 calc(12px + var(--live-rms, 0) * 24px) calc(2px + var(--live-rms, 0) * 6px) rgba(66, 133, 244, 0.52),
+          0 0 calc(24px + var(--live-rms, 0) * 30px) calc(4px + var(--live-rms, 0) * 8px) rgba(234, 67, 53, 0.30),
+          inset 0 0 calc(10px + var(--live-rms, 0) * 12px) rgba(251, 188, 5, 0.22);
         border-color: #4285F4;
       }
       33% {
         box-shadow:
-          0 0 18px 4px rgba(234, 67, 53, 0.50),
-          0 0 32px 6px rgba(251, 188, 5, 0.30),
-          inset 0 0 12px rgba(52, 168, 83, 0.20);
+          0 0 calc(18px + var(--live-rms, 0) * 24px) calc(4px + var(--live-rms, 0) * 6px) rgba(234, 67, 53, 0.54),
+          0 0 calc(32px + var(--live-rms, 0) * 30px) calc(6px + var(--live-rms, 0) * 8px) rgba(251, 188, 5, 0.34),
+          inset 0 0 calc(12px + var(--live-rms, 0) * 12px) rgba(52, 168, 83, 0.24);
         border-color: #EA4335;
       }
       66% {
         box-shadow:
-          0 0 20px 5px rgba(52, 168, 83, 0.48),
-          0 0 34px 8px rgba(66, 133, 244, 0.32),
-          inset 0 0 12px rgba(66, 133, 244, 0.20);
+          0 0 calc(20px + var(--live-rms, 0) * 26px) calc(5px + var(--live-rms, 0) * 7px) rgba(52, 168, 83, 0.52),
+          0 0 calc(34px + var(--live-rms, 0) * 30px) calc(8px + var(--live-rms, 0) * 8px) rgba(66, 133, 244, 0.36),
+          inset 0 0 calc(12px + var(--live-rms, 0) * 12px) rgba(66, 133, 244, 0.24);
         border-color: #34A853;
       }
     }
     .chat-drawer.is-live-active .chat-input-wrap {
+      --live-rms: 0;
       border-width: 2px;
       background: #fff;
       animation: googleLiveBreathe 2.8s ease-in-out infinite;
-      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+      transition: box-shadow 0.12s ease-out, border-color 0.3s ease;
+    }
+    .chat-drawer.is-live-active .chat-live-btn.active {
+      transform: scale(calc(1 + var(--live-rms, 0) * 0.16));
+      transition: transform 0.08s ease-out, background-color .2s ease, box-shadow .2s ease;
     }
     .live-divider {
       display: flex; align-items: center; gap: 10px;
@@ -6297,7 +6302,8 @@
       activeAudioSources: [],
       modelName: '',
       currentUserMsgId: null,
-      currentAiMsgId: null
+      currentAiMsgId: null,
+      smoothedRms: 0
     };
 
     function downsampleTo16kInt16(float32Array, inputSampleRate, targetRate = 16000) {
@@ -6342,16 +6348,47 @@
       return btoa(bin);
     }
 
+    function computeInt16Rms(int16Array) {
+      if (!int16Array || !int16Array.length) return 0;
+      let sumSq = 0;
+      for (let i = 0; i < int16Array.length; i++) {
+        const norm = int16Array[i] / 32768;
+        sumSq += norm * norm;
+      }
+      return Math.sqrt(sumSq / int16Array.length);
+    }
+
+    function updateLiveMicGlow(int16Array) {
+      const wrap = document.querySelector('#chatDrawer .chat-input-wrap');
+      if (!wrap) return;
+      if (!liveSession.active || !int16Array || !int16Array.length) {
+        liveSession.smoothedRms = 0;
+        wrap.style.setProperty('--live-rms', '0');
+        return;
+      }
+      const rawRms = computeInt16Rms(int16Array);
+      // Map typical conversational mic RMS (~0.01 - 0.22) smoothly to 0..1
+      const boosted = Math.min(1, Math.max(0, (rawRms - 0.008) / 0.16));
+      liveSession.smoothedRms = boosted > liveSession.smoothedRms
+        ? liveSession.smoothedRms * 0.35 + boosted * 0.65
+        : liveSession.smoothedRms * 0.78 + boosted * 0.22;
+      wrap.style.setProperty('--live-rms', liveSession.smoothedRms.toFixed(3));
+    }
+
     function sendLiveMicFloat32Chunk(float32Array, inputSampleRate) {
-      if (!liveSession.active || !liveSession.wsReady || !liveSession.ws || liveSession.ws.readyState !== 1) return;
-      if (!float32Array || !float32Array.length) return;
+      if (!liveSession.active || !float32Array || !float32Array.length) return;
       const pcm16 = downsampleTo16kInt16(float32Array, inputSampleRate, 16000);
       if (!pcm16.length) return;
+      updateLiveMicGlow(pcm16);
+      if (!liveSession.wsReady || !liveSession.ws || liveSession.ws.readyState !== 1) return;
       const base64Pcm = int16ToBase64(pcm16);
       try {
         liveSession.ws.send(JSON.stringify({
           realtimeInput: {
-            mediaChunks: [{ mimeType: 'audio/pcm;rate=16000', data: base64Pcm }]
+            audio: {
+              mimeType: 'audio/pcm;rate=16000',
+              data: base64Pcm
+            }
           }
         }));
       } catch (err) {}
@@ -6526,7 +6563,22 @@
       throw new Error('No supported PCM audio capture node available');
     }
 
-    async function startLiveVoiceSession() {
+    function unlockLivePlayAudioContext() {
+      try {
+        const A = window.AudioContext || window.webkitAudioContext;
+        if (!A) return null;
+        if (!liveSession.playCtx || liveSession.playCtx.state === 'closed') {
+          liveSession.playCtx = new A({ sampleRate: 24000 });
+          liveSession.nextPlayTime = liveSession.playCtx.currentTime;
+        }
+        if (liveSession.playCtx.state === 'suspended') {
+          return liveSession.playCtx.resume().catch(() => {});
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    async function startLiveVoiceSession(playCtxResumePromise = null) {
       const apiKey = getStoredGeminiKey();
       if (!apiKey) {
         showToast(t('voiceNeedKey'), 'api');
@@ -6542,20 +6594,18 @@
       liveSession.modelName = getStoredLiveModel();
       liveSession.currentUserMsgId = null;
       liveSession.currentAiMsgId = null;
+      liveSession.smoothedRms = 0;
 
       chatHistory.push({ id: uid('div'), role: 'divider', text: 'live對話' });
       saveChatHistorySession();
       renderChatDrawer();
 
-      // 1. Pre-warm playback AudioContext inside user gesture
+      // 1. Ensure 24kHz playback AudioContext is created & resumed inside user gesture
       try {
-        const A = window.AudioContext || window.webkitAudioContext;
-        if (A && !liveSession.playCtx) {
-          liveSession.playCtx = new A({ sampleRate: 24000 });
-          liveSession.nextPlayTime = liveSession.playCtx.currentTime;
-        }
+        const resumeP = playCtxResumePromise || unlockLivePlayAudioContext();
+        if (resumeP) await resumeP;
         if (liveSession.playCtx && liveSession.playCtx.state === 'suspended') {
-          liveSession.playCtx.resume().catch(() => {});
+          await liveSession.playCtx.resume();
         }
       } catch (e) {}
 
@@ -6618,20 +6668,29 @@
         }
       };
 
-      ws.onmessage = async ev => {
+      ws.onmessage = async event => {
         if (!liveSession.active || ws !== liveSession.ws) return;
-        let raw = '';
+        let text = '';
         try {
-          raw = ev.data instanceof Blob ? await ev.data.text() : String(ev.data || '');
+          text = event.data instanceof Blob ? await event.data.text() : String(event.data || '');
         } catch (readErr) {
+          console.warn('[Gemini Live RX] Failed to read WS frame:', readErr);
           return;
         }
-        if (!raw) return;
+        if (!text) return;
         let msg;
-        try { msg = JSON.parse(raw); } catch (parseErr) { return; }
+        try {
+          msg = JSON.parse(text);
+        } catch (parseErr) {
+          console.warn('[Gemini Live RX] Non-JSON message:', text.slice(0, 200), parseErr);
+          return;
+        }
+
+        console.log('[Gemini Live RX]', Object.keys(msg), msg.serverContent ? Object.keys(msg.serverContent) : msg);
 
         if (msg.error) {
           liveSession.hadError = true;
+          console.error('[Gemini Live Error]', msg.error);
           const errMsg = msg.error.message || JSON.stringify(msg.error);
           appendLiveSystemNotice(`⚠️ Gemini Live 錯誤 (${msg.error.code || 'API'}): ${errMsg}`);
           stopLiveVoiceSession(true);
@@ -6649,12 +6708,14 @@
 
         // Native Barge-in: immediately halt scheduled AI playback when user interrupts
         if (sc.interrupted === true) {
+          console.log('[Gemini Live] interrupted');
           clearLiveAudioQueue();
           liveSession.currentAiMsgId = null;
         }
 
         // User speech live transcription (right-side bubble)
         if (sc.inputTranscription && sc.inputTranscription.text) {
+          console.log('[Gemini Live inputTranscription]', sc.inputTranscription.text);
           appendLiveTranscriptBubble('user', sc.inputTranscription.text);
         }
 
@@ -6671,23 +6732,27 @@
 
         // AI speech live transcription (left-side bubble with model tag)
         if (sc.outputTranscription && sc.outputTranscription.text) {
+          console.log('[Gemini Live outputTranscription]', sc.outputTranscription.text);
           appendLiveTranscriptBubble('model', sc.outputTranscription.text);
         }
 
         if (sc.turnComplete) {
+          console.log('[Gemini Live] turnComplete');
           liveSession.currentUserMsgId = null;
           liveSession.currentAiMsgId = null;
           saveChatHistorySession();
         }
       };
 
-      ws.onerror = () => {
+      ws.onerror = err => {
         if (ws !== liveSession.ws) return;
+        console.error('[Gemini Live WS Error]', err);
         liveSession.hadError = true;
       };
 
       ws.onclose = ev => {
         if (ws !== liveSession.ws) return;
+        console.log('[Gemini Live WS Close]', { code: ev.code, reason: ev.reason, wasClean: ev.wasClean });
         const wasUnexpected = !liveSession.userInitiatedClose && (!liveSession.wsReady || ev.code !== 1000 || liveSession.hadError);
         if (wasUnexpected && liveSession.active) {
           const reasonPart = ev.reason ? ` — ${ev.reason}` : '';
@@ -6707,7 +6772,9 @@
       liveSession.hadError = false;
       liveSession.currentUserMsgId = null;
       liveSession.currentAiMsgId = null;
+      liveSession.smoothedRms = 0;
 
+      updateLiveMicGlow(null);
       clearLiveAudioQueue();
 
       if (liveSession.ws) {
@@ -6756,8 +6823,13 @@
     }
 
     function toggleLiveVoiceSession() {
-      if (liveSession.active) stopLiveVoiceSession(false);
-      else startLiveVoiceSession();
+      if (liveSession.active) {
+        stopLiveVoiceSession(false);
+        return;
+      }
+      // Synchronously create & resume 24kHz playback AudioContext inside the click gesture
+      const playCtxResumePromise = unlockLivePlayAudioContext();
+      startLiveVoiceSession(playCtxResumePromise);
     }
 
     function saveChatReplyAsNote(msgId) {
