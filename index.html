@@ -311,24 +311,86 @@
 
     /* Cloud Sync Status Button (Desktop Sidebar + Mobile Home Top-Right) */
     .sync-cloud-btn {
-      width: 36px; height: 36px; border-radius: 50%;
+      width: 38px; height: 36px; border-radius: 50%;
       display: inline-flex; align-items: center; justify-content: center;
       background: transparent; border: none; color: #94A3B8;
       position: relative; flex-shrink: 0; cursor: pointer;
+      overflow: visible !important;
       transition: background-color .2s var(--ease), transform .32s var(--spring), color .2s ease;
     }
     .sync-cloud-btn:hover { background: rgba(15, 23, 42, .06); transform: scale(1.06); }
     .sync-cloud-btn:active { transform: scale(.92); }
-    .sync-cloud-btn svg { display: block; width: 22px; height: 22px; overflow: visible; }
+    .sync-cloud-btn svg { display: block; width: 30px; height: 25px; overflow: visible; }
     .sync-cloud-btn.is-syncing svg { animation: cloudSyncPulse 1.3s ease-in-out infinite; }
     .sync-cloud-btn .sync-spin-arc {
-      transform-origin: 12px 13px;
+      transform-origin: 21px 14.5px;
       animation: spin .85s linear infinite;
     }
     @keyframes cloudSyncPulse {
       0%, 100% { transform: scale(1); opacity: 1; }
       50% { transform: scale(1.09); opacity: .78; }
     }
+    /* Offline State: Sneeze + Vector Lightning + Falling Rain */
+    @keyframes cloudSneeze {
+      0%, 75%, 94%, 100% { transform: translate(0, 0) scale(1, 1); }
+      78%, 81% { transform: translate(0, -1.5px) scale(1.06, 0.94); }
+      84% { transform: translate(0, 2.2px) scale(0.95, 1.07); }
+      88% { transform: translate(0, -0.6px) scale(1.02, 0.98); }
+    }
+    @keyframes sneezeLightning {
+      0%, 81%, 85%, 89%, 100% { opacity: 0; transform: scale(0.85); }
+      83% { opacity: 1; transform: scale(1.08); }
+      87% { opacity: 0.9; transform: scale(1); }
+    }
+    @keyframes rainDropFall {
+      0% { transform: translate(0, 0); opacity: 0; }
+      20% { opacity: 0.85; }
+      80% { opacity: 0.7; }
+      100% { transform: translate(-2.5px, 6px); opacity: 0; }
+    }
+    .sync-cloud-btn.is-offline .cloud-body {
+      transform-origin: 21px 14px;
+      animation: cloudSneeze 6s ease-in-out infinite;
+    }
+    .sync-cloud-btn.is-offline .cloud-lightning {
+      transform-origin: 21px 22px;
+      opacity: 0;
+      animation: sneezeLightning 6s linear infinite;
+    }
+    .sync-cloud-btn.is-offline .rain-drop {
+      animation: rainDropFall 1.3s linear infinite;
+    }
+    .sync-cloud-btn.is-offline .rain-drop:nth-of-type(2) { animation-delay: 0.43s; }
+    .sync-cloud-btn.is-offline .rain-drop:nth-of-type(3) { animation-delay: 0.86s; }
+
+    /* Manual Click Sync Success: Forward Dash + Speed Lines */
+    @keyframes cloudDashForward {
+      0% { transform: translateX(0) skewX(0deg) scale(1); }
+      18% { transform: translateX(-2.5px) skewX(6deg) scale(0.97, 1.03); }
+      48% { transform: translateX(6px) skewX(-10deg) scale(1.05, 0.96); }
+      74% { transform: translateX(-1px) skewX(2deg) scale(0.99, 1.01); }
+      100% { transform: translateX(0) skewX(0deg) scale(1); }
+    }
+    @keyframes speedLineStreak {
+      0%, 15% { opacity: 0; transform: translateX(4px) scaleX(0.3); }
+      40% { opacity: 1; transform: translateX(-3px) scaleX(1.15); }
+      75% { opacity: 0.85; transform: translateX(-7px) scaleX(0.9); }
+      100% { opacity: 0; transform: translateX(-11px) scaleX(0.2); }
+    }
+    .sync-cloud-btn .speed-line {
+      opacity: 0;
+      transform-origin: right center;
+    }
+    .sync-cloud-btn.is-dash-success .cloud-body {
+      transform-origin: 21px 14.5px;
+      animation: cloudDashForward 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .sync-cloud-btn.is-dash-success .speed-line {
+      animation: speedLineStreak 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .sync-cloud-btn.is-dash-success .speed-line:nth-of-type(2) { animation-delay: 0.05s; }
+    .sync-cloud-btn.is-dash-success .speed-line:nth-of-type(3) { animation-delay: 0.1s; }
+
     .home-eyebrow-row {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
@@ -733,17 +795,62 @@
     .home-page-head { align-items: center; gap: 16px; margin-bottom: 16px; }
     .home-greet { min-width: 0; flex: 1 1 260px; }
     .eyebrow { font-size: 13px; font-weight: 600; color: #64748B !important; letter-spacing: 0.02em; margin-bottom: 4px; font-variant-numeric: tabular-nums; }
-    .display { font-size: 28px; font-weight: 700; letter-spacing: -.015em; line-height: 1.25; text-wrap: balance; font-variant-numeric: tabular-nums; }
-    .display .grad { background: var(--gemini); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .greeting-accent,
-    .hero-greeting-accent,
-    #greetingAccent,
-    #heroGreetingAccent {
-      background: linear-gradient(120deg, #0F172A 0%, #1E3A8A 42%, #4338CA 78%, #0369A1 100%) !important;
+    .hero-date-wrap {
+      display: inline-flex; align-items: center; gap: 7px;
+      margin-bottom: 4px;
+    }
+    @keyframes googleDotBreathe {
+      0%, 100% { background: #4285F4; box-shadow: 0 0 0 2px rgba(66, 133, 244, .18); }
+      25% { background: #EA4335; box-shadow: 0 0 0 2.5px rgba(234, 67, 53, .18); }
+      50% { background: #FBBC05; box-shadow: 0 0 0 2.5px rgba(251, 188, 5, .20); }
+      75% { background: #34A853; box-shadow: 0 0 0 2px rgba(52, 168, 83, .18); }
+    }
+    .hero-date-dot {
+      width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
+      background: #4285F4;
+      animation: googleDotBreathe 8s ease-in-out infinite;
+    }
+    .hero-date-label,
+    #heroDate {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+      background: linear-gradient(90deg, #4285F4 0%, #8E54E9 52%, #EA4335 100%) !important;
       -webkit-background-clip: text !important;
       background-clip: text !important;
       color: transparent !important;
       -webkit-text-fill-color: transparent !important;
+    }
+    .display { font-size: 28px; font-weight: 700; letter-spacing: -.015em; line-height: 1.25; text-wrap: balance; font-variant-numeric: tabular-nums; }
+    .home-greet .display { color: #1E293B; }
+    .display .grad { background: var(--gemini); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    @keyframes googleTechShimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .greeting-accent,
+    .hero-greeting-accent,
+    #greetingAccent,
+    #heroGreetingAccent {
+      background: linear-gradient(
+        110deg,
+        #4285F4 0%,
+        #8E54E9 22%,
+        #EA4335 45%,
+        #FBBC05 68%,
+        #34A853 86%,
+        #4285F4 100%
+      ) !important;
+      background-size: 220% auto !important;
+      -webkit-background-clip: text !important;
+      background-clip: text !important;
+      color: transparent !important;
+      -webkit-text-fill-color: transparent !important;
+      animation: googleTechShimmer 8s ease-in-out infinite !important;
     }
     .page-sub { font-size: 13px; color: var(--on-surface-variant); margin-top: 4px; font-variant-numeric: tabular-nums; }
 
@@ -820,20 +927,121 @@
       box-shadow: 0 2px 10px rgba(15, 23, 42, .04);
       margin-bottom: 26px;
     }
+    .priority-panel {
+      background: #FFFFFF;
+      border-radius: 20px;
+      padding: 18px 20px 14px;
+      border: 1px solid rgba(15, 23, 42, .07);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, .03);
+    }
     .panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 8px; flex-wrap: wrap; }
+    .priority-panel .panel-head { margin-bottom: 8px; }
     .panel-title { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
     .section-title { font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
     .hint { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
     .gemini-advice-banner {
       display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-      padding: 12px 16px; margin-bottom: 14px; border-radius: 16px;
+      padding: 12px 16px; margin-bottom: 12px; border-radius: 16px;
       background: linear-gradient(135deg, rgba(240, 245, 255, .92) 0%, rgba(246, 238, 255, .9) 100%);
       border: 1px solid rgba(66, 133, 244, .22);
       animation: rise .35s var(--ease-out);
     }
     .gemini-advice-text { font-size: 13.5px; color: #1F1F1F; line-height: 1.5; flex: 1; min-width: 200px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .gemini-advice-text b { color: #0B57D0; display: inline-flex; align-items: center; gap: 5px; }
+
+    /* De-cluttered Borderless Tech List for Priority Flow */
+    .priority-list { display: flex; flex-direction: column; gap: 0; }
+    .task-row {
+      position: relative;
+      display: flex; align-items: center; gap: 12px;
+      padding: 11px 10px;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      border-bottom: 1px solid rgba(15, 23, 42, .06);
+      transition: background-color .18s ease, border-radius .18s ease, border-color .18s ease;
+    }
+    .task-row:last-child { border-bottom: none; }
+    .task-row:hover {
+      background: #F8FAFC;
+      border-radius: 12px;
+      border-bottom-color: transparent;
+    }
+    .task-row.ai-picked {
+      background: #F3F7FF;
+      border-radius: 12px;
+      border-bottom-color: transparent;
+      box-shadow: inset 0 0 0 1px rgba(66, 133, 244, .34);
+    }
+    .task-row .round-check { width: 18px; height: 18px; }
+    .task-row .round-check span { border-width: 1.75px; background: #FFFFFF; }
+    .task-row .round-check span::after { width: 4px; height: 8px; margin-top: -2px; }
+    .task-row.cat-academic .round-check span { border-color: #E11D48; }
+    .task-row.cat-memo .round-check span { border-color: #0284C7; }
+    .task-row-main {
+      flex: 1; min-width: 0; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .task-row-body {
+      flex: 1; min-width: 0;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .task-row-title {
+      font-size: 14.5px; font-weight: 500; color: #0F172A; line-height: 1.4;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .task-row-meta {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .task-cat-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11px; font-weight: 600; line-height: 1.25;
+      padding: 2px 7px; border-radius: 999px;
+      white-space: nowrap;
+    }
+    .task-cat-pill.cat-academic { background: rgba(225, 29, 72, .08); color: #E11D48; }
+    .task-cat-pill.cat-memo { background: rgba(2, 132, 199, .09); color: #0284C7; }
+    .task-step-wrap {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11.5px; font-weight: 600; color: #64748B;
+      font-variant-numeric: tabular-nums; white-space: nowrap;
+    }
+    .task-mini-progress {
+      width: 28px; height: 4px; border-radius: 999px;
+      background: rgba(15, 23, 42, .09); overflow: hidden; display: inline-block;
+    }
+    .task-mini-progress i {
+      display: block; height: 100%; border-radius: 999px;
+      background: var(--c, #0284C7);
+    }
+    .task-row-right {
+      display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+    }
+    .task-row .chip {
+      font-variant-numeric: tabular-nums;
+      font-size: 12px; font-weight: 600;
+      padding: 3px 9px; border-radius: 999px; border: none;
+      line-height: 1.3;
+    }
+    .task-row .chip.due-over { background: #FEF2F2; color: #DC2626; }
+    .task-row .chip.due-today { background: #FFFBEB; color: #D97706; }
+    .task-row .chip.due-tmr { background: #EFF6FF; color: #2563EB; }
+    .task-row .chip.due-later { background: #F1F5F9; color: #475569; }
+    .task-sprint-btn {
+      width: 32px; height: 32px; border-radius: 50%; border: none;
+      background: transparent; color: #94A3B8;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; flex-shrink: 0;
+      transition: background-color .18s ease, color .18s ease, transform .25s var(--spring);
+    }
+    .task-row:hover .task-sprint-btn,
+    .task-sprint-btn:hover {
+      background: #EFF6FF;
+      color: #1D4ED8;
+    }
+    .task-sprint-btn:active { transform: scale(.92); }
+    .task-sprint-btn svg { width: 16px; height: 16px; }
 
     .list { display: flex; flex-direction: column; gap: 6px; }
     .list-item {
@@ -1375,14 +1583,6 @@
     #closeChatDrawerBtn:hover, .chat-close-btn:hover {
       background: rgba(15, 23, 42, .10); color: var(--on-surface);
     }
-    .chat-context-bar {
-      padding: 8px 16px;
-      background: rgba(240, 244, 249, .78);
-      border-bottom: 1px solid rgba(15, 23, 42, .06);
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      font-size: 12px; color: var(--on-surface-variant);
-      flex-shrink: 0;
-    }
     .chat-switch {
       position: relative; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; user-select: none;
     }
@@ -1399,6 +1599,42 @@
     }
     .chat-switch input:checked + .chat-switch-track { background: var(--primary); }
     .chat-switch input:checked + .chat-switch-track::after { transform: translateX(15px); }
+    .chat-plus-popover {
+      min-width: 256px;
+      padding: 8px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .98);
+      border: 1px solid rgba(15, 23, 42, .08);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, .14);
+    }
+    .chat-plus-context-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 7px 9px; border-radius: 11px;
+      font-size: 12.5px; font-weight: 500; color: #1E293B;
+      transition: background-color .18s ease;
+    }
+    .chat-plus-context-row:hover { background: #F8FAFC; }
+    .chat-plus-context-row .chat-switch { flex: 1; min-width: 0; }
+    .chat-plus-context-row #chatContextLabel {
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .chat-context-count {
+      font-size: 11.5px; font-weight: 600; color: #64748B;
+      font-variant-numeric: tabular-nums; flex-shrink: 0;
+    }
+    .chat-plus-divider {
+      height: 1px; background: rgba(15, 23, 42, .07); margin: 6px 4px;
+    }
+    .has-context-dot {
+      position: absolute; top: 1px; right: 1px; z-index: 2;
+      width: 7px; height: 7px; border-radius: 50%;
+      background: linear-gradient(135deg, #4285F4, #8E54E9);
+      box-shadow: 0 0 0 1.5px #FFFFFF;
+      pointer-events: none;
+      opacity: 0; transform: scale(.45);
+      transition: opacity .2s ease, transform .28s var(--spring);
+    }
+    .has-context-dot.visible { opacity: 1; transform: scale(1); }
 
     .chat-body {
       flex: 1; overflow-y: auto; padding: 16px 18px;
@@ -1460,27 +1696,30 @@
     }
 
     .chat-foot {
-      padding: 10px 12px;
-      border-top: 1px solid rgba(15, 23, 42, .07);
-      background: rgba(255, 255, 255, .92);
+      padding: 0;
+      border-top: none;
+      background: transparent;
       flex-shrink: 0;
+      overflow: visible;
     }
     .chat-composer {
       display: flex; flex-direction: column; gap: 6px;
-      padding: 8px 10px 7px;
-      border-radius: 22px;
-      border: 1px solid rgba(15, 23, 42, .11);
-      background: var(--surface);
-      transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+      margin: 10px 18px 16px;
+      padding: 10px 12px 10px 18px;
+      border-radius: 28px;
+      border: 1.5px solid transparent;
+      background: #F0F4F9;
+      overflow: visible;
+      transition: all 0.2s ease;
     }
     .chat-composer:focus-within {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px var(--primary-container);
-      background: #fff;
+      background: #FFFFFF;
+      border-color: #CBD5E1;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
     }
     .chat-input {
       width: 100%; min-width: 0; min-height: 36px; max-height: 120px;
-      padding: 4px 4px; border: none; outline: none; resize: none; overflow-y: auto;
+      padding: 4px 2px; border: none; outline: none; resize: none; overflow-y: auto;
       background: transparent; font-size: 14px; line-height: 1.48; color: var(--on-surface);
     }
     .chat-input::placeholder { color: var(--muted); }
@@ -1788,7 +2027,28 @@
       }
       .sheet-handle { display: block; }
 
-      /* Priority Flow Mobile Two-Row Layout & Circular Sprint Icon Button */
+      /* Priority Flow Mobile Layout & Borderless Tech Rows */
+      .priority-panel { padding: 14px 14px 10px; }
+      .task-row {
+        padding: 11px 6px;
+        gap: 10px;
+        align-items: center;
+      }
+      .task-row-main {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 5px;
+      }
+      .task-row-title {
+        white-space: normal;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        font-size: 14.5px;
+        line-height: 1.4;
+      }
+      .task-row-right { gap: 6px; }
       .list-item {
         padding: 11px 12px;
         gap: 10px;
@@ -1871,6 +2131,9 @@
       .chat-drawer.open {
         transform: scale(1);
         clip-path: circle(155% at calc(100% - 40px) calc(100% - 170px));
+      }
+      .chat-composer {
+        margin: 8px 14px 14px;
       }
       #appToast { bottom: calc(150px + env(safe-area-inset-bottom)); }
     }
@@ -1977,7 +2240,7 @@
         </div>
       </div>
       <button type="button" id="syncCloudDesktopBtn" class="icon-btn sync-cloud-btn is-unconfigured" onclick="handleCloudBtnClick()" title="雲端同步設定" aria-label="Cloud Sync">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a5 5 0 0 1-.8-9.94A6 6 0 0 1 19.7 11a4 4 0 0 1-2.2 8Z"/></svg>
+        <svg viewBox="0 0 36 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="cloud-body" d="M25.5 20.3H16.6a4.8 4.8 0 0 1-.8-9.53A5.8 5.8 0 0 1 27.3 12.5a3.9 3.9 0 0 1-1.8 7.8Z"/></svg>
       </button>
     </div>
 
@@ -2283,14 +2546,6 @@
         </button>
       </div>
     </div>
-    <div class="chat-context-bar">
-      <label class="chat-switch">
-        <input type="checkbox" id="chatContextToggle" checked onchange="toggleChatContext(this.checked)">
-        <span class="chat-switch-track"></span>
-        <span id="chatContextLabel">附帶目前待辦清單（Context）</span>
-      </label>
-      <span id="chatContextCount" class="hint"></span>
-    </div>
     <div id="chatBody" class="chat-body"></div>
     <div class="chat-foot">
       <input type="file" id="chatImageInput" accept="image/*" multiple style="display:none" onchange="handleAttachmentFiles('chat', this.files); this.value='';">
@@ -2304,10 +2559,20 @@
                   onkeydown="handleChatKeydown(event)"></textarea>
         <div class="chat-toolbar">
           <div class="attach-wrap">
-            <button type="button" id="chatAttachBtn" tabindex="-1" class="icon-btn attach-btn" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" onclick="toggleAttachMenu('chat', event)" title="附加檔案" aria-label="Attach files">
+            <button type="button" id="chatAttachBtn" tabindex="-1" class="icon-btn attach-btn has-context" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" onclick="toggleAttachMenu('chat', event)" title="附加檔案與選項" aria-label="Attach files and context">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
             </button>
-            <div id="chatAttachMenu" class="attach-menu upward" onclick="event.stopPropagation()">
+            <span id="chatContextDot" class="has-context-dot visible" aria-hidden="true"></span>
+            <div id="chatAttachMenu" class="attach-menu upward chat-plus-popover" onclick="event.stopPropagation()">
+              <div class="chat-plus-context-row" onclick="event.stopPropagation()">
+                <label class="chat-switch">
+                  <input type="checkbox" id="chatContextToggle" checked onchange="toggleChatContext(this.checked)">
+                  <span class="chat-switch-track"></span>
+                  <span id="chatContextLabel">附帶目前待辦清單（Context）</span>
+                </label>
+                <span id="chatContextCount" class="chat-context-count"></span>
+              </div>
+              <div class="chat-plus-divider" aria-hidden="true"></div>
               <button type="button" class="attach-menu-item" onclick="closeAllAttachMenus(); $('chatImageInput').click();">
                 <span>🖼️</span><span data-i18n="attachImage">圖片 / 拍照</span>
               </button>
@@ -2849,6 +3114,7 @@
     let ghSyncStatus = 'unconfigured'; // 'unconfigured' | 'synced' | 'syncing' | 'offline'
     let ghSyncInFlight = false;
     let ghAutoSyncTimer = null;
+    let ghDashAnimTimer = null;
     let ghSyncLastError = '';
     let lastAutoPullAt = 0;
 
@@ -2963,25 +3229,30 @@
 
     function renderCloudIconSvg(status) {
       if (status === 'syncing') {
-        return `<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M17.5 18.8H8.6a4.8 4.8 0 0 1-.8-9.53A5.8 5.8 0 0 1 19.3 11a3.9 3.9 0 0 1-1.8 7.8Z" stroke="url(#googleCloudGrad)" stroke-width="1.9"/>
-          <path class="sync-spin-arc" d="M12 10.6a2.4 2.4 0 1 1-1.7.7" stroke="url(#googleCloudGrad)" stroke-width="1.8"/>
+        return `<svg viewBox="0 0 36 30" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="cloud-body" d="M25.5 20.3H16.6a4.8 4.8 0 0 1-.8-9.53A5.8 5.8 0 0 1 27.3 12.5a3.9 3.9 0 0 1-1.8 7.8Z" stroke="url(#googleCloudGrad)" stroke-width="1.9"/>
+          <path class="sync-spin-arc" d="M21 12.1a2.4 2.4 0 1 1-1.7.7" stroke="url(#googleCloudGrad)" stroke-width="1.8"/>
         </svg>`;
       }
       if (status === 'synced') {
-        return `<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M17.5 18.8H8.6a4.8 4.8 0 0 1-.8-9.53A5.8 5.8 0 0 1 19.3 11a3.9 3.9 0 0 1-1.8 7.8Z" stroke="url(#googleCloudGrad)" stroke-width="1.9"/>
+        return `<svg viewBox="0 0 36 30" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line class="speed-line" x1="3.5" y1="11" x2="10.5" y2="11" stroke="#4285F4" stroke-width="1.8"/>
+          <line class="speed-line" x1="1.5" y1="15" x2="9.8" y2="15" stroke="#EA4335" stroke-width="1.8"/>
+          <line class="speed-line" x1="4.5" y1="19" x2="11.0" y2="19" stroke="#34A853" stroke-width="1.8"/>
+          <path class="cloud-body" d="M25.5 20.3H16.6a4.8 4.8 0 0 1-.8-9.53A5.8 5.8 0 0 1 27.3 12.5a3.9 3.9 0 0 1-1.8 7.8Z" stroke="url(#googleCloudGrad)" stroke-width="1.9"/>
         </svg>`;
       }
       if (status === 'offline') {
-        return `<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M17.4 16.5H8.5a4.4 4.4 0 0 1-.7-8.75A5.4 5.4 0 0 1 18.9 9.4a3.6 3.6 0 0 1-1.5 7.1Z" fill="#94A3B8" stroke="none"/>
-          <line x1="9.6" y1="18.6" x2="8.2" y2="21.4" stroke="#64748B" stroke-width="1.85"/>
-          <line x1="15.2" y1="18.6" x2="13.8" y2="21.4" stroke="#64748B" stroke-width="1.85"/>
+        return `<svg viewBox="0 0 36 30" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="cloud-body" d="M25.4 18H16.5a4.4 4.4 0 0 1-.7-8.75A5.4 5.4 0 0 1 26.9 10.9a3.6 3.6 0 0 1-1.5 7.1Z" fill="#94A3B8" stroke="none"/>
+          <line class="rain-drop" x1="15.8" y1="20.2" x2="14.3" y2="23.4" stroke="#64748B" stroke-width="1.65"/>
+          <line class="rain-drop" x1="21.0" y1="20.8" x2="19.5" y2="24.0" stroke="#64748B" stroke-width="1.65"/>
+          <line class="rain-drop" x1="26.2" y1="20.2" x2="24.7" y2="23.4" stroke="#64748B" stroke-width="1.65"/>
+          <path class="cloud-lightning" d="M21.4 17.5 L18.5 22.8 H21.2 L19.4 28.0 L24.6 21.5 H21.7 L23.5 17.5 Z" fill="#FACC15" stroke="#EAB308" stroke-width="0.4" stroke-linejoin="round"/>
         </svg>`;
       }
-      return `<svg viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M17.5 18.8H8.6a4.8 4.8 0 0 1-.8-9.53A5.8 5.8 0 0 1 19.3 11a3.9 3.9 0 0 1-1.8 7.8Z"/>
+      return `<svg viewBox="0 0 36 30" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path class="cloud-body" d="M25.5 20.3H16.6a4.8 4.8 0 0 1-.8-9.53A5.8 5.8 0 0 1 27.3 12.5a3.9 3.9 0 0 1-1.8 7.8Z"/>
       </svg>`;
     }
 
@@ -3015,6 +3286,23 @@
       });
     }
 
+    function triggerCloudDashSuccess() {
+      clearTimeout(ghDashAnimTimer);
+      ['syncCloudDesktopBtn', 'syncCloudMobileBtn'].forEach(id => {
+        const btn = $(id);
+        if (!btn) return;
+        btn.classList.remove('is-dash-success');
+        void btn.offsetWidth;
+        btn.classList.add('is-dash-success');
+      });
+      ghDashAnimTimer = setTimeout(() => {
+        ghDashAnimTimer = null;
+        ['syncCloudDesktopBtn', 'syncCloudMobileBtn'].forEach(id => {
+          $(id)?.classList.remove('is-dash-success');
+        });
+      }, 1050);
+    }
+
     function handleCloudBtnClick() {
       haptic(8);
       if (!getGhToken()) {
@@ -3027,7 +3315,7 @@
       }
       clearTimeout(ghAutoSyncTimer);
       ghAutoSyncTimer = null;
-      syncWithGitHubGist({ manual: true, force: true });
+      syncWithGitHubGist({ manual: true, force: true, fromCloudBtn: true });
     }
 
     function scheduleAutoSync() {
@@ -3059,7 +3347,8 @@
       return fetch(url, { ...options, headers });
     }
 
-    async function syncWithGitHubGist({ manual = false } = {}) {
+    async function syncWithGitHubGist({ manual = false, fromCloudBtn = false } = {}) {
+      let syncSucceeded = false;
       const token = getGhToken();
       if (!token) {
         ghSyncStatus = 'unconfigured';
@@ -3149,6 +3438,7 @@
           if (created?.id) localStorage.setItem(GH_GIST_ID_KEY, created.id);
           localStorage.setItem(GH_LAST_SYNC_KEY, new Date().toISOString());
           ghSyncStatus = 'synced';
+          syncSucceeded = true;
           if (manual) playTickChime();
           return { ok: true, created: true };
         }
@@ -3217,6 +3507,7 @@
         localStorage.setItem(GH_LAST_SYNC_KEY, new Date().toISOString());
         lastAutoPullAt = Date.now();
         ghSyncStatus = 'synced';
+        syncSucceeded = true;
         if (manual) playTickChime();
         return { ok: true };
       } catch (err) {
@@ -3227,6 +3518,9 @@
         ghSyncInFlight = false;
         updateSyncCloudButtons();
         if (currentTab === 'settings') renderCurrentView();
+        if (syncSucceeded && manual && fromCloudBtn) {
+          triggerCloudDashSuccess();
+        }
       }
     }
 
@@ -5275,7 +5569,7 @@
         <div class="page-head home-page-head">
           <div class="home-greet">
             <div class="home-eyebrow-row">
-              <div class="eyebrow" style="margin-bottom:0;">${todayFormatted}</div>
+              <div class="hero-date-wrap"><span class="hero-date-dot" aria-hidden="true"></span><span id="heroDate" class="hero-date-label">${todayFormatted}</span></div>
               <button type="button" id="syncCloudMobileBtn" class="icon-btn sync-cloud-btn is-${cloudSt}" onclick="handleCloudBtnClick()" title="${esc(cloudTip)}" aria-label="${esc(cloudTip)}">
                 ${renderCloudIconSvg(cloudSt)}
               </button>
@@ -5290,7 +5584,7 @@
           </div>
         </div>
 
-        <section class="panel" style="--i:2">
+        <section class="panel priority-panel" style="--i:2">
           <div class="panel-head">
             <div class="panel-title">
               <span>${t('priorityFlow')}</span>
@@ -5323,29 +5617,37 @@
               </div>
             </div>` : ''}
 
-          <div class="list">
+          <div class="priority-list">
             ${!flowList.length ? `<p style="text-align:center; padding:20px; color:var(--muted);">${t('emptyFlow')}</p>` : ''}
-            ${flowList.slice(0, 7).map((n, i) => n.isOptimistic ? `
-              <div class="list-item cat-auto" style="--i:${i}; background:#F6F2FC;">
+            ${flowList.slice(0, 7).map((n, i) => {
+              if (n.isOptimistic) {
+                return `
+              <div class="task-row cat-auto" style="--i:${i}; background:#F6F2FC; border-radius:12px;">
                 <span style="color:#9B72CB;">${ICON.spinner}</span>
-                <div class="li-main"><div class="li-title" style="color:#5B3E96;">${esc(n.title)}</div></div>
-              </div>` : `
-              <div class="list-item cat-${n.type} ${pickedNote?.id === n.id ? 'ai-picked' : ''}" style="--i:${i}">
+                <div class="task-row-main"><div class="task-row-title" style="color:#5B3E96;">${esc(n.title)}</div></div>
+              </div>`;
+              }
+              const stepTotal = n.steps?.length || 0;
+              const stepDone = stepTotal ? n.steps.filter(s => s.completed).length : 0;
+              const stepPct = stepTotal ? Math.round(stepDone / stepTotal * 100) : 0;
+              return `
+              <div class="task-row cat-${n.type} ${pickedNote?.id === n.id ? 'ai-picked' : ''}" style="--i:${i}">
                 <label class="round-check" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleNoteComplete('${esc(n.id)}')"><span></span></label>
-                <div class="li-main" onclick="openLightboxModal('${esc(n.id)}')">
-                  <div class="li-title-row">
-                    <div class="li-title">${esc(n.title)}</div>
-                  </div>
-                  <div class="li-meta-row">
-                    ${catChip(n.type)}
-                    ${getDueBadgeHtml(n.dueDate, n.dueTime)}
-                    ${n.steps?.length ? `<span class="li-step-meta">${n.steps.filter(s => s.completed).length}/${n.steps.length}</span>` : ''}
+                <div class="task-row-main" onclick="openLightboxModal('${esc(n.id)}')">
+                  <div class="task-row-body">
+                    <div class="task-row-title">${esc(n.title)}</div>
+                    <div class="task-row-meta">
+                      <span class="task-cat-pill cat-${n.type}">${catLabel(n.type)}</span>
+                      ${stepTotal ? `<span class="task-step-wrap"><span>${stepDone}/${stepTotal}</span><span class="task-mini-progress"><i style="width:${stepPct}%"></i></span></span>` : ''}
+                    </div>
                   </div>
                 </div>
-                <div class="li-actions">
-                  <button class="btn btn-tonal xs" onclick="openSprintModal('${esc(n.id)}')" aria-label="${esc(t('sprint'))}">${ICON.timer}<span>${t('sprint')}</span></button>
+                <div class="task-row-right">
+                  ${getDueBadgeHtml(n.dueDate, n.dueTime)}
+                  <button type="button" class="task-sprint-btn" onclick="openSprintModal('${esc(n.id)}')" title="${esc(t('sprint'))}" aria-label="${esc(t('sprint'))}">${ICON.timer}</button>
                 </div>
-              </div>`).join('')}
+              </div>`;
+            }).join('')}
           </div>
         </section>
 
@@ -6202,8 +6504,12 @@
       if ($('chatModelBadge')) $('chatModelBadge').textContent = hasKey ? (liveSession.active ? liveSession.modelName : getStoredChatModel()) : '';
       if ($('chatContextCount')) $('chatContextCount').textContent = `(${pendingCount})`;
       if ($('chatContextToggle')) $('chatContextToggle').checked = chatIncludeContext;
+      if ($('chatContextDot')) $('chatContextDot').classList.toggle('visible', chatIncludeContext);
       if ($('chatInput')) $('chatInput').disabled = !hasKey || isChatLoading;
-      if ($('chatAttachBtn')) $('chatAttachBtn').disabled = !hasKey || isChatLoading;
+      if ($('chatAttachBtn')) {
+        $('chatAttachBtn').disabled = !hasKey || isChatLoading;
+        $('chatAttachBtn').classList.toggle('has-context', chatIncludeContext);
+      }
       if ($('chatVoiceBtn')) $('chatVoiceBtn').disabled = !hasKey || isChatLoading || liveSession.active;
       if ($('chatLiveBtn')) {
         $('chatLiveBtn').disabled = !hasKey;
