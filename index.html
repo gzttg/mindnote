@@ -2830,34 +2830,49 @@
       word-break: keep-all;
     }
 
-    /* Course Workspace Header & Subtabs */
-    .course-workspace-header,
-    .course-workspace-bar {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 16px 20px; margin-bottom: 16px;
-      background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px;
+    /* Permanent Academic Semester Capsule Button */
+    .academic-semester-btn {
+      height: 36px; padding: 0 12px; border-radius: 999px;
+      border: 1px solid #E2E8F0; background: #FFFFFF; color: #475569;
+      font-size: 13px; font-weight: 500; font-family: inherit;
+      white-space: nowrap; font-variant-numeric: tabular-nums;
+      display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0;
+      cursor: pointer;
+      transition: background .15s var(--ease), border-color .15s var(--ease), color .15s var(--ease);
     }
-    .course-workspace-title-wrap,
-    .course-workspace-info { display: flex; align-items: flex-start; gap: 12px; min-width: 0; flex: 1 1 auto; }
-    .course-workspace-swatch {
-      width: 12px; height: 12px; border-radius: 50%; margin-top: 7px; flex-shrink: 0;
+    .academic-semester-btn:hover {
+      background: #EFF6FF; border-color: #BFDBFE; color: #1D4ED8;
     }
-    .course-workspace-title-wrap h2,
-    .course-workspace-title {
-      margin: 0; font-size: 19px; font-weight: 700; color: #0F172A; line-height: 1.3;
-      word-break: break-word;
-    }
-    .course-workspace-meta {
-      font-size: 12.5px; color: #64748B; margin-top: 3px; line-height: 1.5;
-      font-variant-numeric: tabular-nums; word-break: break-word;
-    }
-    .course-workspace-actions {
-      display: flex; align-items: center; gap: 8px; flex-shrink: 0; flex-wrap: wrap;
+
+    /* Course Subtabs Row & Inline Course Meta / Ghost Edit Action */
+    .course-subtabs-row {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px; margin-bottom: 16px;
     }
     .course-subtabs {
       display: inline-flex; align-items: center; gap: 4px;
-      padding: 4px; background: #F1F5F9; border-radius: 12px; margin-bottom: 16px;
+      padding: 4px; background: #F1F5F9; border-radius: 12px; margin-bottom: 0;
       max-width: 100%;
+    }
+    .course-subtabs-right {
+      display: inline-flex; align-items: center; gap: 10px;
+      margin-left: auto; min-width: 0; flex-shrink: 0;
+    }
+    .course-inline-meta {
+      font-size: 12px; color: #94A3B8; font-variant-numeric: tabular-nums;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      max-width: 340px;
+    }
+    .course-edit-ghost-btn {
+      border: none; background: transparent; color: #64748B;
+      padding: 6px 10px; border-radius: 9px; font-size: 13px; font-weight: 500;
+      font-family: inherit; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 4px;
+      white-space: nowrap; flex-shrink: 0;
+      transition: background .15s var(--ease), color .15s var(--ease);
+    }
+    .course-edit-ghost-btn:hover {
+      background: #F1F5F9; color: #0F172A;
     }
     .course-subtab-btn {
       border: none; background: transparent; color: #64748B;
@@ -2891,18 +2906,6 @@
     .semester-settings-card .modal-input { margin-bottom: 0; height: 38px; padding: 0 12px; font-size: 13.5px; }
 
     /* RemNote-Style Syllabus & Indented Outliner */
-    .syllabus-startdate-banner {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-      padding: 9px 14px; margin-bottom: 12px;
-      background: #F8FAFC; border: 1px dashed #CBD5E1; border-radius: 12px;
-      font-size: 12.5px; color: #475569;
-    }
-    .syllabus-startdate-btn {
-      border: none; background: transparent; color: #1D4ED8; font-size: 12.5px; font-weight: 600;
-      font-family: inherit; cursor: pointer; padding: 3px 6px; border-radius: 6px; white-space: nowrap;
-      transition: background .15s var(--ease);
-    }
-    .syllabus-startdate-btn:hover { background: #EFF6FF; }
     .syllabus-toolbar {
       display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
       margin-bottom: 14px;
@@ -2955,7 +2958,7 @@
     }
     .week-topic-input,
     .syllabus-topic-input {
-      flex: 0 1 280px; width: 280px; max-width: 44%; min-width: 120px;
+      flex: 0 1 380px; width: clamp(160px, 48%, 380px); max-width: 60%; min-width: 120px;
       border: 1px solid transparent; outline: none; background: transparent;
       font-size: 14px; font-weight: 600; color: #0F172A; font-family: inherit;
       padding: 4px 8px; border-radius: 7px; cursor: text;
@@ -3235,15 +3238,13 @@
         white-space: nowrap; flex-shrink: 0;
       }
       .tt-semester-input { font-size: 21px; }
-      .course-workspace-header,
-      .course-workspace-bar {
-        flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px;
+      .academic-semester-btn {
+        height: 34px; padding: 0 10px; font-size: 12.5px;
       }
-      .course-workspace-title-wrap { width: 100%; }
-      .course-workspace-title-wrap h2 { font-size: 17.5px; }
-      .course-workspace-actions {
-        width: 100%; display: flex; flex-wrap: wrap; gap: 8px;
+      .course-subtabs-row {
+        gap: 8px; margin-bottom: 14px;
       }
+      .course-inline-meta { display: none; }
       .course-subtabs {
         max-width: 100%; overflow-x: auto; scrollbar-width: none;
       }
@@ -3730,6 +3731,31 @@
     </div>
   </div>
 
+  <!-- ================= Lightweight Semester Dates Modal (Academic Header) ================= -->
+  <div id="semesterSettingsModal" class="modal-overlay" onclick="if(event.target===this) closeModal('semesterSettingsModal')">
+    <div class="modal-box" style="max-width:400px;" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div>
+      <div class="modal-head">
+        <h2 class="modal-title" id="semModalHeading"></h2>
+        <button class="icon-btn sm" onclick="closeModal('semesterSettingsModal')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div style="margin-bottom:14px;">
+        <label class="field-label" for="semModalStartDate" id="semModalStartDateLbl"></label>
+        <input type="date" id="semModalStartDate" class="modal-input" style="margin-bottom:0;">
+      </div>
+      <div style="margin-bottom:18px;">
+        <label class="field-label" for="semModalTotalWeeks" id="semModalTotalWeeksLbl"></label>
+        <input type="number" id="semModalTotalWeeks" class="modal-input" min="1" max="24" step="1" style="margin-bottom:0;">
+      </div>
+      <div class="row gap8" style="justify-content:flex-end;">
+        <button type="button" class="btn btn-text" onclick="closeModal('semesterSettingsModal')" id="semModalCancelBtn"></button>
+        <button type="button" class="btn btn-filled" onclick="saveSemesterSettingsModal()" id="semModalSaveBtn"></button>
+      </div>
+    </div>
+  </div>
+
   <!-- ================= All Courses Sheet Modal ================= -->
   <div id="allCoursesSheet" class="modal-overlay" onclick="if(event.target===this) closeModal('allCoursesSheet')">
     <div class="modal-box" style="max-width:440px;" onclick="event.stopPropagation()">
@@ -4116,8 +4142,9 @@
         ttSemesterLbl: '學期名稱',
         ttStartDateLbl: '開學日期（第 1 週起始日）',
         ttTotalWeeksLbl: '學期總週數',
-        syllabusSetStartDatePrompt: '尚未設定開學日期，設定後即可自動顯示每週起迄日期。',
-        syllabusSetStartDateCta: '設定開學日期以顯示各週日期 ➔',
+        semesterSetBtn: '📅 設定學期日期',
+        semesterSummaryBtn: (md, w) => `📅 ${md} 起 · ${w} 週`,
+        semesterModalTitle: '學期日期設定',
         syllabusCurrentWeek: '本週',
         moreCoursesMobile: n => `更多 (${n}) ⌄`,
         allCoursesSheetTitle: '全部科目',
@@ -4316,8 +4343,9 @@
         ttSemesterLbl: '学期名称',
         ttStartDateLbl: '开学日期（第 1 周起始日）',
         ttTotalWeeksLbl: '学期总周数',
-        syllabusSetStartDatePrompt: '尚未设置开学日期，设置后即可自动显示每周起止日期。',
-        syllabusSetStartDateCta: '设置开学日期以显示各周日期 ➔',
+        semesterSetBtn: '📅 设置学期日期',
+        semesterSummaryBtn: (md, w) => `📅 ${md} 起 · ${w} 周`,
+        semesterModalTitle: '学期日期设置',
         syllabusCurrentWeek: '本周',
         moreCoursesMobile: n => `更多 (${n}) ⌄`,
         allCoursesSheetTitle: '全部科目',
@@ -4516,8 +4544,9 @@
         ttSemesterLbl: 'Semester Name',
         ttStartDateLbl: 'Semester Start Date (Week 1)',
         ttTotalWeeksLbl: 'Total Weeks',
-        syllabusSetStartDatePrompt: 'Set your semester start date to display weekly date ranges.',
-        syllabusSetStartDateCta: 'Set start date to show week dates ➔',
+        semesterSetBtn: '📅 Set Semester Dates',
+        semesterSummaryBtn: (md, w) => `📅 ${md} · ${w}w`,
+        semesterModalTitle: 'Semester Dates',
         syllabusCurrentWeek: 'This Week',
         moreCoursesMobile: n => `More (${n}) ⌄`,
         allCoursesSheetTitle: 'All Courses',
@@ -8215,15 +8244,7 @@
         const isExp = Boolean(expandedSyllabusWeeks[`${course.id}:${w.week}`]);
         return hasTopic || hasOutline || isExp;
       });
-      const startDateBannerHtml = !timetableConfig.semesterStartDate
-        ? `<div class="syllabus-startdate-banner">
-             <span>${esc(t('syllabusSetStartDatePrompt'))}</span>
-             <button type="button" class="syllabus-startdate-btn" onclick="openTimeSlotsModal()">${esc(t('syllabusSetStartDateCta'))}</button>
-           </div>`
-        : '';
-
       return `
-        ${startDateBannerHtml}
         <div class="syllabus-toolbar">
           <div style="font-size:12.5px; color:#64748B;">${esc(t('syllabusNodePh'))}</div>
           <div class="row gap8 wrap">
@@ -8415,6 +8436,16 @@
       selectAcademicCourse(courseId);
     }
 
+    function renderAcademicSemesterBtnHtml() {
+      const rawDate = String(timetableConfig.semesterStartDate || '').trim();
+      const m = rawDate.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      const totalWeeks = Math.min(24, Math.max(1, Math.round(Number(timetableConfig.totalWeeks) || 16)));
+      const label = m
+        ? t('semesterSummaryBtn')(`${Number(m[2])}/${Number(m[3])}`, totalWeeks)
+        : t('semesterSetBtn');
+      return `<button type="button" id="academicSemesterBtn" class="academic-semester-btn ${m ? 'is-set' : 'is-unset'}" onclick="openSemesterSettingsModal()">${esc(label)}</button>`;
+    }
+
     function renderAcademicView(container) {
       const activeCourses = getActiveCourses();
       const selectedCourse = selectedAcademicCourseId !== 'all' ? getCourseById(selectedAcademicCourseId) : null;
@@ -8443,6 +8474,8 @@
           </button>
         </div>`;
 
+      const semesterBtnHtml = renderAcademicSemesterBtnHtml();
+
       // View A: [All] Academic View
       if (!selectedCourse) {
         const filtered = getFilteredCategoryNotes('academic');
@@ -8461,6 +8494,7 @@
               <div class="cat-toolbar-actions">
                 ${renderCategorySortSelectHtml('academic')}
                 ${batchToolbarHtml()}
+                ${semesterBtnHtml}
                 <button class="btn btn-filled sm course-action-btn" onclick="openNewModalWithType('academic')">＋ ${t('addBtn')}</button>
               </div>
             </div>
@@ -8512,34 +8546,29 @@
               <div class="cat-toolbar-actions">
                 ${renderCategorySortSelectHtml('academic')}
                 ${batchToolbarHtml()}
+                ${semesterBtnHtml}
                 <button class="btn btn-filled sm course-action-btn" onclick="openNewModalForCourse('${esc(selectedCourse.id)}')">${esc(t('courseAddWork'))}</button>
               </div>
             </div>` : `
             <div class="cat-toolbar-actions">
+              ${semesterBtnHtml}
               <button class="btn btn-filled sm course-action-btn" onclick="openNewModalForCourse('${esc(selectedCourse.id)}')">${esc(t('courseAddWork'))}</button>
             </div>`}
         </div>
         ${capsuleHtml}
-        <div class="course-workspace-header">
-          <div class="course-workspace-title-wrap">
-            <span class="course-workspace-swatch" style="background:${esc(selectedCourse.color)}"></span>
-            <div style="min-width:0; flex:1;">
-              <h2>${esc(selectedCourse.name)}</h2>
-              ${metaParts.length ? `<div class="course-workspace-meta">${esc(metaParts.join(' · '))}</div>` : ''}
-            </div>
+        <div class="course-subtabs-row">
+          <div class="course-subtabs" role="tablist">
+            <button type="button" class="course-subtab-btn academic-tab-btn ${academicSubTab === 'coursework' ? 'active' : ''}" onclick="setAcademicSubTab('coursework')">
+              ${esc(t('courseTabWork'))} (${courseNotesAll.length})
+            </button>
+            <button type="button" class="course-subtab-btn academic-tab-btn ${academicSubTab === 'syllabus' ? 'active' : ''}" onclick="setAcademicSubTab('syllabus')">
+              ${esc(t('courseTabSyllabus'))}
+            </button>
           </div>
-          <div class="course-workspace-actions">
-            <button type="button" class="btn btn-outlined sm course-action-btn" onclick="openCourseModal('${esc(selectedCourse.id)}')">${esc(t('courseEditBtn'))}</button>
-            <button type="button" class="btn btn-filled sm course-action-btn" onclick="openNewModalForCourse('${esc(selectedCourse.id)}')">${esc(t('courseAddWork'))}</button>
+          <div class="course-subtabs-right">
+            ${metaParts.length ? `<span class="course-inline-meta">${esc(metaParts.join(' · '))}</span>` : ''}
+            <button type="button" class="course-edit-ghost-btn course-action-btn" onclick="openCourseModal('${esc(selectedCourse.id)}')">✎ ${esc(t('courseEditBtn'))}</button>
           </div>
-        </div>
-        <div class="course-subtabs" role="tablist">
-          <button type="button" class="course-subtab-btn academic-tab-btn ${academicSubTab === 'coursework' ? 'active' : ''}" onclick="setAcademicSubTab('coursework')">
-            ${esc(t('courseTabWork'))} (${courseNotesAll.length})
-          </button>
-          <button type="button" class="course-subtab-btn academic-tab-btn ${academicSubTab === 'syllabus' ? 'active' : ''}" onclick="setAcademicSubTab('syllabus')">
-            ${esc(t('courseTabSyllabus'))}
-          </button>
         </div>
         ${academicSubTab === 'coursework' ? courseworkHtml : renderCourseSyllabusHtml(selectedCourse)}`;
       bindAcademicCourseBarObserver();
@@ -8936,6 +8965,37 @@
       });
       commitLocalChange();
       closeModal('slotsEditorModal');
+      playTickChime();
+    }
+
+    // Lightweight Semester Dates Modal (accessible permanently from Academic header)
+    function openSemesterSettingsModal() {
+      if ($('semModalHeading')) $('semModalHeading').textContent = t('semesterModalTitle');
+      if ($('semModalStartDateLbl')) $('semModalStartDateLbl').textContent = t('ttStartDateLbl');
+      if ($('semModalTotalWeeksLbl')) $('semModalTotalWeeksLbl').textContent = t('ttTotalWeeksLbl');
+      if ($('semModalStartDate')) $('semModalStartDate').value = timetableConfig.semesterStartDate || '';
+      if ($('semModalTotalWeeks')) $('semModalTotalWeeks').value = String(timetableConfig.totalWeeks || 16);
+      if ($('semModalCancelBtn')) $('semModalCancelBtn').textContent = t('cancel');
+      if ($('semModalSaveBtn')) $('semModalSaveBtn').textContent = t('save');
+      openModal('semesterSettingsModal');
+      setTimeout(() => $('semModalStartDate')?.focus(), 60);
+    }
+
+    function saveSemesterSettingsModal() {
+      const rawStartDate = String($('semModalStartDate')?.value || '').trim();
+      const semesterStartDate = /^\d{4}-\d{2}-\d{2}$/.test(rawStartDate) ? rawStartDate : '';
+      const rawWeeks = Number($('semModalTotalWeeks')?.value);
+      const totalWeeks = Number.isFinite(rawWeeks) && rawWeeks > 0
+        ? Math.min(24, Math.max(1, Math.round(rawWeeks)))
+        : (timetableConfig.totalWeeks || 16);
+      timetableConfig = normalizeTimetableConfig({
+        ...timetableConfig,
+        semesterStartDate,
+        totalWeeks,
+        updatedAt: Date.now()
+      });
+      commitLocalChange();
+      closeModal('semesterSettingsModal');
       playTickChime();
     }
 
@@ -13047,7 +13107,7 @@ ${JSON.stringify(currentSlots)}
         if (document.querySelector('.attach-menu.open')) { closeAllAttachMenus(); return; }
         if (chatOpen) { closeChatDrawer(); return; }
         if ($('confirmModal').classList.contains('open')) { resolveConfirm(false); return; }
-        ['lightboxModal', 'createModal', 'sprintModal', 'courseModal', 'slotsEditorModal', 'allCoursesSheet', 'aiTimetableModal', 'aiSyllabusModal'].forEach(id => {
+        ['lightboxModal', 'createModal', 'sprintModal', 'courseModal', 'slotsEditorModal', 'semesterSettingsModal', 'allCoursesSheet', 'aiTimetableModal', 'aiSyllabusModal'].forEach(id => {
           if ($(id)?.classList.contains('open')) {
             if (id === 'sprintModal') closeSprintModal();
             else if (id === 'lightboxModal') closeLightboxModal();
@@ -13306,7 +13366,7 @@ ${JSON.stringify(currentSlots)}
       }
 
       // 1. 優先關閉最上層 Modal
-      const openModals = ['confirmModal', 'allCoursesSheet', 'aiSyllabusModal', 'aiTimetableModal', 'slotsEditorModal', 'courseModal', 'sprintModal', 'createModal', 'lightboxModal'];
+      const openModals = ['confirmModal', 'allCoursesSheet', 'aiSyllabusModal', 'aiTimetableModal', 'semesterSettingsModal', 'slotsEditorModal', 'courseModal', 'sprintModal', 'createModal', 'lightboxModal'];
       for (const id of openModals) {
         const el = $(id);
         if (el && el.classList.contains('open')) {
