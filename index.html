@@ -8626,6 +8626,73 @@
       }
     }
 
+    async function fetchGeminiStructuredImport({ apiKey, model, parts, logTag }) {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const isThinkingPreviewModel = /(thinking|preview|gemini-2\.5|gemini-3)/i.test(String(model || ''));
+      const buildGenerationConfig = (includeThinking) => {
+        const cfg = {
+          temperature: 0.1,
+          maxOutputTokens: 8192,
+          responseMimeType: 'application/json'
+        };
+        if (includeThinking) {
+          cfg.thinkingConfig = { thinkingBudget: 512 };
+        }
+        return cfg;
+      };
+
+      const sendRequest = async (includeThinking) => {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts }],
+            generationConfig: buildGenerationConfig(includeThinking)
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        return { res, data };
+      };
+
+      let { res, data } = await sendRequest(isThinkingPreviewModel);
+
+      // 若該模型端點不支援 thinkingConfig 回傳 400，自動移除該欄位重試一次
+      if (!res.ok && res.status === 400 && isThinkingPreviewModel) {
+        console.warn(`[${logTag} AI] 400 with thinkingConfig, retrying without thinkingConfig...`, data);
+        ({ res, data } = await sendRequest(false));
+      }
+
+      if (!res.ok) {
+        const errMsg = data?.error?.message || res.statusText || `HTTP ${res.status}`;
+        if (!/API_KEY_INVALID|API key not valid/i.test(errMsg)) recordModelStatus(model, 'error', String(res.status));
+        console.error(`[${logTag} AI Error]`, res.status, data);
+        throw new Error(`API 請求失敗 (${res.status})：${errMsg}`);
+      }
+      recordModelStatus(model, 'ok');
+
+      // 解析回應前檢查是否因長度上限被截斷
+      const finishReason = data?.candidates?.[0]?.finishReason;
+      if (finishReason === 'MAX_TOKENS') {
+        console.error(`[${logTag} MAX_TOKENS Truncated]`, data);
+        throw new Error('輸出超過長度上限被截斷（MAX_TOKENS）');
+      }
+
+      // 過濾掉思考模型的 thought part，只取最終文字輸出
+      const respParts = data?.candidates?.[0]?.content?.parts || [];
+      const rawOutput = respParts
+        .filter(p => !p.thought && typeof p.text === 'string')
+        .map(p => p.text)
+        .join('\n')
+        .trim();
+
+      if (!rawOutput) {
+        console.error(`[${logTag} Empty Response]`, data);
+        throw new Error('模型回傳空白內容，請檢查設定頁的 Deep Intelligence Model 是否正常');
+      }
+
+      return rawOutput;
+    }
+
     async function aiParseTimetable({ imageBase64, mimeType, rawText }) {
       const apiKey = getStoredGeminiKey().trim();
       const model = getStoredModel('chat');
@@ -8640,26 +8707,12 @@
 ${JSON.stringify(currentSlots)}
 
 請只輸出純 JSON，格式如下（不可加任何額外說明）：
-{
-  "semester": "",
-  "slots": [
-    { "id": "1", "label": "1", "start": "08:00", "end": "08:50" }
-  ],
-  "courses": [
-    {
-      "name": "課程名稱",
-      "teacher": "",
-      "room": "教室名稱",
-      "sessions": [
-        { "day": 1, "slotIds": ["2", "3", "4"] }
-      ]
-    }
-  ]
-}
+{"semester":"","slots":[{"id":"1","label":"1","start":"08:00","end":"08:50"}],"courses":[{"name":"課程名稱","teacher":"","room":"教室名稱","sessions":[{"day":1,"slotIds":["2","3","4"]}]}]}
 規則：
 1. day 必須是 1~7 的整數（1=週一, 2=週二, 3=週三, 4=週四, 5=週五, 6=週六, 7=週日）。
 2. slotIds 必須對應 slots 裡的 id 字串（例如 09:00-12:00 對應 ["2","3","4"]，15:30-18:20 若原本沒第9節，請在 slots 補上 id:"9", start:"17:30", end:"18:20"，並填 ["7","8","9"]）。
-3. 同一門課在不同天上課（例如有機化學一在週三和週五），請合併在同一個 course 的 sessions 陣列裡。`;
+3. 同一門課在不同天上課（例如有機化學一在週三和週五），請合併在同一個 course 的 sessions 陣列裡。
+4. 請輸出緊湊無縮排的單行 JSON（不要換行美化排版），且若 slots 與目前預設完全相同或只需微調，請精簡輸出（可留空陣列 [] 或僅列出新增／修改的節次）。`;
 
       const parts = [{ text: prompt }];
       if (rawText && rawText.trim()) {
@@ -8673,40 +8726,7 @@ ${JSON.stringify(currentSlots)}
         parts.push({ inlineData: { mimeType: cleanMime, data: cleanData } });
       }
 
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ role: 'user', parts }],
-          generationConfig: {
-            temperature: 0.1,
-            responseMimeType: 'application/json'
-          }
-        })
-      });
-
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        const errMsg = data?.error?.message || res.statusText || `HTTP ${res.status}`;
-        if (!/API_KEY_INVALID|API key not valid/i.test(errMsg)) recordModelStatus(model, 'error', String(res.status));
-        console.error('[Timetable AI Error]', res.status, data);
-        throw new Error(`API 請求失敗 (${res.status})：${errMsg}`);
-      }
-      recordModelStatus(model, 'ok');
-
-      // 【關鍵修復 1】過濾掉思考模型的 thought part，只取最終文字輸出
-      const respParts = data?.candidates?.[0]?.content?.parts || [];
-      const rawOutput = respParts
-        .filter(p => !p.thought && typeof p.text === 'string')
-        .map(p => p.text)
-        .join('\n')
-        .trim();
-
-      if (!rawOutput) {
-        console.error('[Timetable Empty Response]', data);
-        throw new Error('模型回傳空白內容，請檢查設定頁的 Deep Intelligence Model 是否正常');
-      }
+      const rawOutput = await fetchGeminiStructuredImport({ apiKey, model, parts, logTag: 'Timetable' });
 
       // 【關鍵修復 2】強容錯擷取 JSON（清掉 markdown 區塊與多餘前後文字）
       const cleaned = rawOutput.replace(/```json|```/gi, '').trim();
@@ -8725,17 +8745,24 @@ ${JSON.stringify(currentSlots)}
         throw new Error(`JSON 解析失敗：${e.message}`);
       }
 
-      // 【關鍵修復 3】寬鬆正規化 courses 與 slots，不可因型別差異把課程濾光
+      // 【關鍵修復 3】寬鬆正規化 courses 與 slots，並保留既有預設節次以相容精簡輸出
       const rawCourses = Array.isArray(parsed) ? parsed : (parsed.courses || parsed.timetable || []);
-      const newSlots = Array.isArray(parsed.slots) && parsed.slots.length > 0
-        ? parsed.slots.map(s => ({
-            id: String(s.id ?? s.label),
-            label: String(s.label ?? s.id),
-            start: String(s.start || ''),
-            end: String(s.end || '')
-          }))
-        : currentSlots;
-
+      const slotMap = new Map(currentSlots.map(s => [String(s.id), { ...s, id: String(s.id), label: String(s.label ?? s.id) }]));
+      if (Array.isArray(parsed.slots) && parsed.slots.length > 0) {
+        parsed.slots.forEach(s => {
+          if (!s || typeof s !== 'object') return;
+          const id = String(s.id ?? s.label ?? '').trim();
+          if (!id) return;
+          const prev = slotMap.get(id);
+          slotMap.set(id, {
+            id,
+            label: String(s.label ?? prev?.label ?? id),
+            start: String(s.start || prev?.start || ''),
+            end: String(s.end || prev?.end || '')
+          });
+        });
+      }
+      const newSlots = Array.from(slotMap.values());
       const validSlotIdSet = new Set(newSlots.map(s => String(s.id)));
 
       const normalizedCourses = rawCourses
@@ -8965,19 +8992,13 @@ ${JSON.stringify(currentSlots)}
       const prompt = [
         `Today is ${todayStr()}. You are an academic syllabus parser for the course "${courseName}".`,
         `Extract weekly topics with hierarchical outline bullet points (indent 0..2), AND any exams, quizzes, presentations, or assignments mentioned in the syllabus.`,
-        `Return VALID JSON ONLY (no markdown fences or extra text) matching:`,
-        `{`,
-        `  "weeks": [`,
-        `    { "week": 1, "topic": "週次主題", "outline": [ { "text": "核心重點", "indent": 0 }, { "text": "子重點", "indent": 1 } ] }`,
-        `  ],`,
-        `  "tasks": [`,
-        `    { "title": "精煉任務標題", "workTag": "期中/期末", "dueDate": "YYYY-MM-DD 或空字串", "content": "備註（無則空字串）" }`,
-        `  ]`,
-        `}`,
+        `Return VALID compact single-line JSON ONLY (no markdown fences, no indentation, no newlines, no extra text) matching:`,
+        `{"weeks":[{"week":1,"topic":"週次主題","outline":[{"text":"核心重點","indent":0},{"text":"子重點","indent":1}]}],"tasks":[{"title":"精煉任務標題","workTag":"期中/期末","dueDate":"YYYY-MM-DD 或空字串","content":"備註（無則空字串）"}]}`,
         `Rules:`,
         `1. Keep the exact language of the syllabus.`,
         `2. workTag MUST be one of: ${WORK_TAGS.join(', ')}.`,
-        `3. Keep outline bullet points concise and study-ready.`
+        `3. Keep outline bullet points concise and study-ready.`,
+        `4. 請輸出緊湊無縮排的單行 JSON（不要換行美化排版），避免多餘空白與冗餘內容以節省輸出 token。`
       ].join('\n');
 
       const parts = [{ text: prompt }];
@@ -8991,40 +9012,7 @@ ${JSON.stringify(currentSlots)}
         parts.push({ inlineData: { mimeType: cleanMime, data: cleanData } });
       }
 
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ role: 'user', parts }],
-          generationConfig: {
-            temperature: 0.1,
-            responseMimeType: 'application/json'
-          }
-        })
-      });
-
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        const errMsg = data?.error?.message || res.statusText || `HTTP ${res.status}`;
-        if (!/API_KEY_INVALID|API key not valid/i.test(errMsg)) recordModelStatus(model, 'error', String(res.status));
-        console.error('[Syllabus AI Error]', res.status, data);
-        throw new Error(`API 請求失敗 (${res.status})：${errMsg}`);
-      }
-      recordModelStatus(model, 'ok');
-
-      // 過濾思考模型的 thought part，只取最終文字輸出
-      const respParts = data?.candidates?.[0]?.content?.parts || [];
-      const rawOutput = respParts
-        .filter(p => !p.thought && typeof p.text === 'string')
-        .map(p => p.text)
-        .join('\n')
-        .trim();
-
-      if (!rawOutput) {
-        console.error('[Syllabus Empty Response]', data);
-        throw new Error('模型回傳空白內容，請檢查設定頁的 Deep Intelligence Model 是否正常');
-      }
+      const rawOutput = await fetchGeminiStructuredImport({ apiKey, model, parts, logTag: 'Syllabus' });
 
       // 強容錯擷取 JSON（清掉 markdown 區塊與多餘前後文字）
       const cleaned = rawOutput.replace(/```json|```/gi, '').trim();
