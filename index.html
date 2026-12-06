@@ -1423,47 +1423,219 @@
     .btn-refresh-icon:active:not(:disabled) { transform: scale(.94); }
     .btn-refresh-icon:disabled { opacity: .5; cursor: not-allowed; }
 
-    /* Gemini Live Voice Preferences (30 Voices + Circular Progress Preview + Pace Slider) */
-    .live-voice-pref-box {
-      margin: 4px 0 14px;
-      padding: 12px 14px;
+    /* Gemini Live Voice Preferences (40+ Voices + Gender Filter + Streaming Preview + Pace Slider) */
+    .api-key-hero-card {
+      background: linear-gradient(135deg, #F8FAFF 0%, #F1F5FE 100%);
+      border: 1.5px solid #C7D2FE;
       border-radius: 16px;
-      border: 1px solid var(--outline-soft);
-      background: linear-gradient(180deg, rgba(248, 250, 252, .85), rgba(255, 255, 255, .95));
+      padding: 16px;
+      margin-bottom: 14px;
     }
-    .live-voice-pref-head {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      margin-bottom: 10px;
+    .api-key-hero-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 10px; flex-wrap: wrap;
     }
-    .live-voice-pref-title {
-      font-size: 12.5px; font-weight: 700; color: var(--on-surface);
-      display: inline-flex; align-items: center; gap: 6px;
+    .api-key-hero-title {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 14px; font-weight: 700; color: #0F172A;
+    }
+    .api-key-hero-icon {
+      width: 28px; height: 28px; border-radius: 9px;
+      background: #E0E7FF; color: #3730A3;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .api-key-status-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 10px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 600;
+    }
+    .api-key-status-badge.ok {
+      background: #DCFCE7; color: #166534;
+    }
+    .api-key-status-badge.unset {
+      background: #F1F5F9; color: #64748B;
+    }
+    .api-key-hero-input {
+      background: #FFFFFF !important;
+      border: 1.5px solid #CBD5E1 !important;
+      margin-bottom: 10px !important;
+      font-size: 14px;
+    }
+    .api-key-hero-input:focus {
+      border-color: #4F46E5 !important;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, .14) !important;
+    }
+    .api-key-hero-actions {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+
+    /* Desktop Windows 11 Horizontal Setting Rows */
+    .desktop-api-settings {
+      display: flex; flex-direction: column; gap: 10px;
+      margin-bottom: 14px;
+    }
+    .setting-row-card {
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+      padding: 14px 18px;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 14px;
+      transition: border-color .18s ease, box-shadow .18s ease;
+    }
+    .setting-row-card:hover {
+      border-color: #CBD5E1;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, .03);
+    }
+    .setting-row-left {
+      display: flex; align-items: center; gap: 13px; min-width: 0; flex: 1;
+    }
+    .setting-row-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: #F8FAFC; border: 1px solid #E2E8F0; color: #334155;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .setting-row-text { min-width: 0; flex: 1; }
+    .setting-row-title {
+      font-size: 14px; font-weight: 600; color: #0F172A; line-height: 1.3;
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    }
+    .setting-row-sub {
+      font-size: 12px; color: #64748B; margin-top: 2px; line-height: 1.4;
+    }
+    .setting-row-control {
+      min-width: 280px; width: 310px; max-width: 45%; flex-shrink: 0;
+    }
+    .setting-row-control .custom-select { margin-bottom: 0; }
+
+    /* Expandable Live Voice Preferences Card on Desktop */
+    .setting-row-accordion {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 14px;
+      overflow: visible;
+    }
+    .setting-row-accordion-head {
+      width: 100%; border: none; background: transparent; text-align: left;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 14px 18px; cursor: pointer;
+      border-radius: 14px;
+      transition: background-color .16s ease;
+    }
+    .setting-row-accordion-head:hover { background: #F8FAFC; }
+    .setting-row-accordion-right {
+      display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0;
+    }
+    .setting-row-summary-val {
+      font-size: 13px; font-weight: 600; color: #2563EB;
+      white-space: nowrap;
+    }
+    .setting-row-accordion-chev {
+      color: #64748B; transition: transform .22s ease;
+    }
+    .setting-row-accordion.expanded .setting-row-accordion-chev {
+      transform: rotate(180deg); color: #2563EB;
+    }
+    .setting-row-accordion-body {
+      display: none;
+      padding: 0 18px 16px;
+      border-top: 1px solid #F1F5F9;
+    }
+    .setting-row-accordion.expanded .setting-row-accordion-body {
+      display: block;
+      padding-top: 14px;
+    }
+
+    .live-voice-pref-box {
+      margin: 0;
+      padding: 0;
+      border: none;
+      background: transparent;
     }
     .live-voice-select-menu {
-      max-height: 280px;
+      max-height: 360px;
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .voice-menu-controls {
+      padding: 10px 10px 8px;
+      border-bottom: 1px solid #F1F5F9;
+      background: rgba(248, 250, 252, .96);
+      display: flex; flex-direction: column; gap: 8px;
+      flex-shrink: 0;
+    }
+    .voice-filter-bar {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+      padding: 3px; border-radius: 11px;
+      background: #E2E8F0;
+    }
+    .voice-filter-btn {
+      border: none; border-radius: 8px; padding: 6px 8px;
+      background: transparent; color: #475569;
+      font-size: 12px; font-weight: 600; cursor: pointer;
+      white-space: nowrap;
+      transition: background-color .16s ease, color .16s ease, box-shadow .16s ease;
+    }
+    .voice-filter-btn.active {
+      background: #FFFFFF; color: #0F172A;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, .08);
+    }
+    .voice-search-wrap {
+      position: relative; display: flex; align-items: center;
+    }
+    .voice-search-icon {
+      position: absolute; left: 10px; color: #94A3B8; pointer-events: none;
+      display: inline-flex;
+    }
+    .voice-search-input {
+      width: 100%; height: 34px; padding: 0 10px 0 32px;
+      border-radius: 10px; border: 1px solid #E2E8F0; background: #FFFFFF;
+      font-size: 12.5px; color: #0F172A; outline: none;
+      transition: border-color .16s ease, box-shadow .16s ease;
+    }
+    .voice-search-input:focus {
+      border-color: #2563EB; box-shadow: 0 0 0 2px rgba(37, 99, 235, .14);
+    }
+    .voice-list-scroll {
+      overflow-y: auto; padding: 6px; max-height: 256px;
+    }
+    .voice-empty-hint {
+      padding: 20px 12px; text-align: center; font-size: 12.5px; color: #94A3B8;
     }
     .custom-select-option.voice-option {
-      padding: 7px 10px 7px 12px;
+      padding: 7px 10px 7px 10px;
       cursor: pointer;
     }
     .voice-name-wrap {
-      display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1;
+      display: flex; align-items: center; gap: 7px; min-width: 0; flex: 1;
+    }
+    .voice-gender-badge {
+      width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 11.5px; font-weight: 700; line-height: 1;
+    }
+    .voice-gender-badge.female {
+      background: #F5E8FF; color: #9333EA;
+    }
+    .voice-gender-badge.male {
+      background: #E0E7FF; color: #4338CA;
+    }
+    .voice-gender-badge.neutral {
+      background: #F1F5F9; color: #64748B;
     }
     .voice-name-main {
       font-weight: 600; color: inherit; white-space: nowrap;
     }
     .voice-trait-tag {
-      font-size: 11.5px; font-weight: 500; color: var(--muted);
-      padding: 2px 7px; border-radius: 999px;
-      background: rgba(15, 23, 42, .05);
+      font-size: 12px; font-weight: 400; color: #64748B;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .custom-select-option.selected .voice-trait-tag {
-      background: rgba(11, 87, 208, .12);
       color: var(--primary);
     }
     .voice-preview-btn {
-      position: relative; width: 32px; height: 32px; flex-shrink: 0;
+      position: relative; width: 34px; height: 34px; flex-shrink: 0;
       border-radius: 50%; border: none; padding: 0;
       background: rgba(11, 87, 208, .08); color: var(--primary);
       display: inline-flex; align-items: center; justify-content: center;
@@ -1478,7 +1650,7 @@
       color: #0B57D0;
     }
     .preview-ring-svg {
-      position: absolute; inset: 0; width: 32px; height: 32px;
+      position: absolute; inset: 0; width: 34px; height: 34px;
       transform: rotate(-90deg); pointer-events: none;
     }
     .preview-ring-track {
@@ -1487,17 +1659,17 @@
     .preview-ring-progress {
       fill: none; stroke: #0B57D0; stroke-width: 2.4; stroke-linecap: round;
       stroke-dasharray: 84.823; stroke-dashoffset: 84.823;
-      transition: stroke-dashoffset 0.08s linear;
+      transition: stroke-dashoffset 0.06s linear;
     }
     @keyframes previewRingSpin {
       from { transform: rotate(-90deg); }
       to { transform: rotate(270deg); }
     }
     .voice-preview-btn.is-loading .preview-ring-svg {
-      animation: previewRingSpin 1.1s linear infinite;
+      animation: previewRingSpin 0.65s linear infinite;
     }
     .voice-preview-btn.is-loading .preview-ring-progress {
-      stroke-dashoffset: 60;
+      stroke-dashoffset: 56;
       transition: none;
     }
     .voice-preview-icon {
@@ -1507,9 +1679,9 @@
     }
 
     .live-pace-box {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--outline-soft);
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #F1F5F9;
     }
     .live-pace-header {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
@@ -1524,15 +1696,15 @@
     .live-pace-sample-row {
       display: flex; align-items: center; gap: 8px;
       padding: 8px 10px; margin-bottom: 10px;
-      border-radius: 12px; background: var(--surface-card);
-      border: 1px solid var(--outline-soft);
+      border-radius: 12px; background: #F8FAFC;
+      border: 1px solid #E2E8F0;
     }
     .live-pace-sample-text {
       flex: 1; min-width: 0; font-size: 12.5px; line-height: 1.45;
       color: var(--on-surface-variant);
     }
     .live-pace-shuffle-btn {
-      width: 28px; height: 28px; border-radius: 50%; border: none;
+      width: 30px; height: 30px; border-radius: 50%; border: none;
       background: transparent; color: var(--muted); flex-shrink: 0;
       display: inline-flex; align-items: center; justify-content: center;
       cursor: pointer; transition: background-color .18s ease, color .18s ease, transform .28s var(--spring);
@@ -1547,6 +1719,127 @@
       display: flex; align-items: center; justify-content: space-between;
       margin-top: 4px; font-size: 11px; color: var(--muted);
       font-variant-numeric: tabular-nums;
+    }
+
+    /* Mobile OPPO ColorOS Grouped Settings Card & Slide-In Subpage Sheet */
+    .mobile-settings-group {
+      display: none;
+      background: #FFFFFF;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(15, 23, 42, .06);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, .04);
+      margin-bottom: 14px;
+    }
+    .mobile-setting-item {
+      position: relative;
+      width: 100%; min-height: 62px; padding: 13px 16px;
+      border: none; background: #FFFFFF; text-align: left;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      cursor: pointer;
+      transition: background-color .15s ease;
+    }
+    .mobile-setting-item:active { background: #F8FAFC; }
+    .mobile-setting-item + .mobile-setting-item::before {
+      content: "";
+      position: absolute; top: 0; left: 16px; right: 16px; height: 1px;
+      background: #F1F5F9;
+    }
+    .mobile-setting-item-left {
+      display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1;
+    }
+    .mobile-setting-item-title {
+      color: #0F172A; font-size: 15px; font-weight: 600; line-height: 1.3;
+    }
+    .mobile-setting-item-val {
+      color: #2563EB; font-size: 13px; font-weight: 500; line-height: 1.3;
+      display: inline-flex; align-items: center; gap: 6px;
+      min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .mobile-setting-item-val .val-text {
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .mobile-setting-chev {
+      color: #94A3B8; flex-shrink: 0;
+    }
+
+    .mobile-subpage-sheet {
+      position: fixed; inset: 0; z-index: 120;
+      background: #F8FAFC;
+      display: flex; flex-direction: column;
+      transform: translateX(100%);
+      pointer-events: none;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .mobile-subpage-sheet.open {
+      transform: translateX(0);
+      pointer-events: auto;
+    }
+    .mobile-subpage-header {
+      position: sticky; top: 0; z-index: 2;
+      height: calc(54px + env(safe-area-inset-top));
+      padding: env(safe-area-inset-top) 12px 0;
+      background: rgba(255, 255, 255, .94);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid #E2E8F0;
+      display: grid; grid-template-columns: 76px 1fr 76px; align-items: center;
+      flex-shrink: 0;
+    }
+    .mobile-subpage-back {
+      height: 44px; padding: 0 6px; border: none; background: transparent;
+      color: #2563EB; font-size: 15px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 2px; cursor: pointer;
+    }
+    .mobile-subpage-title {
+      text-align: center; font-size: 16px; font-weight: 700; color: #0F172A;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .mobile-subpage-body {
+      flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
+      padding: 14px 14px calc(28px + env(safe-area-inset-bottom));
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .mobile-subpage-card {
+      background: #FFFFFF; border-radius: 18px; overflow: hidden;
+      border: 1px solid rgba(15, 23, 42, .06);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, .04);
+    }
+    .mobile-subpage-option {
+      position: relative; width: 100%; min-height: 54px; padding: 12px 16px;
+      border: none; background: #FFFFFF; text-align: left;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 14.5px; color: #0F172A; cursor: pointer;
+    }
+    .mobile-subpage-option + .mobile-subpage-option::before {
+      content: ""; position: absolute; top: 0; left: 16px; right: 16px; height: 1px;
+      background: #F1F5F9;
+    }
+    .mobile-subpage-option.selected {
+      background: #F0F6FF; color: #0B57D0; font-weight: 600;
+    }
+    .mobile-subpage-option-right {
+      display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0;
+    }
+    .mobile-subpage-check {
+      color: #2563EB; display: inline-flex;
+    }
+    .mobile-subpage-pace-card {
+      background: #FFFFFF; border-radius: 18px; padding: 16px;
+      border: 1px solid rgba(15, 23, 42, .06);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, .04);
+    }
+    .mobile-subpage-voice-card {
+      background: #FFFFFF; border-radius: 18px; overflow: hidden;
+      border: 1px solid rgba(15, 23, 42, .06);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, .04);
+    }
+    .mobile-subpage-voice-list .custom-select-option.voice-option {
+      position: relative; border-radius: 0; padding: 11px 14px 11px 16px; min-height: 54px;
+    }
+    .mobile-subpage-voice-list .custom-select-option.voice-option + .custom-select-option.voice-option::before {
+      content: ""; position: absolute; top: 0; left: 16px; right: 16px; height: 1px;
+      background: #F1F5F9;
     }
 
     /* Custom 12-hour AM/PM Time Picker */
@@ -2071,13 +2364,15 @@
       .fab { display: none !important; }
       #main-container { padding: 14px 14px calc(184px + env(safe-area-inset-bottom)); }
 
-      /* Clean Settings View on Mobile */
+      /* Clean Settings View on Mobile (OPPO ColorOS Grouped Card Mode) */
       body[data-tab="settings"] .prompt-bar,
       body[data-tab="settings"] #main-container::before,
       body[data-tab="settings"] #main-container::after,
       body[data-tab="settings"] .fab {
         display: none !important;
       }
+      .desktop-api-settings { display: none !important; }
+      .mobile-settings-group { display: block; }
 
       /* Smooth Mobile Keyboard / Focus Transitions (Zero Flicker / Zero Display-None Snap) */
       #sidebar {
@@ -2811,6 +3106,18 @@
     </div>
   </aside>
 
+  <div id="mobileSubpageSheet" class="mobile-subpage-sheet" aria-hidden="true">
+    <div class="mobile-subpage-header">
+      <button type="button" class="mobile-subpage-back" onclick="closeMobileSettingsSubpage(false)" aria-label="Back">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        <span id="mobileSubpageBackLabel">返回</span>
+      </button>
+      <div id="mobileSubpageTitle" class="mobile-subpage-title"></div>
+      <div aria-hidden="true"></div>
+    </div>
+    <div id="mobileSubpageBody" class="mobile-subpage-body"></div>
+  </div>
+
   <div id="appToast" role="status" aria-live="polite"></div>
 
   <script>
@@ -2907,7 +3214,7 @@
         syncTipOffline: '同步暫停或離線（點擊重試）',
         syncTipUnconfigured: '尚未設定跨裝置同步（點擊前往設定）',
         livePrefTitle: 'Live 語音偏好',
-        liveVoiceLabel: '語音音色（官方 30 款，點擊右側試聽）',
+        liveVoiceLabel: '語音音色（動態擴充音色庫，點擊右側極速試聽）',
         liveVoicePreviewTitle: '試聽音色',
         liveVoiceStopTitle: '停止試聽',
         livePaceLabel: '語速調整（放開滑桿自動試唸例句）',
@@ -2921,7 +3228,25 @@
         liveScreenShareStopTitle: '停止共享畫面',
         liveScreenSharingBar: '正在共享畫面給 Gemini Live',
         liveScreenStopBtn: '停止',
-        liveScreenUnsupported: '目前瀏覽器不支援畫面共享，請於電腦端使用'
+        liveScreenUnsupported: '目前瀏覽器不支援畫面共享，請於電腦端使用',
+        apiKeyVerified: '已驗證',
+        apiKeyConfigured: '已設定',
+        apiKeyUnset: '未設定',
+        liteModelTitle: '快速工具模型',
+        liteModelDesc: '語音轉錄 / 快速建卡 / 拆解步驟',
+        chatModelTitle: '深度智慧模型',
+        chatModelDesc: 'AI 對話 / 科學化日程規劃 / 任務推薦',
+        liveModelTitle: '即時語音模型',
+        liveModelDesc: 'Gemini Live 端對端雙向語音與畫面共享',
+        livePrefDesc: '音色選擇（女聲 / 男聲 / 搜尋試聽）與語速',
+        voiceFilterAll: '全部',
+        voiceFilterFemale: '女聲',
+        voiceFilterMale: '男聲',
+        voiceSearchPh: '搜尋音色名稱或風格…',
+        voiceNoMatch: '找不到符合條件的音色',
+        genderFemale: '女聲',
+        genderMale: '男聲',
+        backLabel: '返回'
       },
       'zh-CN': {
         brandSub: '极简快速 · 有序行动', newNote: '快速新增笔记', navHome: '今日行动', navCat: '分类',
@@ -3012,7 +3337,7 @@
         syncTipOffline: '同步暂停或离线（点击重试）',
         syncTipUnconfigured: '尚未配置跨设备同步（点击前往设置）',
         livePrefTitle: 'Live 语音偏好',
-        liveVoiceLabel: '语音音色（官方 30 款，点击右侧试听）',
+        liveVoiceLabel: '语音音色（动态扩展音色库，点击右侧极速试听）',
         liveVoicePreviewTitle: '试听音色',
         liveVoiceStopTitle: '停止试听',
         livePaceLabel: '语速调整（松开滑块自动试念例句）',
@@ -3026,7 +3351,25 @@
         liveScreenShareStopTitle: '停止共享画面',
         liveScreenSharingBar: '正在共享画面给 Gemini Live',
         liveScreenStopBtn: '停止',
-        liveScreenUnsupported: '当前浏览器不支持画面共享，请在电脑端使用'
+        liveScreenUnsupported: '当前浏览器不支持画面共享，请在电脑端使用',
+        apiKeyVerified: '已验证',
+        apiKeyConfigured: '已设置',
+        apiKeyUnset: '未设置',
+        liteModelTitle: '快速工具模型',
+        liteModelDesc: '语音转录 / 快速建卡 / 拆解步骤',
+        chatModelTitle: '深度智慧模型',
+        chatModelDesc: 'AI 对话 / 科学化日程规划 / 任务推荐',
+        liveModelTitle: '实时语音模型',
+        liveModelDesc: 'Gemini Live 端到端双向语音与画面共享',
+        livePrefDesc: '音色选择（女声 / 男声 / 搜索试听）与语速',
+        voiceFilterAll: '全部',
+        voiceFilterFemale: '女声',
+        voiceFilterMale: '男声',
+        voiceSearchPh: '搜索音色名称或风格…',
+        voiceNoMatch: '找不到符合条件的音色',
+        genderFemale: '女声',
+        genderMale: '男声',
+        backLabel: '返回'
       },
       'en': {
         brandSub: 'Minimal · Action First', newNote: 'New Note', navHome: 'Today Flow', navCat: 'Categories',
@@ -3117,7 +3460,7 @@
         syncTipOffline: 'Sync paused or offline (click to retry)',
         syncTipUnconfigured: 'Cross-device sync not configured (click to set up)',
         livePrefTitle: 'Live Voice Preferences',
-        liveVoiceLabel: 'Voice Tone (30 official voices · tap right to preview)',
+        liveVoiceLabel: 'Voice Catalog (40+ voices · tap right for instant preview)',
         liveVoicePreviewTitle: 'Preview voice',
         liveVoiceStopTitle: 'Stop preview',
         livePaceLabel: 'Speaking Pace (release slider to preview)',
@@ -3131,7 +3474,25 @@
         liveScreenShareStopTitle: 'Stop screen sharing',
         liveScreenSharingBar: 'Sharing screen with Gemini Live',
         liveScreenStopBtn: 'Stop',
-        liveScreenUnsupported: 'Screen sharing is not supported in this browser; please use a desktop browser'
+        liveScreenUnsupported: 'Screen sharing is not supported in this browser; please use a desktop browser',
+        apiKeyVerified: 'Verified',
+        apiKeyConfigured: 'Configured',
+        apiKeyUnset: 'Not Set',
+        liteModelTitle: 'Fast Utility Model',
+        liteModelDesc: 'Voice Calibration / Quick Capture / Steps',
+        chatModelTitle: 'Deep Intelligence Model',
+        chatModelDesc: 'AI Chat / Scientific Planning / Task Picks',
+        liveModelTitle: 'Live Voice Model',
+        liveModelDesc: 'Gemini Live Real-Time Audio & Screen Share',
+        livePrefDesc: 'Voice selection (Female / Male / Search) & speaking pace',
+        voiceFilterAll: 'All',
+        voiceFilterFemale: 'Female',
+        voiceFilterMale: 'Male',
+        voiceSearchPh: 'Search voice name or style…',
+        voiceNoMatch: 'No matching voices found',
+        genderFemale: 'Female',
+        genderMale: 'Male',
+        backLabel: 'Back'
       }
     };
 
@@ -4030,11 +4391,14 @@
 
     function switchNavTab(tab) {
       const prevTab = currentTab;
-      if (prevTab === 'settings' && tab !== 'settings' && typeof stopVoicePreview === 'function') {
-        stopVoicePreview();
+      if (prevTab === 'settings' && tab !== 'settings') {
+        if (typeof stopVoicePreview === 'function') stopVoicePreview();
+        if (typeof closeMobileSettingsSubpage === 'function') closeMobileSettingsSubpage(false);
       }
-      if (tab === 'settings' && typeof pickRandomLivePaceSample === 'function') {
-        pickRandomLivePaceSample();
+      if (tab === 'settings') {
+        if (typeof pickRandomLivePaceSample === 'function') pickRandomLivePaceSample();
+        const k = getStoredGeminiKey();
+        if (k && typeof fetchAvailableVoices === 'function') fetchAvailableVoices(k, { silent: true });
       }
       currentTab = tab;
       if (isBatchMode) {
@@ -4897,6 +5261,7 @@
         preferredChat: getStoredChatModel(),
         preferredLive: getStoredLiveModel()
       });
+      if (typeof fetchAvailableVoices === 'function') fetchAvailableVoices(inputKey, { silent: true });
       isRefreshingModels = false;
       if (syncRes.ok) {
         settingsApiStatus = { type: 'ok', text: `✅ ${t('modelsSynced')(syncRes.models.length)}` };
@@ -4929,6 +5294,7 @@
         preferredChat: getStoredChatModel(),
         preferredLive: getStoredLiveModel()
       });
+      if (typeof fetchAvailableVoices === 'function') fetchAvailableVoices(inputKey, { silent: true });
       if (!syncRes.ok) {
         isTestingSync = false;
         settingsApiStatus = { type: 'err', text: `❌ ${syncRes.error}` };
@@ -6093,85 +6459,220 @@
     }
 
     // ==========================================
-    // Gemini Live Voice Preferences (30 Official Voices + Circular Progress Preview + Pace Slider)
+    // Gemini Live Voice Preferences (40+ Dynamic Voices + Gender Filter + 0.5s Streaming Preview + Cache)
     // ==========================================
     const LIVE_VOICE_STORAGE_KEY = 'mindnote_live_voice';
     const LIVE_PACE_STORAGE_KEY = 'mindnote_live_pace';
+    const LIVE_VOICES_CACHE_KEY = 'mindnote_cached_voices';
     const PREVIEW_RING_CIRCUMFERENCE = 84.823; // 2 * Math.PI * 13.5
 
-    const GEMINI_LIVE_VOICES = [
-      { name: 'Zephyr', en: 'Bright', zhTW: '明亮', zhCN: '明亮' },
-      { name: 'Puck', en: 'Upbeat', zhTW: '輕快', zhCN: '轻快' },
-      { name: 'Charon', en: 'Informative', zhTW: '知性', zhCN: '知性' },
-      { name: 'Kore', en: 'Firm', zhTW: '沉穩', zhCN: '沉稳' },
-      { name: 'Fenrir', en: 'Excitable', zhTW: '熱情', zhCN: '热情' },
-      { name: 'Leda', en: 'Youthful', zhTW: '年輕', zhCN: '年轻' },
-      { name: 'Orus', en: 'Firm', zhTW: '堅定', zhCN: '坚定' },
-      { name: 'Aoede', en: 'Breezy', zhTW: '輕鬆', zhCN: '轻松' },
-      { name: 'Callirrhoe', en: 'Easy-going', zhTW: '隨和', zhCN: '随和' },
-      { name: 'Autonoe', en: 'Bright', zhTW: '朝氣', zhCN: '朝气' },
-      { name: 'Enceladus', en: 'Breathy', zhTW: '柔和氣音', zhCN: '柔和气音' },
-      { name: 'Iapetus', en: 'Clear', zhTW: '清晰', zhCN: '清晰' },
-      { name: 'Umbriel', en: 'Easy-going', zhTW: '愜意', zhCN: '惬意' },
-      { name: 'Algieba', en: 'Smooth', zhTW: '滑順', zhCN: '顺滑' },
-      { name: 'Despina', en: 'Smooth', zhTW: '溫潤', zhCN: '温润' },
-      { name: 'Erinome', en: 'Clear', zhTW: '俐落', zhCN: '利落' },
-      { name: 'Algenib', en: 'Gravelly', zhTW: '低沉磁性', zhCN: '低沉磁性' },
-      { name: 'Rasalgethi', en: 'Informative', zhTW: '沉靜敘事', zhCN: '沉静叙事' },
-      { name: 'Laomedeia', en: 'Upbeat', zhTW: '活潑', zhCN: '活泼' },
-      { name: 'Achernar', en: 'Soft', zhTW: '輕柔', zhCN: '轻柔' },
-      { name: 'Alnilam', en: 'Firm', zhTW: '果斷', zhCN: '果断' },
-      { name: 'Schedar', en: 'Even', zhTW: '平穩', zhCN: '平稳' },
-      { name: 'Gacrux', en: 'Mature', zhTW: '成熟', zhCN: '成熟' },
-      { name: 'Pulcherrima', en: 'Forward', zhTW: '自信', zhCN: '自信' },
-      { name: 'Achird', en: 'Friendly', zhTW: '親切', zhCN: '亲切' },
-      { name: 'Zubenelgenubi', en: 'Casual', zhTW: '自然隨性', zhCN: '自然随性' },
-      { name: 'Vindemiatrix', en: 'Gentle', zhTW: '溫婉', zhCN: '温婉' },
-      { name: 'Sadachbia', en: 'Lively', zhTW: '生動', zhCN: '生动' },
-      { name: 'Sadaltager', en: 'Knowledgeable', zhTW: '博學', zhCN: '博学' },
-      { name: 'Sulafat', en: 'Warm', zhTW: '溫暖', zhCN: '温暖' }
+    const CLASSIC_GEMINI_LIVE_VOICES = [
+      // Female (13)
+      { name: 'Zephyr', gender: 'female', en: 'Bright', zhTW: '明亮', zhCN: '明亮' },
+      { name: 'Kore', gender: 'female', en: 'Firm', zhTW: '沉穩', zhCN: '沉稳' },
+      { name: 'Leda', gender: 'female', en: 'Youthful', zhTW: '年輕', zhCN: '年轻' },
+      { name: 'Aoede', gender: 'female', en: 'Breezy', zhTW: '輕鬆', zhCN: '轻松' },
+      { name: 'Callirrhoe', gender: 'female', en: 'Easy-going', zhTW: '隨和', zhCN: '随和' },
+      { name: 'Autonoe', gender: 'female', en: 'Bright', zhTW: '朝氣', zhCN: '朝气' },
+      { name: 'Despina', gender: 'female', en: 'Smooth', zhTW: '溫潤', zhCN: '温润' },
+      { name: 'Erinome', gender: 'female', en: 'Clear', zhTW: '俐落', zhCN: '利落' },
+      { name: 'Laomedeia', gender: 'female', en: 'Upbeat', zhTW: '活潑', zhCN: '活泼' },
+      { name: 'Achernar', gender: 'female', en: 'Soft', zhTW: '輕柔', zhCN: '轻柔' },
+      { name: 'Gacrux', gender: 'female', en: 'Mature', zhTW: '成熟', zhCN: '成熟' },
+      { name: 'Vindemiatrix', gender: 'female', en: 'Gentle', zhTW: '溫婉', zhCN: '温婉' },
+      { name: 'Sulafat', gender: 'female', en: 'Warm', zhTW: '溫暖', zhCN: '温暖' },
+      // Male (17)
+      { name: 'Puck', gender: 'male', en: 'Upbeat', zhTW: '輕快', zhCN: '轻快' },
+      { name: 'Charon', gender: 'male', en: 'Informative', zhTW: '知性', zhCN: '知性' },
+      { name: 'Fenrir', gender: 'male', en: 'Excitable', zhTW: '熱情', zhCN: '热情' },
+      { name: 'Orus', gender: 'male', en: 'Firm', zhTW: '堅定', zhCN: '坚定' },
+      { name: 'Enceladus', gender: 'male', en: 'Breathy', zhTW: '柔和氣音', zhCN: '柔和气音' },
+      { name: 'Iapetus', gender: 'male', en: 'Clear', zhTW: '清晰', zhCN: '清晰' },
+      { name: 'Umbriel', gender: 'male', en: 'Easy-going', zhTW: '愜意', zhCN: '惬意' },
+      { name: 'Algieba', gender: 'male', en: 'Smooth', zhTW: '滑順', zhCN: '顺滑' },
+      { name: 'Algenib', gender: 'male', en: 'Gravelly', zhTW: '低沉磁性', zhCN: '低沉磁性' },
+      { name: 'Rasalgethi', gender: 'male', en: 'Informative', zhTW: '沉靜敘事', zhCN: '沉静叙事' },
+      { name: 'Alnilam', gender: 'male', en: 'Firm', zhTW: '果斷', zhCN: '果断' },
+      { name: 'Schedar', gender: 'male', en: 'Even', zhTW: '平穩', zhCN: '平稳' },
+      { name: 'Pulcherrima', gender: 'male', en: 'Forward', zhTW: '自信', zhCN: '自信' },
+      { name: 'Achird', gender: 'male', en: 'Friendly', zhTW: '親切', zhCN: '亲切' },
+      { name: 'Zubenelgenubi', gender: 'male', en: 'Casual', zhTW: '自然隨性', zhCN: '自然随性' },
+      { name: 'Sadachbia', gender: 'male', en: 'Lively', zhTW: '生動', zhCN: '生动' },
+      { name: 'Sadaltager', gender: 'male', en: 'Knowledgeable', zhTW: '博學', zhCN: '博学' }
     ];
 
     const LIVE_PACE_SAMPLES = {
       'zh-TW': [
-        '早安，先花十五分鐘把最重要的一件事推進一步吧。',
-        '別急著追求完美，把大任務拆成三個小步驟就輕鬆多了。',
-        '今天下午三點前完成報告初稿，晚上就能安心休息。',
-        '如果覺得有點卡關，我們先從最容易開始的那一項動手。',
-        '深呼吸一下，專注十五分鐘，看看自己能完成多少進度。',
-        '明天的考試重點已經整理好了，現在複習前兩章剛剛好。'
+        '早安，先專注十五分鐘吧。',
+        '把大任務拆小，馬上就能開始。',
+        '先完成最重要的一步就對了。',
+        '深呼吸一下，我們現在動手。',
+        '下午三點前搞定這份初稿。',
+        '複習前兩章，效率最剛好。'
       ],
       'zh-CN': [
-        '早安，先花十五分钟把最重要的一件事推进一步吧。',
-        '别急着追求完美，把大任务拆成三个小步骤就轻松多了。',
-        '今天下午三点前完成报告初稿，晚上就能安心休息。',
-        '如果觉得有点卡壳，我们先从最容易开始的那一项动手。',
-        '深呼吸一下，专注十五分钟，看看自己能完成多少进度。',
-        '明天的考试重点已经整理好了，现在复习前两章刚刚好。'
+        '早安，先专注十五分钟吧。',
+        '把大任务拆小，马上就能开始。',
+        '先完成最重要的一步就对了。',
+        '深呼吸一下，我们现在动手。',
+        '下午三点前搞定这份初稿。',
+        '复习前两章，效率最刚好。'
       ],
       'en': [
-        'Good morning. Let us spend fifteen focused minutes on your top priority.',
-        'Progress beats perfection. Break the big task into three simple steps.',
-        'Finish the draft before three PM so your evening stays completely free.',
-        'Feeling stuck? Start with the easiest two-minute step to build momentum.',
-        'Take a deep breath and sprint for fifteen minutes without distractions.',
-        'Your study outline is ready. Let us review the first two chapters now.'
+        'Good morning. Let us sprint for fifteen minutes.',
+        'Break the task down and start right away.',
+        'Focus on your top priority first today.',
+        'Take a deep breath and take step one.',
+        'Finish the draft before three PM today.',
+        'Review the first two chapters right now.'
       ]
     };
 
     const PREVIEW_PLAY_SVG = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l10.8-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14Z"/></svg>';
     const PREVIEW_STOP_SVG = '<svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2.5"/></svg>';
     const SHUFFLE_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
+    const VOICE_SEARCH_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>';
 
     let currentLivePaceSample = '';
     let currentLivePaceSampleLang = '';
+    let liveVoiceGenderFilter = 'all';
+    let liveVoiceSearchQuery = '';
+    let desktopLivePrefsExpanded = true;
     let voicePreviewRunId = 0;
+    let voicesFetchInFlight = false;
+    const voicePreviewCache = new Map();
+
+    function normalizeApiGender(raw) {
+      const s = String(raw || '').trim().toLowerCase();
+      if (s === 'female' || s === 'f' || s.includes('female') || s.includes('woman')) return 'female';
+      if (s === 'male' || s === 'm' || s.includes('male') || s.includes('man')) return 'male';
+      return 'neutral';
+    }
+
+    function mergeVoicesCatalog(extraVoices = []) {
+      const byKey = new Map();
+      // Preserve accurate gender & bilingual labels for the 30 classic voices
+      for (const v of CLASSIC_GEMINI_LIVE_VOICES) {
+        byKey.set(v.name.toLowerCase(), { ...v });
+      }
+      if (Array.isArray(extraVoices)) {
+        for (const item of extraVoices) {
+          if (!item) continue;
+          const rawName = String(item.name || item.voiceName || item.displayName || '').trim();
+          const cleanName = rawName.replace(/^voices\//i, '').trim();
+          if (!cleanName) continue;
+          const key = cleanName.toLowerCase();
+          const parsedGender = normalizeApiGender(item.gender || item.ssmlGender || item.voiceGender);
+          const styleText = String(
+            item.en || item.style || item.description || (Array.isArray(item.tags) ? item.tags.slice(0, 2).join(' · ') : '') || ''
+          ).trim();
+          const existing = byKey.get(key);
+          if (existing) {
+            if (existing.gender === 'neutral' && parsedGender !== 'neutral') existing.gender = parsedGender;
+            if (!existing.en && styleText) existing.en = styleText;
+          } else {
+            byKey.set(key, {
+              name: cleanName,
+              gender: parsedGender,
+              en: styleText || 'Studio',
+              zhTW: item.zhTW || styleText || '擴充音色',
+              zhCN: item.zhCN || styleText || '扩展音色',
+              custom: Boolean(item.custom)
+            });
+          }
+        }
+      }
+      return Array.from(byKey.values());
+    }
+
+    function loadCachedVoices() {
+      try {
+        const raw = localStorage.getItem(LIVE_VOICES_CACHE_KEY);
+        if (!raw) return mergeVoicesCatalog([]);
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length) {
+          return mergeVoicesCatalog(parsed);
+        }
+      } catch (e) {}
+      return mergeVoicesCatalog([]);
+    }
+
+    let availableLiveVoices = loadCachedVoices();
+
+    function getAvailableLiveVoices() {
+      if (!availableLiveVoices || !availableLiveVoices.length) {
+        availableLiveVoices = loadCachedVoices();
+      }
+      return availableLiveVoices;
+    }
+
+    async function fetchAvailableVoices(apiKey = getStoredGeminiKey(), opts = {}) {
+      const key = sanitizeApiKey(apiKey);
+      if (!key || voicesFetchInFlight) return availableLiveVoices;
+      voicesFetchInFlight = true;
+      try {
+        const collected = [];
+        let pageToken = '';
+        let pages = 0;
+        while (collected.length < 100 && pages < 4) {
+          pages++;
+          const url = `https://generativelanguage.googleapis.com/v1beta/voices?pageSize=100&key=${encodeURIComponent(key)}`
+            + (pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : '');
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), 9000);
+          let res;
+          try {
+            res = await fetch(url, { signal: ctrl.signal });
+          } finally {
+            clearTimeout(timer);
+          }
+          if (!res || !res.ok) break;
+          const data = await res.json();
+          const list = Array.isArray(data?.voices) ? data.voices : [];
+          for (const item of list) {
+            if (collected.length >= 100) break;
+            const rawName = String(item.name || item.voiceName || item.displayName || '').trim();
+            const cleanName = rawName.replace(/^voices\//i, '').trim();
+            if (!cleanName) continue;
+            const gender = normalizeApiGender(item.gender || item.ssmlGender || item.characteristics?.gender);
+            const rawTags = [];
+            if (item.style) rawTags.push(String(item.style));
+            if (item.description) rawTags.push(String(item.description));
+            if (Array.isArray(item.tags)) rawTags.push(...item.tags.map(String));
+            if (Array.isArray(item.characteristics)) rawTags.push(...item.characteristics.map(String));
+            const label = rawTags.filter(Boolean).slice(0, 2).join(' · ').slice(0, 32);
+            collected.push({
+              name: cleanName,
+              gender,
+              en: label || (item.displayName && item.displayName !== cleanName ? item.displayName : 'Extended'),
+              zhTW: label || '擴充音色',
+              zhCN: label || '扩展音色',
+              custom: Boolean(item.isCustom || /custom/i.test(rawName))
+            });
+          }
+          if (!data?.nextPageToken || !list.length) break;
+          pageToken = data.nextPageToken;
+        }
+        if (collected.length) {
+          availableLiveVoices = mergeVoicesCatalog(collected);
+          try {
+            localStorage.setItem(LIVE_VOICES_CACHE_KEY, JSON.stringify(availableLiveVoices));
+          } catch (e) {}
+          refreshRenderedVoiceLists();
+        }
+      } catch (e) {
+        // Fallback silently to cached / 30 classic voices
+      } finally {
+        voicesFetchInFlight = false;
+      }
+      return availableLiveVoices;
+    }
 
     const voicePreviewState = {
       active: false,
       ws: null,
       audioCtx: null,
-      source: null,
+      activeSources: [],
       rafId: 0,
       timeoutId: 0,
       btnEl: null,
@@ -6180,7 +6681,13 @@
 
     function getStoredLiveVoice() {
       const saved = (localStorage.getItem(LIVE_VOICE_STORAGE_KEY) || '').trim();
-      return GEMINI_LIVE_VOICES.some(v => v.name === saved) ? saved : 'Zephyr';
+      const all = getAvailableLiveVoices();
+      return all.some(v => v.name === saved) ? saved : 'Zephyr';
+    }
+
+    function getVoiceObjectByName(name) {
+      const all = getAvailableLiveVoices();
+      return all.find(v => v.name === name) || all[0] || CLASSIC_GEMINI_LIVE_VOICES[0];
     }
 
     function getStoredLivePace() {
@@ -6192,9 +6699,29 @@
 
     function formatVoiceTraitLabel(v) {
       if (!v) return '';
-      if (currentLang === 'en') return v.en;
+      if (currentLang === 'en') return v.en || '';
       const zh = currentLang === 'zh-CN' ? v.zhCN : v.zhTW;
-      return `${v.en} ${zh}`;
+      if (!zh || zh === v.en) return v.en || zh || '';
+      return `${v.en} · ${zh}`;
+    }
+
+    function formatVoiceGenderWord(gender) {
+      if (gender === 'female') return t('genderFemale');
+      if (gender === 'male') return t('genderMale');
+      return '';
+    }
+
+    function renderVoiceGenderBadgeHtml(gender) {
+      if (gender === 'female') return '<span class="voice-gender-badge female" aria-label="Female">♀</span>';
+      if (gender === 'male') return '<span class="voice-gender-badge male" aria-label="Male">♂</span>';
+      return '<span class="voice-gender-badge neutral" aria-hidden="true">◦</span>';
+    }
+
+    function formatLiveVoiceSummary() {
+      const v = getVoiceObjectByName(getStoredLiveVoice());
+      const pace = getStoredLivePace();
+      const gWord = formatVoiceGenderWord(v.gender);
+      return `${v.name}${gWord ? ` (${gWord})` : ''} · ${pace.toFixed(2)}x`;
     }
 
     function getLivePaceLabel(pace) {
@@ -6205,11 +6732,11 @@
 
     function getLivePaceInstruction(pace) {
       const p = Number(pace) || 1.0;
-      if (p <= 0.8) return 'Speaking pace preference: speak noticeably slowly, calmly, and clearly (around 0.8x normal speed) with clear articulation.';
-      if (p <= 0.92) return 'Speaking pace preference: speak slightly slower and steadily (around 0.9x normal speed) so every word is easy to follow.';
-      if (p >= 1.25) return 'Speaking pace preference: speak briskly, crisply, and energetically (around 1.3x normal speed) without dragging out pauses.';
-      if (p >= 1.12) return 'Speaking pace preference: speak slightly faster and crisply (around 1.15x normal speed) with concise rhythm.';
-      return 'Speaking pace preference: speak at a natural, balanced conversational pace (1.0x normal speed).';
+      if (p <= 0.8) return 'Speak slowly, calmly, and clearly (around 0.8x speed).';
+      if (p <= 0.92) return 'Speak slightly slowly and steadily (around 0.9x speed).';
+      if (p >= 1.25) return 'Speak briskly and crisply (around 1.3x speed).';
+      if (p >= 1.12) return 'Speak slightly faster and crisply (around 1.15x speed).';
+      return 'Speak at a natural balanced pace (1.0x speed).';
     }
 
     function pickRandomLivePaceSample(avoidCurrent = false) {
@@ -6231,9 +6758,9 @@
     }
 
     function buildVoicePreviewSentence(voiceName) {
-      if (currentLang === 'en') return `Hi, I am ${voiceName}. Which task should we focus on first today?`;
-      if (currentLang === 'zh-CN') return `你好，我是 ${voiceName}，今天想先从哪一件任务开始？`;
-      return `你好，我是 ${voiceName}，今天想先從哪一件任務開始？`;
+      if (currentLang === 'en') return `Hi, I'm ${voiceName}. Ready to begin?`;
+      if (currentLang === 'zh-CN') return `嗨，我是 ${voiceName}，准备开始了吗？`;
+      return `嗨，我是 ${voiceName}，準備開始了嗎？`;
     }
 
     function setVoicePreviewBtnVisual(btnEl, mode, progress01 = 0) {
@@ -6246,7 +6773,7 @@
       btnEl.title = (mode === 'loading' || mode === 'playing') ? t('liveVoiceStopTitle') : t('liveVoicePreviewTitle');
       if (progEl) {
         if (mode === 'loading') {
-          progEl.style.strokeDashoffset = '60';
+          progEl.style.strokeDashoffset = '56';
         } else if (mode === 'playing') {
           const clamped = Math.min(1, Math.max(0, progress01));
           progEl.style.strokeDashoffset = (PREVIEW_RING_CIRCUMFERENCE * (1 - clamped)).toFixed(2);
@@ -6271,9 +6798,11 @@
         voicePreviewState.ws = null;
         try { wsRef.onopen = null; wsRef.onmessage = null; wsRef.onerror = null; wsRef.onclose = null; wsRef.close(1000, 'Preview stopped'); } catch (e) {}
       }
-      if (voicePreviewState.source) {
-        try { voicePreviewState.source.onended = null; voicePreviewState.source.stop(); } catch (e) {}
-        voicePreviewState.source = null;
+      if (voicePreviewState.activeSources && voicePreviewState.activeSources.length) {
+        for (const src of voicePreviewState.activeSources) {
+          try { src.onended = null; src.stop(); } catch (e) {}
+        }
+        voicePreviewState.activeSources = [];
       }
       if (voicePreviewState.audioCtx) {
         try { voicePreviewState.audioCtx.close(); } catch (e) {}
@@ -6304,7 +6833,7 @@
       }
     }
 
-    function playVoicePreview(voiceName, pace, sentenceText, btnEl) {
+    function playVoicePreview(voiceName, pace, sentenceText, btnEl, customCacheSuffix = '') {
       // Toggle stop if clicking the currently active button
       if (voicePreviewState.active && btnEl && voicePreviewState.btnEl === btnEl) {
         stopVoicePreview();
@@ -6313,14 +6842,76 @@
 
       stopVoicePreview();
 
+      const paceStr = Number(pace || 1.0).toFixed(2);
+      const cacheKey = customCacheSuffix
+        ? `${voiceName}_${paceStr}_${customCacheSuffix}`
+        : `${voiceName}_${paceStr}`;
+
+      const A = window.AudioContext || window.webkitAudioContext;
+      if (!A) return;
+
+      // 0ms Instant Memory Cache Playback (zero network!)
+      if (voicePreviewCache.has(cacheKey)) {
+        const cachedFloat32 = voicePreviewCache.get(cacheKey);
+        if (cachedFloat32 && cachedFloat32.length) {
+          let audioCtx;
+          try {
+            audioCtx = new A({ sampleRate: 24000 });
+            if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+          } catch (e) {
+            return;
+          }
+          const runId = ++voicePreviewRunId;
+          voicePreviewState.active = true;
+          voicePreviewState.audioCtx = audioCtx;
+          voicePreviewState.btnEl = btnEl || null;
+          voicePreviewState.voiceName = voiceName;
+
+          const audioBuffer = audioCtx.createBuffer(1, cachedFloat32.length, 24000);
+          audioBuffer.getChannelData(0).set(cachedFloat32);
+          const totalDuration = Math.max(0.05, audioBuffer.duration);
+
+          const src = audioCtx.createBufferSource();
+          src.buffer = audioBuffer;
+          src.connect(audioCtx.destination);
+          voicePreviewState.activeSources = [src];
+
+          const startAt = audioCtx.currentTime;
+          setVoicePreviewBtnVisual(btnEl, 'playing', 0);
+
+          const tick = () => {
+            if (runId !== voicePreviewRunId || !voicePreviewState.active) return;
+            const elapsed = Math.max(0, audioCtx.currentTime - startAt);
+            const progress = Math.min(1, elapsed / totalDuration);
+            setVoicePreviewBtnVisual(btnEl, 'playing', progress);
+            if (progress < 1) {
+              voicePreviewState.rafId = requestAnimationFrame(tick);
+            }
+          };
+          voicePreviewState.rafId = requestAnimationFrame(tick);
+
+          src.onended = () => {
+            if (runId !== voicePreviewRunId) return;
+            setVoicePreviewBtnVisual(btnEl, 'playing', 1);
+            setTimeout(() => {
+              if (runId === voicePreviewRunId) stopVoicePreview();
+            }, 80);
+          };
+
+          try {
+            src.start(startAt);
+          } catch (err) {
+            stopVoicePreview();
+          }
+          return;
+        }
+      }
+
       const apiKey = getStoredGeminiKey();
       if (!apiKey) {
         showToast(t('voiceNeedKey'), 'api');
         return;
       }
-
-      const A = window.AudioContext || window.webkitAudioContext;
-      if (!A) return;
 
       // Synchronously create & resume 24kHz AudioContext inside user gesture
       let audioCtx = null;
@@ -6339,6 +6930,7 @@
 
       voicePreviewState.active = true;
       voicePreviewState.audioCtx = audioCtx;
+      voicePreviewState.activeSources = [];
       voicePreviewState.btnEl = btnEl || null;
       voicePreviewState.voiceName = voiceName;
       setVoicePreviewBtnVisual(btnEl, 'loading', 0);
@@ -6355,85 +6947,117 @@
 
       const pcmChunks = [];
       let totalSamples = 0;
-      let playbackStarted = false;
+      let hasStartedAudio = false;
+      let streamDone = false;
+      let firstAudioAt = 0;
+      let nextPlayTime = 0;
+      let maxProgressShown = 0;
+      const estimatedMinSec = Math.max(1.4, (sentenceText.length || 8) * 0.14 / Math.max(0.75, Number(pace) || 1.0));
 
-      // 15s safety timeout
-      voicePreviewState.timeoutId = setTimeout(() => {
+      function finishIfAllPlayed() {
         if (runId !== voicePreviewRunId) return;
-        if (!playbackStarted) {
-          if (totalSamples > 0) {
-            startBufferedPlayback();
-          } else {
-            stopVoicePreview();
-          }
+        if (streamDone && voicePreviewState.activeSources.length === 0) {
+          setVoicePreviewBtnVisual(btnEl, 'playing', 1);
+          setTimeout(() => {
+            if (runId === voicePreviewRunId) stopVoicePreview();
+          }, 80);
         }
-      }, 15000);
+      }
 
-      function startBufferedPlayback() {
-        if (playbackStarted || runId !== voicePreviewRunId) return;
-        playbackStarted = true;
+      function finalizeStreamCache() {
+        if (streamDone || runId !== voicePreviewRunId) return;
+        streamDone = true;
         if (voicePreviewState.timeoutId) {
           clearTimeout(voicePreviewState.timeoutId);
           voicePreviewState.timeoutId = 0;
         }
-        // Immediately close short-lived preview WebSocket
         if (voicePreviewState.ws) {
           const wsRef = voicePreviewState.ws;
           voicePreviewState.ws = null;
           try { wsRef.onopen = null; wsRef.onmessage = null; wsRef.onerror = null; wsRef.onclose = null; wsRef.close(1000, 'Preview complete'); } catch (e) {}
         }
-        if (!totalSamples || !voicePreviewState.audioCtx) {
+        if (totalSamples > 0) {
+          const merged = new Float32Array(totalSamples);
+          let off = 0;
+          for (const chunk of pcmChunks) {
+            merged.set(chunk, off);
+            off += chunk.length;
+          }
+          voicePreviewCache.set(cacheKey, merged);
+          if (voicePreviewCache.size > 80) {
+            const firstKey = voicePreviewCache.keys().next().value;
+            if (firstKey) voicePreviewCache.delete(firstKey);
+          }
+          finishIfAllPlayed();
+        } else {
           stopVoicePreview();
-          return;
         }
+      }
 
+      function scheduleStreamingChunk(f32) {
+        if (runId !== voicePreviewRunId || !voicePreviewState.audioCtx || !f32 || !f32.length) return;
         const ctx = voicePreviewState.audioCtx;
         if (ctx.state === 'suspended') ctx.resume().catch(() => {});
 
-        const merged = new Float32Array(totalSamples);
-        let offset = 0;
-        for (const chunk of pcmChunks) {
-          merged.set(chunk, offset);
-          offset += chunk.length;
+        pcmChunks.push(f32);
+        totalSamples += f32.length;
+
+        const buf = ctx.createBuffer(1, f32.length, 24000);
+        buf.getChannelData(0).set(f32);
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        src.connect(ctx.destination);
+
+        const now = ctx.currentTime;
+        const startAt = hasStartedAudio ? Math.max(now, nextPlayTime) : now + 0.012;
+        nextPlayTime = startAt + buf.duration;
+
+        if (!hasStartedAudio) {
+          hasStartedAudio = true;
+          firstAudioAt = startAt;
+          setVoicePreviewBtnVisual(btnEl, 'playing', 0.02);
+
+          const tick = () => {
+            if (runId !== voicePreviewRunId || !voicePreviewState.active) return;
+            const elapsed = Math.max(0, ctx.currentTime - firstAudioAt);
+            const scheduledTotal = Math.max(0.1, nextPlayTime - firstAudioAt);
+            let prog;
+            if (streamDone) {
+              prog = Math.min(1, elapsed / scheduledTotal);
+            } else {
+              const denom = Math.max(estimatedMinSec, scheduledTotal + 0.3);
+              prog = Math.min(0.94, elapsed / denom);
+            }
+            if (prog > maxProgressShown) maxProgressShown = prog;
+            setVoicePreviewBtnVisual(btnEl, 'playing', maxProgressShown);
+            if (!streamDone || voicePreviewState.activeSources.length > 0) {
+              voicePreviewState.rafId = requestAnimationFrame(tick);
+            }
+          };
+          voicePreviewState.rafId = requestAnimationFrame(tick);
         }
 
-        const audioBuffer = ctx.createBuffer(1, totalSamples, 24000);
-        audioBuffer.getChannelData(0).set(merged);
-        const totalDuration = Math.max(0.05, audioBuffer.duration);
-
-        const src = ctx.createBufferSource();
-        src.buffer = audioBuffer;
-        src.connect(ctx.destination);
-        voicePreviewState.source = src;
-
-        const startAt = ctx.currentTime;
-        setVoicePreviewBtnVisual(btnEl, 'playing', 0);
-
-        const tick = () => {
-          if (runId !== voicePreviewRunId || !voicePreviewState.active) return;
-          const elapsed = Math.max(0, ctx.currentTime - startAt);
-          const progress = Math.min(1, elapsed / totalDuration);
-          setVoicePreviewBtnVisual(btnEl, 'playing', progress);
-          if (progress < 1) {
-            voicePreviewState.rafId = requestAnimationFrame(tick);
-          }
-        };
-        voicePreviewState.rafId = requestAnimationFrame(tick);
-
+        voicePreviewState.activeSources.push(src);
         src.onended = () => {
-          if (runId !== voicePreviewRunId) return;
-          setVoicePreviewBtnVisual(btnEl, 'playing', 1);
-          setTimeout(() => {
-            if (runId === voicePreviewRunId) stopVoicePreview();
-          }, 90);
+          voicePreviewState.activeSources = voicePreviewState.activeSources.filter(s => s !== src);
+          finishIfAllPlayed();
         };
 
         try {
           src.start(startAt);
         } catch (err) {
-          stopVoicePreview();
+          voicePreviewState.activeSources = voicePreviewState.activeSources.filter(s => s !== src);
         }
       }
+
+      // 12s safety timeout
+      voicePreviewState.timeoutId = setTimeout(() => {
+        if (runId !== voicePreviewRunId) return;
+        if (!streamDone) {
+          if (totalSamples > 0) finalizeStreamCache();
+          else stopVoicePreview();
+        }
+      }, 12000);
 
       ws.onopen = () => {
         if (runId !== voicePreviewRunId || ws !== voicePreviewState.ws) {
@@ -6481,8 +7105,8 @@
         if (msg.setupComplete) {
           const paceGuide = getLivePaceInstruction(pace);
           const readPrompt = currentLang === 'en'
-            ? `Read ONLY the following sentence aloud naturally with no extra words, greeting, or commentary. ${paceGuide} Sentence: "${sentenceText}"`
-            : `請直接自然朗讀以下這句話，不要多說任何開場白或額外文字。${paceGuide} 句子：「${sentenceText}」`;
+            ? `Read ONLY this short line aloud immediately with no extra words. ${paceGuide} Line: "${sentenceText}"`
+            : `立刻直接自然朗讀這句短語，不要任何額外文字。${paceGuide} 短語：「${sentenceText}」`;
           try {
             ws.send(JSON.stringify({
               clientContent: {
@@ -6499,82 +7123,198 @@
         const sc = msg.serverContent;
         if (!sc) return;
 
+        // Instant real-time streaming: play first PCM chunk immediately upon arrival!
         const parts = sc.modelTurn?.parts || [];
         for (const p of parts) {
           if (p?.inlineData?.data && /audio\/pcm/i.test(p.inlineData.mimeType || '')) {
             const f32 = decodePcm24kBase64ToFloat32(p.inlineData.data);
             if (f32 && f32.length) {
-              pcmChunks.push(f32);
-              totalSamples += f32.length;
+              scheduleStreamingChunk(f32);
             }
           }
         }
 
         if (sc.turnComplete) {
-          startBufferedPlayback();
+          finalizeStreamCache();
         }
       };
 
       ws.onerror = () => {
         if (runId !== voicePreviewRunId) return;
-        if (!playbackStarted) stopVoicePreview();
+        if (!hasStartedAudio) stopVoicePreview();
       };
 
       ws.onclose = () => {
         if (runId !== voicePreviewRunId) return;
-        if (!playbackStarted) {
-          if (totalSamples > 0) startBufferedPlayback();
+        if (!streamDone) {
+          if (totalSamples > 0) finalizeStreamCache();
           else stopVoicePreview();
         }
       };
     }
 
-    function selectLiveVoice(voiceName, e) {
-      if (e) { e.preventDefault(); e.stopPropagation(); }
-      if (!GEMINI_LIVE_VOICES.some(v => v.name === voiceName)) return;
-      localStorage.setItem(LIVE_VOICE_STORAGE_KEY, voiceName);
-      const voiceObj = GEMINI_LIVE_VOICES.find(v => v.name === voiceName);
-      const trigVal = $('liveVoiceSelectedLabel');
-      if (trigVal && voiceObj) {
-        trigVal.innerHTML = `<span class="voice-name-main">${esc(voiceObj.name)}</span><span class="voice-trait-tag">${esc(formatVoiceTraitLabel(voiceObj))}</span>`;
+    function getFilteredLiveVoices() {
+      const all = getAvailableLiveVoices();
+      const q = liveVoiceSearchQuery.trim().toLowerCase();
+      return all.filter(v => {
+        if (liveVoiceGenderFilter === 'female' && v.gender !== 'female') return false;
+        if (liveVoiceGenderFilter === 'male' && v.gender !== 'male') return false;
+        if (!q) return true;
+        const hay = `${v.name} ${v.en || ''} ${v.zhTW || ''} ${v.zhCN || ''} ${v.gender || ''}`.toLowerCase();
+        return hay.includes(q);
+      });
+    }
+
+    function renderVoiceFilterBarHtml(scope = 'desktop') {
+      const all = getAvailableLiveVoices();
+      const fCount = all.filter(v => v.gender === 'female').length;
+      const mCount = all.filter(v => v.gender === 'male').length;
+      return `
+        <div class="voice-menu-controls" onclick="event.stopPropagation()">
+          <div class="voice-filter-bar" role="tablist">
+            <button type="button" class="voice-filter-btn ${liveVoiceGenderFilter === 'all' ? 'active' : ''}" onclick="setLiveVoiceGenderFilter('all', event)">${esc(t('voiceFilterAll'))} (${all.length})</button>
+            <button type="button" class="voice-filter-btn ${liveVoiceGenderFilter === 'female' ? 'active' : ''}" onclick="setLiveVoiceGenderFilter('female', event)">♀ ${esc(t('voiceFilterFemale'))} (${fCount})</button>
+            <button type="button" class="voice-filter-btn ${liveVoiceGenderFilter === 'male' ? 'active' : ''}" onclick="setLiveVoiceGenderFilter('male', event)">♂ ${esc(t('voiceFilterMale'))} (${mCount})</button>
+          </div>
+          <div class="voice-search-wrap">
+            <span class="voice-search-icon">${VOICE_SEARCH_SVG}</span>
+            <input type="text" class="voice-search-input" data-voice-search="${scope}" value="${esc(liveVoiceSearchQuery)}" placeholder="${esc(t('voiceSearchPh'))}" autocomplete="off" spellcheck="false" oninput="onLiveVoiceSearchInput(this.value, '${scope}')" onclick="event.stopPropagation()">
+          </div>
+        </div>`;
+    }
+
+    function renderVoiceOptionRowsHtml(isMobileSubpage = false) {
+      const selectedVoiceName = getStoredLiveVoice();
+      const filtered = getFilteredLiveVoices();
+      if (!filtered.length) {
+        return `<div class="voice-empty-hint">${esc(t('voiceNoMatch'))}</div>`;
       }
-      document.querySelectorAll('#customSelect-liveVoice .voice-option').forEach(opt => {
+      return filtered.map(v => {
+        const isSel = v.name === selectedVoiceName;
+        const selectHandler = isMobileSubpage
+          ? `selectLiveVoice('${esc(v.name)}', event, true)`
+          : `selectLiveVoice('${esc(v.name)}', event, false)`;
+        return `
+          <div class="custom-select-option voice-option ${isSel ? 'selected' : ''}" role="option" tabindex="0" data-voice="${esc(v.name)}" aria-selected="${isSel}" onclick="${selectHandler}">
+            <span class="voice-name-wrap">
+              ${renderVoiceGenderBadgeHtml(v.gender)}
+              <span class="voice-name-main">${esc(v.name)}</span>
+              <span class="voice-trait-tag">${esc(formatVoiceTraitLabel(v))}</span>
+            </span>
+            ${renderVoicePreviewBtnHtml('', `handleVoicePreviewBtnClick('${esc(v.name)}', this, event)`)}
+          </div>`;
+      }).join('');
+    }
+
+    function refreshRenderedVoiceLists() {
+      const desktopList = $('liveVoiceListScroll');
+      if (desktopList) desktopList.innerHTML = renderVoiceOptionRowsHtml(false);
+      const mobileList = $('mobileVoiceListScroll');
+      if (mobileList) mobileList.innerHTML = renderVoiceOptionRowsHtml(true);
+      document.querySelectorAll('.voice-filter-bar').forEach(bar => {
+        const btns = bar.querySelectorAll('.voice-filter-btn');
+        const all = getAvailableLiveVoices();
+        const fCount = all.filter(v => v.gender === 'female').length;
+        const mCount = all.filter(v => v.gender === 'male').length;
+        if (btns[0]) {
+          btns[0].textContent = `${t('voiceFilterAll')} (${all.length})`;
+          btns[0].classList.toggle('active', liveVoiceGenderFilter === 'all');
+        }
+        if (btns[1]) {
+          btns[1].textContent = `♀ ${t('voiceFilterFemale')} (${fCount})`;
+          btns[1].classList.toggle('active', liveVoiceGenderFilter === 'female');
+        }
+        if (btns[2]) {
+          btns[2].textContent = `♂ ${t('voiceFilterMale')} (${mCount})`;
+          btns[2].classList.toggle('active', liveVoiceGenderFilter === 'male');
+        }
+      });
+    }
+
+    function setLiveVoiceGenderFilter(gender, e) {
+      if (e) { e.preventDefault(); e.stopPropagation(); }
+      liveVoiceGenderFilter = gender;
+      refreshRenderedVoiceLists();
+    }
+
+    function onLiveVoiceSearchInput(val, sourceScope) {
+      liveVoiceSearchQuery = String(val || '');
+      document.querySelectorAll('.voice-search-input').forEach(inp => {
+        if (inp.dataset.voiceSearch !== sourceScope && inp.value !== liveVoiceSearchQuery) {
+          inp.value = liveVoiceSearchQuery;
+        }
+      });
+      refreshRenderedVoiceLists();
+    }
+
+    function syncLivePrefSummaryLabels() {
+      const summary = formatLiveVoiceSummary();
+      if ($('desktopLivePrefsSummary')) $('desktopLivePrefsSummary').textContent = summary;
+      if ($('mobileLivePrefsSummary')) $('mobileLivePrefsSummary').textContent = summary;
+    }
+
+    function selectLiveVoice(voiceName, e, keepSubpageOpen = false) {
+      if (e) { e.preventDefault(); e.stopPropagation(); }
+      const voiceObj = getAvailableLiveVoices().find(v => v.name === voiceName);
+      if (!voiceObj) return;
+      localStorage.setItem(LIVE_VOICE_STORAGE_KEY, voiceName);
+      const trigVal = $('liveVoiceSelectedLabel');
+      if (trigVal) {
+        trigVal.innerHTML = `${renderVoiceGenderBadgeHtml(voiceObj.gender)}<span class="voice-name-main">${esc(voiceObj.name)}</span><span class="voice-trait-tag">${esc(formatVoiceTraitLabel(voiceObj))}</span>`;
+      }
+      document.querySelectorAll('.voice-option').forEach(opt => {
         const isSel = opt.dataset.voice === voiceName;
         opt.classList.toggle('selected', isSel);
         opt.setAttribute('aria-selected', String(isSel));
       });
-      closeAllCustomSelects();
+      syncLivePrefSummaryLabels();
+      if (!keepSubpageOpen) closeAllCustomSelects();
     }
 
     function handleVoicePreviewBtnClick(voiceName, btnEl, e) {
       if (e) { e.preventDefault(); e.stopPropagation(); }
-      playVoicePreview(voiceName, getStoredLivePace(), buildVoicePreviewSentence(voiceName), btnEl);
+      playVoicePreview(voiceName, getStoredLivePace(), buildVoicePreviewSentence(voiceName), btnEl, '');
     }
 
     function handlePacePreviewBtnClick(btnEl, e) {
       if (e) { e.preventDefault(); e.stopPropagation(); }
-      playVoicePreview(getStoredLiveVoice(), getStoredLivePace(), getCurrentLivePaceSample(), btnEl);
+      const sample = getCurrentLivePaceSample();
+      playVoicePreview(getStoredLiveVoice(), getStoredLivePace(), sample, btnEl, sample);
     }
 
     function onLivePaceInput(val) {
       const pace = Math.round(Math.min(1.35, Math.max(0.75, parseFloat(val) || 1.0)) * 20) / 20;
       localStorage.setItem(LIVE_PACE_STORAGE_KEY, pace.toFixed(2));
-      if ($('livePaceValueBadge')) $('livePaceValueBadge').textContent = getLivePaceLabel(pace);
+      const label = getLivePaceLabel(pace);
+      document.querySelectorAll('[data-pace-badge]').forEach(el => { el.textContent = label; });
+      document.querySelectorAll('.live-pace-slider').forEach(sl => {
+        if (Math.abs(parseFloat(sl.value) - pace) > 0.001) sl.value = pace.toFixed(2);
+      });
+      syncLivePrefSummaryLabels();
     }
 
-    function onLivePaceChange(val) {
+    function onLivePaceChange(val, previewBtnId = 'livePacePreviewBtn') {
       const pace = Math.round(Math.min(1.35, Math.max(0.75, parseFloat(val) || 1.0)) * 20) / 20;
       localStorage.setItem(LIVE_PACE_STORAGE_KEY, pace.toFixed(2));
-      if ($('livePaceValueBadge')) $('livePaceValueBadge').textContent = getLivePaceLabel(pace);
+      const label = getLivePaceLabel(pace);
+      document.querySelectorAll('[data-pace-badge]').forEach(el => { el.textContent = label; });
+      syncLivePrefSummaryLabels();
       if (getStoredGeminiKey()) {
-        playVoicePreview(getStoredLiveVoice(), pace, getCurrentLivePaceSample(), $('livePacePreviewBtn'));
+        const sample = getCurrentLivePaceSample();
+        playVoicePreview(getStoredLiveVoice(), pace, sample, $(previewBtnId) || $('livePacePreviewBtn'), sample);
       }
     }
 
     function refreshLivePaceSample(e) {
       if (e) { e.preventDefault(); e.stopPropagation(); }
       const nextSample = pickRandomLivePaceSample(true);
-      if ($('livePaceSampleText')) $('livePaceSampleText').textContent = nextSample;
+      document.querySelectorAll('[data-pace-sample-text]').forEach(el => { el.textContent = nextSample; });
+    }
+
+    function toggleDesktopLivePrefsAccordion() {
+      desktopLivePrefsExpanded = !desktopLivePrefsExpanded;
+      const box = $('desktopLivePrefsAccordion');
+      if (box) box.classList.toggle('expanded', desktopLivePrefsExpanded);
     }
 
     function renderVoicePreviewBtnHtml(idAttr, onclickAttr) {
@@ -6588,25 +7328,38 @@
         </button>`;
     }
 
-    function renderLiveVoicePrefsHtml() {
-      const selectedVoiceName = getStoredLiveVoice();
-      const selectedVoice = GEMINI_LIVE_VOICES.find(v => v.name === selectedVoiceName) || GEMINI_LIVE_VOICES[0];
+    function renderLivePaceControlHtml(sliderId, previewBtnId, sampleTextId) {
       const pace = getStoredLivePace();
       const sampleText = getCurrentLivePaceSample();
+      return `
+        <div class="live-pace-header">
+          <label class="field-label" for="${sliderId}" style="margin:0;">${esc(t('livePaceLabel'))}</label>
+          <span ${sliderId === 'livePaceSlider' ? 'id="livePaceValueBadge"' : ''} data-pace-badge class="live-pace-badge">${esc(getLivePaceLabel(pace))}</span>
+        </div>
+        <div class="live-pace-sample-row">
+          <div ${sampleTextId ? `id="${sampleTextId}"` : ''} data-pace-sample-text class="live-pace-sample-text">${esc(sampleText)}</div>
+          <button type="button" class="live-pace-shuffle-btn" onclick="refreshLivePaceSample(event)" title="${esc(t('livePaceShuffleTitle'))}" aria-label="${esc(t('livePaceShuffleTitle'))}">
+            ${SHUFFLE_SVG}
+          </button>
+          ${renderVoicePreviewBtnHtml(previewBtnId, 'handlePacePreviewBtnClick(this, event)')}
+        </div>
+        <input type="range" id="${sliderId}" class="live-pace-slider" min="0.75" max="1.35" step="0.05" value="${pace.toFixed(2)}" oninput="onLivePaceInput(this.value)" onchange="onLivePaceChange(this.value, '${previewBtnId}')">
+        <div class="live-pace-scale">
+          <span>0.75x ${esc(t('livePaceSlow'))}</span>
+          <span>1.00x ${esc(t('livePaceNormal'))}</span>
+          <span>1.35x ${esc(t('livePaceFast'))}</span>
+        </div>`;
+    }
 
+    function renderLiveVoicePrefsHtml() {
+      const selectedVoice = getVoiceObjectByName(getStoredLiveVoice());
       return `
         <div class="live-voice-pref-box">
-          <div class="live-voice-pref-head">
-            <span class="live-voice-pref-title">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-              <span>${esc(t('livePrefTitle'))}</span>
-            </span>
-          </div>
-
           <label class="field-label">${esc(t('liveVoiceLabel'))}</label>
           <div class="custom-select" id="customSelect-liveVoice">
             <button type="button" class="custom-select-trigger" onclick="toggleCustomSelect('liveVoice', event)">
               <span class="voice-name-wrap" id="liveVoiceSelectedLabel">
+                ${renderVoiceGenderBadgeHtml(selectedVoice.gender)}
                 <span class="voice-name-main">${esc(selectedVoice.name)}</span>
                 <span class="voice-trait-tag">${esc(formatVoiceTraitLabel(selectedVoice))}</span>
               </span>
@@ -6615,40 +7368,130 @@
               </span>
             </button>
             <div class="custom-select-menu live-voice-select-menu" role="listbox">
-              ${GEMINI_LIVE_VOICES.map(v => {
-                const isSel = v.name === selectedVoice.name;
-                return `
-                  <div class="custom-select-option voice-option ${isSel ? 'selected' : ''}" role="option" tabindex="0" data-voice="${esc(v.name)}" aria-selected="${isSel}" onclick="selectLiveVoice('${esc(v.name)}', event)">
-                    <span class="voice-name-wrap">
-                      <span class="voice-name-main">${esc(v.name)}</span>
-                      <span class="voice-trait-tag">${esc(formatVoiceTraitLabel(v))}</span>
-                    </span>
-                    ${renderVoicePreviewBtnHtml('', `handleVoicePreviewBtnClick('${esc(v.name)}', this, event)`)}
-                  </div>`;
-              }).join('')}
+              ${renderVoiceFilterBarHtml('desktop')}
+              <div id="liveVoiceListScroll" class="voice-list-scroll">
+                ${renderVoiceOptionRowsHtml(false)}
+              </div>
             </div>
           </div>
 
           <div class="live-pace-box">
-            <div class="live-pace-header">
-              <label class="field-label" for="livePaceSlider" style="margin:0;">${esc(t('livePaceLabel'))}</label>
-              <span id="livePaceValueBadge" class="live-pace-badge">${esc(getLivePaceLabel(pace))}</span>
-            </div>
-            <div class="live-pace-sample-row">
-              <div id="livePaceSampleText" class="live-pace-sample-text">${esc(sampleText)}</div>
-              <button type="button" class="live-pace-shuffle-btn" onclick="refreshLivePaceSample(event)" title="${esc(t('livePaceShuffleTitle'))}" aria-label="${esc(t('livePaceShuffleTitle'))}">
-                ${SHUFFLE_SVG}
-              </button>
-              ${renderVoicePreviewBtnHtml('livePacePreviewBtn', 'handlePacePreviewBtnClick(this, event)')}
-            </div>
-            <input type="range" id="livePaceSlider" class="live-pace-slider" min="0.75" max="1.35" step="0.05" value="${pace.toFixed(2)}" oninput="onLivePaceInput(this.value)" onchange="onLivePaceChange(this.value)">
-            <div class="live-pace-scale">
-              <span>0.75x ${esc(t('livePaceSlow'))}</span>
-              <span>1.00x ${esc(t('livePaceNormal'))}</span>
-              <span>1.35x ${esc(t('livePaceFast'))}</span>
-            </div>
+            ${renderLivePaceControlHtml('livePaceSlider', 'livePacePreviewBtn', 'livePaceSampleText')}
           </div>
         </div>`;
+    }
+
+    const SETTINGS_ICON = {
+      key: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>',
+      lite: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+      chat: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2Z"/></svg>',
+      live: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="9" x2="5" y2="15"/><line x1="9.5" y1="6" x2="9.5" y2="18"/><line x1="14.5" y1="4" x2="14.5" y2="20"/><line x1="19" y1="9" x2="19" y2="15"/></svg>',
+      voicePref: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
+      chevRight: '<svg class="mobile-setting-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>',
+      check: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>'
+    };
+
+    let activeMobileSubpage = null;
+
+    function getModelOptionsForRole(role) {
+      const currentLiteModel = getStoredLiteModel();
+      const currentChatModel = getStoredChatModel();
+      const currentLiveModel = getStoredLiveModel();
+      if (role === 'live') {
+        return sortModelsForRole([...new Set([currentLiveModel, ...getLiveSelectableModels()])], 'live');
+      }
+      const baseList = getSelectableModels();
+      const current = role === 'chat' ? currentChatModel : currentLiteModel;
+      return sortModelsForRole([...new Set([current, ...baseList])], role);
+    }
+
+    function renderMobileModelStatusDot(modelId) {
+      const st = getModelStatus(modelId);
+      const cls = st.status === 'ok' ? 'ok' : st.status === 'error' ? 'error' : '';
+      return `<span class="status-ring ${cls}" aria-hidden="true"></span>`;
+    }
+
+    function openMobileSettingsSubpage(type) {
+      const sheet = $('mobileSubpageSheet');
+      const titleEl = $('mobileSubpageTitle');
+      const backLabel = $('mobileSubpageBackLabel');
+      const bodyEl = $('mobileSubpageBody');
+      if (!sheet || !bodyEl) return;
+
+      const wasOpen = sheet.classList.contains('open');
+      activeMobileSubpage = type;
+      if (backLabel) backLabel.textContent = t('backLabel');
+
+      if (type === 'lite' || type === 'chat' || type === 'live') {
+        const titleMap = {
+          lite: t('liteModelTitle'),
+          chat: t('chatModelTitle'),
+          live: t('liveModelTitle')
+        };
+        if (titleEl) titleEl.textContent = titleMap[type] || '';
+        const selected = type === 'live' ? getStoredLiveModel() : (type === 'chat' ? getStoredChatModel() : getStoredLiteModel());
+        const options = getModelOptionsForRole(type);
+        bodyEl.innerHTML = `
+          <div class="mobile-subpage-card" role="listbox">
+            ${options.map(m => {
+              const isSel = m === selected;
+              const st = getModelStatus(m);
+              const ringCls = st.status === 'ok' ? 'ok' : st.status === 'error' ? 'error' : '';
+              const codeHtml = st.status === 'error' && st.code ? `<span class="status-code-tag">${esc(st.code)}</span>` : '';
+              return `
+                <button type="button" class="mobile-subpage-option ${isSel ? 'selected' : ''}" role="option" aria-selected="${isSel}" onclick="selectMobileModelOption('${type}', '${esc(m)}')">
+                  <span class="custom-select-val">${esc(m)}</span>
+                  <span class="mobile-subpage-option-right">
+                    ${codeHtml}
+                    <span class="status-ring ${ringCls}" aria-hidden="true"></span>
+                    ${isSel ? `<span class="mobile-subpage-check">${SETTINGS_ICON.check}</span>` : ''}
+                  </span>
+                </button>`;
+            }).join('')}
+          </div>`;
+      } else if (type === 'livePrefs') {
+        if (titleEl) titleEl.textContent = t('livePrefTitle');
+        const k = getStoredGeminiKey();
+        if (k) fetchAvailableVoices(k, { silent: true });
+        bodyEl.innerHTML = `
+          <div class="mobile-subpage-pace-card">
+            ${renderLivePaceControlHtml('mobileLivePaceSlider', 'mobileLivePacePreviewBtn', 'mobileLivePaceSampleText')}
+          </div>
+          <div class="mobile-subpage-voice-card">
+            ${renderVoiceFilterBarHtml('mobile')}
+            <div id="mobileVoiceListScroll" class="mobile-subpage-voice-list">
+              ${renderVoiceOptionRowsHtml(true)}
+            </div>
+          </div>`;
+      }
+
+      bodyEl.scrollTop = 0;
+      if (!wasOpen) {
+        sheet.classList.add('open');
+        sheet.setAttribute('aria-hidden', 'false');
+        try {
+          history.pushState({ subpage: true, mindnoteOverlay: 'mobileSubpage' }, '', location.href);
+          overlayHistoryDepth++;
+        } catch (e) {}
+      }
+    }
+
+    function selectMobileModelOption(role, modelId) {
+      onDualModelSelectChange(role, modelId);
+      closeMobileSettingsSubpage(false);
+    }
+
+    function closeMobileSettingsSubpage(fromPopstate = false) {
+      const sheet = $('mobileSubpageSheet');
+      if (!sheet) return;
+      const wasOpen = sheet.classList.contains('open');
+      if (typeof stopVoicePreview === 'function') stopVoicePreview();
+      sheet.classList.remove('open');
+      sheet.setAttribute('aria-hidden', 'true');
+      activeMobileSubpage = null;
+      if (wasOpen && !fromPopstate) {
+        popOverlayHistoryIfNeeded();
+      }
     }
 
     function renderSettingsView(container) {
@@ -6656,15 +7499,19 @@
       const currentLiteModel = getStoredLiteModel();
       const currentChatModel = getStoredChatModel();
       const currentLiveModel = getStoredLiveModel();
-      const baseList = getSelectableModels();
-      const liveBaseList = getLiveSelectableModels();
-      const liteOptions = sortModelsForRole([...new Set([currentLiteModel, ...baseList])], 'lite');
-      const chatOptions = sortModelsForRole([...new Set([currentChatModel, ...baseList])], 'chat');
-      const liveOptions = sortModelsForRole([...new Set([currentLiveModel, ...liveBaseList])], 'live');
+      const liteOptions = getModelOptionsForRole('lite');
+      const chatOptions = getModelOptionsForRole('chat');
+      const liveOptions = getModelOptionsForRole('live');
       const liveIsNative = isNativeLiveModel(currentLiveModel);
       const testBtnLabel = isTestingSync
         ? (verifyProgress.total > 0 ? t('testingProgress')(verifyProgress.done, verifyProgress.total) : t('testingSyncModels'))
         : t('testSyncModels');
+
+      const hasVerifiedModel = [currentLiteModel, currentChatModel, currentLiveModel].some(m => getModelStatus(m).status === 'ok');
+      const keyBadgeText = !currentKey
+        ? t('apiKeyUnset')
+        : (hasVerifiedModel || settingsApiStatus?.type === 'ok' ? t('apiKeyVerified') : t('apiKeyConfigured'));
+      const livePrefSummary = formatLiveVoiceSummary();
 
       const ghToken = getGhToken();
       const ghGistId = getGhGistId();
@@ -6685,22 +7532,131 @@
         </section>
 
         <section class="panel">
-          <div class="panel-title" style="margin-bottom:8px;"><span style="color:#9B72CB">${ICON.spark}</span> Google Gemini API</div>
-          <label class="field-label">API Key</label>
-          <input type="text" id="geminiApiKeyInput" value="${esc(currentKey)}" class="modal-input" placeholder="AIza…" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" style="-webkit-text-security: disc;">
+          <div class="panel-title" style="margin-bottom:12px;"><span style="color:#9B72CB">${ICON.spark}</span> Google Gemini API</div>
 
-          <label class="field-label">${esc(t('liteModelLabel'))}</label>
-          ${renderCustomModelSelect('lite', currentLiteModel, liteOptions)}
+          <div class="api-key-hero-card">
+            <div class="api-key-hero-head">
+              <div class="api-key-hero-title">
+                <span class="api-key-hero-icon">${SETTINGS_ICON.key}</span>
+                <span>Gemini API Key</span>
+              </div>
+              <span class="api-key-status-badge ${currentKey ? 'ok' : 'unset'}">${esc(keyBadgeText)}</span>
+            </div>
+            <input type="text" id="geminiApiKeyInput" value="${esc(currentKey)}" class="modal-input api-key-hero-input" placeholder="AIza…" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" style="-webkit-text-security: disc;">
+            <div class="api-key-hero-actions">
+              <button class="btn btn-filled sm" onclick="saveGeminiApiKey()">${t('saveSettings')}</button>
+              ${currentKey ? `<button class="btn btn-danger-text sm" onclick="localStorage.removeItem('mindnote_gemini_api_key'); settingsApiStatus=null; renderCurrentView(); renderChatDrawer();">${t('clearKey')}</button>` : ''}
+              <span class="cat-badge ${currentKey ? 'cat-memo' : ''}" style="margin-left:auto;">${currentKey ? '<span class="laser-dot"></span>' : ''}<span>${currentKey ? t('aiActive') : t('aiOffline')}</span></span>
+            </div>
+          </div>
 
-          <label class="field-label">${esc(t('chatModelLabel'))}</label>
-          ${renderCustomModelSelect('chat', currentChatModel, chatOptions)}
-
-          <label class="field-label">${esc(t('liveModelLabel'))}${!liveIsNative ? `<span class="live-mode-tag">${esc(t('liveContinuousBadge'))}</span>` : ''}</label>
           <input type="hidden" id="geminiLiveModelInput" value="${esc(currentLiveModel)}">
-          ${renderCustomModelSelect('live', currentLiveModel, liveOptions)}
-          ${renderLiveVoicePrefsHtml()}
 
-          <div class="model-actions-row">
+          <!-- Desktop (min-width: 769px): Windows 11 Horizontal Setting Rows -->
+          <div class="desktop-api-settings">
+            <div class="setting-row-card">
+              <div class="setting-row-left">
+                <span class="setting-row-icon">${SETTINGS_ICON.lite}</span>
+                <div class="setting-row-text">
+                  <div class="setting-row-title">${esc(t('liteModelTitle'))}</div>
+                  <div class="setting-row-sub">${esc(t('liteModelDesc'))}</div>
+                </div>
+              </div>
+              <div class="setting-row-control">
+                ${renderCustomModelSelect('lite', currentLiteModel, liteOptions)}
+              </div>
+            </div>
+
+            <div class="setting-row-card">
+              <div class="setting-row-left">
+                <span class="setting-row-icon">${SETTINGS_ICON.chat}</span>
+                <div class="setting-row-text">
+                  <div class="setting-row-title">${esc(t('chatModelTitle'))}</div>
+                  <div class="setting-row-sub">${esc(t('chatModelDesc'))}</div>
+                </div>
+              </div>
+              <div class="setting-row-control">
+                ${renderCustomModelSelect('chat', currentChatModel, chatOptions)}
+              </div>
+            </div>
+
+            <div class="setting-row-card">
+              <div class="setting-row-left">
+                <span class="setting-row-icon">${SETTINGS_ICON.live}</span>
+                <div class="setting-row-text">
+                  <div class="setting-row-title">${esc(t('liveModelTitle'))}${!liveIsNative ? `<span class="live-mode-tag">${esc(t('liveContinuousBadge'))}</span>` : ''}</div>
+                  <div class="setting-row-sub">${esc(t('liveModelDesc'))}</div>
+                </div>
+              </div>
+              <div class="setting-row-control">
+                ${renderCustomModelSelect('live', currentLiveModel, liveOptions)}
+              </div>
+            </div>
+
+            <div id="desktopLivePrefsAccordion" class="setting-row-accordion ${desktopLivePrefsExpanded ? 'expanded' : ''}">
+              <button type="button" class="setting-row-accordion-head" onclick="toggleDesktopLivePrefsAccordion()">
+                <div class="setting-row-left">
+                  <span class="setting-row-icon">${SETTINGS_ICON.voicePref}</span>
+                  <div class="setting-row-text">
+                    <div class="setting-row-title">${esc(t('livePrefTitle'))}</div>
+                    <div class="setting-row-sub">${esc(t('livePrefDesc'))}</div>
+                  </div>
+                </div>
+                <span class="setting-row-accordion-right">
+                  <span id="desktopLivePrefsSummary" class="setting-row-summary-val">${esc(livePrefSummary)}</span>
+                  <svg class="setting-row-accordion-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                </span>
+              </button>
+              <div class="setting-row-accordion-body">
+                ${renderLiveVoicePrefsHtml()}
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile (max-width: 768px): OPPO ColorOS Grouped White Card -->
+          <div class="mobile-settings-group">
+            <button type="button" class="mobile-setting-item" onclick="openMobileSettingsSubpage('lite')">
+              <span class="mobile-setting-item-left">
+                <span class="mobile-setting-item-title">${esc(t('liteModelTitle'))}</span>
+                <span class="mobile-setting-item-val">
+                  <span class="val-text">${esc(currentLiteModel)}</span>
+                  ${renderMobileModelStatusDot(currentLiteModel)}
+                </span>
+              </span>
+              ${SETTINGS_ICON.chevRight}
+            </button>
+            <button type="button" class="mobile-setting-item" onclick="openMobileSettingsSubpage('chat')">
+              <span class="mobile-setting-item-left">
+                <span class="mobile-setting-item-title">${esc(t('chatModelTitle'))}</span>
+                <span class="mobile-setting-item-val">
+                  <span class="val-text">${esc(currentChatModel)}</span>
+                  ${renderMobileModelStatusDot(currentChatModel)}
+                </span>
+              </span>
+              ${SETTINGS_ICON.chevRight}
+            </button>
+            <button type="button" class="mobile-setting-item" onclick="openMobileSettingsSubpage('live')">
+              <span class="mobile-setting-item-left">
+                <span class="mobile-setting-item-title">${esc(t('liveModelTitle'))}</span>
+                <span class="mobile-setting-item-val">
+                  <span class="val-text">${esc(currentLiveModel)}</span>
+                  ${renderMobileModelStatusDot(currentLiveModel)}
+                </span>
+              </span>
+              ${SETTINGS_ICON.chevRight}
+            </button>
+            <button type="button" class="mobile-setting-item" onclick="openMobileSettingsSubpage('livePrefs')">
+              <span class="mobile-setting-item-left">
+                <span class="mobile-setting-item-title">${esc(t('livePrefTitle'))}</span>
+                <span class="mobile-setting-item-val">
+                  <span id="mobileLivePrefsSummary" class="val-text">${esc(livePrefSummary)}</span>
+                </span>
+              </span>
+              ${SETTINGS_ICON.chevRight}
+            </button>
+          </div>
+
+          <div class="model-actions-row" style="margin-bottom:0;">
             <button type="button" class="btn-refresh-icon" onclick="refreshModelListOnly()" ${isRefreshingModels || isTestingSync ? 'disabled' : ''}>
               ${isRefreshingModels ? ICON.spinner : ''}<span>${esc(isRefreshingModels ? t('refreshingModels') : t('refreshModelsList'))}</span>
             </button>
@@ -6709,11 +7665,6 @@
             </button>
           </div>
 
-          <div class="row gap8 wrap">
-            <button class="btn btn-filled sm" onclick="saveGeminiApiKey()">${t('saveSettings')}</button>
-            ${currentKey ? `<button class="btn btn-danger-text sm" onclick="localStorage.removeItem('mindnote_gemini_api_key'); settingsApiStatus=null; renderCurrentView(); renderChatDrawer();">${t('clearKey')}</button>` : ''}
-            <span class="cat-badge ${currentKey ? 'cat-memo' : ''}" style="margin-left:auto;">${currentKey ? '<span class="laser-dot"></span>' : ''}<span>${currentKey ? t('aiActive') : t('aiOffline')}</span></span>
-          </div>
           ${settingsApiStatus ? `<div class="api-status-box ${settingsApiStatus.type}">${esc(settingsApiStatus.text)}</div>` : ''}
         </section>
 
@@ -6793,7 +7744,10 @@
       showToast(`✅ ${liteModel} / ${chatModel}`, 'api');
       renderCurrentView();
       renderChatDrawer();
-      if (val) fetchCleanGeminiModels(val, { silent: true, preferredLite: liteModel, preferredChat: chatModel, preferredLive: liveModel });
+      if (val) {
+        fetchCleanGeminiModels(val, { silent: true, preferredLite: liteModel, preferredChat: chatModel, preferredLive: liveModel });
+        if (typeof fetchAvailableVoices === 'function') fetchAvailableVoices(val, { silent: true });
+      }
     }
     function exportJsonBackup() {
       const blob = new Blob([JSON.stringify({ notes: notes.filter(n => !n.isOptimistic), exportedAt: new Date().toISOString() }, null, 2)], { type: 'application/json' });
@@ -8527,6 +9481,13 @@
         }
       }
 
+      // 1.5 關閉手機版設定子頁（OPPO ColorOS slide-in sheet）
+      const subpageSheet = $('mobileSubpageSheet');
+      if (subpageSheet && subpageSheet.classList.contains('open')) {
+        closeMobileSettingsSubpage(true);
+        return;
+      }
+
       // 2. 優先關閉懸浮 AI 聊天視窗（若正在進行 Live 則先中止通話並保留對話紀錄）
       const chatDrawer = document.querySelector('.chat-drawer.open, #chatDrawer.open');
       if (chatDrawer) {
@@ -8593,6 +9554,7 @@
       const existingKey = getStoredGeminiKey();
       if (existingKey) {
         fetchCleanGeminiModels(existingKey, { silent: true });
+        if (typeof fetchAvailableVoices === 'function') fetchAvailableVoices(existingKey, { silent: true });
       }
       triggerAutoPullSync('boot');
 
