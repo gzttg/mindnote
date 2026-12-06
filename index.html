@@ -3047,6 +3047,35 @@
       border-bottom: 1px solid #F1F5F9; font-size: 13px;
     }
     .ai-preview-item:last-child { border-bottom: none; }
+    .ai-error-box {
+      border: 1px solid #FECACA; border-radius: 12px; padding: 12px 14px;
+      background: #FEF2F2; color: #991B1B; margin-top: 12px;
+      font-size: 12.5px; line-height: 1.55; word-break: break-word;
+    }
+    .ai-error-box-title {
+      font-weight: 700; color: #7F1D1D; margin-bottom: 4px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .ai-error-box-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px; background: rgba(255,255,255,0.72); border: 1px solid #FCA5A5;
+      border-radius: 8px; padding: 8px 10px; margin-top: 6px; white-space: pre-wrap;
+      max-height: 140px; overflow-y: auto; color: #7F1D1D;
+    }
+    .ai-thumb-wrap {
+      position: relative; display: inline-flex; flex-direction: column; align-items: center;
+      margin-top: 8px; max-width: 100%;
+    }
+    .ai-thumb-clear {
+      position: absolute; top: 4px; right: 4px; width: 24px; height: 24px;
+      border-radius: 999px; border: none; background: rgba(15, 23, 42, 0.78);
+      color: #FFFFFF; cursor: pointer; display: inline-flex; align-items: center;
+      justify-content: center; font-size: 13px; line-height: 1;
+    }
+    .ai-thumb-clear:hover { background: #0F172A; }
+    .ai-thumb-meta {
+      font-size: 11.5px; color: #475569; margin-top: 4px;
+    }
 
     @media (max-width: 768px) {
       .outline-indent-actions { opacity: 1; }
@@ -6038,7 +6067,14 @@
           const msg = data?.error?.message || res.statusText || `HTTP ${res.status}`;
           const isBadKey = /API_KEY_INVALID|API key not valid/i.test(msg);
           if (!isBadKey) recordModelStatus(model, 'error', String(res.status));
-          return { ok: false, status: res.status, error: `${model} (${res.status}): ${msg}` };
+          return {
+            ok: false,
+            status: res.status,
+            model,
+            error: `${model} (${res.status}): ${msg}`,
+            errorMessage: msg,
+            rawResponse: data
+          };
         }
         const candidate = data.candidates?.[0];
         const rawContent = candidate?.content || null;
@@ -6053,13 +6089,29 @@
           .map(p => p.functionCall);
         if (!text && !functionCalls.length) {
           const reason = candidate?.finishReason || data.promptFeedback?.blockReason || 'Empty response';
-          return { ok: false, status: 200, error: `${model}: ${reason}` };
+          return {
+            ok: false,
+            status: 200,
+            model,
+            error: `${model}: ${reason}`,
+            errorMessage: reason,
+            rawResponse: data
+          };
         }
         recordModelStatus(model, 'ok');
-        return { ok: true, text, parts, rawContent, functionCalls, model };
+        return { ok: true, status: 200, text, parts, rawContent, functionCalls, model, rawResponse: data };
       } catch (e) {
-        const msg = e?.name === 'AbortError' ? 'Request timed out' : (e?.message || 'Network error');
-        return { ok: false, status: 0, error: `${model}: ${msg}` };
+        const isTimeout = e?.name === 'AbortError';
+        const msg = isTimeout ? `Request timed out after ${Math.round(timeoutMs / 1000)}s` : (e?.message || 'Network error');
+        return {
+          ok: false,
+          status: 0,
+          model,
+          isTimeout,
+          error: `${model}: ${msg}`,
+          errorMessage: msg,
+          rawResponse: { name: e?.name || 'Error', message: e?.message || msg }
+        };
       } finally {
         clearTimeout(timer);
       }
@@ -6154,7 +6206,9 @@
 
     async function callGeminiWithFallback(contents, generationConfig, { silent = false, timeoutMs = 15000, role = 'lite', systemInstruction = null, tools = null } = {}) {
       const apiKey = getStoredGeminiKey();
-      if (!apiKey) return { ok: false, error: 'Missing API Key' };
+      if (!apiKey) {
+        return { ok: false, status: 401, error: 'Missing API Key', errorMessage: 'Missing Gemini API Key', rawResponse: null };
+      }
 
       const extraOptions = {};
       if (systemInstruction) extraOptions.systemInstruction = systemInstruction;
@@ -6167,6 +6221,7 @@
         return primaryRes;
       }
 
+      let lastRes = primaryRes;
       let lastError = primaryRes.error;
       const isBadKey = /API_KEY_INVALID|API key not valid/i.test(lastError);
       const shouldFallback = [400, 404, 429, 500, 503].includes(primaryRes.status) && !isBadKey;
@@ -6188,6 +6243,7 @@
             showToast(t('autoSwitchedModel')(primary, model), 'api');
             return res;
           }
+          lastRes = res;
           lastError = res.error;
           if (/API_KEY_INVALID|API key not valid/i.test(lastError)) break;
         }
@@ -6195,25 +6251,72 @@
 
       if (currentTab === 'settings') renderCurrentView();
       if (!silent) showToast('⚠️ Gemini API 提示: ' + lastError, 'api');
-      return { ok: false, error: lastError };
+      return {
+        ok: false,
+        status: lastRes?.status ?? 0,
+        model: lastRes?.model || primary,
+        isTimeout: Boolean(lastRes?.isTimeout),
+        error: lastError,
+        errorMessage: lastRes?.errorMessage || lastError,
+        rawResponse: lastRes?.rawResponse || null
+      };
     }
 
-    async function callGeminiJsonWithMeta(promptText, maxTokens = 1200, temperature = 0.2, extraParts = [], role = 'lite') {
+    function parseFaultTolerantJson(rawText) {
+      const cleaned = String(rawText || '').replace(/```json|```/gi, '').trim();
+      const firstBrace = cleaned.indexOf('{');
+      const lastBrace = cleaned.lastIndexOf('}');
+      if (firstBrace === -1 || lastBrace === -1 || lastBrace < firstBrace) {
+        throw new Error('No JSON object found in model output');
+      }
+      const slice = cleaned.slice(firstBrace, lastBrace + 1);
+      return JSON.parse(slice);
+    }
+
+    async function callGeminiJsonWithMeta(promptText, maxTokens = 1200, temperature = 0.2, extraParts = [], role = 'lite', options = {}) {
+      const returnErrors = Boolean(options && options.returnErrors);
       const apiKey = getStoredGeminiKey();
-      if (!apiKey) return null;
+      if (!apiKey) {
+        return returnErrors
+          ? { ok: false, status: 401, error: 'Missing Gemini API Key', errorMessage: 'Missing Gemini API Key', rawResponse: null }
+          : null;
+      }
+      const hasMediaParts = Array.isArray(extraParts) && extraParts.length > 0;
+      const timeoutMs = Number(options && options.timeoutMs) || (hasMediaParts ? 60000 : 15000);
       const res = await callGeminiWithFallback(
-        [{ parts: [...(extraParts || []), { text: promptText }] }],
+        [{ role: 'user', parts: [...(extraParts || []), { text: promptText }] }],
         { temperature, maxOutputTokens: maxTokens, responseMimeType: 'application/json' },
-        { silent: true, role }
+        { silent: true, role, timeoutMs }
       );
-      if (!res.ok) return null;
+      if (!res.ok) {
+        return returnErrors
+          ? {
+              ok: false,
+              status: res.status ?? 0,
+              model: res.model || getStoredModel(role),
+              isTimeout: Boolean(res.isTimeout),
+              error: res.error || 'Gemini API request failed',
+              errorMessage: res.errorMessage || res.error || 'Gemini API request failed',
+              rawResponse: res.rawResponse || null
+            }
+          : null;
+      }
       try {
-        const cleaned = res.text.replace(/```json\s*/gi, '').replace(/```/g, '').trim();
-        const match = cleaned.match(/\{[\s\S]*\}/);
-        if (!match) throw new Error('No JSON object found in model output');
-        return { data: JSON.parse(match[0]), model: res.model };
+        const parsed = parseFaultTolerantJson(res.text);
+        return { ok: true, data: parsed, model: res.model, rawText: res.text };
       } catch (e) {
-        return null;
+        return returnErrors
+          ? {
+              ok: false,
+              status: 200,
+              isParseError: true,
+              model: res.model || getStoredModel(role),
+              error: `JSON Parse Error: ${e?.message || String(e)}`,
+              errorMessage: e?.message || String(e),
+              rawText: res.text || '',
+              rawResponse: res.rawResponse || res
+            }
+          : null;
       }
     }
 
@@ -8319,20 +8422,170 @@
       playTickChime();
     }
 
-    // Shared File -> Base64 helper for AI Timetable & AI Syllabus modals
+    // Shared File -> Pure Base64 + real mimeType helper for AI Timetable & AI Syllabus modals
     function readImageFileAsBase64(file) {
       return new Promise((resolve, reject) => {
-        if (!file) return reject(new Error('No file'));
+        if (!file) return reject(new Error('No file selected'));
         const reader = new FileReader();
         reader.onload = () => {
           const dataUrl = String(reader.result || '');
-          const m = dataUrl.match(/^data:([^;]+);base64,(.+)$/);
-          if (!m) return reject(new Error('Invalid image data'));
-          resolve({ mimeType: m[1], base64: m[2], dataUrl });
+          const match = dataUrl.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
+          const mimeType = match ? match[1] : (file.type || 'image/jpeg');
+          const pureBase64 = (match ? match[2] : (dataUrl.split(',')[1] || '')).replace(/\s+/g, '');
+          if (!pureBase64 || /^data:/i.test(pureBase64)) {
+            return reject(new Error('Invalid image Base64 data'));
+          }
+          resolve({ mimeType, base64: pureBase64, dataUrl, fileName: file.name || 'image' });
         };
         reader.onerror = () => reject(new Error('File read failed'));
         reader.readAsDataURL(file);
       });
+    }
+
+    function renderAiImportErrorBox(containerId, contextLabel, errInfo) {
+      console.error(`[${contextLabel}]`, errInfo);
+      const box = $(containerId);
+      if (!box) return;
+      const status = errInfo?.status;
+      let statusBadge = 'Error';
+      if (errInfo?.isParseError) statusBadge = 'JSON Parse Error';
+      else if (errInfo?.isTimeout) statusBadge = 'Timeout';
+      else if (typeof status === 'number' && status > 0) statusBadge = `HTTP ${status}`;
+      else if (status === 0) statusBadge = 'Network Error';
+
+      const modelText = errInfo?.model ? ` · ${errInfo.model}` : '';
+      const message = String(errInfo?.errorMessage || errInfo?.error || 'Unknown error');
+      const extraRaw = errInfo?.isParseError && errInfo?.rawText
+        ? `\n\nRaw output preview:\n${String(errInfo.rawText).slice(0, 320)}`
+        : '';
+
+      box.innerHTML = `
+        <div class="ai-error-box" role="alert">
+          <div class="ai-error-box-title">
+            <span>${esc(contextLabel)} (${esc(statusBadge)}${esc(modelText)})</span>
+          </div>
+          <div class="ai-error-box-code">${esc(message + extraRaw)}</div>
+        </div>`;
+    }
+
+    function parseSlotTimeMinutes(tStr) {
+      const norm = normalizeDueTime(tStr);
+      if (!norm) return 9999;
+      const [h, m] = norm.split(':').map(Number);
+      return (Number.isFinite(h) ? h : 0) * 60 + (Number.isFinite(m) ? m : 0);
+    }
+
+    function formatSlotMinutes(totalMins) {
+      const clamped = Math.max(0, Math.min(23 * 60 + 59, Math.round(totalMins)));
+      const h = String(Math.floor(clamped / 60)).padStart(2, '0');
+      const m = String(clamped % 60).padStart(2, '0');
+      return `${h}:${m}`;
+    }
+
+    // Merge incoming/extended time slots (e.g., evening 17:30-20:20, slots 9/10/11/A/B/C) into existing slots without dropping existing periods
+    function mergeTimetableSlots(existingSlots, incomingSlots, incomingCourses) {
+      const map = new Map();
+      const baseList = Array.isArray(existingSlots) && existingSlots.length
+        ? existingSlots
+        : DEFAULT_TIMETABLE_CONFIG.slots;
+
+      baseList.forEach((s, idx) => {
+        const id = String(s?.id ?? s?.label ?? (idx + 1)).trim();
+        if (!id) return;
+        map.set(id, {
+          id,
+          label: String(s?.label ?? id).trim() || id,
+          start: normalizeDueTime(s?.start) || '08:00',
+          end: normalizeDueTime(s?.end) || '08:50'
+        });
+      });
+
+      const existingCount = map.size;
+      let addedCount = 0;
+
+      if (Array.isArray(incomingSlots)) {
+        incomingSlots.forEach((s, idx) => {
+          if (!s || typeof s !== 'object') return;
+          const id = String(s.id ?? s.label ?? '').trim() || String(map.size + idx + 1);
+          const label = String(s.label ?? id).trim() || id;
+          const start = normalizeDueTime(s.start);
+          const end = normalizeDueTime(s.end);
+          if (map.has(id)) {
+            const cur = map.get(id);
+            map.set(id, {
+              id,
+              label: label || cur.label,
+              start: start || cur.start,
+              end: end || cur.end
+            });
+          } else {
+            map.set(id, {
+              id,
+              label,
+              start: start || '17:30',
+              end: end || (start ? formatSlotMinutes(parseSlotTimeMinutes(start) + 50) : '18:20')
+            });
+            addedCount++;
+          }
+        });
+      }
+
+      // Guarantee every slotId referenced by parsed courses exists in timetableConfig.slots
+      const referencedIds = [];
+      (Array.isArray(incomingCourses) ? incomingCourses : []).forEach(c => {
+        (c?.sessions || []).forEach(sess => {
+          (sess?.slotIds || []).forEach(rawSid => {
+            const sid = String(rawSid || '').trim();
+            if (sid && !referencedIds.includes(sid)) referencedIds.push(sid);
+          });
+        });
+      });
+
+      referencedIds.forEach(sid => {
+        if (map.has(sid)) return;
+        const currentSlots = Array.from(map.values());
+        let latestEnd = 17 * 60 + 20;
+        currentSlots.forEach(s => {
+          const endMins = parseSlotTimeMinutes(s.end);
+          if (endMins < 9999 && endMins > latestEnd) latestEnd = endMins;
+        });
+        const nextStart = latestEnd + 10;
+        const nextEnd = nextStart + 50;
+        map.set(sid, {
+          id: sid,
+          label: sid,
+          start: formatSlotMinutes(nextStart),
+          end: formatSlotMinutes(nextEnd)
+        });
+        addedCount++;
+      });
+
+      const merged = Array.from(map.values()).sort((a, b) => {
+        const diff = parseSlotTimeMinutes(a.start) - parseSlotTimeMinutes(b.start);
+        if (diff !== 0) return diff;
+        const aNum = Number(a.id);
+        const bNum = Number(b.id);
+        if (Number.isFinite(aNum) && Number.isFinite(bNum)) return aNum - bNum;
+        return a.id.localeCompare(b.id);
+      });
+
+      return { slots: merged, addedCount, totalCount: merged.length, prevCount: existingCount };
+    }
+
+    function clearAiTimetableImage(ev) {
+      if (ev) ev.stopPropagation();
+      aiTtState.imageBase64 = '';
+      aiTtState.mimeType = '';
+      aiTtState.previewUrl = '';
+      $('aiTtImagePreview').innerHTML = '';
+    }
+
+    function clearAiSyllabusImage(ev) {
+      if (ev) ev.stopPropagation();
+      aiSylState.imageBase64 = '';
+      aiSylState.mimeType = '';
+      aiSylState.previewUrl = '';
+      $('aiSylImagePreview').innerHTML = '';
     }
 
     // AI Timetable Import Modal
@@ -8360,21 +8613,27 @@
         aiTtState.imageBase64 = res.base64;
         aiTtState.mimeType = res.mimeType;
         aiTtState.previewUrl = res.dataUrl;
-        $('aiTtImagePreview').innerHTML = `<img class="ai-dropzone-thumb" src="${res.dataUrl}" alt="Timetable preview">`;
+        $('aiTtImagePreview').innerHTML = `
+          <div class="ai-thumb-wrap" onclick="event.stopPropagation()">
+            <img class="ai-dropzone-thumb" src="${res.dataUrl}" alt="Timetable preview">
+            <button type="button" class="ai-thumb-clear" title="Remove image" onclick="clearAiTimetableImage(event)">&times;</button>
+            <div class="ai-thumb-meta">${esc(res.fileName)} (${esc(res.mimeType)})</div>
+          </div>`;
+        $('aiTtResultPreview').innerHTML = '';
       } catch (err) {
-        showToast(err.message || 'Image load failed', 'api');
+        renderAiImportErrorBox('aiTtResultPreview', 'Image Read Error', { status: 0, errorMessage: err?.message || 'Image load failed', rawResponse: err });
       }
     }
 
     async function aiParseTimetable({ imageBase64, mimeType, rawText }) {
       const slotIds = timetableConfig.slots.map(s => `${s.id} (${s.start}-${s.end})`).join(', ');
       const prompt = [
-        `你是一位精準的大學課表解析器。請從使用者提供的課表截圖或文字中，萃取出所有課程與上課節次。`,
-        `目前系統的節次對照參考：${slotIds}。`,
-        `請嚴格回傳 JSON（不要加 markdown 圍欄），格式如下：`,
+        `你是一位精準的大學課表解析器。請從使用者提供的課表截圖或文字中，萃取出所有課程與上課節次（包含日間與夜間／進修部／傍晚時段）。`,
+        `目前系統既有節次對照參考：${slotIds}。`,
+        `請嚴格回傳合法 JSON（不要加任何 markdown 標記或解說文字），格式如下：`,
         `{`,
         `  "semester": "115-1 學期（若有標註則填入，否則空字串）",`,
-        `  "slots": [{"id":"1","label":"1","start":"08:00","end":"08:50"}],`,
+        `  "slots": [{"id":"9","label":"9","start":"17:30","end":"18:20"}],`,
         `  "courses": [`,
         `    {`,
         `      "name": "課程名稱",`,
@@ -8386,53 +8645,95 @@
         `    }`,
         `  ]`,
         `}`,
-        `規則：`,
+        `重要規則：`,
         `1. day 必須為數字 1（週一）到 7（週日）。`,
-        `2. slotIds 陣列必須對應系統節次代號（若課表截圖有明確標示完全不同的節次與起迄時間，請一併填入頂層 "slots" 陣列，否則將 "slots" 留空陣列 []）。`,
-        `3. 同一門課在不同天上課，請合併在同一個 course 物件的 sessions 陣列內。`,
-        rawText ? `使用者貼上的課表文字：\n${rawText}` : '請直接解析附圖中的完整每週課表。'
+        `2. slotIds 陣列必須與系統既有節次代號或你於頂層 "slots" 定義的新節次 id 完全一致。`,
+        `3. 若圖片或文字中出現超出預設第 8 節的時段（例如夜間／傍晚 17:30-18:20、18:30-19:20、19:30-20:20，或第 9/10/11/12/A/B/C/E 節等），「務必」將這些額外或自訂節次完整填入頂層 "slots" 陣列（含 id、label、24小時制 start 與 end），絕對不可遺漏任何晚間或延伸時段課程。`,
+        `4. 若所有課程皆完全落在既有節次且時間相同，"slots" 可為空陣列 []。`,
+        `5. 同一門課在不同天上課，請合併在同一個 course 物件的 sessions 陣列內。`,
+        rawText ? `使用者補充的課表文字：\n${rawText}` : '使用者僅上傳課表圖片（未提供文字），請直接完整辨識圖片中的所有時段與課程。'
       ].join('\n');
 
-      const extraParts = imageBase64 ? [{ inlineData: { mimeType: mimeType || 'image/png', data: imageBase64 } }] : [];
-      const res = await callGeminiJsonWithMeta(prompt, 3600, 0.2, extraParts, 'chat');
+      const pureBase64 = String(imageBase64 || '').replace(/^data:[^;]+;base64,/i, '').replace(/\s+/g, '');
+      const extraParts = pureBase64 ? [{ inlineData: { mimeType: mimeType || 'image/jpeg', data: pureBase64 } }] : [];
+      const res = await callGeminiJsonWithMeta(prompt, 8192, 0.2, extraParts, 'chat', {
+        timeoutMs: 60000,
+        returnErrors: true
+      });
       return res;
     }
 
     async function runAiParseTimetable() {
       if (aiTtState.loading) return;
       const rawText = ($('aiTtTextInput')?.value || '').trim();
-      if (!aiTtState.imageBase64 && !rawText) {
+      const hasImage = Boolean(aiTtState.imageBase64);
+      if (!hasImage && !rawText) {
+        renderAiImportErrorBox('aiTtResultPreview', 'Input Required', {
+          status: 400,
+          errorMessage: '請先上傳課表截圖，或在下方輸入／貼上課表文字（兩者擇一即可）。'
+        });
         $('aiTtTextInput')?.focus();
         return;
       }
       if (!getStoredGeminiKey()) {
-        showToast(t('formAiStepsNeedKey'), 'api');
+        renderAiImportErrorBox('aiTtResultPreview', 'API Key Missing', {
+          status: 401,
+          errorMessage: t('formAiStepsNeedKey')
+        });
         return;
       }
       aiTtState.loading = true;
+      aiTtState.parsed = null;
+      $('aiTtResultPreview').innerHTML = '';
+      if ($('aiTtConfirmBtn')) $('aiTtConfirmBtn').style.display = 'none';
       const btn = $('aiTtParseBtn');
       if (btn) {
         btn.disabled = true;
         btn.innerHTML = `${ICON.spinner}<span>${esc(t('ttAiParsing'))}</span>`;
       }
       try {
-        const res = await aiParseTimetable({ imageBase64: aiTtState.imageBase64, mimeType: aiTtState.mimeType, rawText });
-        const data = res?.data;
-        if (!data || !Array.isArray(data.courses) || !data.courses.length) {
-          showToast('AI 未解析到有效課程，請補充文字或更換更清晰的截圖', 'api');
+        const res = await aiParseTimetable({
+          imageBase64: aiTtState.imageBase64,
+          mimeType: aiTtState.mimeType,
+          rawText
+        });
+        if (!res || !res.ok) {
+          renderAiImportErrorBox('aiTtResultPreview', 'AI Timetable Parse Error', res || { status: 0, errorMessage: 'No response returned from Gemini API' });
           return;
         }
+        const data = res.data;
+        if (!data || !Array.isArray(data.courses) || !data.courses.length) {
+          renderAiImportErrorBox('aiTtResultPreview', 'AI Timetable Empty Result', {
+            status: 200,
+            model: res.model,
+            errorMessage: 'Gemini API returned HTTP 200 JSON, but "courses" array was empty. Please verify the image clearly shows course names and time slots.',
+            rawResponse: data
+          });
+          return;
+        }
+        const normalizedCourses = data.courses.map((c, idx) => ({
+          ...normalizeCourse(c, getActiveCourses().length + idx),
+          checked: true
+        }));
+        const rawSlots = Array.isArray(data.slots) ? data.slots : [];
+        const mergedInfo = mergeTimetableSlots(timetableConfig.slots, rawSlots, normalizedCourses);
+        const hasSlotChanges = rawSlots.length > 0 || mergedInfo.addedCount > 0;
         aiTtState.parsed = {
           semester: String(data.semester || '').trim(),
-          slots: Array.isArray(data.slots) && data.slots.length ? data.slots : [],
-          applySlots: Array.isArray(data.slots) && data.slots.length > 0,
-          courses: data.courses.map((c, idx) => ({
-            ...normalizeCourse(c, getActiveCourses().length + idx),
-            checked: true
-          }))
+          slots: rawSlots,
+          mergedSlots: mergedInfo.slots,
+          addedSlotsCount: mergedInfo.addedCount,
+          applySlots: hasSlotChanges,
+          courses: normalizedCourses
         };
         renderAiTimetablePreview();
         if (res.model) showToast(t('generatedByModel')(res.model), 'api');
+      } catch (err) {
+        renderAiImportErrorBox('aiTtResultPreview', 'AI Timetable Unexpected Error', {
+          status: 0,
+          errorMessage: err?.message || String(err),
+          rawResponse: err
+        });
       } finally {
         aiTtState.loading = false;
         if (btn) {
@@ -8446,14 +8747,16 @@
       const box = $('aiTtResultPreview');
       const confirmBtn = $('aiTtConfirmBtn');
       if (!box || !aiTtState.parsed) return;
-      const { slots, courses: parsedCourses } = aiTtState.parsed;
+      const { slots, mergedSlots, addedSlotsCount, courses: parsedCourses } = aiTtState.parsed;
       const dayLabels = t('ttDays');
+      const showSlotMergeRow = (slots.length > 0) || (addedSlotsCount > 0);
+      const slotSummaryCount = mergedSlots ? mergedSlots.length : slots.length;
       box.innerHTML = `
         <div class="ai-preview-box">
-          ${slots.length ? `
+          ${showSlotMergeRow ? `
             <label class="row gap8" style="font-size:12.5px; color:#1D4ED8; font-weight:600; margin-bottom:10px; cursor:pointer;">
               <input type="checkbox" ${aiTtState.parsed.applySlots ? 'checked' : ''} onchange="aiTtState.parsed.applySlots=this.checked" style="accent-color:#0B1F44;">
-              <span>${esc(t('ttAiSlotsUpdated')(slots.length))}</span>
+              <span>${esc(t('ttAiSlotsUpdated')(slotSummaryCount))}${addedSlotsCount > 0 ? ` (+${addedSlotsCount} new)` : ''}</span>
             </label>` : ''}
           ${parsedCourses.map((c, i) => {
             const sessText = (c.sessions || []).map(s => `${dayLabels[(s.day - 1) % 7] || 'D' + s.day} [${(s.slotIds || []).join(',')}]`).join(' · ');
@@ -8473,18 +8776,21 @@
     function confirmAiTimetableImport() {
       if (!aiTtState.parsed) return;
       const nowMs = Date.now();
+      const chosen = aiTtState.parsed.courses.filter(c => c.checked);
       if (aiTtState.parsed.semester) {
         timetableConfig.semester = aiTtState.parsed.semester;
         timetableConfig.updatedAt = nowMs;
       }
-      if (aiTtState.parsed.applySlots && aiTtState.parsed.slots.length) {
+      // Always merge extended/custom slots cleanly with existing slots so neither morning nor evening courses get dropped
+      const incomingSlotsForMerge = aiTtState.parsed.applySlots ? (aiTtState.parsed.slots || []) : [];
+      const mergedResult = mergeTimetableSlots(timetableConfig.slots, incomingSlotsForMerge, chosen);
+      if (aiTtState.parsed.applySlots || mergedResult.addedCount > 0) {
         timetableConfig = normalizeTimetableConfig({
           ...timetableConfig,
-          slots: aiTtState.parsed.slots,
+          slots: mergedResult.slots,
           updatedAt: nowMs
         });
       }
-      const chosen = aiTtState.parsed.courses.filter(c => c.checked);
       let importedCount = 0;
       let hasWeekend = false;
       chosen.forEach(item => {
@@ -8547,9 +8853,15 @@
         aiSylState.imageBase64 = res.base64;
         aiSylState.mimeType = res.mimeType;
         aiSylState.previewUrl = res.dataUrl;
-        $('aiSylImagePreview').innerHTML = `<img class="ai-dropzone-thumb" src="${res.dataUrl}" alt="Syllabus preview">`;
+        $('aiSylImagePreview').innerHTML = `
+          <div class="ai-thumb-wrap" onclick="event.stopPropagation()">
+            <img class="ai-dropzone-thumb" src="${res.dataUrl}" alt="Syllabus preview">
+            <button type="button" class="ai-thumb-clear" title="Remove image" onclick="clearAiSyllabusImage(event)">&times;</button>
+            <div class="ai-thumb-meta">${esc(res.fileName)} (${esc(res.mimeType)})</div>
+          </div>`;
+        $('aiSylResultPreview').innerHTML = '';
       } catch (err) {
-        showToast(err.message || 'Image load failed', 'api');
+        renderAiImportErrorBox('aiSylResultPreview', 'Image Read Error', { status: 0, errorMessage: err?.message || 'Image load failed', rawResponse: err });
       }
     }
 
@@ -8558,15 +8870,26 @@
       const course = getCourseById(aiSylState.courseId);
       if (!course) return;
       const rawText = ($('aiSylTextInput')?.value || '').trim();
-      if (!aiSylState.imageBase64 && !rawText) {
+      const hasImage = Boolean(aiSylState.imageBase64);
+      if (!hasImage && !rawText) {
+        renderAiImportErrorBox('aiSylResultPreview', 'Input Required', {
+          status: 400,
+          errorMessage: '請先上傳課綱截圖，或在下方輸入／貼上課綱文字（兩者擇一即可）。'
+        });
         $('aiSylTextInput')?.focus();
         return;
       }
       if (!getStoredGeminiKey()) {
-        showToast(t('formAiStepsNeedKey'), 'api');
+        renderAiImportErrorBox('aiSylResultPreview', 'API Key Missing', {
+          status: 401,
+          errorMessage: t('formAiStepsNeedKey')
+        });
         return;
       }
       aiSylState.loading = true;
+      aiSylState.parsed = null;
+      $('aiSylResultPreview').innerHTML = '';
+      if ($('aiSylConfirmBtn')) $('aiSylConfirmBtn').style.display = 'none';
       const btn = $('aiSylParseBtn');
       if (btn) {
         btn.disabled = true;
@@ -8589,11 +8912,19 @@
           `1. Keep the exact language of the syllabus.`,
           `2. workTag MUST be one of: ${WORK_TAGS.join(', ')}.`,
           `3. Keep outline bullet points concise and study-ready.`,
-          rawText ? `Syllabus text:\n${rawText}` : 'Parse the attached syllabus image.'
+          rawText ? `Syllabus text:\n${rawText}` : 'The user uploaded a syllabus image only (no text). Parse all visible weeks, topics, and graded tasks from the attached image.'
         ].join('\n');
-        const extraParts = aiSylState.imageBase64 ? [{ inlineData: { mimeType: aiSylState.mimeType || 'image/png', data: aiSylState.imageBase64 } }] : [];
-        const res = await callGeminiJsonWithMeta(prompt, 4000, 0.2, extraParts, 'chat');
-        const data = res?.data;
+        const pureBase64 = String(aiSylState.imageBase64 || '').replace(/^data:[^;]+;base64,/i, '').replace(/\s+/g, '');
+        const extraParts = pureBase64 ? [{ inlineData: { mimeType: aiSylState.mimeType || 'image/jpeg', data: pureBase64 } }] : [];
+        const res = await callGeminiJsonWithMeta(prompt, 8192, 0.2, extraParts, 'chat', {
+          timeoutMs: 60000,
+          returnErrors: true
+        });
+        if (!res || !res.ok) {
+          renderAiImportErrorBox('aiSylResultPreview', 'AI Syllabus Parse Error', res || { status: 0, errorMessage: 'No response returned from Gemini API' });
+          return;
+        }
+        const data = res.data;
         const weeks = Array.isArray(data?.weeks) ? data.weeks.filter(w => w && (w.topic || (Array.isArray(w.outline) && w.outline.length))) : [];
         const tasks = Array.isArray(data?.tasks) ? data.tasks.filter(x => x && x.title).map(x => ({
           title: String(x.title).trim(),
@@ -8603,12 +8934,23 @@
           checked: true
         })) : [];
         if (!weeks.length && !tasks.length) {
-          showToast('AI 未解析到課綱週次或評量項目，請補充文字', 'api');
+          renderAiImportErrorBox('aiSylResultPreview', 'AI Syllabus Empty Result', {
+            status: 200,
+            model: res.model,
+            errorMessage: 'Gemini API returned HTTP 200 JSON, but neither "weeks" nor "tasks" contained items.',
+            rawResponse: data
+          });
           return;
         }
         aiSylState.parsed = { weeks, tasks };
         renderAiSyllabusPreview();
         if (res.model) showToast(t('generatedByModel')(res.model), 'api');
+      } catch (err) {
+        renderAiImportErrorBox('aiSylResultPreview', 'AI Syllabus Unexpected Error', {
+          status: 0,
+          errorMessage: err?.message || String(err),
+          rawResponse: err
+        });
       } finally {
         aiSylState.loading = false;
         if (btn) {
