@@ -3161,6 +3161,17 @@
       transition: border-color .16s var(--ease), background .16s var(--ease);
     }
     .ai-dropzone:hover, .ai-dropzone.dragover { border-color: #3B82F6; background: #EFF6FF; }
+    .ai-dropzone.paste-flash { border-color: #2563EB; background: #DBEAFE; }
+    .ai-paste-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      margin-top: 10px; padding: 6px 14px; border-radius: 999px;
+      border: 1px solid #CBD5E1; background: #FFFFFF; color: #334155;
+      font-size: 12.5px; font-weight: 600; line-height: 1.2; cursor: pointer;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      transition: border-color .15s var(--ease), background .15s var(--ease), color .15s var(--ease), transform .12s var(--ease);
+    }
+    .ai-paste-btn:hover { border-color: #3B82F6; background: #EFF6FF; color: #1D4ED8; }
+    .ai-paste-btn:active { transform: scale(0.98); }
     .ai-dropzone-thumb {
       max-height: 150px; max-width: 100%; border-radius: 10px; margin-top: 8px; object-fit: contain;
     }
@@ -3753,6 +3764,9 @@
            ondrop="event.preventDefault(); this.classList.remove('dragover'); handleAiTimetableFile(event.dataTransfer.files[0]);">
         <div id="aiTtDropLabel" style="font-size:13.5px; font-weight:600; color:#334155;"></div>
         <div id="aiTtDropSub" style="font-size:12px; color:#64748B; margin-top:4px;"></div>
+        <div>
+          <button type="button" id="aiTtPasteBtn" class="ai-paste-btn" onclick="handleClipboardButtonPaste(event, 'timetable')"></button>
+        </div>
         <div id="aiTtImagePreview"></div>
       </div>
       <textarea id="aiTtTextInput" class="modal-input" rows="4"></textarea>
@@ -3782,6 +3796,9 @@
            ondrop="event.preventDefault(); this.classList.remove('dragover'); handleAiSyllabusFile(event.dataTransfer.files[0]);">
         <div id="aiSylDropLabel" style="font-size:13.5px; font-weight:600; color:#334155;"></div>
         <div id="aiSylDropSub" style="font-size:12px; color:#64748B; margin-top:4px;"></div>
+        <div>
+          <button type="button" id="aiSylPasteBtn" class="ai-paste-btn" onclick="handleClipboardButtonPaste(event, 'syllabus')"></button>
+        </div>
         <div id="aiSylImagePreview"></div>
       </div>
       <textarea id="aiSylTextInput" class="modal-input" rows="4"></textarea>
@@ -4059,7 +4076,7 @@
         ttColEnd: '結束時間',
         ttAddSlot: '＋ 新增節次',
         ttAiHeading: 'AI 自動匯入課表',
-        ttAiDropTitle: '點擊或拖曳上傳課表截圖（選填）',
+        ttAiDropTitle: '點擊選擇檔案、拖曳圖片，或直接按 Ctrl+V / Cmd+V 貼上截圖',
         ttAiDropSub: '支援 PNG / JPG，或直接在下方貼上選課系統純文字',
         ttAiTextPh: '貼上課表文字（例：細胞生物學 王教授 生科二館204 週一 3-4節、週三 3節…）',
         ttAiParseBtn: '開始 AI 解析',
@@ -4085,8 +4102,12 @@
         syllabusTopicPh: '輸入本週主題…',
         syllabusNodePh: '輸入重點（Enter 新增、Tab 縮排、Shift+Tab 反縮排）…',
         syllabusAiHeading: 'AI 匯入課程大綱',
-        syllabusAiDropTitle: '上傳 Syllabus 截圖（選填）',
+        syllabusAiDropTitle: '點擊選擇檔案、拖曳圖片，或直接按 Ctrl+V / Cmd+V 貼上截圖',
         syllabusAiDropSub: '或直接貼上每週課程進度與評量日期文字',
+        aiPasteBtn: '📋 貼上剪貼簿圖片',
+        aiPasteUnsupported: '目前瀏覽器不支援按鈕讀取剪貼簿，請直接按 Ctrl+V 貼上',
+        aiPasteNoImage: '剪貼簿中沒有圖片，請先截圖或複製圖片後再試',
+        aiPasteDenied: '無法讀取剪貼簿權限，請直接按 Ctrl+V / Cmd+V 貼上',
         syllabusAiTextPh: '貼上課程大綱文字（含每週主題、期中期末考或報告日期…）',
         syllabusAiParsing: 'AI 解析課綱中…',
         syllabusAiWeeksFound: n => `解析到 ${n} 週課綱主題與大綱重點`,
@@ -4255,7 +4276,7 @@
         ttColEnd: '结束时间',
         ttAddSlot: '＋ 新增节次',
         ttAiHeading: 'AI 自动导入课表',
-        ttAiDropTitle: '点击或拖拽上传课表截图（选填）',
+        ttAiDropTitle: '点击选择文件、拖拽图片，或直接按 Ctrl+V / Cmd+V 粘贴截图',
         ttAiDropSub: '支持 PNG / JPG，或直接在下方粘贴选课系统纯文本',
         ttAiTextPh: '粘贴课表文字（例：细胞生物学 王教授 生科二馆204 周一 3-4节、周三 3节…）',
         ttAiParseBtn: '开始 AI 解析',
@@ -4281,8 +4302,12 @@
         syllabusTopicPh: '输入本周主题…',
         syllabusNodePh: '输入重点（Enter 新增、Tab 缩进、Shift+Tab 反缩进）…',
         syllabusAiHeading: 'AI 导入课程大纲',
-        syllabusAiDropTitle: '上传 Syllabus 截图（选填）',
+        syllabusAiDropTitle: '点击选择文件、拖拽图片，或直接按 Ctrl+V / Cmd+V 粘贴截图',
         syllabusAiDropSub: '或直接粘贴每周课程进度与考核日期文字',
+        aiPasteBtn: '📋 粘贴剪贴板图片',
+        aiPasteUnsupported: '当前浏览器不支持按钮读取剪贴板，请直接按 Ctrl+V 粘贴',
+        aiPasteNoImage: '剪贴板中没有图片，请先截图或复制图片后再试',
+        aiPasteDenied: '无法获取剪贴板权限，请直接按 Ctrl+V / Cmd+V 粘贴',
         syllabusAiTextPh: '粘贴课程大纲文字（含每周主题、期中期末考或报告日期…）',
         syllabusAiParsing: 'AI 解析课纲中…',
         syllabusAiWeeksFound: n => `解析到 ${n} 周课纲主题与大纲重点`,
@@ -4451,7 +4476,7 @@
         ttColEnd: 'End',
         ttAddSlot: '+ Add Slot',
         ttAiHeading: 'AI Auto-Import Timetable',
-        ttAiDropTitle: 'Click or drop timetable screenshot (optional)',
+        ttAiDropTitle: 'Click to choose file, drop image, or press Ctrl+V / Cmd+V to paste screenshot',
         ttAiDropSub: 'Supports PNG / JPG, or paste raw schedule text below',
         ttAiTextPh: 'Paste course schedule text (e.g., Cell Biology, Prof. Wang, Mon 10:10-12:00…)',
         ttAiParseBtn: 'Parse with AI',
@@ -4477,8 +4502,12 @@
         syllabusTopicPh: 'Enter week topic…',
         syllabusNodePh: 'Type bullet note (Enter new, Tab indent, Shift+Tab outdent)…',
         syllabusAiHeading: 'AI Import Course Syllabus',
-        syllabusAiDropTitle: 'Upload syllabus screenshot (optional)',
+        syllabusAiDropTitle: 'Click to choose file, drop image, or press Ctrl+V / Cmd+V to paste screenshot',
         syllabusAiDropSub: 'Or paste weekly syllabus & exam schedule text below',
+        aiPasteBtn: '📋 Paste Clipboard Image',
+        aiPasteUnsupported: 'Clipboard button unsupported here — press Ctrl+V / Cmd+V directly',
+        aiPasteNoImage: 'No image found in clipboard. Take a screenshot or copy an image first.',
+        aiPasteDenied: 'Clipboard access denied — press Ctrl+V / Cmd+V directly',
         syllabusAiTextPh: 'Paste syllabus text (weekly topics, midterms, essays, deadlines…)',
         syllabusAiParsing: 'Parsing syllabus…',
         syllabusAiWeeksFound: n => `Parsed ${n} weeks of topics & outlines`,
@@ -9077,12 +9106,98 @@
       $('aiSylImagePreview').innerHTML = '';
     }
 
+    // Shared image loader for AI Timetable & AI Syllabus modals (file input, drag-and-drop, Ctrl+V paste, clipboard button)
+    async function handleImportImageFile(file, targetType) {
+      if (!file) return;
+      const isSyllabus = targetType === 'syllabus';
+      const stateObj = isSyllabus ? aiSylState : aiTtState;
+      const previewId = isSyllabus ? 'aiSylImagePreview' : 'aiTtImagePreview';
+      const resultId = isSyllabus ? 'aiSylResultPreview' : 'aiTtResultPreview';
+      const dropzoneId = isSyllabus ? 'aiSylDropzone' : 'aiTtDropzone';
+      const clearFn = isSyllabus ? 'clearAiSyllabusImage' : 'clearAiTimetableImage';
+      const altText = isSyllabus ? 'Syllabus preview' : 'Timetable preview';
+
+      try {
+        const res = await readImageFileAsBase64(file);
+        stateObj.imageBase64 = res.base64;
+        stateObj.mimeType = res.mimeType;
+        stateObj.previewUrl = res.dataUrl;
+        const previewEl = $(previewId);
+        if (previewEl) {
+          previewEl.innerHTML = `
+            <div class="ai-thumb-wrap" onclick="event.stopPropagation()">
+              <img class="ai-dropzone-thumb" src="${res.dataUrl}" alt="${altText}">
+              <button type="button" class="ai-thumb-clear" title="Remove image" onclick="${clearFn}(event)">&times;</button>
+              <div class="ai-thumb-meta">${esc(res.fileName)} (${esc(res.mimeType)})</div>
+            </div>`;
+        }
+        const resultEl = $(resultId);
+        if (resultEl) resultEl.innerHTML = '';
+        const dz = $(dropzoneId);
+        if (dz) {
+          dz.classList.add('paste-flash');
+          setTimeout(() => dz.classList.remove('paste-flash'), 320);
+        }
+      } catch (err) {
+        renderAiImportErrorBox(resultId, 'Image Read Error', { status: 0, errorMessage: err?.message || 'Image load failed', rawResponse: err });
+      }
+    }
+
+    async function handleClipboardButtonPaste(e, targetType) {
+      if (e) {
+        e.stopPropagation();
+        e.preventDefault();
+      }
+      if (!navigator.clipboard || typeof navigator.clipboard.read !== 'function') {
+        showToast(t('aiPasteUnsupported'), 'api');
+        return;
+      }
+      try {
+        const clipboardItems = await navigator.clipboard.read();
+        for (const item of clipboardItems) {
+          const imgType = (item.types || []).find(type => type.startsWith('image/'));
+          if (imgType) {
+            const blob = await item.getType(imgType);
+            const ext = (imgType.split('/')[1] || 'png').replace(/[^a-z0-9]/gi, '') || 'png';
+            const file = typeof File === 'function'
+              ? new File([blob], `clipboard-image.${ext}`, { type: imgType })
+              : blob;
+            await handleImportImageFile(file, targetType);
+            return;
+          }
+        }
+        showToast(t('aiPasteNoImage'), 'api');
+      } catch (err) {
+        showToast(t('aiPasteDenied'), 'api');
+      }
+    }
+
+    document.addEventListener('paste', (e) => {
+      const isSyllabusOpen = isModalOpen('aiSyllabusModal');
+      const isTimetableOpen = isModalOpen('aiTimetableModal');
+      if (!isSyllabusOpen && !isTimetableOpen) return;
+
+      const targetType = isSyllabusOpen ? 'syllabus' : 'timetable';
+      const items = Array.from(e.clipboardData?.items || []);
+      const imageItem = items.find(item => item.type && item.type.startsWith('image/'));
+      let file = imageItem ? imageItem.getAsFile() : null;
+      if (!file) {
+        const files = Array.from(e.clipboardData?.files || []);
+        file = files.find(f => f && f.type && f.type.startsWith('image/')) || null;
+      }
+      if (!file) return; // Plain text paste: do NOT preventDefault so textareas work normally
+
+      e.preventDefault();
+      handleImportImageFile(file, targetType);
+    });
+
     // AI Timetable Import Modal
     function openAiTimetableModal() {
       aiTtState = { imageBase64: '', mimeType: '', previewUrl: '', parsed: null, loading: false };
       $('aiTtModalHeading').textContent = t('ttAiHeading');
       $('aiTtDropLabel').textContent = t('ttAiDropTitle');
       $('aiTtDropSub').textContent = t('ttAiDropSub');
+      if ($('aiTtPasteBtn')) $('aiTtPasteBtn').textContent = t('aiPasteBtn');
       $('aiTtImagePreview').innerHTML = '';
       $('aiTtTextInput').placeholder = t('ttAiTextPh');
       $('aiTtTextInput').value = '';
@@ -9096,22 +9211,7 @@
     }
 
     async function handleAiTimetableFile(file) {
-      if (!file) return;
-      try {
-        const res = await readImageFileAsBase64(file);
-        aiTtState.imageBase64 = res.base64;
-        aiTtState.mimeType = res.mimeType;
-        aiTtState.previewUrl = res.dataUrl;
-        $('aiTtImagePreview').innerHTML = `
-          <div class="ai-thumb-wrap" onclick="event.stopPropagation()">
-            <img class="ai-dropzone-thumb" src="${res.dataUrl}" alt="Timetable preview">
-            <button type="button" class="ai-thumb-clear" title="Remove image" onclick="clearAiTimetableImage(event)">&times;</button>
-            <div class="ai-thumb-meta">${esc(res.fileName)} (${esc(res.mimeType)})</div>
-          </div>`;
-        $('aiTtResultPreview').innerHTML = '';
-      } catch (err) {
-        renderAiImportErrorBox('aiTtResultPreview', 'Image Read Error', { status: 0, errorMessage: err?.message || 'Image load failed', rawResponse: err });
-      }
+      return handleImportImageFile(file, 'timetable');
     }
 
     async function fetchGeminiStructuredImport({ apiKey, model, parts, logTag }) {
@@ -9438,6 +9538,7 @@ ${JSON.stringify(currentSlots)}
       $('aiSylModalHeading').textContent = `${t('syllabusAiHeading')} · ${course.name}`;
       $('aiSylDropLabel').textContent = t('syllabusAiDropTitle');
       $('aiSylDropSub').textContent = t('syllabusAiDropSub');
+      if ($('aiSylPasteBtn')) $('aiSylPasteBtn').textContent = t('aiPasteBtn');
       $('aiSylImagePreview').innerHTML = '';
       $('aiSylTextInput').placeholder = t('syllabusAiTextPh');
       $('aiSylTextInput').value = '';
@@ -9451,22 +9552,7 @@ ${JSON.stringify(currentSlots)}
     }
 
     async function handleAiSyllabusFile(file) {
-      if (!file) return;
-      try {
-        const res = await readImageFileAsBase64(file);
-        aiSylState.imageBase64 = res.base64;
-        aiSylState.mimeType = res.mimeType;
-        aiSylState.previewUrl = res.dataUrl;
-        $('aiSylImagePreview').innerHTML = `
-          <div class="ai-thumb-wrap" onclick="event.stopPropagation()">
-            <img class="ai-dropzone-thumb" src="${res.dataUrl}" alt="Syllabus preview">
-            <button type="button" class="ai-thumb-clear" title="Remove image" onclick="clearAiSyllabusImage(event)">&times;</button>
-            <div class="ai-thumb-meta">${esc(res.fileName)} (${esc(res.mimeType)})</div>
-          </div>`;
-        $('aiSylResultPreview').innerHTML = '';
-      } catch (err) {
-        renderAiImportErrorBox('aiSylResultPreview', 'Image Read Error', { status: 0, errorMessage: err?.message || 'Image load failed', rawResponse: err });
-      }
+      return handleImportImageFile(file, 'syllabus');
     }
 
     async function aiParseSyllabus({ courseName, imageBase64, mimeType, rawText }) {
@@ -11055,6 +11141,9 @@ ${JSON.stringify(currentSlots)}
     // ==========================================
     // 9. Modals & Direct Inline Step Editing
     // ==========================================
+    function isModalOpen(id) {
+      return Boolean($(id)?.classList.contains('open'));
+    }
     function openModal(id, skipHistory = false) {
       const el = $(id);
       if (!el) return;
