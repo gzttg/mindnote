@@ -2357,6 +2357,20 @@
       color: #B91C1C; font-size: 12px; line-height: 1.5;
       text-align: center; word-break: break-word;
     }
+    .chat-tool-pill {
+      align-self: flex-start; max-width: 94%;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px; margin: 2px 0;
+      border-radius: 999px;
+      background: #EFF6FF;
+      border: 1px solid #DBEAFE;
+      color: #1E40AF;
+      font-size: 12px; font-weight: 500; line-height: 1.45;
+      word-break: break-word;
+    }
+    .chat-tool-pill .tool-spark {
+      color: #3B82F6; font-size: 12px; line-height: 1; flex-shrink: 0;
+    }
 
     @keyframes spin { to { transform: rotate(360deg); } }
 
@@ -3306,7 +3320,14 @@
         voiceNoMatch: '找不到符合條件的音色',
         genderFemale: '女聲',
         genderMale: '男聲',
-        backLabel: '返回'
+        backLabel: '返回',
+        cardsCreatedToast: n => `已建立 ${n} 張卡片`,
+        toolCreatedNotes: (n, titles) => `已建立 ${n} 張卡片：${titles}`,
+        toolCompletedNote: title => `已完成卡片：${title}`,
+        toolReopenedNote: title => `已重新開啟卡片：${title}`,
+        toolUpdatedNote: title => `已更新卡片：${title}`,
+        toolDeletedNote: title => `已刪除卡片：${title}`,
+        toolNavigated: label => `已切換至：${label}`
       },
       'zh-CN': {
         brandSub: '极简快速 · 有序行动', newNote: '快速新增笔记', navHome: '今日行动', navCat: '分类',
@@ -3430,7 +3451,14 @@
         voiceNoMatch: '找不到符合条件的音色',
         genderFemale: '女声',
         genderMale: '男声',
-        backLabel: '返回'
+        backLabel: '返回',
+        cardsCreatedToast: n => `已创建 ${n} 张卡片`,
+        toolCreatedNotes: (n, titles) => `已创建 ${n} 张卡片：${titles}`,
+        toolCompletedNote: title => `已完成卡片：${title}`,
+        toolReopenedNote: title => `已重新开启卡片：${title}`,
+        toolUpdatedNote: title => `已更新卡片：${title}`,
+        toolDeletedNote: title => `已删除卡片：${title}`,
+        toolNavigated: label => `已切换至：${label}`
       },
       'en': {
         brandSub: 'Minimal · Action First', newNote: 'New Note', navHome: 'Today Flow', navCat: 'Categories',
@@ -3554,7 +3582,14 @@
         voiceNoMatch: 'No matching voices found',
         genderFemale: 'Female',
         genderMale: 'Male',
-        backLabel: 'Back'
+        backLabel: 'Back',
+        cardsCreatedToast: n => n === 1 ? 'Created 1 card' : `Created ${n} cards`,
+        toolCreatedNotes: (n, titles) => `Created ${n} ${n === 1 ? 'card' : 'cards'}: ${titles}`,
+        toolCompletedNote: title => `Completed card: ${title}`,
+        toolReopenedNote: title => `Reopened card: ${title}`,
+        toolUpdatedNote: title => `Updated card: ${title}`,
+        toolDeletedNote: title => `Deleted card: ${title}`,
+        toolNavigated: label => `Switched view: ${label}`
       }
     };
 
@@ -5107,9 +5142,15 @@
       }
     }
 
-    async function callGeminiSingleModel(model, contents, generationConfig, apiKey, timeoutMs = 15000) {
+    async function callGeminiSingleModel(model, contents, generationConfig, apiKey, timeoutMs = 15000, extraOptions = {}) {
       const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
       const payload = { contents, generationConfig };
+      if (extraOptions && extraOptions.systemInstruction) {
+        payload.systemInstruction = extraOptions.systemInstruction;
+      }
+      if (extraOptions && Array.isArray(extraOptions.tools) && extraOptions.tools.length) {
+        payload.tools = extraOptions.tools;
+      }
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
       try {
@@ -5126,14 +5167,23 @@
           if (!isBadKey) recordModelStatus(model, 'error', String(res.status));
           return { ok: false, status: res.status, error: `${model} (${res.status}): ${msg}` };
         }
-        const parts = data.candidates?.[0]?.content?.parts || [];
-        const text = parts.map(p => p?.text || '').join('').trim();
-        if (!text) {
-          const reason = data.candidates?.[0]?.finishReason || data.promptFeedback?.blockReason || 'Empty response';
+        const candidate = data.candidates?.[0];
+        const rawContent = candidate?.content || null;
+        const parts = rawContent?.parts || [];
+        const text = parts
+          .filter(p => !p?.thought && typeof p?.text === 'string')
+          .map(p => p.text)
+          .join('')
+          .trim();
+        const functionCalls = parts
+          .filter(p => p && p.functionCall && p.functionCall.name)
+          .map(p => p.functionCall);
+        if (!text && !functionCalls.length) {
+          const reason = candidate?.finishReason || data.promptFeedback?.blockReason || 'Empty response';
           return { ok: false, status: 200, error: `${model}: ${reason}` };
         }
         recordModelStatus(model, 'ok');
-        return { ok: true, text, model };
+        return { ok: true, text, parts, rawContent, functionCalls, model };
       } catch (e) {
         const msg = e?.name === 'AbortError' ? 'Request timed out' : (e?.message || 'Network error');
         return { ok: false, status: 0, error: `${model}: ${msg}` };
@@ -5229,12 +5279,16 @@
       });
     }
 
-    async function callGeminiWithFallback(contents, generationConfig, { silent = false, timeoutMs = 15000, role = 'lite' } = {}) {
+    async function callGeminiWithFallback(contents, generationConfig, { silent = false, timeoutMs = 15000, role = 'lite', systemInstruction = null, tools = null } = {}) {
       const apiKey = getStoredGeminiKey();
       if (!apiKey) return { ok: false, error: 'Missing API Key' };
 
+      const extraOptions = {};
+      if (systemInstruction) extraOptions.systemInstruction = systemInstruction;
+      if (Array.isArray(tools) && tools.length) extraOptions.tools = tools;
+
       const primary = getStoredModel(role);
-      const primaryRes = await callGeminiSingleModel(primary, contents, generationConfig, apiKey, timeoutMs);
+      const primaryRes = await callGeminiSingleModel(primary, contents, generationConfig, apiKey, timeoutMs, extraOptions);
       if (primaryRes.ok) {
         if (currentTab === 'settings') renderCurrentView();
         return primaryRes;
@@ -5254,7 +5308,7 @@
         ];
         const candidates = [...new Set(nonErrorFirst)].slice(0, 5);
         for (const model of candidates) {
-          const res = await callGeminiSingleModel(model, contents, generationConfig, apiKey, timeoutMs);
+          const res = await callGeminiSingleModel(model, contents, generationConfig, apiKey, timeoutMs, extraOptions);
           if (res.ok) {
             saveStoredModelForRole(role, model);
             if (currentTab === 'settings') renderCurrentView();
@@ -5499,42 +5553,117 @@
       };
     }
 
+    function normalizeAiDueDate(raw, fallbackDate = todayStr()) {
+      const str = String(raw || '').trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(str)) {
+        const d = new Date(str + 'T00:00:00');
+        if (!Number.isNaN(d.getTime())) return str;
+      }
+      return fallbackDate;
+    }
+
+    function normalizeAiDueTime(raw) {
+      const direct = normalizeDueTime(raw);
+      if (direct) return direct;
+      return extractLocalDueTime(String(raw || ''));
+    }
+
+    function normalizeAiStepsArray(rawSteps) {
+      if (!Array.isArray(rawSteps)) return [];
+      return rawSteps
+        .map(s => (typeof s === 'string' ? s.trim() : String(s?.text || '').trim()))
+        .filter(Boolean)
+        .slice(0, 12)
+        .map(text => ({ id: uid('s'), text, completed: false }));
+    }
+
+    function getCurrentDateTimeMeta() {
+      const now = new Date();
+      const weekdaysZh = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+      const weekdaysEn = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      return {
+        date: ymd(now),
+        weekdayZh: weekdaysZh[now.getDay()],
+        weekdayEn: weekdaysEn[now.getDay()],
+        time24: `${pad(now.getHours())}:${pad(now.getMinutes())}`,
+        time12: now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true })
+      };
+    }
+
+    function normalizeDecomposedCard(rawCard, fallbackType = 'memo', fallbackDate = todayStr()) {
+      if (!rawCard || typeof rawCard !== 'object') return null;
+      const title = String(rawCard.title || rawCard.clean_title || '').trim();
+      if (!title) return null;
+      const rawType = String(rawCard.type || rawCard.category || '').toLowerCase();
+      const type = rawType === 'academic' ? 'academic' : (rawType === 'memo' ? 'memo' : fallbackType);
+      const dueDate = rawCard.dueDate
+        ? normalizeAiDueDate(rawCard.dueDate, fallbackDate)
+        : (Number.isFinite(+rawCard.days) ? getRelativeDateStr(Math.max(0, Math.round(+rawCard.days))) : fallbackDate);
+      const dueTime = normalizeAiDueTime(rawCard.dueTime ?? rawCard.due_time ?? '');
+      const rawContent = String(rawCard.content ?? rawCard.detail ?? '').trim();
+      const content = rawContent && rawContent !== title ? rawContent : '';
+      const reason = String(rawCard.reason ?? rawCard.why ?? '').trim();
+      const steps = normalizeAiStepsArray(rawCard.steps);
+      const tags = Array.isArray(rawCard.tags)
+        ? rawCard.tags.map(x => {
+            const s = String(x || '').trim();
+            return s ? (s.startsWith('#') ? s : '#' + s) : '';
+          }).filter(Boolean).slice(0, 3)
+        : [];
+      return { type, title, content, reason, dueDate, dueTime, steps, tags };
+    }
+
     async function smartPlanTask(rawInput, forceAi = false, attachments = []) {
       const hasAttachments = Array.isArray(attachments) && attachments.length > 0;
-      if (!forceAi && !hasAttachments && isSimpleShortTask(rawInput)) {
-        return { ...localRuleEnginePlan(rawInput), usedAi: false, modelUsed: '' };
-      }
-      const { parts: attParts, textContext } = buildGeminiPartsFromAttachments(attachments);
       const fallbackText = rawInput || (attachments.map(a => a.name).join(', ') || 'Attached Note');
+      if (!forceAi && !hasAttachments && isSimpleShortTask(rawInput)) {
+        const local = localRuleEnginePlan(rawInput);
+        return { cards: [local], usedAi: false, modelUsed: '' };
+      }
+      if (!getStoredGeminiKey() || (typeof navigator !== 'undefined' && navigator.onLine === false)) {
+        const local = localRuleEnginePlan(fallbackText);
+        return { cards: [local], usedAi: false, modelUsed: '' };
+      }
+
+      const { parts: attParts, textContext } = buildGeminiPartsFromAttachments(attachments);
+      const dt = getCurrentDateTimeMeta();
       const prompt = [
-        `Today is ${todayStr()}. You are a smart, flexible, ADHD-friendly personal assistant.`,
-        `Guidelines:`,
-        `1. Language Adaptation: Automatically detect the user's input or attached content language and respond naturally in the exact same language (if Chinese-English mixed, reply in natural Chinese while keeping English terms; if pure English, reply in English).`,
-        `2. Voice STT Repair: Intelligently fix speech-to-text homophone typos, spoken filler words, and self-corrections using context.`,
-        `3. Multimodal Understanding: If images, PDFs, or text files are attached, read and extract key deadlines, tasks, and concise notes from them.`,
-        `4. Natural & Clean Output: Craft a crisp title, helpful optional detail, and brief authentic motivation ("why"). If the title includes a time or time range, ALWAYS write it in 12-hour AM/PM format (e.g., "10:00 AM–12:00 PM"). Do NOT generate action steps.`,
-        `5. Due Time Extraction: If the input specifies a clock time (such as 10:00 AM, 6:30 PM, 18:30, or the start time of a range like 10:00 AM–12:00 PM), return it in 24-hour "HH:MM" format in "due_time"; otherwise return "".`,
-        `6. Category must strictly be "academic" (exams, classes, assignments, papers, research, lab study) or "memo" (daily errands, life, fitness, shopping, personal reminders).`,
-        `7. Output valid JSON ONLY matching: {"category":"academic|memo","clean_title":"string","detail":"string","days":integer,"due_time":"HH:MM or empty string","why":"string","tags":["#tag1","#tag2"]}.`,
-        `User input: ${JSON.stringify(rawInput || 'Please analyze the attached file(s) and create a concise MindNote card.')}${textContext}`
+        `Current local date & time: ${dt.date} (${dt.weekdayEn} / ${dt.weekdayZh}), ${dt.time24} (${dt.time12}).`,
+        `You are MindNote's Multi-Card Smart Decomposition Engine.`,
+        `Parse the user's natural spoken or typed input (and any attached files) into one or more clean, actionable MindNote task cards.`,
+        `STRICT RULES:`,
+        `1. Language Adaptation: Keep the exact language of the user's input (Traditional Chinese, Simplified Chinese, or English). Fix voice STT homophone typos cleanly.`,
+        `2. Strip Filler & Command Words: Remove spoken fillers and meta-commands (e.g., "呃", "那個", "我要", "幫我", "分別創建卡片", "建個待辦", "記一下", "幫我新增", "create cards for"). Output crisp, direct action titles (e.g., "複習細胞生物學", "買牛奶").`,
+        `3. Auto-Split Parallel Tasks: Whenever the user mentions multiple parallel subjects, items, or tasks (e.g., "細胞生物學、有機化學和醫學遺傳學，這些都是我今天要複習的，分別創建卡片"), ALWAYS split them into separate objects inside "cards" (e.g., 3 cards: "複習細胞生物學", "複習有機化學", "複習醫學遺傳學", all type "academic", dueDate "${dt.date}").`,
+        `4. Accurate Relative Date & Time Parsing: Using today = ${dt.date} (${dt.weekdayEn} / ${dt.weekdayZh}) and current time = ${dt.time24}, convert relative phrases ("今天", "明天", "後天", "下週一", "晚上 7 點", "tomorrow 3pm") accurately into "dueDate" ("YYYY-MM-DD") and "dueTime" (24-hour "HH:mm", or "" if no specific clock time is mentioned). If a title itself includes a time range, write it in 12-hour AM/PM format.`,
+        `5. Category ("type"): Must strictly be "academic" (exams, study subjects, classes, assignments, papers, research, lab work) or "memo" (daily errands, life, fitness, shopping, personal reminders).`,
+        `6. Action Steps ("steps"): Default to [] (empty array). ONLY populate "steps" (as an array of short strings) if the user explicitly asks to break down steps.`,
+        `7. Output VALID JSON ONLY matching this exact schema:`,
+        `{"cards":[{"title":"精煉後的任務標題","type":"academic","dueDate":"YYYY-MM-DD","dueTime":"HH:mm 或空字串","content":"補充備註（無則空字串）","steps":[]}]}`,
+        `User input: ${JSON.stringify(rawInput || 'Please analyze the attached file(s) and extract actionable MindNote cards.')}${textContext}`
       ].join('\n');
 
-      const res = await callGeminiJsonWithMeta(prompt, 1200, 0.45, attParts, 'lite');
-      const p = res?.data;
-      if (!p) return { ...localRuleEnginePlan(fallbackText), usedAi: false, modelUsed: '' };
-      const type = p.category === 'academic' ? 'academic' : 'memo';
-      const days = Number.isFinite(+p.days) ? Math.max(0, Math.round(+p.days)) : parseDueOffset(fallbackText);
-      const dueTime = normalizeDueTime(p.due_time) || extractLocalDueTime(fallbackText);
-      return {
-        usedAi: true, modelUsed: res.model, type,
-        title: p.clean_title || fallbackText.slice(0, 26),
-        content: (p.detail && p.detail !== p.clean_title) ? p.detail : '',
-        reason: p.why || '',
-        dueDate: getRelativeDateStr(days),
-        dueTime,
-        steps: [],
-        tags: Array.isArray(p.tags) && p.tags.length ? p.tags.map(x => String(x).startsWith('#') ? String(x) : '#' + x).slice(0, 3) : []
-      };
+      const res = await callGeminiJsonWithMeta(prompt, 1600, 0.25, attParts, 'lite');
+      const data = res?.data;
+      if (!data) {
+        const local = localRuleEnginePlan(fallbackText);
+        return { cards: [local], usedAi: false, modelUsed: '' };
+      }
+
+      const rawList = Array.isArray(data.cards)
+        ? data.cards
+        : (Array.isArray(data.notes) ? data.notes : [data]);
+      const fallbackDate = getRelativeDateStr(parseDueOffset(fallbackText));
+      const cards = rawList
+        .map(item => normalizeDecomposedCard(item, 'memo', fallbackDate))
+        .filter(Boolean);
+
+      if (!cards.length) {
+        const local = localRuleEnginePlan(fallbackText);
+        return { cards: [local], usedAi: false, modelUsed: '' };
+      }
+
+      return { cards, usedAi: true, modelUsed: res.model || '' };
     }
 
     // Button 1 (↑ Up-Arrow) & Desktop Enter: Pure local 0-Token instant add
@@ -5560,7 +5689,7 @@
       commitLocalChange(); playTickChime();
     }
 
-    // Button 2 (Möbius Triangle AI Button): Multimodal Gemini Lite AI capture with spinning Möbius logo
+    // Button 2 (Möbius Triangle AI Button): Multimodal Gemini Lite Multi-Card Decomposition Engine
     async function executeAiQuickCapture() {
       const input = $('quickPromptInput');
       const val = input.value.trim();
@@ -5570,6 +5699,10 @@
 
       if (!getStoredGeminiKey()) {
         showToast(t('needApiKeyToast'), 'api');
+        executeQuickLocalAdd();
+        return;
+      }
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
         executeQuickLocalAdd();
         return;
       }
@@ -5585,19 +5718,46 @@
       renderCurrentView();
 
       try {
-        const p = await smartPlanTask(val, true, atts);
-        if (quickSelectedType !== 'auto') p.type = quickSelectedType;
+        const result = await smartPlanTask(val, true, atts);
         const nowIso = new Date().toISOString();
-        const finalNote = { id: uid('note'), type: p.type, title: p.title, content: p.content, reason: p.reason, createdAt: nowIso, updatedAt: nowIso, dueDate: p.dueDate, dueTime: p.dueTime || '', completed: false, starred: false, tags: p.tags, steps: p.steps };
-        const idx = notes.findIndex(n => n.id === tempId);
-        if (idx !== -1) notes[idx] = finalNote; else notes.unshift(finalNote);
+        const parsedCards = Array.isArray(result?.cards) && result.cards.length
+          ? result.cards
+          : [localRuleEnginePlan(val || atts.map(a => a.name).join(', '))];
+
+        const createdNotes = parsedCards.map((c, i) => {
+          const finalType = quickSelectedType !== 'auto' ? quickSelectedType : c.type;
+          let finalContent = c.content || '';
+          if (i === 0 && atts.length && !result.usedAi) {
+            const attNames = atts.map(a => `📎 ${a.name}`).join(' · ');
+            finalContent = finalContent ? `${finalContent}\n${attNames}` : attNames;
+          }
+          return {
+            id: uid('note'),
+            type: finalType,
+            title: c.title,
+            content: finalContent,
+            reason: c.reason || '',
+            createdAt: nowIso,
+            updatedAt: nowIso,
+            dueDate: c.dueDate || todayStr(),
+            dueTime: c.dueTime || '',
+            completed: false,
+            starred: false,
+            tags: Array.isArray(c.tags) ? c.tags : [],
+            steps: Array.isArray(c.steps) ? c.steps : []
+          };
+        });
+
+        notes = notes.filter(n => n.id !== tempId);
+        notes.unshift(...createdNotes);
         input.value = '';
         pendingAttachments.prompt = [];
         renderAttachmentStrip('prompt');
         commitLocalChange();
-        if (p.usedAi) {
+
+        if (result.usedAi) {
           playSuccessChime();
-          if (p.modelUsed) showToast(t('generatedByModel')(p.modelUsed), 'api');
+          showToast(t('cardsCreatedToast')(createdNotes.length), 'api');
         } else {
           playTickChime();
         }
@@ -8173,7 +8333,7 @@
         const raw = sessionStorage.getItem(CHAT_SESSION_KEY);
         const parsed = raw ? JSON.parse(raw) : [];
         if (Array.isArray(parsed)) {
-          chatHistory = parsed.filter(m => m && (m.role === 'user' || m.role === 'model' || m.role === 'divider' || m.role === 'system')).slice(-60);
+          chatHistory = parsed.filter(m => m && (m.role === 'user' || m.role === 'model' || m.role === 'divider' || m.role === 'system' || m.role === 'tool_action')).slice(-60);
         }
       } catch (e) {}
     }
@@ -8436,6 +8596,9 @@
         if (m.role === 'system') {
           return `<div class="chat-system-notice">${esc(m.text)}</div>`;
         }
+        if (m.role === 'tool_action') {
+          return `<div class="chat-tool-pill"><span class="tool-spark" aria-hidden="true">✦</span><span>${esc(m.text)}</span></div>`;
+        }
         const attHtml = (m.attachments && m.attachments.length)
           ? `<div class="chat-msg-attachments">${m.attachments.map(a =>
               a.kind === 'image' && a.dataUrl
@@ -8463,17 +8626,332 @@
       body.scrollTop = body.scrollHeight;
     }
 
-    function buildChatSystemContextHeader() {
-      const nowTime = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
-      const pending = notes.filter(n => !n.completed && !n.isOptimistic).slice(0, 20);
+    // ==========================================
+    // 9.55 Shared App Context Snapshot & Function Calling Tool Layer (Chat REST + Live WS)
+    // ==========================================
+    const APP_TOOL_DECLARATIONS = [
+      {
+        name: 'create_notes',
+        description: 'Batch-create one or more MindNote task/note cards. Use this whenever the user asks to add, record, remember, or split tasks into cards.',
+        parameters: {
+          type: 'OBJECT',
+          properties: {
+            notes: {
+              type: 'ARRAY',
+              description: 'List of one or more note cards to create.',
+              items: {
+                type: 'OBJECT',
+                properties: {
+                  title: { type: 'STRING', description: 'Clean, concise actionable title with spoken fillers/commands stripped (e.g., "複習細胞生物學").' },
+                  type: { type: 'STRING', enum: ['academic', 'memo'], description: 'Category: "academic" for exams, study, courses, papers, research; "memo" for daily life, errands, fitness, reminders.' },
+                  dueDate: { type: 'STRING', description: 'Due date in YYYY-MM-DD format (default today if unspecified).' },
+                  dueTime: { type: 'STRING', description: 'Optional due time in 24-hour HH:mm format, or empty string "".' },
+                  content: { type: 'STRING', description: 'Optional supplementary note or details; empty string "" if none.' },
+                  steps: {
+                    type: 'ARRAY',
+                    items: { type: 'STRING' },
+                    description: 'Optional action step strings. Leave empty [] unless the user explicitly requests breaking down steps.'
+                  }
+                },
+                required: ['title']
+              }
+            }
+          },
+          required: ['notes']
+        }
+      },
+      {
+        name: 'update_note',
+        description: 'Update an existing MindNote card (title, category, dueDate, dueTime, content, completed status, or action steps). Prefer exact noteId from the context snapshot, or pass titleKeyword to match.',
+        parameters: {
+          type: 'OBJECT',
+          properties: {
+            noteId: { type: 'STRING', description: 'Exact note ID from the active/recent task list in context.' },
+            titleKeyword: { type: 'STRING', description: 'Fallback keyword matching the note title if noteId is not provided.' },
+            title: { type: 'STRING', description: 'Updated title.' },
+            type: { type: 'STRING', enum: ['academic', 'memo'], description: 'Updated category.' },
+            dueDate: { type: 'STRING', description: 'Updated due date in YYYY-MM-DD format, or empty string "" to clear.' },
+            dueTime: { type: 'STRING', description: 'Updated due time in 24-hour HH:mm format, or empty string "" to clear.' },
+            content: { type: 'STRING', description: 'Updated content/notes.' },
+            completed: { type: 'BOOLEAN', description: 'Set true to mark task completed, or false to reopen.' },
+            steps: {
+              type: 'ARRAY',
+              items: { type: 'STRING' },
+              description: 'Optional replacement list of action step strings.'
+            }
+          }
+        }
+      },
+      {
+        name: 'delete_note',
+        description: 'Permanently delete an existing MindNote card by noteId or titleKeyword.',
+        parameters: {
+          type: 'OBJECT',
+          properties: {
+            noteId: { type: 'STRING', description: 'Exact note ID from context.' },
+            titleKeyword: { type: 'STRING', description: 'Fallback keyword matching the note title if noteId is not provided.' }
+          }
+        }
+      },
+      {
+        name: 'navigate_view',
+        description: 'Switch MindNote to a specific page/tab view.',
+        parameters: {
+          type: 'OBJECT',
+          properties: {
+            tab: {
+              type: 'STRING',
+              enum: ['home', 'academic', 'memo', 'calendar', 'settings'],
+              description: 'Target tab: home (Today Flow), academic, memo, calendar, or settings.'
+            }
+          },
+          required: ['tab']
+        }
+      }
+    ];
+
+    function getTabDisplayName(tab) {
+      const map = {
+        home: t('navHome'),
+        academic: t('catAcademic'),
+        memo: t('catMemo'),
+        calendar: t('navCal'),
+        search: t('navSearch'),
+        settings: t('navSettings')
+      };
+      return map[tab] || tab;
+    }
+
+    function getAppContextSnapshot() {
+      const dt = getCurrentDateTimeMeta();
+      const realNotes = notes.filter(n => n && !n.isOptimistic);
+      const pending = realNotes.filter(n => !n.completed);
+      const completed = realNotes.filter(n => n.completed);
+      const dueToday = pending.filter(n => daysUntil(n.dueDate) === 0).length;
+      const overdue = pending.filter(n => { const d = daysUntil(n.dueDate); return d !== null && d < 0; }).length;
+
+      const viewDetails = [];
+      if (currentTab === 'home') viewDetails.push(`flowSort=${flowSort}, allNotesSort=${allNotesSort}`);
+      else if (currentTab === 'calendar') viewDetails.push(`selectedDate=${calSelected}`);
+      else if (currentTab === 'search' && searchKw) viewDetails.push(`searchQuery=${JSON.stringify(searchKw)}`);
+
+      const lines = [
+        `[App State Snapshot]`,
+        `- Local Date & Time: ${dt.date} (${dt.weekdayEn} / ${dt.weekdayZh}), ${dt.time12} (24h: ${dt.time24})`,
+        `- Active Page/Tab: ${currentTab} (${getTabDisplayName(currentTab)})${viewDetails.length ? ` [${viewDetails.join(', ')}]` : ''}`,
+        `- Task Summary: dueToday=${dueToday}, overdue=${overdue}, pending=${pending.length}, completed=${completed.length}`
+      ];
+
+      if (chatIncludeContext) {
+        const activeSlice = pending.slice(0, 25);
+        lines.push(`[Active Task Cards (${activeSlice.length}/${pending.length})]:`);
+        if (activeSlice.length) {
+          activeSlice.forEach((n, idx) => {
+            const timePart = n.dueTime ? ` ${formatTime12h(n.dueTime)} (${n.dueTime})` : '';
+            const stepsDone = Array.isArray(n.steps) ? n.steps.filter(s => s.completed).length : 0;
+            const stepsTotal = Array.isArray(n.steps) ? n.steps.length : 0;
+            const snippet = n.content ? ` | note: ${n.content.replace(/\s+/g, ' ').slice(0, 60)}` : '';
+            lines.push(`${idx + 1}. id="${n.id}" | type="${n.type}" | title="${n.title}" | due="${n.dueDate || 'none'}${timePart}" | completed=false${n.starred ? ' | starred=true' : ''} | steps=${stepsDone}/${stepsTotal}${snippet}`);
+          });
+        } else {
+          lines.push('(No active tasks right now)');
+        }
+
+        const recentDone = completed.slice(0, 6);
+        if (recentDone.length) {
+          lines.push(`[Recent Completed Cards (${recentDone.length}/${completed.length})]:`);
+          recentDone.forEach((n, idx) => {
+            lines.push(`${idx + 1}. id="${n.id}" | type="${n.type}" | title="${n.title}" | due="${n.dueDate || 'none'}" | completed=true`);
+          });
+        }
+      } else {
+        lines.push(`[Active Task Cards]: Attachment toggle is currently OFF (user hid full task list; you can still create cards or navigate views).`);
+      }
+
+      return lines.join('\n');
+    }
+
+    function buildChatSystemInstruction() {
       return [
-        `[System Context — Today is ${todayStr()} ${nowTime}. 請扮演高效能且具備科學時間管理思維的 AI 規劃助手。結合精力曲線、番茄鐘／專注塊、間隔重複與任務優先級原則，根據用戶提供的實際待辦與剩餘時間，給出務實、可立刻執行的具體日程建議與對話回覆。所有時間請使用 12 小時制 AM/PM 表示。Always reply in the SAME language the user writes in (Traditional Chinese, Simplified Chinese, or English).]`,
-        chatIncludeContext
-          ? `[User's Current Active Tasks (${pending.length})]:\n` + (pending.length
-              ? pending.map((n, i) => `${i + 1}. [${n.type === 'academic' ? 'Academic' : 'Memo'}] ${n.title} (Due: ${n.dueDate || 'none'}${n.dueTime ? ' ' + formatTime12h(n.dueTime) : ''}${n.starred ? ', Starred' : ''}${n.steps?.length ? `, Steps: ${n.steps.filter(s => s.completed).length}/${n.steps.length}` : ''})`).join('\n')
-              : '(No active tasks right now)')
-          : ''
-      ].filter(Boolean).join('\n');
+        `You are MindNote's intelligent personal planning & action assistant with scientific time-management thinking (energy curves, focus blocks, spaced repetition, prioritization).`,
+        `Always reply naturally in the SAME language the user uses (Traditional Chinese, Simplified Chinese, or English). Display clock times in 12-hour AM/PM format in natural language replies (and use 24-hour "HH:mm" when calling tools).`,
+        `[Direct Action Protocol — IMPORTANT]:`,
+        `- You have direct tools to control the MindNote app: create_notes, update_note, delete_note, and navigate_view.`,
+        `- Whenever the user asks to create, add, split, modify, reschedule, complete/reopen, or delete cards, or switch app pages/tabs, ALWAYS call the corresponding tool directly instead of only giving text suggestions.`,
+        `- When creating multiple parallel tasks/subjects, batch them into a single create_notes call with crisp, filler-free action titles.`,
+        `- Keep "steps" empty ([]) unless the user explicitly asks to break down action steps.`,
+        `- After tool execution completes, confirm concisely what you did based on the tool result.`,
+        '',
+        getAppContextSnapshot()
+      ].join('\n');
+    }
+
+    function buildChatSystemContextHeader() {
+      return buildChatSystemInstruction();
+    }
+
+    function appendChatToolPill(summaryText) {
+      if (!summaryText) return;
+      if (typeof liveSession !== 'undefined' && liveSession.active) {
+        liveSession.currentAiMsgId = null;
+      }
+      chatHistory.push({ id: uid('tool'), role: 'tool_action', text: String(summaryText) });
+      saveChatHistorySession();
+      renderChatDrawer();
+    }
+
+    function findNoteForTool(noteId, titleKeyword) {
+      const realNotes = notes.filter(n => n && !n.isOptimistic);
+      const cleanId = String(noteId || '').trim();
+      if (cleanId) {
+        const byId = realNotes.find(n => n.id === cleanId);
+        if (byId) return byId;
+      }
+      const kw = String(titleKeyword || '').trim().toLowerCase();
+      if (!kw) return null;
+      const exactActive = realNotes.find(n => !n.completed && n.title.toLowerCase() === kw);
+      if (exactActive) return exactActive;
+      const partialActive = realNotes.find(n => !n.completed && n.title.toLowerCase().includes(kw));
+      if (partialActive) return partialActive;
+      const exactAny = realNotes.find(n => n.title.toLowerCase() === kw);
+      if (exactAny) return exactAny;
+      return realNotes.find(n => n.title.toLowerCase().includes(kw)) || null;
+    }
+
+    function executeAppTool(name, args = {}) {
+      const safeArgs = (args && typeof args === 'object') ? args : {};
+      const nowIso = new Date().toISOString();
+
+      if (name === 'create_notes') {
+        const rawItems = Array.isArray(safeArgs.notes)
+          ? safeArgs.notes
+          : (Array.isArray(safeArgs.cards) ? safeArgs.cards : (safeArgs.title ? [safeArgs] : []));
+        const createdNotes = [];
+        for (const item of rawItems) {
+          const norm = normalizeDecomposedCard(item, 'memo', todayStr());
+          if (!norm) continue;
+          createdNotes.push({
+            id: uid('note'),
+            type: norm.type,
+            title: norm.title,
+            content: norm.content,
+            reason: norm.reason || '',
+            createdAt: nowIso,
+            updatedAt: nowIso,
+            dueDate: norm.dueDate || todayStr(),
+            dueTime: norm.dueTime || '',
+            completed: false,
+            starred: false,
+            tags: norm.tags || [],
+            steps: norm.steps || []
+          });
+        }
+        if (!createdNotes.length) {
+          return { ok: false, error: 'No valid notes provided to create.' };
+        }
+        notes.unshift(...createdNotes);
+        commitLocalChange();
+        playSuccessChime();
+        const sep = currentLang === 'en' ? ', ' : '、';
+        const titlesList = createdNotes.map(n => n.title).join(sep);
+        appendChatToolPill(t('toolCreatedNotes')(createdNotes.length, titlesList));
+        return {
+          ok: true,
+          createdCount: createdNotes.length,
+          ids: createdNotes.map(n => n.id),
+          notes: createdNotes.map(n => ({
+            id: n.id,
+            title: n.title,
+            type: n.type,
+            dueDate: n.dueDate,
+            dueTime: n.dueTime
+          }))
+        };
+      }
+
+      if (name === 'update_note') {
+        const target = findNoteForTool(safeArgs.noteId, safeArgs.titleKeyword);
+        if (!target) {
+          return { ok: false, error: 'Matching note card not found.' };
+        }
+        const prevCompleted = Boolean(target.completed);
+        const updated = { ...target, updatedAt: nowIso };
+        if (typeof safeArgs.title === 'string' && safeArgs.title.trim()) {
+          updated.title = safeArgs.title.trim();
+        }
+        if (safeArgs.type === 'academic' || safeArgs.type === 'memo') {
+          updated.type = safeArgs.type;
+        }
+        if (typeof safeArgs.dueDate === 'string') {
+          const dd = safeArgs.dueDate.trim();
+          updated.dueDate = dd ? normalizeAiDueDate(dd, target.dueDate || todayStr()) : '';
+        }
+        if (typeof safeArgs.dueTime === 'string') {
+          const dtVal = safeArgs.dueTime.trim();
+          updated.dueTime = dtVal ? normalizeAiDueTime(dtVal) : '';
+        }
+        if (typeof safeArgs.content === 'string') {
+          updated.content = safeArgs.content.trim();
+        }
+        if (typeof safeArgs.completed === 'boolean') {
+          updated.completed = safeArgs.completed;
+        }
+        if (Array.isArray(safeArgs.steps)) {
+          updated.steps = normalizeAiStepsArray(safeArgs.steps);
+        }
+
+        notes = notes.map(n => n.id === target.id ? updated : n);
+        commitLocalChange();
+        playTickChime();
+
+        if (typeof safeArgs.completed === 'boolean' && safeArgs.completed !== prevCompleted) {
+          appendChatToolPill(safeArgs.completed ? t('toolCompletedNote')(updated.title) : t('toolReopenedNote')(updated.title));
+        } else {
+          appendChatToolPill(t('toolUpdatedNote')(updated.title));
+        }
+
+        return {
+          ok: true,
+          id: updated.id,
+          title: updated.title,
+          type: updated.type,
+          dueDate: updated.dueDate,
+          dueTime: updated.dueTime,
+          completed: updated.completed,
+          stepsCount: updated.steps.length
+        };
+      }
+
+      if (name === 'delete_note') {
+        const target = findNoteForTool(safeArgs.noteId, safeArgs.titleKeyword);
+        if (!target) {
+          return { ok: false, error: 'Matching note card not found.' };
+        }
+        notes = notes.filter(n => n.id !== target.id);
+        recordDeletedIds([target.id]);
+        commitLocalChange();
+        playTickChime();
+        appendChatToolPill(t('toolDeletedNote')(target.title));
+        return {
+          ok: true,
+          deletedId: target.id,
+          title: target.title
+        };
+      }
+
+      if (name === 'navigate_view') {
+        const validTabs = ['home', 'academic', 'memo', 'calendar', 'settings'];
+        const tab = String(safeArgs.tab || '').trim().toLowerCase();
+        if (!validTabs.includes(tab)) {
+          return { ok: false, error: `Invalid tab "${tab}". Allowed: ${validTabs.join(', ')}` };
+        }
+        switchNavTab(tab);
+        playTickChime();
+        appendChatToolPill(t('toolNavigated')(getTabDisplayName(tab)));
+        return { ok: true, tab, label: getTabDisplayName(tab) };
+      }
+
+      return { ok: false, error: `Unknown tool: ${name}` };
     }
 
     async function sendChatMessage() {
@@ -8492,26 +8970,79 @@
       isChatLoading = true;
       renderChatDrawer();
 
-      const contextHeader = buildChatSystemContextHeader();
       const recent = chatHistory.filter(m => m.role === 'user' || m.role === 'model').slice(-14);
-      const contents = recent.map((m, idx) => {
+      // Ensure contents always begins with a user turn for strict REST API compliance
+      const firstUserIdx = recent.findIndex(m => m.role === 'user');
+      const trimmedRecent = firstUserIdx > 0 ? recent.slice(firstUserIdx) : recent;
+      const contents = trimmedRecent.map(m => {
         const { parts: attParts, textContext } = buildGeminiPartsFromAttachments(m.attachments || []);
         const baseMsgText = m.text || (attParts.length ? 'Please analyze the attached file(s).' : '');
-        const fullText = (idx === 0 && m.role === 'user' ? `${contextHeader}\n\n${baseMsgText}` : baseMsgText) + textContext;
         return {
           role: m.role,
-          parts: [...attParts, { text: fullText }]
+          parts: [...attParts, { text: baseMsgText + textContext }]
         };
       });
 
-      const res = await callGeminiWithFallback(contents, { temperature: 0.5, maxOutputTokens: 1500 }, { silent: true, timeoutMs: 28000, role: 'chat' });
+      const MAX_TOOL_ROUNDS = 4;
+      let lastRes = null;
+      let finalText = '';
+      let finalModel = '';
+      let executedAnyTool = false;
+
+      for (let round = 0; round < MAX_TOOL_ROUNDS; round++) {
+        lastRes = await callGeminiWithFallback(
+          contents,
+          { temperature: 0.5, maxOutputTokens: 1500 },
+          {
+            silent: true,
+            timeoutMs: 28000,
+            role: 'chat',
+            systemInstruction: { parts: [{ text: buildChatSystemInstruction() }] },
+            tools: [{ functionDeclarations: APP_TOOL_DECLARATIONS }]
+          }
+        );
+        if (!lastRes.ok) break;
+        if (lastRes.model) finalModel = lastRes.model;
+
+        const fcs = Array.isArray(lastRes.functionCalls) ? lastRes.functionCalls : [];
+        if (!fcs.length) {
+          finalText = lastRes.text || '';
+          break;
+        }
+
+        executedAnyTool = true;
+        contents.push(lastRes.rawContent || {
+          role: 'model',
+          parts: fcs.map(fc => ({ functionCall: fc }))
+        });
+
+        const responseParts = fcs.map(fc => {
+          const toolResult = executeAppTool(fc.name, fc.args || {});
+          return {
+            functionResponse: {
+              name: fc.name,
+              response: { result: toolResult }
+            }
+          };
+        });
+        contents.push({
+          role: 'user',
+          parts: responseParts
+        });
+
+        if (lastRes.text) finalText = lastRes.text;
+      }
+
       isChatLoading = false;
-      if (res.ok) {
-        chatHistory.push({ id: uid('cm'), role: 'model', text: res.text, modelUsed: res.model });
-        if ($('chatModelBadge') && res.model) $('chatModelBadge').textContent = res.model;
-        playTickChime();
-      } else {
-        chatHistory.push({ id: uid('cm'), role: 'model', text: `⚠️ ${res.error}` });
+      if (lastRes && lastRes.ok) {
+        const replyText = finalText || (executedAnyTool ? (currentLang === 'en' ? 'Done! I have updated your MindNote.' : (currentLang === 'zh-CN' ? '已完成操作。' : '已完成操作。')) : '');
+        if (replyText) {
+          chatHistory.push({ id: uid('cm'), role: 'model', text: replyText, modelUsed: finalModel || lastRes.model });
+        }
+        if ($('chatModelBadge') && (finalModel || lastRes.model)) $('chatModelBadge').textContent = finalModel || lastRes.model;
+        if (!executedAnyTool) playTickChime();
+      } else if (lastRes) {
+        chatHistory.push({ id: uid('cm'), role: 'model', text: `⚠️ ${lastRes.error}` });
       }
       saveChatHistorySession();
       renderChatDrawer();
@@ -8906,7 +9437,7 @@
           const selectedVoice = typeof getStoredLiveVoice === 'function' ? getStoredLiveVoice() : 'Zephyr';
           const selectedPace = typeof getStoredLivePace === 'function' ? getStoredLivePace() : 1.0;
           const paceInstruction = typeof getLivePaceInstruction === 'function' ? getLivePaceInstruction(selectedPace) : '';
-          const systemText = [buildChatSystemContextHeader(), paceInstruction].filter(Boolean).join('\n');
+          const systemText = [buildChatSystemInstruction(), paceInstruction].filter(Boolean).join('\n');
           ws.send(JSON.stringify({
             setup: {
               model: `models/${liveSession.modelName}`,
@@ -8921,6 +9452,7 @@
                 }
               },
               systemInstruction: { parts: [{ text: systemText }] },
+              tools: [{ functionDeclarations: APP_TOOL_DECLARATIONS }],
               inputAudioTranscription: {},
               outputAudioTranscription: {}
             }
@@ -8963,6 +9495,31 @@
         if (msg.setupComplete) {
           liveSession.wsReady = true;
           playTickChime();
+          return;
+        }
+
+        // Native Gemini Live Function Calling (Tool Calls -> Execute -> Tool Response)
+        if (msg.toolCall && Array.isArray(msg.toolCall.functionCalls)) {
+          const functionResponses = msg.toolCall.functionCalls.map(fc => {
+            const result = executeAppTool(fc.name, fc.args || {});
+            return {
+              id: fc.id,
+              name: fc.name,
+              response: { result }
+            };
+          });
+          try {
+            ws.send(JSON.stringify({
+              toolResponse: { functionResponses }
+            }));
+          } catch (toolSendErr) {
+            console.warn('[Gemini Live] Failed to send toolResponse:', toolSendErr);
+          }
+          return;
+        }
+
+        if (msg.toolCallCancellation) {
+          console.log('[Gemini Live] toolCallCancellation:', msg.toolCallCancellation);
           return;
         }
 
