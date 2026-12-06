@@ -862,12 +862,36 @@
       border: 1px solid rgba(15, 23, 42, .06);
       box-shadow: 0 2px 10px rgba(15, 23, 42, .04);
       display: inline-flex; align-items: center; gap: 9px;
-      transition: transform .35s var(--spring), box-shadow .25s var(--ease), border-color .25s var(--ease);
+      cursor: pointer; font-family: inherit; text-align: left; color: inherit;
+      appearance: none; -webkit-appearance: none;
+      transition: transform .35s var(--spring), box-shadow .25s var(--ease), border-color .25s var(--ease), background-color .2s var(--ease);
     }
     .stat:hover {
       transform: translateY(-2px);
       border-color: rgba(15, 23, 42, .12);
       box-shadow: var(--shadow-2);
+    }
+    .stat:active { transform: translateY(0) scale(.98); }
+    .stat:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    .stat.active {
+      background: #F0F7FF;
+      border-color: #93C5FD;
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, .14), 0 4px 14px rgba(37, 99, 235, .08);
+    }
+    .stat.active[data-filter="today"] {
+      background: #FFFBEB;
+      border-color: #FCD34D;
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, .14), 0 4px 14px rgba(180, 83, 9, .08);
+    }
+    .stat.active[data-filter="overdue"] {
+      background: #FFF1F2;
+      border-color: #FDA4AF;
+      box-shadow: 0 0 0 2px rgba(225, 29, 72, .13), 0 4px 14px rgba(190, 18, 60, .08);
+    }
+    .stat.active[data-filter="done"] {
+      background: #ECFDF5;
+      border-color: #6EE7B7;
+      box-shadow: 0 0 0 2px rgba(22, 163, 74, .13), 0 4px 14px rgba(21, 128, 61, .08);
     }
     .stat:hover .stat-icon { transform: scale(1.06); }
     .stat-icon {
@@ -950,7 +974,50 @@
     .gemini-advice-text { font-size: 13.5px; color: #1F1F1F; line-height: 1.5; flex: 1; min-width: 200px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .gemini-advice-text b { color: #0B57D0; display: inline-flex; align-items: center; gap: 5px; }
 
-    /* De-cluttered Borderless Tech List for Priority Flow */
+    /* Unified Today Flow Workspace & View Switcher */
+    .home-unified-section { margin-top: 4px; }
+    .home-unified-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap; margin-bottom: 14px;
+    }
+    .home-unified-controls {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .view-mode-switcher {
+      display: inline-flex;
+      align-items: center;
+      background: #F1F5F9;
+      padding: 3px;
+      border-radius: 999px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .view-mode-btn {
+      width: 32px;
+      height: 28px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: #64748B;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.16s ease;
+    }
+    .view-mode-btn:hover { color: #0F172A; }
+    .view-mode-btn.active {
+      background: #FFFFFF;
+      color: #0F172A;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+    }
+    .home-list-panel {
+      padding: 8px 16px;
+      margin-bottom: 0;
+    }
+
+    /* De-cluttered Borderless Tech List for Today Flow List View */
     .priority-list { display: flex; flex-direction: column; gap: 0; }
     .task-row {
       position: relative;
@@ -960,13 +1027,25 @@
       border: none;
       border-radius: 0;
       border-bottom: 1px solid rgba(15, 23, 42, .06);
-      transition: background-color .18s ease, border-radius .18s ease, border-color .18s ease;
+      transition: background-color .18s ease, border-radius .18s ease, border-color .18s ease, opacity .18s ease;
     }
     .task-row:last-child { border-bottom: none; }
     .task-row:hover {
       background: #F8FAFC;
       border-radius: 12px;
       border-bottom-color: transparent;
+    }
+    .task-row.is-done { opacity: .62; }
+    .task-row.is-done .task-row-title {
+      text-decoration: line-through;
+      text-decoration-color: rgba(15, 23, 42, .35);
+      color: #64748B;
+    }
+    .task-row.batch-selected {
+      background: #F0F6FF;
+      border-radius: 12px;
+      border-bottom-color: transparent;
+      box-shadow: inset 0 0 0 1px var(--primary);
     }
     .task-row.ai-picked {
       background: #F3F7FF;
@@ -992,7 +1071,7 @@
       overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
     .task-row-meta {
-      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
     }
     .task-cat-pill {
       display: inline-flex; align-items: center; gap: 4px;
@@ -1002,6 +1081,17 @@
     }
     .task-cat-pill.cat-academic { background: rgba(225, 29, 72, .08); color: #E11D48; }
     .task-cat-pill.cat-memo { background: rgba(2, 132, 199, .09); color: #0284C7; }
+    .task-course-chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 11.5px; font-weight: 500; color: #475569;
+      white-space: nowrap; max-width: 220px; overflow: hidden; text-overflow: ellipsis;
+    }
+    .task-work-tag {
+      display: inline-flex; align-items: center;
+      font-size: 10.5px; font-weight: 600; color: #475569;
+      background: #F1F5F9; padding: 1px 6px; border-radius: 999px;
+      white-space: nowrap;
+    }
     .task-step-wrap {
       display: inline-flex; align-items: center; gap: 6px;
       font-size: 11.5px; font-weight: 600; color: #64748B;
@@ -1156,22 +1246,30 @@
     .mobile-step-count { display: none; }
 
     /* Progressive Disclosure: Hover-Reveal Secondary Actions */
-    .card-actions {
+    .card-actions,
+    .note-card-actions {
       display: flex; align-items: center; gap: 4px; flex-shrink: 0;
       opacity: 0;
       transform: translateY(4px) scale(.97);
       pointer-events: none;
-      transition: opacity .25s var(--spring), transform .25s var(--spring);
+      transition: opacity .22s ease, transform .22s var(--spring);
     }
     .card:hover .card-actions,
     .card:focus-within .card-actions,
-    .card.is-done .card-actions {
+    .card.is-done .card-actions,
+    .note-card:hover .note-card-actions,
+    .note-card:focus-within .note-card-actions {
       opacity: 1;
       transform: translateY(0) scale(1);
       pointer-events: auto;
     }
     @media (hover: none), (pointer: coarse) {
-      .card-actions { opacity: 1; transform: none; pointer-events: auto; }
+      .card-actions,
+      .note-card-actions {
+        opacity: 0.92 !important;
+        transform: none !important;
+        pointer-events: auto !important;
+      }
     }
 
     .star-btn { opacity: .5; transition: opacity .2s var(--ease), background-color .2s var(--ease), transform .35s var(--spring); }
@@ -2539,7 +2637,23 @@
       .stat-label { font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
       .col-select { display: none; }
 
-      /* High-Density Compact Mobile Cards with Permanent ✓ Done Footer */
+      .home-unified-head {
+        align-items: flex-start;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+      .home-unified-controls {
+        width: 100%;
+        gap: 6px;
+      }
+      .home-unified-controls .sort-select {
+        height: 32px;
+        font-size: 12.5px;
+        padding: 0 24px 0 10px;
+      }
+      .home-list-panel { padding: 6px 10px; }
+
+      /* High-Density Compact Mobile Cards with Permanent Sprint & ✓ Done Footer */
       .card-grid, .card-grid[data-cols] { grid-template-columns: 1fr; gap: 10px; }
       .card { padding: 12px 14px; gap: 6px; border-radius: 16px; }
       .card .star-btn.sm { width: 24px; height: 24px; }
@@ -2556,17 +2670,25 @@
         border-top: 1px solid rgba(15, 23, 42, .05);
         order: 3;
       }
-      .card-actions {
+      .card-actions,
+      .note-card-actions {
         display: flex !important;
-        opacity: 1 !important;
+        gap: 5px;
+        opacity: 0.92 !important;
         transform: none !important;
         pointer-events: auto !important;
         margin-left: auto;
       }
-      .card-actions .btn { display: none; }
+      .card-actions .btn {
+        display: inline-flex;
+        height: 28px;
+        padding: 0 9px;
+        font-size: 12px;
+        border-radius: 999px;
+      }
       .card-actions .check-pill {
         height: 28px;
-        padding: 0 12px;
+        padding: 0 11px;
         font-size: 12px;
       }
       .mobile-step-count {
@@ -4148,7 +4270,15 @@
         syllabusCurrentWeek: '本週',
         moreCoursesMobile: n => `更多 (${n}) ⌄`,
         allCoursesSheetTitle: '全部科目',
-        courseTaskCount: n => `${n} 筆課業`
+        courseTaskCount: n => `${n} 筆課業`,
+        viewList: '清單視圖',
+        viewCard: '卡片視圖',
+        filterCatAll: '全部分類',
+        batchComplete: '標記完成',
+        batchExit: '退出',
+        emptyToday: '今天沒有待辦，先喘口氣吧。',
+        emptyOverdue: '太棒了！目前沒有逾期任務。',
+        emptyDone: '目前還沒有已完成的任務。'
       },
       'zh-CN': {
         brandSub: '极简快速 · 有序行动', newNote: '快速新增笔记', navHome: '今日行动', navCat: '分类',
@@ -4349,7 +4479,15 @@
         syllabusCurrentWeek: '本周',
         moreCoursesMobile: n => `更多 (${n}) ⌄`,
         allCoursesSheetTitle: '全部科目',
-        courseTaskCount: n => `${n} 项课业`
+        courseTaskCount: n => `${n} 项课业`,
+        viewList: '列表视图',
+        viewCard: '卡片视图',
+        filterCatAll: '全部分类',
+        batchComplete: '标记完成',
+        batchExit: '退出',
+        emptyToday: '今天没有待办，先喘口气吧。',
+        emptyOverdue: '太棒了！目前没有逾期任务。',
+        emptyDone: '目前还没有已完成的任务。'
       },
       'en': {
         brandSub: 'Minimal · Action First', newNote: 'New Note', navHome: 'Today Flow', navCat: 'Categories',
@@ -4550,7 +4688,15 @@
         syllabusCurrentWeek: 'This Week',
         moreCoursesMobile: n => `More (${n}) ⌄`,
         allCoursesSheetTitle: 'All Courses',
-        courseTaskCount: n => `${n} ${n === 1 ? 'task' : 'tasks'}`
+        courseTaskCount: n => `${n} ${n === 1 ? 'task' : 'tasks'}`,
+        viewList: 'List view',
+        viewCard: 'Card view',
+        filterCatAll: 'All Categories',
+        batchComplete: 'Complete',
+        batchExit: 'Exit',
+        emptyToday: 'Nothing due today. Enjoy the breather.',
+        emptyOverdue: 'Great! No overdue tasks.',
+        emptyDone: 'No completed tasks yet.'
       }
     };
 
@@ -4679,7 +4825,9 @@
       emptyTray: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h5l2 3h4l2-3h5"/><path d="M5.4 5h13.2L21 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6L5.4 5Z"/></svg>',
       emptyLeaf: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c2-7 7-12 14-14-1 7-6 12-14 14Z"/><path d="M5 19c4-4 8-7 12-9"/></svg>',
       arrowUp: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>',
-      fileDoc: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>'
+      fileDoc: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>',
+      viewList: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1" fill="currentColor" stroke="none"/></svg>',
+      viewCard: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.8"/></svg>'
     };
 
     const DEFAULT_NOTES = [
@@ -5591,7 +5739,14 @@
     // ==========================================
     let currentTab = 'home';
     const VALID_TASK_SORT_MODES = ['all', '7days', 'today', 'due', 'starred', 'newest'];
-    let flowSort = localStorage.getItem('mindnote_sort') || '7days';
+    let homeViewMode = localStorage.getItem('mindnote_home_view_mode') || 'card';
+    if (homeViewMode !== 'list' && homeViewMode !== 'card') homeViewMode = 'card';
+    let homeStatFilter = 'active'; // 'active' | 'today' | 'overdue' | 'done'
+    let homeCatFilter = localStorage.getItem('mindnote_home_cat') || 'all'; // 'all' | 'academic' | 'memo'
+    if (!['all', 'academic', 'memo'].includes(homeCatFilter)) homeCatFilter = 'all';
+    let homeSort = localStorage.getItem('mindnote_home_sort') || 'all';
+    if (!VALID_TASK_SORT_MODES.includes(homeSort)) homeSort = 'all';
+    let flowSort = homeSort;
     let allNotesSort = localStorage.getItem('mindnote_all_sort') || 'due';
     let academicSortMode = localStorage.getItem('mindnote_academic_sort') || 'all';
     if (!VALID_TASK_SORT_MODES.includes(academicSortMode)) academicSortMode = 'all';
@@ -5611,10 +5766,39 @@
     let aiPickResult = null; // { id, reason }
     let isAskingGemini = false;
 
-    function setFlowSort(val) {
-      flowSort = val;
-      localStorage.setItem('mindnote_sort', val);
+    function setHomeViewMode(mode) {
+      homeViewMode = mode === 'list' ? 'list' : 'card';
+      localStorage.setItem('mindnote_home_view_mode', homeViewMode);
+      haptic(6);
       renderCurrentView();
+    }
+
+    function toggleHomeStatFilter(filter) {
+      const valid = ['active', 'today', 'overdue', 'done'];
+      const target = valid.includes(filter) ? filter : 'active';
+      homeStatFilter = homeStatFilter === target ? 'active' : target;
+      if (isBatchMode) selectedNoteIds.clear();
+      haptic(6);
+      renderCurrentView();
+    }
+
+    function setHomeCatFilter(cat) {
+      homeCatFilter = ['all', 'academic', 'memo'].includes(cat) ? cat : 'all';
+      localStorage.setItem('mindnote_home_cat', homeCatFilter);
+      renderCurrentView();
+    }
+
+    function setHomeSort(val) {
+      const next = VALID_TASK_SORT_MODES.includes(val) ? val : 'all';
+      homeSort = next;
+      flowSort = next;
+      localStorage.setItem('mindnote_home_sort', next);
+      localStorage.setItem('mindnote_sort', next);
+      renderCurrentView();
+    }
+
+    function setFlowSort(val) {
+      setHomeSort(val);
     }
 
     function setAllNotesSort(val) {
@@ -5659,6 +5843,25 @@
       const ids = currentViewIds.filter(id => !String(id).startsWith('temp-'));
       selectedNoteIds = selectedNoteIds.size === ids.length ? new Set() : new Set(ids);
       renderCurrentView();
+    }
+    function completeBatchSelected() {
+      if (!selectedNoteIds.size) return;
+      const nowIso = new Date().toISOString();
+      const pos = { ...lastPointer };
+      let changed = 0;
+      notes = notes.map(n => {
+        if (!selectedNoteIds.has(n.id)) return n;
+        if (aiPickResult?.id === n.id) aiPickResult = null;
+        if (!n.completed) changed++;
+        return { ...n, completed: true, updatedAt: nowIso };
+      });
+      selectedNoteIds.clear();
+      haptic(18);
+      if (changed > 0) {
+        burst(pos.x, pos.y);
+        playSuccessChime();
+      }
+      commitLocalChange();
     }
     async function deleteBatchSelected() {
       if (!selectedNoteIds.size) return;
@@ -7535,8 +7738,9 @@
       const allSel = ids.length > 0 && selectedNoteIds.size === ids.length;
       return `
         <button class="btn btn-text sm" onclick="selectAllCurrentNotes()">${allSel ? t('unselectAll') : t('selectAll')}</button>
+        <button class="btn btn-outlined sm" onclick="completeBatchSelected()" ${!selectedNoteIds.size ? 'disabled' : ''}>${ICON.check}<span>${t('batchComplete')} (${selectedNoteIds.size})</span></button>
         <button class="btn btn-danger sm" onclick="deleteBatchSelected()" ${!selectedNoteIds.size ? 'disabled' : ''}>${ICON.trash}<span>${t('deleteSel')} (${selectedNoteIds.size})</span></button>
-        <button class="btn btn-filled sm" onclick="toggleBatchMode()">${t('done')}</button>`;
+        <button class="btn btn-filled sm" onclick="toggleBatchMode()">${t('batchExit')}</button>`;
     }
 
     function getDueTimestamp(n) {
@@ -7630,7 +7834,7 @@
       const stepDone = stepTotal ? n.steps.filter(s => s.completed).length : 0;
       const hasTags = Boolean(n.tags && n.tags.length);
       return `
-        <article class="card cat-${n.type} ${sel ? 'batch-selected' : ''} ${n.completed ? 'is-done' : ''} ${picked ? 'ai-picked' : ''}" data-note-id="${esc(n.id)}" style="--i:${i}" onclick="handleCardClick('${esc(n.id)}', event)">
+        <article class="card note-card cat-${n.type} ${sel ? 'batch-selected' : ''} ${n.completed ? 'is-done' : ''} ${picked ? 'ai-picked' : ''}" data-note-id="${esc(n.id)}" style="--i:${i}" onclick="handleCardClick('${esc(n.id)}', event)">
           <div class="card-top">
             <div class="row gap8">
               ${isBatchMode ? `<label class="round-check" style="--c:var(--primary)" onclick="event.stopPropagation()"><input type="checkbox" ${sel ? 'checked' : ''} onchange="toggleSelectNote('${esc(n.id)}', event)"><span></span></label>` : ''}
@@ -7650,7 +7854,7 @@
               <div class="card-tags">${(n.tags || []).map(x => `<span class="tag">${esc(x)}</span>`).join('')}</div>
               ${stepTotal ? `<span class="mobile-step-count">${stepDone}/${stepTotal}</span>` : ''}
             </div>
-            <div class="card-actions">
+            <div class="card-actions note-card-actions">
               ${n.completed ? '' : `<button class="btn btn-text xs" onclick="event.stopPropagation(); openSprintModal('${esc(n.id)}')">${ICON.timer}<span>${t('sprint')}</span></button>`}
               <button class="check-pill ${n.completed ? 'done' : ''}" onclick="event.stopPropagation(); toggleNoteComplete('${esc(n.id)}')">${ICON.check}<span>${n.completed ? t('completed') : t('done')}</span></button>
             </div>
@@ -7658,7 +7862,7 @@
         </article>`;
     }
 
-    // Long-press (~500ms) on any note card to enter batch multi-select mode
+    // Long-press (~500ms) on any note card or list row to enter batch multi-select mode
     let longPressTimer = null;
     let longPressStart = null;
     let suppressCardClickUntil = 0;
@@ -7671,7 +7875,7 @@
     document.addEventListener('pointerdown', e => {
       if (e.button !== 0 && e.pointerType === 'mouse') return;
       if (e.target.closest('button, input, label, a')) return;
-      const card = e.target.closest('.card[data-note-id]');
+      const card = e.target.closest('.card[data-note-id], .task-row[data-note-id]');
       if (!card || card.classList.contains('thinking')) return;
       cancelCardLongPress();
       const noteId = card.dataset.noteId;
@@ -7739,6 +7943,69 @@
       return h < 11 ? ['早安', '先做一件小事就好'] : h < 18 ? ['下午好', '保持你的節奏'] : ['晚上好', '收個漂亮的尾'];
     }
 
+    function getHomeFilteredNotes() {
+      let base = notes.filter(n => {
+        if (n.isOptimistic) return homeStatFilter !== 'done';
+        if (homeStatFilter === 'done') return Boolean(n.completed);
+        if (n.completed) return false;
+        if (homeStatFilter === 'today') return daysUntil(n.dueDate) === 0;
+        if (homeStatFilter === 'overdue') {
+          const d = daysUntil(n.dueDate);
+          return d !== null && d < 0;
+        }
+        return true; // 'active'
+      });
+
+      if (homeCatFilter === 'academic' || homeCatFilter === 'memo') {
+        base = base.filter(n => n.isOptimistic || n.type === homeCatFilter);
+      }
+
+      if (homeStatFilter === 'active') {
+        return applyTaskFilterAndSort(base, homeSort);
+      }
+      return sortNotes(base, homeSort);
+    }
+
+    function renderHomeListRowHtml(n, i, pickedNoteId) {
+      if (n.isOptimistic) {
+        return `
+          <div class="task-row cat-auto" style="--i:${i}; background:#F6F2FC; border-radius:12px;">
+            <span style="color:#9B72CB;">${ICON.spinner}</span>
+            <div class="task-row-main"><div class="task-row-title" style="color:#5B3E96;">${esc(n.title)}</div></div>
+          </div>`;
+      }
+      const sel = selectedNoteIds.has(n.id);
+      const stepTotal = n.steps?.length || 0;
+      const stepDone = stepTotal ? n.steps.filter(s => s.completed).length : 0;
+      const stepPct = stepTotal ? Math.round(stepDone / stepTotal * 100) : 0;
+      const course = n.type === 'academic' ? getCourseById(n.courseId) : null;
+      const workTag = n.type === 'academic' ? String(n.workTag || '').trim() : '';
+
+      const leftCheckHtml = isBatchMode
+        ? `<label class="round-check" style="--c:var(--primary)" onclick="event.stopPropagation()"><input type="checkbox" ${sel ? 'checked' : ''} onchange="toggleSelectNote('${esc(n.id)}', event)"><span></span></label>`
+        : `<label class="round-check" onclick="event.stopPropagation()"><input type="checkbox" ${n.completed ? 'checked' : ''} onchange="toggleNoteComplete('${esc(n.id)}')"><span></span></label>`;
+
+      return `
+        <div class="task-row cat-${n.type} ${n.completed ? 'is-done' : ''} ${sel ? 'batch-selected' : ''} ${pickedNoteId === n.id ? 'ai-picked' : ''}" data-note-id="${esc(n.id)}" style="--i:${i}">
+          ${leftCheckHtml}
+          <div class="task-row-main" onclick="handleCardClick('${esc(n.id)}', event)">
+            <div class="task-row-body">
+              <div class="task-row-title">${esc(n.title)}</div>
+              <div class="task-row-meta">
+                <span class="task-cat-pill cat-${n.type}">${catLabel(n.type)}</span>
+                ${course ? `<span class="task-course-chip"><span class="card-course-dot" style="background:${esc(course.color)}"></span><span>${esc(course.name)}</span></span>` : ''}
+                ${workTag ? `<span class="task-work-tag">${esc(workTag)}</span>` : ''}
+                ${stepTotal ? `<span class="task-step-wrap"><span>${stepDone}/${stepTotal}</span><span class="task-mini-progress"><i style="width:${stepPct}%"></i></span></span>` : ''}
+              </div>
+            </div>
+          </div>
+          <div class="task-row-right">
+            ${n.completed ? '' : getDueBadgeHtml(n.dueDate, n.dueTime)}
+            ${n.completed ? '' : `<button type="button" class="task-sprint-btn" onclick="event.stopPropagation(); openSprintModal('${esc(n.id)}')" title="${esc(t('sprint'))}" aria-label="${esc(t('sprint'))}">${ICON.timer}</button>`}
+          </div>
+        </div>`;
+    }
+
     function renderHomeView(container) {
       const locale = currentLang === 'en' ? 'en-US' : currentLang;
       const todayFormatted = new Intl.DateTimeFormat(locale, { month: 'long', day: 'numeric', weekday: 'long' }).format(new Date());
@@ -7746,14 +8013,28 @@
       const real = notes.filter(n => !n.isOptimistic);
       const dueToday = real.filter(n => !n.completed && daysUntil(n.dueDate) === 0).length;
       const overdue = real.filter(n => { const d = daysUntil(n.dueDate); return !n.completed && d !== null && d < 0; }).length;
+      const activeCount = real.filter(n => !n.completed).length;
       const doneCount = real.filter(n => n.completed).length;
 
-      // Priority Flow Filtering & Sorting (Default: strict due date/time ascending, overdue first)
-      const flowList = applyTaskFilterAndSort(notes.filter(n => !n.completed), flowSort);
-
-      const allSorted = sortNotes(notes, allNotesSort);
-      currentViewIds = allSorted.map(n => n.id);
+      const filteredNotes = getHomeFilteredNotes();
+      currentViewIds = filteredNotes.map(n => n.id);
       const pickedNote = aiPickResult ? notes.find(n => n.id === aiPickResult.id && !n.completed) : null;
+
+      const sectionTitleMap = {
+        active: t('navHome'),
+        today: t('statToday'),
+        overdue: t('statOver'),
+        done: t('statDone')
+      };
+      const sectionTitle = sectionTitleMap[homeStatFilter] || t('navHome');
+
+      const emptyMsgMap = {
+        today: t('emptyToday'),
+        overdue: t('emptyOverdue'),
+        done: t('emptyDone'),
+        active: real.length ? t('emptyFlow') : t('emptyNotes')
+      };
+      const emptyMsg = emptyMsgMap[homeStatFilter] || t('emptyFlow');
 
       const cloudSt = getEffectiveCloudStatus();
       const cloudTip = getCloudStatusTitle(cloudSt);
@@ -7769,28 +8050,38 @@
             <h1 class="display"><span id="heroGreetingAccent" class="greeting-accent hero-greeting-accent">${gHead}</span>${currentLang === 'en' ? ', ' : '，'}${gTail}</h1>
           </div>
           <div class="stat-row">
-            <div class="stat" style="--i:0"><div class="stat-icon tone-amber">${ICON.statSun}</div><div class="stat-meta"><div class="stat-num">${dueToday}</div><div class="stat-label">${t('statToday')}</div></div></div>
-            <div class="stat" style="--i:1"><div class="stat-icon tone-crimson">${ICON.statAlert}</div><div class="stat-meta"><div class="stat-num" style="color:${overdue ? 'var(--academic-strong)' : 'inherit'}">${overdue}</div><div class="stat-label">${t('statOver')}</div></div></div>
-            <div class="stat" style="--i:2"><div class="stat-icon tone-azure">${ICON.statPin}</div><div class="stat-meta"><div class="stat-num">${real.filter(n => !n.completed).length}</div><div class="stat-label">${t('statPending')}</div></div></div>
-            <div class="stat" style="--i:3"><div class="stat-icon tone-emerald">${ICON.statDone}</div><div class="stat-meta"><div class="stat-num" style="color:var(--green-strong)">${doneCount}</div><div class="stat-label">${t('statDone')}</div></div></div>
+            <button type="button" class="stat ${homeStatFilter === 'today' ? 'active' : ''}" data-filter="today" aria-pressed="${homeStatFilter === 'today'}" onclick="toggleHomeStatFilter('today')" style="--i:0"><div class="stat-icon tone-amber">${ICON.statSun}</div><div class="stat-meta"><div class="stat-num">${dueToday}</div><div class="stat-label">${t('statToday')}</div></div></button>
+            <button type="button" class="stat ${homeStatFilter === 'overdue' ? 'active' : ''}" data-filter="overdue" aria-pressed="${homeStatFilter === 'overdue'}" onclick="toggleHomeStatFilter('overdue')" style="--i:1"><div class="stat-icon tone-crimson">${ICON.statAlert}</div><div class="stat-meta"><div class="stat-num" style="color:${overdue ? 'var(--academic-strong)' : 'inherit'}">${overdue}</div><div class="stat-label">${t('statOver')}</div></div></button>
+            <button type="button" class="stat ${homeStatFilter === 'active' ? 'active' : ''}" data-filter="active" aria-pressed="${homeStatFilter === 'active'}" onclick="toggleHomeStatFilter('active')" style="--i:2"><div class="stat-icon tone-azure">${ICON.statPin}</div><div class="stat-meta"><div class="stat-num">${activeCount}</div><div class="stat-label">${t('statPending')}</div></div></button>
+            <button type="button" class="stat ${homeStatFilter === 'done' ? 'active' : ''}" data-filter="done" aria-pressed="${homeStatFilter === 'done'}" onclick="toggleHomeStatFilter('done')" style="--i:3"><div class="stat-icon tone-emerald">${ICON.statDone}</div><div class="stat-meta"><div class="stat-num" style="color:var(--green-strong)">${doneCount}</div><div class="stat-label">${t('statDone')}</div></div></button>
           </div>
         </div>
 
-        <section class="panel priority-panel" style="--i:2">
-          <div class="panel-head">
-            <div class="panel-title">
-              <span>${t('priorityFlow')}</span>
-              <span class="hint">(${flowList.length})</span>
-            </div>
-            <div class="row gap8 wrap">
-              <select class="sort-select" onchange="setFlowSort(this.value)">
-                <option value="7days" ${flowSort === '7days' ? 'selected' : ''}>${t('sort7d')}</option>
-                <option value="all" ${flowSort === 'all' ? 'selected' : ''}>${t('sortAll')}</option>
-                <option value="today" ${flowSort === 'today' ? 'selected' : ''}>${t('sortToday')}</option>
-                <option value="due" ${flowSort === 'due' ? 'selected' : ''}>${t('sortDue')}</option>
-                <option value="starred" ${flowSort === 'starred' ? 'selected' : ''}>${t('sortStar')}</option>
-                <option value="newest" ${flowSort === 'newest' ? 'selected' : ''}>${t('sortNew')}</option>
+        <section id="homeUnifiedSection" class="home-unified-section">
+          <div class="panel-head home-unified-head">
+            <h2 class="section-title">
+              <span>${sectionTitle}</span>
+              <span class="hint" style="font-weight:500;">(${filteredNotes.length})</span>
+            </h2>
+            <div class="home-unified-controls">
+              <div id="homeViewToggle" class="view-mode-switcher" role="group" aria-label="View mode">
+                <button type="button" class="view-mode-btn ${homeViewMode === 'list' ? 'active' : ''}" data-view="list" aria-pressed="${homeViewMode === 'list'}" title="${esc(t('viewList'))}" aria-label="${esc(t('viewList'))}" onclick="setHomeViewMode('list')">${ICON.viewList}</button>
+                <button type="button" class="view-mode-btn ${homeViewMode === 'card' ? 'active' : ''}" data-view="card" aria-pressed="${homeViewMode === 'card'}" title="${esc(t('viewCard'))}" aria-label="${esc(t('viewCard'))}" onclick="setHomeViewMode('card')">${ICON.viewCard}</button>
+              </div>
+              <select class="sort-select home-cat-select" aria-label="Category filter" onchange="setHomeCatFilter(this.value)">
+                <option value="all" ${homeCatFilter === 'all' ? 'selected' : ''}>${t('filterCatAll')}</option>
+                <option value="academic" ${homeCatFilter === 'academic' ? 'selected' : ''}>${t('academicShort')}</option>
+                <option value="memo" ${homeCatFilter === 'memo' ? 'selected' : ''}>${t('memoShort')}</option>
               </select>
+              <select class="sort-select home-sort-select" aria-label="Sort" onchange="setHomeSort(this.value)">
+                <option value="all" ${homeSort === 'all' ? 'selected' : ''}>${t('sortAll')}</option>
+                <option value="7days" ${homeSort === '7days' ? 'selected' : ''}>${t('sort7d')}</option>
+                <option value="today" ${homeSort === 'today' ? 'selected' : ''}>${t('sortToday')}</option>
+                <option value="due" ${homeSort === 'due' ? 'selected' : ''}>${t('sortDue')}</option>
+                <option value="starred" ${homeSort === 'starred' ? 'selected' : ''}>${t('sortStar')}</option>
+                <option value="newest" ${homeSort === 'newest' ? 'selected' : ''}>${t('sortNew')}</option>
+              </select>
+              ${batchToolbarHtml()}
               <button class="btn btn-ask-gemini sm" onclick="askGeminiWhatToDo()" ${isAskingGemini ? 'disabled' : ''}>
                 ${isAskingGemini ? ICON.spinner : ICON.spark}
                 <span>${isAskingGemini ? t('askingGemini') : t('askGemini')}</span>
@@ -7809,61 +8100,13 @@
               </div>
             </div>` : ''}
 
-          <div class="priority-list">
-            ${!flowList.length ? `<p style="text-align:center; padding:20px; color:var(--muted);">${t('emptyFlow')}</p>` : ''}
-            ${flowList.slice(0, 7).map((n, i) => {
-              if (n.isOptimistic) {
-                return `
-              <div class="task-row cat-auto" style="--i:${i}; background:#F6F2FC; border-radius:12px;">
-                <span style="color:#9B72CB;">${ICON.spinner}</span>
-                <div class="task-row-main"><div class="task-row-title" style="color:#5B3E96;">${esc(n.title)}</div></div>
-              </div>`;
-              }
-              const stepTotal = n.steps?.length || 0;
-              const stepDone = stepTotal ? n.steps.filter(s => s.completed).length : 0;
-              const stepPct = stepTotal ? Math.round(stepDone / stepTotal * 100) : 0;
-              return `
-              <div class="task-row cat-${n.type} ${pickedNote?.id === n.id ? 'ai-picked' : ''}" style="--i:${i}">
-                <label class="round-check" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleNoteComplete('${esc(n.id)}')"><span></span></label>
-                <div class="task-row-main" onclick="openLightboxModal('${esc(n.id)}')">
-                  <div class="task-row-body">
-                    <div class="task-row-title">${esc(n.title)}</div>
-                    <div class="task-row-meta">
-                      <span class="task-cat-pill cat-${n.type}">${catLabel(n.type)}</span>
-                      ${stepTotal ? `<span class="task-step-wrap"><span>${stepDone}/${stepTotal}</span><span class="task-mini-progress"><i style="width:${stepPct}%"></i></span></span>` : ''}
-                    </div>
-                  </div>
-                </div>
-                <div class="task-row-right">
-                  ${getDueBadgeHtml(n.dueDate, n.dueTime)}
-                  <button type="button" class="task-sprint-btn" onclick="openSprintModal('${esc(n.id)}')" title="${esc(t('sprint'))}" aria-label="${esc(t('sprint'))}">${ICON.timer}</button>
-                </div>
-              </div>`;
-            }).join('')}
-          </div>
-        </section>
-
-        <div class="panel-head">
-          <h2 class="section-title">${t('allNotes')} <span class="hint" style="font-weight:500;">${allSorted.length}</span></h2>
-          <div class="row gap8 wrap">
-            <select class="sort-select col-select" aria-label="Grid columns" onchange="setCardGridCols(this.value)">
-              <option value="auto" ${cardGridCols === 'auto' ? 'selected' : ''}>${t('colAuto')}</option>
-              <option value="2" ${cardGridCols === '2' ? 'selected' : ''}>${t('col2')}</option>
-              <option value="3" ${cardGridCols === '3' ? 'selected' : ''}>${t('col3')}</option>
-              <option value="4" ${cardGridCols === '4' ? 'selected' : ''}>${t('col4')}</option>
-            </select>
-            <select class="sort-select" onchange="setAllNotesSort(this.value)">
-              <option value="due" ${allNotesSort === 'due' ? 'selected' : ''}>${t('sortDue')}</option>
-              <option value="newest" ${allNotesSort === 'newest' ? 'selected' : ''}>${t('sortNew')}</option>
-              <option value="starred" ${allNotesSort === 'starred' ? 'selected' : ''}>${t('sortStar')}</option>
-              <option value="category" ${allNotesSort === 'category' ? 'selected' : ''}>${t('sortCategory')}</option>
-            </select>
-            ${batchToolbarHtml()}
-          </div>
-        </div>
-        <div class="card-grid" data-cols="${cardGridCols}">
-          ${allSorted.length ? allSorted.map((n, i) => renderCompactCardHtml(n, i)).join('') : `<div class="empty"><div class="empty-icon">${ICON.emptyHorizon}</div><div>${t('emptyNotes')}</div></div>`}
-        </div>`;
+          ${!filteredNotes.length
+            ? `<div class="empty"><div class="empty-icon">${ICON.emptyHorizon}</div><div>${emptyMsg}</div></div>`
+            : homeViewMode === 'list'
+              ? `<div class="panel priority-panel home-list-panel"><div class="priority-list">${filteredNotes.map((n, i) => renderHomeListRowHtml(n, i, pickedNote?.id)).join('')}</div></div>`
+              : `<div class="card-grid" data-cols="${cardGridCols}">${filteredNotes.map((n, i) => renderCompactCardHtml(n, i)).join('')}</div>`
+          }
+        </section>`;
     }
 
     let categorySearchKw = { academic: '', memo: '' };
@@ -11978,7 +12221,7 @@ ${JSON.stringify(currentSlots)}
       const activeCourses = getActiveCourses();
 
       const viewDetails = [];
-      if (currentTab === 'home') viewDetails.push(`flowSort=${flowSort}, allNotesSort=${allNotesSort}`);
+      if (currentTab === 'home') viewDetails.push(`homeViewMode=${homeViewMode}, homeStatFilter=${homeStatFilter}, homeCatFilter=${homeCatFilter}, homeSort=${homeSort}`);
       else if (currentTab === 'calendar') viewDetails.push(`selectedDate=${calSelected}`);
       else if (currentTab === 'timetable') viewDetails.push(`semester=${JSON.stringify(timetableConfig.semester)}`);
       else if (currentTab === 'academic' && selectedAcademicCourseId !== 'all') {
