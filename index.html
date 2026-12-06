@@ -2699,6 +2699,362 @@
       }
       #appToast { bottom: calc(150px + env(safe-area-inset-bottom)); }
     }
+
+    /* ==========================================
+       Timetable, Academic Course Workspace & RemNote Outliner
+       ========================================== */
+    .cat-mini-search {
+      display: inline-flex; align-items: center; gap: 6px;
+      height: 36px; padding: 0 11px;
+      background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 999px;
+      color: #64748B; transition: border-color .18s var(--ease), box-shadow .18s var(--ease);
+      min-width: 150px; max-width: 240px;
+    }
+    .cat-mini-search:focus-within {
+      border-color: #93C5FD; box-shadow: 0 0 0 3px rgba(59,130,246,.10); color: #1E293B;
+    }
+    .cat-mini-search svg { width: 14px; height: 14px; flex-shrink: 0; }
+    .cat-mini-search input {
+      border: none; outline: none; background: transparent;
+      font-size: 13px; color: #0F172A; width: 100%; min-width: 0; font-family: inherit;
+    }
+    .cat-mini-search input::placeholder { color: #94A3B8; }
+    .cat-mini-search-clear {
+      border: none; background: transparent; color: #94A3B8; cursor: pointer;
+      padding: 0 2px; font-size: 12px; line-height: 1; display: inline-flex; align-items: center;
+    }
+    .cat-mini-search-clear:hover { color: #334155; }
+
+    /* Course micro-metadata on cards */
+    .card-course-meta {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11.5px; font-weight: 600; color: #475569;
+      margin-bottom: 6px; max-width: 100%; overflow: hidden;
+    }
+    .card-course-dot {
+      width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0;
+    }
+    .card-course-name {
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .card-worktag-sep { color: #CBD5E1; flex-shrink: 0; }
+    .card-worktag-text { color: #64748B; font-weight: 500; white-space: nowrap; flex-shrink: 0; }
+
+    /* Academic Course Capsule Bar */
+    .course-capsule-bar {
+      display: flex; align-items: center; gap: 8px;
+      overflow-x: auto; padding: 2px 2px 10px; margin-bottom: 14px;
+      scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    }
+    .course-capsule-bar::-webkit-scrollbar { display: none; }
+    .course-capsule {
+      display: inline-flex; align-items: center; gap: 7px;
+      height: 34px; padding: 0 13px; border-radius: 999px;
+      border: 1px solid #E2E8F0; background: #FFFFFF;
+      color: #475569; font-size: 13px; font-weight: 600; font-family: inherit;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+      transition: background .16s var(--ease), border-color .16s var(--ease), color .16s var(--ease), box-shadow .16s var(--ease);
+    }
+    .course-capsule:hover { border-color: #CBD5E1; background: #F8FAFC; color: #0F172A; }
+    .course-capsule.active {
+      background: #0B1F44; border-color: #0B1F44; color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(11,31,68,.16);
+    }
+    .course-capsule.add-btn {
+      border-style: dashed; border-color: #CBD5E1; background: transparent; color: #64748B;
+    }
+    .course-capsule.add-btn:hover { border-color: #94A3B8; color: #0F172A; background: #F8FAFC; }
+    .course-capsule-dot {
+      width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+    }
+    .course-capsule.active .course-capsule-dot { box-shadow: 0 0 0 1.5px rgba(255,255,255,.85); }
+
+    /* Course Workspace Header & Subtabs */
+    .course-workspace-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      padding: 16px 20px; margin-bottom: 16px;
+      background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px;
+    }
+    .course-workspace-info { display: flex; align-items: flex-start; gap: 12px; min-width: 0; flex: 1; }
+    .course-workspace-swatch {
+      width: 12px; height: 12px; border-radius: 50%; margin-top: 7px; flex-shrink: 0;
+    }
+    .course-workspace-title {
+      font-size: 19px; font-weight: 700; color: #0F172A; line-height: 1.3;
+    }
+    .course-workspace-meta {
+      font-size: 12.5px; color: #64748B; margin-top: 3px; line-height: 1.5;
+      font-variant-numeric: tabular-nums;
+    }
+    .course-subtabs {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 4px; background: #F1F5F9; border-radius: 12px; margin-bottom: 16px;
+    }
+    .course-subtab-btn {
+      border: none; background: transparent; color: #64748B;
+      padding: 7px 14px; border-radius: 9px; font-size: 13px; font-weight: 600; font-family: inherit;
+      cursor: pointer; white-space: nowrap; transition: background .16s var(--ease), color .16s var(--ease), box-shadow .16s var(--ease);
+    }
+    .course-subtab-btn:hover { color: #0F172A; }
+    .course-subtab-btn.active {
+      background: #FFFFFF; color: #0B1F44; box-shadow: 0 1px 3px rgba(15,23,42,.08);
+    }
+    .worktag-filter-row {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 14px;
+    }
+    .worktag-chip {
+      border: 1px solid #E2E8F0; background: #FFFFFF; color: #475569;
+      padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600; font-family: inherit;
+      cursor: pointer; white-space: nowrap; transition: all .15s var(--ease);
+    }
+    .worktag-chip:hover { border-color: #CBD5E1; color: #0F172A; }
+    .worktag-chip.active { background: #EBF1FF; border-color: #BFDBFE; color: #1D4ED8; }
+
+    /* RemNote-Style Syllabus & Indented Outliner */
+    .syllabus-toolbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .syllabus-list { display: flex; flex-direction: column; gap: 10px; }
+    .syllabus-week-card {
+      background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px;
+      overflow: hidden; transition: border-color .16s var(--ease);
+    }
+    .syllabus-week-card:focus-within { border-color: #CBD5E1; }
+    .syllabus-week-head {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 14px; background: #FAFCFF;
+      border-bottom: 1px solid transparent;
+    }
+    .syllabus-week-card.expanded .syllabus-week-head { border-bottom-color: #F1F5F9; }
+    .syllabus-chevron-btn {
+      width: 26px; height: 26px; border-radius: 8px; border: none; background: transparent;
+      color: #64748B; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; transition: background .15s var(--ease), transform .18s var(--ease);
+    }
+    .syllabus-chevron-btn:hover { background: #EFF6FF; color: #1E293B; }
+    .syllabus-week-card.expanded .syllabus-chevron-btn svg { transform: rotate(90deg); }
+    .syllabus-week-badge {
+      font-size: 12px; font-weight: 700; color: #334155;
+      font-variant-numeric: tabular-nums; white-space: nowrap; flex-shrink: 0;
+      min-width: 58px;
+    }
+    .syllabus-topic-input {
+      flex: 1; min-width: 0; border: none; outline: none; background: transparent;
+      font-size: 14px; font-weight: 600; color: #0F172A; font-family: inherit;
+      padding: 4px 6px; border-radius: 6px;
+    }
+    .syllabus-topic-input:focus { background: #FFFFFF; box-shadow: inset 0 0 0 1px #DBEAFE; }
+    .syllabus-topic-input::placeholder { color: #94A3B8; font-weight: 400; }
+    .syllabus-week-count {
+      font-size: 11.5px; color: #94A3B8; font-variant-numeric: tabular-nums; white-space: nowrap;
+    }
+    .outline-body { padding: 10px 14px 14px 18px; }
+    .outline-list { display: flex; flex-direction: column; gap: 2px; }
+    .outline-node-row {
+      position: relative; display: flex; align-items: center; gap: 6px;
+      min-height: 30px; border-radius: 8px;
+      transition: background .12s var(--ease);
+    }
+    .outline-node-row:hover, .outline-node-row:focus-within { background: #F8FAFC; }
+    .outline-guide-line {
+      position: absolute; top: 0; bottom: 0; width: 1px;
+      background: #E2E8F0; pointer-events: none;
+    }
+    .outline-bullet-btn {
+      width: 22px; height: 22px; border: none; background: transparent; padding: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; flex-shrink: 0; border-radius: 999px; position: relative; z-index: 1;
+    }
+    .outline-bullet-dot {
+      width: 5.5px; height: 5.5px; border-radius: 50%; background: #64748B;
+      transition: transform .15s var(--ease), box-shadow .15s var(--ease), background .15s var(--ease);
+    }
+    .outline-bullet-btn.has-children .outline-bullet-dot { background: #334155; }
+    .outline-bullet-btn.has-children:hover .outline-bullet-dot {
+      box-shadow: 0 0 0 4.5px rgba(100,116,139,.18); transform: scale(1.1);
+    }
+    .outline-bullet-btn.is-collapsed .outline-bullet-dot {
+      background: #2563EB; box-shadow: 0 0 0 4.5px rgba(37,99,235,.16);
+    }
+    .outline-text-input {
+      flex: 1; min-width: 0; border: none; outline: none; background: transparent;
+      font-size: 13.8px; line-height: 1.55; color: #1E293B; font-family: inherit;
+      padding: 4px 4px;
+    }
+    .outline-text-input::placeholder { color: #CBD5E1; }
+    .outline-indent-actions {
+      display: inline-flex; align-items: center; gap: 2px; padding-right: 4px;
+      opacity: 0; transition: opacity .15s var(--ease); flex-shrink: 0;
+    }
+    .outline-node-row:hover .outline-indent-actions,
+    .outline-node-row:focus-within .outline-indent-actions { opacity: 1; }
+    .outline-indent-btn {
+      width: 24px; height: 24px; border: none; background: transparent; border-radius: 6px;
+      color: #64748B; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .outline-indent-btn:hover { background: #E2E8F0; color: #0F172A; }
+
+    /* Timetable View */
+    .tt-toolbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .tt-semester-wrap { display: flex; align-items: center; gap: 8px; }
+    .tt-semester-input {
+      font-size: 26px; font-weight: 800; color: #0F172A; letter-spacing: -.02em;
+      border: 1px solid transparent; background: transparent; border-radius: 10px;
+      padding: 3px 8px 3px 2px; font-family: inherit; width: auto; min-width: 140px; max-width: 280px;
+      transition: background .16s var(--ease), border-color .16s var(--ease);
+    }
+    .tt-semester-input:hover { background: #F1F5F9; }
+    .tt-semester-input:focus { outline: none; background: #FFFFFF; border-color: #93C5FD; box-shadow: 0 0 0 3px rgba(59,130,246,.10); }
+    .tt-panel {
+      background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 18px;
+      overflow: hidden;
+    }
+    .tt-scroll-wrap {
+      width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    }
+    .tt-grid {
+      display: grid;
+      grid-template-columns: 78px repeat(var(--tt-days, 5), minmax(112px, 1fr));
+      grid-auto-rows: minmax(66px, auto);
+      min-width: calc(78px + var(--tt-days, 5) * 112px);
+      background: #FFFFFF;
+    }
+    .tt-corner {
+      grid-row: 1; grid-column: 1;
+      border-bottom: 1px solid #E2E8F0; border-right: 1px solid #E2E8F0;
+      background: #F8FAFC; display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 600; color: #94A3B8; min-height: 44px;
+    }
+    .tt-day-head {
+      grid-row: 1;
+      border-bottom: 1px solid #E2E8F0; border-right: 1px solid #F1F5F9;
+      background: #F8FAFC; min-height: 44px;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      font-size: 13px; font-weight: 700; color: #334155;
+    }
+    .tt-day-head:last-of-type { border-right: none; }
+    .tt-day-head.is-today { color: #1D4ED8; background: #EFF6FF; }
+    .tt-slot-axis {
+      grid-column: 1;
+      border-bottom: 1px solid #F1F5F9; border-right: 1px solid #E2E8F0;
+      background: #FAFCFF; padding: 6px 4px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .tt-slot-time { font-size: 10.5px; color: #94A3B8; line-height: 1.2; }
+    .tt-slot-circle {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: #EEF2FF; color: #334155;
+      font-size: 11.5px; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .tt-empty-cell {
+      border-bottom: 1px solid #F1F5F9; border-right: 1px solid #F1F5F9;
+      background: transparent; cursor: pointer; position: relative;
+      transition: background .14s var(--ease);
+    }
+    .tt-empty-cell:hover { background: #F8FAFC; }
+    .tt-empty-cell::after {
+      content: "+"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      color: #CBD5E1; font-size: 18px; font-weight: 400; opacity: 0; transition: opacity .14s var(--ease);
+    }
+    .tt-empty-cell:hover::after { opacity: 1; }
+    .tt-course-block {
+      margin: 4px; padding: 8px 10px 8px 11px;
+      border-radius: 10px; border-left: 3.5px solid var(--c-accent, #2563EB);
+      background: var(--c-tint, #EFF6FF);
+      cursor: pointer; position: relative; z-index: 2;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 4px;
+      overflow: hidden; min-height: 0;
+      transition: transform .15s var(--ease), box-shadow .15s var(--ease), filter .15s var(--ease);
+    }
+    .tt-course-block:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(15,23,42,.08);
+    }
+    .tt-course-title {
+      font-size: 13px; font-weight: 700; color: #0F172A; line-height: 1.3;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      padding-right: 20px;
+    }
+    .tt-course-sub {
+      font-size: 11px; color: #475569; line-height: 1.3;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .tt-course-jump {
+      position: absolute; top: 5px; right: 5px;
+      width: 22px; height: 22px; border-radius: 6px; border: none;
+      background: rgba(255,255,255,.72); color: #334155;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; opacity: 0.78; transition: opacity .15s var(--ease), background .15s var(--ease);
+    }
+    .tt-course-jump:hover { opacity: 1; background: #FFFFFF; color: #0B1F44; }
+
+    /* Course & Slots Editor & AI Import Modals */
+    .course-color-swatches {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px;
+    }
+    .course-swatch-btn {
+      width: 26px; height: 26px; border-radius: 50%; border: 2px solid transparent;
+      cursor: pointer; transition: transform .14s var(--ease), box-shadow .14s var(--ease);
+    }
+    .course-swatch-btn:hover { transform: scale(1.1); }
+    .course-swatch-btn.selected {
+      box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #0F172A; transform: scale(1.06);
+    }
+    .session-picker-wrap {
+      overflow-x: auto; border: 1px solid #E2E8F0; border-radius: 12px; margin-bottom: 14px;
+    }
+    .session-picker-table {
+      width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums;
+    }
+    .session-picker-table th, .session-picker-table td {
+      border-bottom: 1px solid #F1F5F9; border-right: 1px solid #F1F5F9;
+      text-align: center; padding: 5px 4px;
+    }
+    .session-picker-table th { background: #F8FAFC; color: #475569; font-weight: 700; }
+    .session-cell-btn {
+      width: 100%; min-width: 34px; height: 26px; border: none; border-radius: 6px;
+      background: transparent; cursor: pointer; font-size: 11px; font-weight: 700; color: transparent;
+      transition: background .12s var(--ease), color .12s var(--ease);
+    }
+    .session-cell-btn:hover { background: #F1F5F9; }
+    .session-cell-btn.selected { background: #0B1F44; color: #FFFFFF; }
+    .slot-editor-row {
+      display: grid; grid-template-columns: 64px 1fr 1fr 34px; gap: 8px; align-items: center;
+      margin-bottom: 8px;
+    }
+    .slot-editor-row input { margin-bottom: 0 !important; height: 36px; padding: 0 10px; font-size: 13px; }
+    .ai-dropzone {
+      border: 1.5px dashed #CBD5E1; border-radius: 14px; padding: 18px 14px;
+      text-align: center; background: #F8FAFC; cursor: pointer; margin-bottom: 12px;
+      transition: border-color .16s var(--ease), background .16s var(--ease);
+    }
+    .ai-dropzone:hover, .ai-dropzone.dragover { border-color: #3B82F6; background: #EFF6FF; }
+    .ai-dropzone-thumb {
+      max-height: 150px; max-width: 100%; border-radius: 10px; margin-top: 8px; object-fit: contain;
+    }
+    .ai-preview-box {
+      border: 1px solid #E2E8F0; border-radius: 12px; padding: 12px; background: #FAFCFF;
+      margin-top: 12px; max-height: 260px; overflow-y: auto;
+    }
+    .ai-preview-item {
+      display: flex; align-items: flex-start; gap: 10px; padding: 8px 6px;
+      border-bottom: 1px solid #F1F5F9; font-size: 13px;
+    }
+    .ai-preview-item:last-child { border-bottom: none; }
+
+    @media (max-width: 768px) {
+      .outline-indent-actions { opacity: 1; }
+      .cat-mini-search { min-width: 124px; max-width: 170px; height: 34px; }
+      .tt-semester-input { font-size: 21px; }
+      .course-workspace-bar { padding: 14px; }
+      .slot-editor-row { grid-template-columns: 52px 1fr 1fr 32px; gap: 6px; }
+    }
   </style>
 </head>
 <body data-tab="home">
@@ -2848,12 +3204,12 @@
         </span>
         <span class="sidebar-hide nav-label" data-i18n="navCal">日曆</span>
       </button>
-      <button class="nav-item" data-tab="search" onclick="switchNavTab('search')">
+      <button class="nav-item" data-tab="timetable" onclick="switchNavTab('timetable')">
         <span class="nav-icon">
-          <svg class="icon-outline" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-          <svg class="icon-filled" width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M10.5 3a7.5 7.5 0 1 0 4.53 13.47l4.25 4.25a1.25 1.25 0 0 0 1.77-1.77l-4.25-4.25A7.5 7.5 0 0 0 10.5 3Zm0 3a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Z"/></svg>
+          <svg class="icon-outline" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
+          <svg class="icon-filled" width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M6 2.75A3.25 3.25 0 0 0 2.75 6v12A3.25 3.25 0 0 0 6 21.25h12A3.25 3.25 0 0 0 21.25 18V6A3.25 3.25 0 0 0 18 2.75H6Zm2.25 6.5V4.5H6A1.5 1.5 0 0 0 4.5 6v3.25h3.75Zm1.75 0h4V4.5h-4v4.75Zm5.75 0H19.5V6A1.5 1.5 0 0 0 18 4.5h-2.25v4.75ZM4.5 11v3.25h3.75V11H4.5Zm5.5 0v3.25h4V11h-4Zm5.75 0v3.25H19.5V11h-3.75ZM4.5 16v2A1.5 1.5 0 0 0 6 19.5h2.25V16H4.5Zm5.5 0v3.5h4V16h-4Zm5.75 0v3.5H18a1.5 1.5 0 0 0 1.5-1.5v-2h-3.75Z"/></svg>
         </span>
-        <span class="sidebar-hide nav-label" data-i18n="navSearch">搜尋標籤</span>
+        <span class="sidebar-hide nav-label" data-i18n="navTimetable">課表</span>
       </button>
       <button class="nav-item" data-tab="settings" onclick="switchNavTab('settings')">
         <span class="nav-icon">
@@ -2990,6 +3346,17 @@
         <button type="button" id="modalType-memo" class="fchip cat-memo" onclick="setModalCategory('memo')"><span class="dot"></span><span data-i18n="catMemo">生活備忘</span></button>
       </div>
 
+      <div id="formAcademicMetaRow" style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:2px;">
+        <div>
+          <label class="field-label" id="formCourseLabel" for="formCourseId"></label>
+          <select id="formCourseId" class="modal-input"></select>
+        </div>
+        <div>
+          <label class="field-label" id="formWorkTagLabel" for="formWorkTag"></label>
+          <select id="formWorkTag" class="modal-input"></select>
+        </div>
+      </div>
+
       <input id="formTitle" class="modal-input" style="font-size:15.5px; font-weight:600;">
       <textarea id="formContent" class="modal-input" rows="2"></textarea>
 
@@ -3082,6 +3449,124 @@
       <div class="row gap8" style="justify-content:flex-end;">
         <button class="btn btn-text sm" onclick="resolveConfirm(false)" id="confirmCancelBtn"></button>
         <button id="confirmOkBtn" class="btn btn-danger sm" onclick="resolveConfirm(true)"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= Course Add / Edit Modal ================= -->
+  <div id="courseModal" class="modal-overlay" onclick="if(event.target===this) closeModal('courseModal')">
+    <div class="modal-box" style="max-width:540px;" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div>
+      <div class="modal-head">
+        <h2 class="modal-title" id="courseModalHeading"></h2>
+        <button class="icon-btn sm" onclick="closeModal('courseModal')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="courseModalWorkspaceCta" style="margin-bottom:14px; display:none;"></div>
+      <input id="courseFormName" class="modal-input" style="font-size:15.5px; font-weight:600;">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <input id="courseFormTeacher" class="modal-input">
+        <input id="courseFormRoom" class="modal-input">
+      </div>
+      <label class="field-label" id="courseFormColorLabel"></label>
+      <div id="courseColorSwatches" class="course-color-swatches"></div>
+      <label class="field-label" id="courseFormSessionsLabel"></label>
+      <div id="courseSessionPicker" class="session-picker-wrap"></div>
+      <div class="row gap8" style="justify-content:space-between; margin-top:6px;">
+        <button type="button" id="courseDeleteBtn" class="btn btn-danger-text sm" onclick="deleteEditingCourse()" style="display:none;"></button>
+        <div class="row gap8" style="margin-left:auto;">
+          <button type="button" class="btn btn-text" onclick="closeModal('courseModal')" id="courseCancelBtn"></button>
+          <button type="button" class="btn btn-filled" onclick="saveCourseForm()" id="courseSaveBtn"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= Time Slots Editor Modal ================= -->
+  <div id="slotsEditorModal" class="modal-overlay" onclick="if(event.target===this) closeModal('slotsEditorModal')">
+    <div class="modal-box" style="max-width:500px;" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div>
+      <div class="modal-head">
+        <h2 class="modal-title" id="slotsModalHeading"></h2>
+        <button class="icon-btn sm" onclick="closeModal('slotsEditorModal')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="row gap12" style="justify-content:space-between; margin-bottom:14px; padding:10px 12px; background:#F8FAFC; border-radius:12px; border:1px solid #E2E8F0;">
+        <span id="slotsWeekendLabel" style="font-size:13.5px; font-weight:600; color:#1E293B;"></span>
+        <label class="row gap6" style="cursor:pointer;">
+          <input type="checkbox" id="slotsShowWeekendCheck" style="width:17px; height:17px; accent-color:#0B1F44;">
+        </label>
+      </div>
+      <div style="display:grid; grid-template-columns:64px 1fr 1fr 34px; gap:8px; margin-bottom:6px; font-size:11.5px; font-weight:600; color:#64748B; padding:0 2px;">
+        <span id="slotsColId"></span><span id="slotsColStart"></span><span id="slotsColEnd"></span><span></span>
+      </div>
+      <div id="slotsEditorList" style="max-height:290px; overflow-y:auto; padding-right:2px;"></div>
+      <div style="margin:10px 0 16px;">
+        <button type="button" class="btn btn-outlined sm" onclick="addDraftTimeSlot()" id="slotsAddBtn"></button>
+      </div>
+      <div class="row gap8" style="justify-content:flex-end;">
+        <button type="button" class="btn btn-text" onclick="closeModal('slotsEditorModal')" id="slotsCancelBtn"></button>
+        <button type="button" class="btn btn-filled" onclick="saveTimeSlotsEditor()" id="slotsSaveBtn"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= AI Timetable Import Modal ================= -->
+  <div id="aiTimetableModal" class="modal-overlay" onclick="if(event.target===this) closeModal('aiTimetableModal')">
+    <div class="modal-box" style="max-width:560px;" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div>
+      <div class="modal-head">
+        <h2 class="modal-title" id="aiTtModalHeading"></h2>
+        <button class="icon-btn sm" onclick="closeModal('aiTimetableModal')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <input type="file" id="aiTtFileInput" accept="image/*" style="display:none" onchange="handleAiTimetableFile(this.files[0]); this.value='';">
+      <div id="aiTtDropzone" class="ai-dropzone" onclick="$('aiTtFileInput').click()"
+           ondragover="event.preventDefault(); this.classList.add('dragover');"
+           ondragleave="this.classList.remove('dragover');"
+           ondrop="event.preventDefault(); this.classList.remove('dragover'); handleAiTimetableFile(event.dataTransfer.files[0]);">
+        <div id="aiTtDropLabel" style="font-size:13.5px; font-weight:600; color:#334155;"></div>
+        <div id="aiTtDropSub" style="font-size:12px; color:#64748B; margin-top:4px;"></div>
+        <div id="aiTtImagePreview"></div>
+      </div>
+      <textarea id="aiTtTextInput" class="modal-input" rows="4"></textarea>
+      <div id="aiTtResultPreview"></div>
+      <div class="row gap8" style="justify-content:flex-end; margin-top:12px;">
+        <button type="button" class="btn btn-text" onclick="closeModal('aiTimetableModal')" id="aiTtCancelBtn"></button>
+        <button type="button" class="btn btn-ask-gemini" onclick="runAiParseTimetable()" id="aiTtParseBtn"></button>
+        <button type="button" class="btn btn-filled" onclick="confirmAiTimetableImport()" id="aiTtConfirmBtn" style="display:none;"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= AI Syllabus Import Modal ================= -->
+  <div id="aiSyllabusModal" class="modal-overlay" onclick="if(event.target===this) closeModal('aiSyllabusModal')">
+    <div class="modal-box" style="max-width:560px;" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div>
+      <div class="modal-head">
+        <h2 class="modal-title" id="aiSylModalHeading"></h2>
+        <button class="icon-btn sm" onclick="closeModal('aiSyllabusModal')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <input type="file" id="aiSylFileInput" accept="image/*" style="display:none" onchange="handleAiSyllabusFile(this.files[0]); this.value='';">
+      <div id="aiSylDropzone" class="ai-dropzone" onclick="$('aiSylFileInput').click()"
+           ondragover="event.preventDefault(); this.classList.add('dragover');"
+           ondragleave="this.classList.remove('dragover');"
+           ondrop="event.preventDefault(); this.classList.remove('dragover'); handleAiSyllabusFile(event.dataTransfer.files[0]);">
+        <div id="aiSylDropLabel" style="font-size:13.5px; font-weight:600; color:#334155;"></div>
+        <div id="aiSylDropSub" style="font-size:12px; color:#64748B; margin-top:4px;"></div>
+        <div id="aiSylImagePreview"></div>
+      </div>
+      <textarea id="aiSylTextInput" class="modal-input" rows="4"></textarea>
+      <div id="aiSylResultPreview"></div>
+      <div class="row gap8" style="justify-content:flex-end; margin-top:12px;">
+        <button type="button" class="btn btn-text" onclick="closeModal('aiSyllabusModal')" id="aiSylCancelBtn"></button>
+        <button type="button" class="btn btn-ask-gemini" onclick="runAiParseSyllabus()" id="aiSylParseBtn"></button>
+        <button type="button" class="btn btn-filled" onclick="confirmAiSyllabusImport()" id="aiSylConfirmBtn" style="display:none;"></button>
       </div>
     </div>
   </div>
@@ -3327,7 +3812,63 @@
         toolReopenedNote: title => `已重新開啟卡片：${title}`,
         toolUpdatedNote: title => `已更新卡片：${title}`,
         toolDeletedNote: title => `已刪除卡片：${title}`,
-        toolNavigated: label => `已切換至：${label}`
+        toolNavigated: label => `已切換至：${label}`,
+        navTimetable: '課表',
+        ttTitle: '每週課表',
+        ttEditSlots: '編輯節次時間',
+        ttAddCourse: '＋ 新增課程',
+        ttAiImport: 'AI 自動匯入課表',
+        ttCorner: '節次',
+        ttDays: ['週一', '週二', '週三', '週四', '週五', '週六', '週日'],
+        ttOpenWorkspace: '進入科目工作區（課業與大綱）→',
+        ttCourseNew: '新增課程',
+        ttCourseEdit: '編輯課程',
+        ttCourseNamePh: '課程名稱（例：細胞生物學）',
+        ttTeacherPh: '授課教師（選填）',
+        ttRoomPh: '教室地點（選填）',
+        ttColorLbl: '課程代表色',
+        ttSessionsLbl: '上課節次（點擊格選取）',
+        ttDelCourse: '刪除課程',
+        ttSlotsHeading: '自訂節次與時間表',
+        ttShowWeekend: '顯示週末（週六、週日）',
+        ttColId: '代號',
+        ttColStart: '開始時間',
+        ttColEnd: '結束時間',
+        ttAddSlot: '＋ 新增節次',
+        ttAiHeading: 'AI 自動匯入課表',
+        ttAiDropTitle: '點擊或拖曳上傳課表截圖（選填）',
+        ttAiDropSub: '支援 PNG / JPG，或直接在下方貼上選課系統純文字',
+        ttAiTextPh: '貼上課表文字（例：細胞生物學 王教授 生科二館204 週一 3-4節、週三 3節…）',
+        ttAiParseBtn: '開始 AI 解析',
+        ttAiParsing: 'AI 解析課表中…',
+        ttAiConfirmBtn: '確認匯入',
+        ttAiSlotsUpdated: n => `偵測到 ${n} 個自訂節次時間，將同步更新課表節次`,
+        ttAiImportedToast: n => `已匯入 ${n} 門課程`,
+        ttEmptyHint: '點擊空白格新增課程，或使用右上角「AI 自動匯入課表」。',
+        catAll: '全部 All',
+        addCourseChip: '＋ 新增科目',
+        catFilterPh: '篩選卡片…',
+        courseTabWork: '課業任務',
+        courseTabSyllabus: '課綱與大綱筆記',
+        courseAddWork: '＋ 新增課業',
+        courseEditBtn: '編輯科目',
+        workTagAll: '全部',
+        workTagNone: '無標籤',
+        courseUnassigned: '未歸類',
+        formCourseLbl: '關聯科目（選填）',
+        formWorkTagLbl: '課業標籤（選填）',
+        syllabusAiImport: 'AI 匯入課綱',
+        syllabusAddWeek: '＋ 新增週次',
+        syllabusTopicPh: '輸入本週主題…',
+        syllabusNodePh: '輸入重點（Enter 新增、Tab 縮排、Shift+Tab 反縮排）…',
+        syllabusAiHeading: 'AI 匯入課程大綱',
+        syllabusAiDropTitle: '上傳 Syllabus 截圖（選填）',
+        syllabusAiDropSub: '或直接貼上每週課程進度與評量日期文字',
+        syllabusAiTextPh: '貼上課程大綱文字（含每週主題、期中期末考或報告日期…）',
+        syllabusAiParsing: 'AI 解析課綱中…',
+        syllabusAiWeeksFound: n => `解析到 ${n} 週課綱主題與大綱重點`,
+        syllabusAiTasksFound: n => `偵測到 ${n} 項考試／作業／報告（勾選可一鍵建卡）`,
+        syllabusAiImportedToast: (w, tCnt) => tCnt ? `已匯入 ${w} 週課綱並建立 ${tCnt} 張課業卡` : `已匯入 ${w} 週課綱`
       },
       'zh-CN': {
         brandSub: '极简快速 · 有序行动', newNote: '快速新增笔记', navHome: '今日行动', navCat: '分类',
@@ -3458,7 +3999,63 @@
         toolReopenedNote: title => `已重新开启卡片：${title}`,
         toolUpdatedNote: title => `已更新卡片：${title}`,
         toolDeletedNote: title => `已删除卡片：${title}`,
-        toolNavigated: label => `已切换至：${label}`
+        toolNavigated: label => `已切换至：${label}`,
+        navTimetable: '课表',
+        ttTitle: '每周课表',
+        ttEditSlots: '编辑节次时间',
+        ttAddCourse: '＋ 新增课程',
+        ttAiImport: 'AI 自动导入课表',
+        ttCorner: '节次',
+        ttDays: ['周一', '周二', '周三', '周四', '周五', '周六', '周日'],
+        ttOpenWorkspace: '进入科目工作区（课业与大纲）→',
+        ttCourseNew: '新增课程',
+        ttCourseEdit: '编辑课程',
+        ttCourseNamePh: '课程名称（例：细胞生物学）',
+        ttTeacherPh: '授课教师（选填）',
+        ttRoomPh: '教室地点（选填）',
+        ttColorLbl: '课程代表色',
+        ttSessionsLbl: '上课节次（点击格选取）',
+        ttDelCourse: '删除课程',
+        ttSlotsHeading: '自定义节次与时间表',
+        ttShowWeekend: '显示周末（周六、周日）',
+        ttColId: '代号',
+        ttColStart: '开始时间',
+        ttColEnd: '结束时间',
+        ttAddSlot: '＋ 新增节次',
+        ttAiHeading: 'AI 自动导入课表',
+        ttAiDropTitle: '点击或拖拽上传课表截图（选填）',
+        ttAiDropSub: '支持 PNG / JPG，或直接在下方粘贴选课系统纯文本',
+        ttAiTextPh: '粘贴课表文字（例：细胞生物学 王教授 生科二馆204 周一 3-4节、周三 3节…）',
+        ttAiParseBtn: '开始 AI 解析',
+        ttAiParsing: 'AI 解析课表中…',
+        ttAiConfirmBtn: '确认导入',
+        ttAiSlotsUpdated: n => `检测到 ${n} 个自定义节次时间，将同步更新课表节次`,
+        ttAiImportedToast: n => `已导入 ${n} 门课程`,
+        ttEmptyHint: '点击空白格新增课程，或使用右上角「AI 自动导入课表」。',
+        catAll: '全部 All',
+        addCourseChip: '＋ 新增科目',
+        catFilterPh: '筛选卡片…',
+        courseTabWork: '课业任务',
+        courseTabSyllabus: '课纲与大纲笔记',
+        courseAddWork: '＋ 新增课业',
+        courseEditBtn: '编辑科目',
+        workTagAll: '全部',
+        workTagNone: '无标签',
+        courseUnassigned: '未归类',
+        formCourseLbl: '关联科目（选填）',
+        formWorkTagLbl: '课业标签（选填）',
+        syllabusAiImport: 'AI 导入课纲',
+        syllabusAddWeek: '＋ 新增周次',
+        syllabusTopicPh: '输入本周主题…',
+        syllabusNodePh: '输入重点（Enter 新增、Tab 缩进、Shift+Tab 反缩进）…',
+        syllabusAiHeading: 'AI 导入课程大纲',
+        syllabusAiDropTitle: '上传 Syllabus 截图（选填）',
+        syllabusAiDropSub: '或直接粘贴每周课程进度与考核日期文字',
+        syllabusAiTextPh: '粘贴课程大纲文字（含每周主题、期中期末考或报告日期…）',
+        syllabusAiParsing: 'AI 解析课纲中…',
+        syllabusAiWeeksFound: n => `解析到 ${n} 周课纲主题与大纲重点`,
+        syllabusAiTasksFound: n => `检测到 ${n} 项考试／作业／报告（勾选可一键建卡）`,
+        syllabusAiImportedToast: (w, tCnt) => tCnt ? `已导入 ${w} 周课纲并创建 ${tCnt} 张课业卡` : `已导入 ${w} 周课纲`
       },
       'en': {
         brandSub: 'Minimal · Action First', newNote: 'New Note', navHome: 'Today Flow', navCat: 'Categories',
@@ -3589,7 +4186,63 @@
         toolReopenedNote: title => `Reopened card: ${title}`,
         toolUpdatedNote: title => `Updated card: ${title}`,
         toolDeletedNote: title => `Deleted card: ${title}`,
-        toolNavigated: label => `Switched view: ${label}`
+        toolNavigated: label => `Switched view: ${label}`,
+        navTimetable: 'Timetable',
+        ttTitle: 'Weekly Timetable',
+        ttEditSlots: 'Edit Time Slots',
+        ttAddCourse: '+ Add Course',
+        ttAiImport: 'AI Import Timetable',
+        ttCorner: 'Slot',
+        ttDays: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+        ttOpenWorkspace: 'Open Course Workspace (Tasks & Outline) →',
+        ttCourseNew: 'Add Course',
+        ttCourseEdit: 'Edit Course',
+        ttCourseNamePh: 'Course name (e.g., Cell Biology)',
+        ttTeacherPh: 'Instructor (optional)',
+        ttRoomPh: 'Room / Building (optional)',
+        ttColorLbl: 'Course Color',
+        ttSessionsLbl: 'Class Sessions (click cells to toggle)',
+        ttDelCourse: 'Delete Course',
+        ttSlotsHeading: 'Custom Time Slots',
+        ttShowWeekend: 'Show Weekend (Sat & Sun)',
+        ttColId: 'Label',
+        ttColStart: 'Start',
+        ttColEnd: 'End',
+        ttAddSlot: '+ Add Slot',
+        ttAiHeading: 'AI Auto-Import Timetable',
+        ttAiDropTitle: 'Click or drop timetable screenshot (optional)',
+        ttAiDropSub: 'Supports PNG / JPG, or paste raw schedule text below',
+        ttAiTextPh: 'Paste course schedule text (e.g., Cell Biology, Prof. Wang, Mon 10:10-12:00…)',
+        ttAiParseBtn: 'Parse with AI',
+        ttAiParsing: 'Parsing timetable…',
+        ttAiConfirmBtn: 'Confirm Import',
+        ttAiSlotsUpdated: n => `Detected ${n} custom time slots — will update schedule grid`,
+        ttAiImportedToast: n => `Imported ${n} ${n === 1 ? 'course' : 'courses'}`,
+        ttEmptyHint: 'Click any empty slot to add a course, or use AI Import Timetable.',
+        catAll: 'All',
+        addCourseChip: '+ Add Course',
+        catFilterPh: 'Filter cards…',
+        courseTabWork: 'Coursework',
+        courseTabSyllabus: 'Syllabus & Outline',
+        courseAddWork: '+ Add Coursework',
+        courseEditBtn: 'Edit Course',
+        workTagAll: 'All',
+        workTagNone: 'No Tag',
+        courseUnassigned: 'Unassigned',
+        formCourseLbl: 'Course (optional)',
+        formWorkTagLbl: 'Work Tag (optional)',
+        syllabusAiImport: 'AI Import Syllabus',
+        syllabusAddWeek: '+ Add Week',
+        syllabusTopicPh: 'Enter week topic…',
+        syllabusNodePh: 'Type bullet note (Enter new, Tab indent, Shift+Tab outdent)…',
+        syllabusAiHeading: 'AI Import Course Syllabus',
+        syllabusAiDropTitle: 'Upload syllabus screenshot (optional)',
+        syllabusAiDropSub: 'Or paste weekly syllabus & exam schedule text below',
+        syllabusAiTextPh: 'Paste syllabus text (weekly topics, midterms, essays, deadlines…)',
+        syllabusAiParsing: 'Parsing syllabus…',
+        syllabusAiWeeksFound: n => `Parsed ${n} weeks of topics & outlines`,
+        syllabusAiTasksFound: n => `Detected ${n} exams/assignments (check to create cards)`,
+        syllabusAiImportedToast: (w, tCnt) => tCnt ? `Imported ${w} weeks & created ${tCnt} coursework cards` : `Imported ${w} syllabus weeks`
       }
     };
 
@@ -3624,6 +4277,8 @@
       }
       $('formDueLabel').textContent = t('formDueLbl');
       if ($('formDueTimeLabel')) $('formDueTimeLabel').textContent = t('formDueTimeLbl');
+      if ($('formCourseLabel')) $('formCourseLabel').textContent = t('formCourseLbl');
+      if ($('formWorkTagLabel')) $('formWorkTagLabel').textContent = t('formWorkTagLbl');
       $('formTagsLabel').textContent = t('formTagsLbl');
       $('formCancelBtn').textContent = t('cancel');
       $('formSaveBtn').textContent = t('save');
@@ -3770,6 +4425,111 @@
     }
 
     const cloneDefaults = () => JSON.parse(JSON.stringify(DEFAULT_NOTES));
+    const STORAGE_KEY_TIMETABLE = 'mindnote_timetable_config_v1';
+    const STORAGE_KEY_COURSES = 'mindnote_courses_v1';
+
+    const DEFAULT_TIMETABLE_CONFIG = {
+      semester: '115-1 學期',
+      showWeekend: false,
+      updatedAt: 0,
+      slots: [
+        { id: '1', label: '1', start: '08:00', end: '08:50' },
+        { id: '2', label: '2', start: '09:00', end: '09:50' },
+        { id: '3', label: '3', start: '10:10', end: '11:00' },
+        { id: '4', label: '4', start: '11:10', end: '12:00' },
+        { id: 'n', label: 'n', start: '12:10', end: '13:00' },
+        { id: '5', label: '5', start: '13:20', end: '14:10' },
+        { id: '6', label: '6', start: '14:20', end: '15:10' },
+        { id: '7', label: '7', start: '15:30', end: '16:20' },
+        { id: '8', label: '8', start: '16:30', end: '17:20' }
+      ]
+    };
+
+    const COURSE_PALETTE = [
+      '#E11D48', '#2563EB', '#0D9488', '#7C3AED', '#D97706',
+      '#059669', '#4F46E5', '#DB2777', '#0284C7', '#65A30D'
+    ];
+    const WORK_TAGS = ['作業', 'Presentation', '小考', '期中/期末', '筆記'];
+
+    function hexToRgba(hex, alpha = 0.12) {
+      const clean = String(hex || '#2563EB').replace('#', '').trim();
+      const full = clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean;
+      if (!/^[0-9a-fA-F]{6}$/.test(full)) return `rgba(37, 99, 235, ${alpha})`;
+      const r = parseInt(full.slice(0, 2), 16);
+      const g = parseInt(full.slice(2, 4), 16);
+      const b = parseInt(full.slice(4, 6), 16);
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    function normalizeTimetableConfig(raw) {
+      const def = JSON.parse(JSON.stringify(DEFAULT_TIMETABLE_CONFIG));
+      if (!raw || typeof raw !== 'object') return def;
+      const slots = Array.isArray(raw.slots) && raw.slots.length
+        ? raw.slots.map((s, idx) => {
+            const label = String(s?.label ?? s?.id ?? (idx + 1)).trim() || String(idx + 1);
+            const id = String(s?.id ?? label).trim() || String(idx + 1);
+            return {
+              id,
+              label,
+              start: normalizeDueTime(s?.start) || '08:00',
+              end: normalizeDueTime(s?.end) || '08:50'
+            };
+          })
+        : def.slots;
+      return {
+        semester: String(raw.semester || def.semester).trim() || def.semester,
+        showWeekend: Boolean(raw.showWeekend),
+        updatedAt: Number.isFinite(Number(raw.updatedAt)) ? Number(raw.updatedAt) : 0,
+        slots
+      };
+    }
+
+    function normalizeOutlineNode(node) {
+      const safeId = String(node?.id || `b-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`).replace(/[^a-zA-Z0-9_-]/g, '') || uid('b');
+      const indentNum = Number(node?.indent);
+      return {
+        id: safeId,
+        text: String(node?.text ?? ''),
+        indent: Number.isFinite(indentNum) ? Math.max(0, Math.min(4, Math.round(indentNum))) : 0,
+        collapsed: Boolean(node?.collapsed)
+      };
+    }
+
+    function normalizeCourse(c, idx = 0) {
+      const safeId = String(c?.id || `course-${Date.now()}-${idx}`).replace(/[^a-zA-Z0-9_-]/g, '') || uid('course');
+      const sessions = Array.isArray(c?.sessions)
+        ? c.sessions
+            .map(s => ({
+              day: Math.max(1, Math.min(7, Math.round(Number(s?.day) || 1))),
+              slotIds: Array.isArray(s?.slotIds) ? [...new Set(s.slotIds.map(x => String(x || '').trim()).filter(Boolean))] : []
+            }))
+            .filter(s => s.slotIds.length > 0)
+        : [];
+      const syllabus = Array.isArray(c?.syllabus)
+        ? c.syllabus
+            .map((w, wi) => {
+              const wk = Math.max(1, Math.round(Number(w?.week) || (wi + 1)));
+              const outline = Array.isArray(w?.outline) && w.outline.length
+                ? w.outline.map(normalizeOutlineNode)
+                : [{ id: `b-${safeId}-w${wk}-0`, text: '', indent: 0, collapsed: false }];
+              return { week: wk, topic: String(w?.topic || ''), outline };
+            })
+            .sort((a, b) => a.week - b.week)
+        : [];
+      const ts = Number(c?.updatedAt);
+      return {
+        id: safeId,
+        name: String(c?.name || 'Untitled Course').trim() || 'Untitled Course',
+        teacher: String(c?.teacher || '').trim(),
+        room: String(c?.room || '').trim(),
+        color: /^#[0-9a-fA-F]{3,6}$/.test(String(c?.color || '')) ? String(c.color) : COURSE_PALETTE[idx % COURSE_PALETTE.length],
+        sessions,
+        syllabus,
+        updatedAt: Number.isFinite(ts) && ts > 0 ? ts : Date.now(),
+        deleted: Boolean(c?.deleted)
+      };
+    }
+
     function normalizeNote(n) {
       const safeId = String(n?.id || uid('note')).replace(/[^a-zA-Z0-9_-]/g, '') || uid('note');
       // Migrate legacy 'flow' notes smoothly into 'memo'
@@ -3787,6 +4547,8 @@
         starred: Boolean(n?.starred),
         completed: Boolean(n?.completed),
         reason: String(n?.reason || ''),
+        courseId: String(n?.courseId || '').trim(),
+        workTag: String(n?.workTag || '').trim(),
         tags: Array.isArray(n?.tags) ? n.tags.map(String) : [],
         steps: Array.isArray(n?.steps) ? n.steps.map(s => ({
           id: String(s?.id || uid('s')).replace(/[^a-zA-Z0-9_-]/g, '') || uid('s'),
@@ -3794,6 +4556,58 @@
           completed: Boolean(s?.completed)
         })) : []
       };
+    }
+
+    let timetableConfig = normalizeTimetableConfig(null);
+    try {
+      const savedTt = localStorage.getItem(STORAGE_KEY_TIMETABLE);
+      if (savedTt) timetableConfig = normalizeTimetableConfig(JSON.parse(savedTt));
+    } catch (e) { timetableConfig = normalizeTimetableConfig(null); }
+
+    let courses = [];
+    try {
+      const savedC = localStorage.getItem(STORAGE_KEY_COURSES);
+      const parsedC = savedC ? JSON.parse(savedC) : [];
+      courses = Array.isArray(parsedC) ? parsedC.filter(Boolean).map((c, i) => normalizeCourse(c, i)) : [];
+    } catch (e) { courses = []; }
+
+    const getActiveCourses = () => courses.filter(c => c && !c.deleted);
+    const getCourseById = id => (id ? getActiveCourses().find(c => c.id === id) || null : null);
+
+    function formatCourseScheduleSummary(course) {
+      if (!course || !Array.isArray(course.sessions) || !course.sessions.length) return '';
+      const dayLabels = t('ttDays');
+      const slotOrder = timetableConfig.slots.map(s => s.id);
+      const slotMap = new Map(timetableConfig.slots.map(s => [s.id, s]));
+      const parts = [];
+      const sorted = [...course.sessions].sort((a, b) => a.day - b.day);
+      for (const sess of sorted) {
+        const dayStr = dayLabels[(sess.day - 1) % 7] || `D${sess.day}`;
+        const ids = [...sess.slotIds].sort((a, b) => {
+          const ia = slotOrder.indexOf(a);
+          const ib = slotOrder.indexOf(b);
+          return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+        });
+        if (!ids.length) continue;
+        // Group consecutive slot indices into clean time ranges
+        const ranges = [];
+        let run = [ids[0]];
+        for (let i = 1; i < ids.length; i++) {
+          const prevIdx = slotOrder.indexOf(ids[i - 1]);
+          const currIdx = slotOrder.indexOf(ids[i]);
+          if (prevIdx !== -1 && currIdx === prevIdx + 1) run.push(ids[i]);
+          else { ranges.push(run); run = [ids[i]]; }
+        }
+        ranges.push(run);
+        const rangeStr = ranges.map(r => {
+          const first = slotMap.get(r[0]);
+          const last = slotMap.get(r[r.length - 1]);
+          if (first && last) return `${first.start}-${last.end}`;
+          return r.join(',');
+        }).join(', ');
+        parts.push(`${dayStr} ${rangeStr}`);
+      }
+      return parts.join(' · ');
     }
 
     let notes = [];
@@ -3810,10 +4624,15 @@
         notes = notes.map(n => n.id === opts.noteId ? { ...n, updatedAt: nowIso } : n);
       }
       const triggerSync = opts.triggerSync !== false;
-      try { localStorage.setItem('mindnote_notes_v2', JSON.stringify(notes.filter(n => !n.isOptimistic))); }
-      catch (e) { showToast('⚠️ Storage full, please export backup'); }
-      renderCurrentView();
-      if (typeof chatOpen !== 'undefined' && chatOpen) renderChatDrawer();
+      try {
+        localStorage.setItem('mindnote_notes_v2', JSON.stringify(notes.filter(n => !n.isOptimistic)));
+        localStorage.setItem(STORAGE_KEY_COURSES, JSON.stringify(courses));
+        localStorage.setItem(STORAGE_KEY_TIMETABLE, JSON.stringify(timetableConfig));
+      } catch (e) { showToast('⚠️ Storage full, please export backup'); }
+      if (!opts.skipRender) {
+        renderCurrentView();
+        if (typeof chatOpen !== 'undefined' && chatOpen) renderChatDrawer();
+      }
       if (triggerSync && typeof scheduleAutoSync === 'function') scheduleAutoSync();
     }
 
@@ -3940,14 +4759,53 @@
       return { notes: merged, deletedIds: mergedDeleted };
     }
 
-    function buildSyncSignature(noteList, deletedMap) {
+    function mergeCoursesList(localList, remoteList) {
+      const lMap = new Map();
+      (Array.isArray(localList) ? localList : []).forEach((c, i) => {
+        if (!c) return;
+        const norm = normalizeCourse(c, i);
+        lMap.set(norm.id, norm);
+      });
+      const rMap = new Map();
+      (Array.isArray(remoteList) ? remoteList : []).forEach((c, i) => {
+        if (!c) return;
+        const norm = normalizeCourse(c, i);
+        rMap.set(norm.id, norm);
+      });
+      const allIds = new Set([...lMap.keys(), ...rMap.keys()]);
+      const merged = [];
+      for (const id of allIds) {
+        const lc = lMap.get(id);
+        const rc = rMap.get(id);
+        if (lc && rc) {
+          merged.push((rc.updatedAt || 0) > (lc.updatedAt || 0) ? rc : lc);
+        } else {
+          merged.push(lc || rc);
+        }
+      }
+      return merged.sort((a, b) => a.id.localeCompare(b.id));
+    }
+
+    function mergeTimetableConfigs(localCfg, remoteCfg) {
+      const l = normalizeTimetableConfig(localCfg);
+      if (!remoteCfg || typeof remoteCfg !== 'object') return l;
+      const r = normalizeTimetableConfig(remoteCfg);
+      return (r.updatedAt || 0) > (l.updatedAt || 0) ? r : l;
+    }
+
+    function buildSyncSignature(noteList, deletedMap, courseList = [], ttCfg = null) {
       const cleanNotes = (Array.isArray(noteList) ? noteList : [])
         .filter(n => n && !n.isOptimistic)
         .map(normalizeNote)
         .sort((a, b) => a.id.localeCompare(b.id));
       const cleanDel = {};
       Object.keys(deletedMap || {}).sort().forEach(k => { cleanDel[k] = Number(deletedMap[k]); });
-      return JSON.stringify({ notes: cleanNotes, deletedIds: cleanDel });
+      const cleanCourses = (Array.isArray(courseList) ? courseList : [])
+        .filter(Boolean)
+        .map((c, i) => normalizeCourse(c, i))
+        .sort((a, b) => a.id.localeCompare(b.id));
+      const cleanTt = ttCfg ? normalizeTimetableConfig(ttCfg) : null;
+      return JSON.stringify({ notes: cleanNotes, deletedIds: cleanDel, courses: cleanCourses, timetableConfig: cleanTt });
     }
 
     function renderCloudIconSvg(status) {
@@ -4134,14 +4992,18 @@
 
         const localReal = notes.filter(n => n && !n.isOptimistic).map(normalizeNote);
         const localDel = loadDeletedIds();
+        const localCourses = courses.map((c, i) => normalizeCourse(c, i));
+        const localTt = normalizeTimetableConfig(timetableConfig);
 
         // 3. First-time creation of private Gist
         if (!gistObj) {
           const initialPayload = {
-            version: 1,
+            version: 2,
             updatedAt: new Date().toISOString(),
             notes: localReal,
-            deletedIds: localDel
+            deletedIds: localDel,
+            courses: localCourses,
+            timetableConfig: localTt
           };
           const createRes = await ghApiFetch('https://api.github.com/gists', token, {
             method: 'POST',
@@ -4180,24 +5042,33 @@
 
         let remoteNotes = [];
         let remoteDeleted = {};
+        let remoteCourses = [];
+        let remoteTt = null;
         if (rawContent.trim()) {
           try {
             const parsed = JSON.parse(rawContent);
             if (Array.isArray(parsed.notes)) remoteNotes = parsed.notes;
             if (parsed.deletedIds && typeof parsed.deletedIds === 'object') remoteDeleted = parsed.deletedIds;
+            if (Array.isArray(parsed.courses)) remoteCourses = parsed.courses;
+            if (parsed.timetableConfig && typeof parsed.timetableConfig === 'object') remoteTt = parsed.timetableConfig;
           } catch (e) {}
         }
 
-        // 5. Merge per-card timestamps + deletion tombstones
+        // 5. Merge per-card timestamps + deletion tombstones + courses + timetableConfig
         const merged = mergeNotesAndTombstones(localReal, localDel, remoteNotes, remoteDeleted);
-        const localSig = buildSyncSignature(localReal, localDel);
-        const remoteSig = buildSyncSignature(remoteNotes, remoteDeleted);
-        const mergedSig = buildSyncSignature(merged.notes, merged.deletedIds);
+        const mergedCourses = mergeCoursesList(localCourses, remoteCourses);
+        const mergedTt = mergeTimetableConfigs(localTt, remoteTt);
+
+        const localSig = buildSyncSignature(localReal, localDel, localCourses, localTt);
+        const remoteSig = buildSyncSignature(remoteNotes, remoteDeleted, remoteCourses, remoteTt);
+        const mergedSig = buildSyncSignature(merged.notes, merged.deletedIds, mergedCourses, mergedTt);
 
         // Update local state silently if changed
         if (mergedSig !== localSig) {
           const optimistic = notes.filter(n => n && n.isOptimistic);
           notes = [...optimistic, ...merged.notes];
+          courses = mergedCourses;
+          timetableConfig = mergedTt;
           saveDeletedIds(merged.deletedIds);
           commitLocalChange({ triggerSync: false });
         } else {
@@ -4207,10 +5078,12 @@
         // Push back to Gist only if merged differs from remote
         if (mergedSig !== remoteSig || !fileEntry) {
           const nextPayload = {
-            version: 1,
+            version: 2,
             updatedAt: new Date().toISOString(),
             notes: merged.notes,
-            deletedIds: merged.deletedIds
+            deletedIds: merged.deletedIds,
+            courses: mergedCourses,
+            timetableConfig: mergedTt
           };
           const patchRes = await ghApiFetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}`, token, {
             method: 'PATCH',
@@ -5590,6 +6463,19 @@
       };
     }
 
+    function resolveCourseIdInput(rawCourse) {
+      const s = String(rawCourse || '').trim();
+      if (!s) return '';
+      const active = getActiveCourses();
+      const byId = active.find(c => c.id === s);
+      if (byId) return byId.id;
+      const lower = s.toLowerCase();
+      const byExactName = active.find(c => c.name.trim().toLowerCase() === lower);
+      if (byExactName) return byExactName.id;
+      const byPartial = active.find(c => c.name.trim().toLowerCase().includes(lower) || lower.includes(c.name.trim().toLowerCase()));
+      return byPartial ? byPartial.id : '';
+    }
+
     function normalizeDecomposedCard(rawCard, fallbackType = 'memo', fallbackDate = todayStr()) {
       if (!rawCard || typeof rawCard !== 'object') return null;
       const title = String(rawCard.title || rawCard.clean_title || '').trim();
@@ -5604,13 +6490,16 @@
       const content = rawContent && rawContent !== title ? rawContent : '';
       const reason = String(rawCard.reason ?? rawCard.why ?? '').trim();
       const steps = normalizeAiStepsArray(rawCard.steps);
+      const courseId = type === 'academic' ? resolveCourseIdInput(rawCard.courseId ?? rawCard.courseName ?? '') : '';
+      const rawWorkTag = String(rawCard.workTag || '').trim();
+      const workTag = (type === 'academic' && WORK_TAGS.includes(rawWorkTag)) ? rawWorkTag : '';
       const tags = Array.isArray(rawCard.tags)
         ? rawCard.tags.map(x => {
             const s = String(x || '').trim();
             return s ? (s.startsWith('#') ? s : '#' + s) : '';
           }).filter(Boolean).slice(0, 3)
         : [];
-      return { type, title, content, reason, dueDate, dueTime, steps, tags };
+      return { type, title, content, reason, dueDate, dueTime, courseId, workTag, steps, tags };
     }
 
     async function smartPlanTask(rawInput, forceAi = false, attachments = []) {
@@ -5731,6 +6620,7 @@
             const attNames = atts.map(a => `📎 ${a.name}`).join(' · ');
             finalContent = finalContent ? `${finalContent}\n${attNames}` : attNames;
           }
+          const fallbackCourseId = (finalType === 'academic' && currentTab === 'academic' && selectedAcademicCourseId !== 'all') ? selectedAcademicCourseId : '';
           return {
             id: uid('note'),
             type: finalType,
@@ -5741,6 +6631,8 @@
             updatedAt: nowIso,
             dueDate: c.dueDate || todayStr(),
             dueTime: c.dueTime || '',
+            courseId: finalType === 'academic' ? (c.courseId || fallbackCourseId) : '',
+            workTag: finalType === 'academic' ? (c.workTag || '') : '',
             completed: false,
             starred: false,
             tags: Array.isArray(c.tags) ? c.tags : [],
@@ -6278,6 +7170,18 @@
       });
     }
 
+    function renderNoteCourseMetaHtml(n) {
+      if (!n || n.type !== 'academic') return '';
+      const course = getCourseById(n.courseId);
+      const tag = String(n.workTag || '').trim();
+      if (!course && !tag) return '';
+      const dotHtml = course ? `<span class="card-course-dot" style="background:${esc(course.color)}"></span>` : '';
+      const nameHtml = course ? `<span>${esc(course.name)}</span>` : '';
+      const sepHtml = (course && tag) ? `<span>·</span>` : '';
+      const tagHtml = tag ? `<span>${esc(tag)}</span>` : '';
+      return `<div class="card-course-meta">${dotHtml}${nameHtml}${sepHtml}${tagHtml}</div>`;
+    }
+
     function renderCompactCardHtml(n, i = 0) {
       if (n.isOptimistic) {
         return `<article class="card thinking" style="--i:${i}">
@@ -6304,6 +7208,7 @@
               <button class="icon-btn sm star-btn ${n.starred ? 'on' : ''}" onclick="event.stopPropagation(); toggleStar('${esc(n.id)}')" style="color:${n.starred ? '#F59E0B' : 'var(--muted)'}">${ICON.star}</button>
             </div>
           </div>
+          ${renderNoteCourseMetaHtml(n)}
           <h3 class="card-title">${esc(n.title)}</h3>
           ${hasContent ? `<p class="card-desc">${esc(n.content)}</p>` : ''}
           ${stepProgressHtml(n)}
@@ -6384,10 +7289,10 @@
       c.classList.toggle('animate-in', animateNext); animateNext = false;
       const views = {
         home: () => renderHomeView(c),
-        academic: () => renderCategoryView(c, 'academic'),
+        academic: () => renderAcademicView(c),
         memo: () => renderCategoryView(c, 'memo'),
         calendar: () => renderCalendarView(c),
-        search: () => renderSearchView(c),
+        timetable: () => renderTimetableView(c),
         settings: () => renderSettingsView(c)
       };
       (views[currentTab] || views.home)();
@@ -6534,8 +7439,73 @@
         </div>`;
     }
 
+    let categorySearchKw = { academic: '', memo: '' };
+    let selectedAcademicCourseId = 'all';
+    let academicSubTab = 'coursework'; // 'coursework' | 'syllabus'
+    let academicWorkTagFilter = 'all';
+    let expandedSyllabusWeeks = {};
+    let outlinePersistTimer = null;
+
+    function matchesCategorySearch(n, rawKw) {
+      const q = String(rawKw || '').trim().toLowerCase();
+      if (!q) return true;
+      const course = getCourseById(n.courseId);
+      return (
+        (n.title || '').toLowerCase().includes(q) ||
+        (n.content || '').toLowerCase().includes(q) ||
+        (n.workTag || '').toLowerCase().includes(q) ||
+        (course && course.name.toLowerCase().includes(q)) ||
+        (n.tags || []).some(x => x.toLowerCase().includes(q))
+      );
+    }
+
+    function renderMiniSearchHtml(type) {
+      const val = categorySearchKw[type] || '';
+      return `
+        <div class="cat-mini-search">
+          ${ICON.search}
+          <input type="text" id="catMiniSearch-${type}" value="${esc(val)}" placeholder="${esc(t('catFilterPh'))}"
+                 oninput="onCategorySearchInput('${type}', this.value)" autocomplete="off">
+          ${val ? `<button type="button" class="cat-mini-clear" onclick="onCategorySearchInput('${type}', ''); const el=$('catMiniSearch-${type}'); if(el){el.value=''; el.focus();}" aria-label="Clear">✕</button>` : ''}
+        </div>`;
+    }
+
+    function getFilteredCategoryNotes(type) {
+      let list = notes.filter(n => n.type === type && matchesCategorySearch(n, categorySearchKw[type]));
+      if (type === 'academic' && selectedAcademicCourseId !== 'all') {
+        list = list.filter(n => n.courseId === selectedAcademicCourseId);
+        if (academicWorkTagFilter !== 'all') {
+          list = list.filter(n => n.workTag === academicWorkTagFilter);
+        }
+      }
+      return sortNotes(list, 'due');
+    }
+
+    function onCategorySearchInput(type, val) {
+      categorySearchKw[type] = val;
+      const grid = $('catCardGrid');
+      if (!grid) return;
+      const filtered = getFilteredCategoryNotes(type);
+      currentViewIds = filtered.map(n => n.id);
+      grid.innerHTML = filtered.length
+        ? filtered.map((n, i) => renderCompactCardHtml(n, i)).join('')
+        : `<div class="empty"><div class="empty-icon">${ICON.emptyTray}</div><div>${t('emptyNotes')}</div></div>`;
+      const clearBtn = document.querySelector(`#catMiniSearch-${type} + .cat-mini-clear`);
+      const wrap = $(`catMiniSearch-${type}`)?.parentElement;
+      if (wrap) {
+        if (val && !clearBtn) {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'cat-mini-clear'; b.setAttribute('aria-label', 'Clear'); b.textContent = '✕';
+          b.onclick = () => { onCategorySearchInput(type, ''); const el = $(`catMiniSearch-${type}`); if (el) { el.value = ''; el.focus(); } };
+          wrap.appendChild(b);
+        } else if (!val && clearBtn) {
+          clearBtn.remove();
+        }
+      }
+    }
+
     function renderCategoryView(container, type) {
-      const filtered = sortNotes(notes.filter(n => n.type === type), 'due');
+      const filtered = getFilteredCategoryNotes(type);
       currentViewIds = filtered.map(n => n.id);
       container.innerHTML = `
         <div class="page-head">
@@ -6547,13 +7517,428 @@
             </div>
           </div>
           <div class="row gap8 wrap">
+            ${renderMiniSearchHtml(type)}
             ${batchToolbarHtml()}
             <button class="btn btn-filled sm" onclick="openNewModalWithType('${type}')">＋ ${t('addBtn')}</button>
           </div>
         </div>
-        <div class="card-grid" data-cols="${cardGridCols}">
+        <div id="catCardGrid" class="card-grid" data-cols="${cardGridCols}">
           ${filtered.length ? filtered.map((n, i) => renderCompactCardHtml(n, i)).join('') : `<div class="empty"><div class="empty-icon">${ICON.emptyTray}</div><div>${t('emptyNotes')}</div></div>`}
         </div>`;
+    }
+
+    // ==========================================
+    // 8.2 Academic Two-Tier Course Workspace & RemNote-Style Outliner
+    // ==========================================
+    function selectAcademicCourse(courseId) {
+      selectedAcademicCourseId = courseId || 'all';
+      academicWorkTagFilter = 'all';
+      haptic(6);
+      renderAcademicView($('viewArea'));
+    }
+
+    function setAcademicSubTab(subTab) {
+      academicSubTab = subTab === 'syllabus' ? 'syllabus' : 'coursework';
+      haptic(6);
+      renderAcademicView($('viewArea'));
+    }
+
+    function setAcademicWorkTagFilter(tag) {
+      academicWorkTagFilter = tag || 'all';
+      haptic(5);
+      renderAcademicView($('viewArea'));
+    }
+
+    function openCourseInAcademic(courseId) {
+      if (!getCourseById(courseId)) return;
+      selectedAcademicCourseId = courseId;
+      academicSubTab = 'coursework';
+      academicWorkTagFilter = 'all';
+      switchNavTab('academic');
+    }
+
+    function ensureCourseSyllabusWeeks(course, minWeeks = 16) {
+      if (!course) return [];
+      if (!Array.isArray(course.syllabus)) course.syllabus = [];
+      const existingMap = new Map(course.syllabus.map(w => [Number(w.week), w]));
+      const maxWeek = Math.max(minWeeks, ...course.syllabus.map(w => Number(w.week) || 0));
+      const full = [];
+      for (let w = 1; w <= maxWeek; w++) {
+        const found = existingMap.get(w);
+        if (found) {
+          if (!Array.isArray(found.outline) || !found.outline.length) {
+            found.outline = [{ id: `b-${course.id}-w${w}-0`, text: '', indent: 0, collapsed: false }];
+          }
+          full.push(found);
+        } else {
+          full.push({
+            week: w,
+            topic: '',
+            outline: [{ id: `b-${course.id}-w${w}-0`, text: '', indent: 0, collapsed: false }]
+          });
+        }
+      }
+      course.syllabus = full;
+      return full;
+    }
+
+    function getWeekOutline(courseId, weekNum) {
+      const course = getCourseById(courseId);
+      if (!course) return null;
+      ensureCourseSyllabusWeeks(course);
+      const wk = course.syllabus.find(w => Number(w.week) === Number(weekNum));
+      if (!wk) return null;
+      if (!Array.isArray(wk.outline) || !wk.outline.length) {
+        wk.outline = [{ id: `b-${course.id}-w${weekNum}-0`, text: '', indent: 0, collapsed: false }];
+      }
+      return wk.outline;
+    }
+
+    function getVisibleOutlineNodes(outline) {
+      const visible = [];
+      let hiddenAboveIndent = null;
+      for (let i = 0; i < outline.length; i++) {
+        const node = outline[i];
+        if (hiddenAboveIndent !== null) {
+          if (node.indent > hiddenAboveIndent) continue;
+          hiddenAboveIndent = null;
+        }
+        const hasChildren = (i + 1 < outline.length) && (outline[i + 1].indent > node.indent);
+        visible.push({ node, index: i, hasChildren });
+        if (node.collapsed && hasChildren) hiddenAboveIndent = node.indent;
+      }
+      return visible;
+    }
+
+    function focusOutlineInput(nodeId, caretPos = null) {
+      if (!nodeId) return;
+      requestAnimationFrame(() => {
+        const el = document.querySelector(`.outline-text-input[data-outline-id="${CSS.escape(nodeId)}"]`);
+        if (!el) return;
+        el.focus();
+        try {
+          const pos = caretPos === null ? el.value.length : Math.min(caretPos, el.value.length);
+          el.setSelectionRange(pos, pos);
+        } catch (err) {}
+      });
+    }
+
+    function scheduleOutlinePersist() {
+      if (outlinePersistTimer) clearTimeout(outlinePersistTimer);
+      outlinePersistTimer = setTimeout(() => {
+        outlinePersistTimer = null;
+        commitLocalChange({ skipRender: true });
+      }, 320);
+    }
+
+    function onOutlineNodeInput(courseId, weekNum, nodeIndex, value) {
+      const course = getCourseById(courseId);
+      const outline = getWeekOutline(courseId, weekNum);
+      if (!course || !outline || !outline[nodeIndex]) return;
+      outline[nodeIndex].text = value;
+      course.updatedAt = Date.now();
+      scheduleOutlinePersist();
+    }
+
+    function onSyllabusTopicInput(courseId, weekNum, value) {
+      const course = getCourseById(courseId);
+      if (!course) return;
+      ensureCourseSyllabusWeeks(course);
+      const wk = course.syllabus.find(w => Number(w.week) === Number(weekNum));
+      if (!wk) return;
+      wk.topic = value;
+      course.updatedAt = Date.now();
+      scheduleOutlinePersist();
+    }
+
+    function toggleSyllabusWeek(courseId, weekNum) {
+      const key = `${courseId}:${weekNum}`;
+      const isExp = isSyllabusWeekExpanded(courseId, weekNum);
+      expandedSyllabusWeeks[key] = !isExp;
+      renderAcademicView($('viewArea'));
+    }
+
+    function isSyllabusWeekExpanded(courseId, weekNum) {
+      const key = `${courseId}:${weekNum}`;
+      if (Object.prototype.hasOwnProperty.call(expandedSyllabusWeeks, key)) {
+        return Boolean(expandedSyllabusWeeks[key]);
+      }
+      return Number(weekNum) === 1;
+    }
+
+    function addSyllabusWeek(courseId) {
+      const course = getCourseById(courseId);
+      if (!course) return;
+      ensureCourseSyllabusWeeks(course);
+      const nextWeek = (course.syllabus[course.syllabus.length - 1]?.week || 16) + 1;
+      course.syllabus.push({
+        week: nextWeek,
+        topic: '',
+        outline: [{ id: `b-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`, text: '', indent: 0, collapsed: false }]
+      });
+      expandedSyllabusWeeks[`${courseId}:${nextWeek}`] = true;
+      course.updatedAt = Date.now();
+      commitLocalChange({ skipRender: true });
+      renderAcademicView($('viewArea'));
+      requestAnimationFrame(() => {
+        const inp = document.querySelector(`.syllabus-topic-input[data-week="${nextWeek}"]`);
+        if (inp) inp.focus();
+      });
+    }
+
+    function toggleOutlineCollapse(courseId, weekNum, nodeIndex) {
+      const course = getCourseById(courseId);
+      const outline = getWeekOutline(courseId, weekNum);
+      if (!course || !outline || !outline[nodeIndex]) return;
+      const hasChildren = (nodeIndex + 1 < outline.length) && (outline[nodeIndex + 1].indent > outline[nodeIndex].indent);
+      if (!hasChildren) return;
+      outline[nodeIndex].collapsed = !outline[nodeIndex].collapsed;
+      course.updatedAt = Date.now();
+      commitLocalChange({ skipRender: true });
+      renderAcademicView($('viewArea'));
+    }
+
+    function indentOutlineNode(courseId, weekNum, nodeIndex, delta) {
+      const course = getCourseById(courseId);
+      const outline = getWeekOutline(courseId, weekNum);
+      if (!course || !outline || !outline[nodeIndex]) return;
+      const node = outline[nodeIndex];
+      if (delta > 0) {
+        const prevIndent = nodeIndex > 0 ? outline[nodeIndex - 1].indent : 0;
+        if (node.indent < Math.min(4, prevIndent + 1)) node.indent += 1;
+      } else if (delta < 0) {
+        if (node.indent > 0) node.indent -= 1;
+      }
+      course.updatedAt = Date.now();
+      commitLocalChange({ skipRender: true });
+      renderAcademicView($('viewArea'));
+      focusOutlineInput(node.id);
+    }
+
+    function handleOutlineKeydown(e, courseId, weekNum, nodeIndex) {
+      if (e.isComposing) return;
+      const course = getCourseById(courseId);
+      const outline = getWeekOutline(courseId, weekNum);
+      if (!course || !outline || !outline[nodeIndex]) return;
+      const node = outline[nodeIndex];
+      const caret = e.target?.selectionStart ?? null;
+
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const newNode = { id: `b-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`, text: '', indent: node.indent, collapsed: false };
+        outline.splice(nodeIndex + 1, 0, newNode);
+        course.updatedAt = Date.now();
+        commitLocalChange({ skipRender: true });
+        renderAcademicView($('viewArea'));
+        focusOutlineInput(newNode.id, 0);
+      } else if (e.key === 'Tab' && !e.shiftKey) {
+        e.preventDefault();
+        const prevIndent = nodeIndex > 0 ? outline[nodeIndex - 1].indent : 0;
+        if (node.indent < Math.min(4, prevIndent + 1)) {
+          node.indent += 1;
+          course.updatedAt = Date.now();
+          commitLocalChange({ skipRender: true });
+          renderAcademicView($('viewArea'));
+          focusOutlineInput(node.id, caret);
+        }
+      } else if (e.key === 'Tab' && e.shiftKey) {
+        e.preventDefault();
+        if (node.indent > 0) {
+          node.indent -= 1;
+          course.updatedAt = Date.now();
+          commitLocalChange({ skipRender: true });
+          renderAcademicView($('viewArea'));
+          focusOutlineInput(node.id, caret);
+        }
+      } else if (e.key === 'Backspace' && node.text === '' && outline.length > 1) {
+        e.preventDefault();
+        outline.splice(nodeIndex, 1);
+        const focusTarget = outline[Math.max(0, nodeIndex - 1)];
+        course.updatedAt = Date.now();
+        commitLocalChange({ skipRender: true });
+        renderAcademicView($('viewArea'));
+        focusOutlineInput(focusTarget?.id);
+      } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+        const visible = getVisibleOutlineNodes(outline);
+        const vPos = visible.findIndex(v => v.index === nodeIndex);
+        if (vPos === -1) return;
+        const nextV = e.key === 'ArrowUp' ? visible[vPos - 1] : visible[vPos + 1];
+        if (nextV) {
+          e.preventDefault();
+          focusOutlineInput(nextV.node.id);
+        }
+      }
+    }
+
+    function renderCourseSyllabusHtml(course) {
+      const weeks = ensureCourseSyllabusWeeks(course);
+      return `
+        <div class="syllabus-toolbar">
+          <div style="font-size:12.5px; color:#64748B;">${esc(t('syllabusNodePh'))}</div>
+          <div class="row gap8 wrap">
+            <button type="button" class="btn btn-ask-gemini sm" onclick="openAiSyllabusModal('${esc(course.id)}')">${ICON.spark}<span>${esc(t('syllabusAiImport'))}</span></button>
+            <button type="button" class="btn btn-outlined sm" onclick="addSyllabusWeek('${esc(course.id)}')">${esc(t('syllabusAddWeek'))}</button>
+          </div>
+        </div>
+        <div class="syllabus-list">
+          ${weeks.map(w => {
+            const expanded = isSyllabusWeekExpanded(course.id, w.week);
+            const filledCount = (w.outline || []).filter(n => n.text && n.text.trim()).length;
+            const visibleNodes = expanded ? getVisibleOutlineNodes(w.outline || []) : [];
+            return `
+              <div class="syllabus-week-card ${expanded ? 'expanded' : ''}">
+                <div class="syllabus-week-head">
+                  <button type="button" class="syllabus-chevron-btn" onclick="toggleSyllabusWeek('${esc(course.id)}', ${w.week})" aria-label="Toggle Week ${w.week}">
+                    ${ICON.chevR}
+                  </button>
+                  <span class="syllabus-week-badge">Week ${w.week}</span>
+                  <input class="syllabus-topic-input" data-week="${w.week}" value="${esc(w.topic || '')}" placeholder="${esc(t('syllabusTopicPh'))}"
+                         oninput="onSyllabusTopicInput('${esc(course.id)}', ${w.week}, this.value)">
+                  ${filledCount ? `<span class="syllabus-week-count">${filledCount}</span>` : ''}
+                </div>
+                ${expanded ? `
+                  <div class="outline-body">
+                    <div class="outline-list">
+                      ${visibleNodes.map(({ node, index, hasChildren }) => {
+                        let guidesHtml = '';
+                        for (let lvl = 0; lvl < node.indent; lvl++) {
+                          guidesHtml += `<span class="outline-guide-line" style="left:${lvl * 22 + 10}px" aria-hidden="true"></span>`;
+                        }
+                        return `
+                          <div class="outline-node-row" style="padding-left:${node.indent * 22}px;">
+                            ${guidesHtml}
+                            <button type="button" class="outline-bullet-btn ${hasChildren ? 'has-children' : ''} ${node.collapsed && hasChildren ? 'is-collapsed' : ''}"
+                                    onclick="toggleOutlineCollapse('${esc(course.id)}', ${w.week}, ${index})"
+                                    title="${hasChildren ? 'Collapse / Expand' : ''}" aria-label="Bullet">
+                              <span class="outline-bullet-dot"></span>
+                            </button>
+                            <input class="outline-text-input" data-outline-id="${esc(node.id)}" value="${esc(node.text)}"
+                                   placeholder="${index === 0 && !node.text ? esc(t('syllabusNodePh')) : ''}"
+                                   oninput="onOutlineNodeInput('${esc(course.id)}', ${w.week}, ${index}, this.value)"
+                                   onkeydown="handleOutlineKeydown(event, '${esc(course.id)}', ${w.week}, ${index})">
+                            <div class="outline-indent-actions">
+                              <button type="button" class="outline-indent-btn" onclick="indentOutlineNode('${esc(course.id)}', ${w.week}, ${index}, -1)" title="Outdent (Shift+Tab)" aria-label="Outdent">⇤</button>
+                              <button type="button" class="outline-indent-btn" onclick="indentOutlineNode('${esc(course.id)}', ${w.week}, ${index}, 1)" title="Indent (Tab)" aria-label="Indent">⇥</button>
+                            </div>
+                          </div>`;
+                      }).join('')}
+                    </div>
+                  </div>` : ''}
+              </div>`;
+          }).join('')}
+        </div>`;
+    }
+
+    function renderAcademicView(container) {
+      const activeCourses = getActiveCourses();
+      const selectedCourse = selectedAcademicCourseId !== 'all' ? getCourseById(selectedAcademicCourseId) : null;
+      if (selectedAcademicCourseId !== 'all' && !selectedCourse) {
+        selectedAcademicCourseId = 'all';
+      }
+
+      const capsuleHtml = `
+        <div class="course-capsule-bar" role="tablist">
+          <button type="button" class="course-capsule ${selectedAcademicCourseId === 'all' ? 'active' : ''}" onclick="selectAcademicCourse('all')">
+            ${esc(t('catAll'))}
+          </button>
+          ${activeCourses.map(c => `
+            <button type="button" class="course-capsule ${selectedAcademicCourseId === c.id ? 'active' : ''}" onclick="selectAcademicCourse('${esc(c.id)}')">
+              <span class="course-capsule-dot" style="background:${esc(c.color)}"></span>
+              <span>${esc(c.name)}</span>
+            </button>`).join('')}
+          <button type="button" class="course-capsule add-btn" onclick="openCourseModal()">
+            ${esc(t('addCourseChip'))}
+          </button>
+        </div>`;
+
+      // View A: [All] Academic View
+      if (!selectedCourse) {
+        const filtered = getFilteredCategoryNotes('academic');
+        currentViewIds = filtered.map(n => n.id);
+        container.innerHTML = `
+          <div class="page-head">
+            <div class="cat-hero cat-academic">
+              <div class="cat-hero-icon">${ICON.academic}</div>
+              <div>
+                <h1 class="display">${catLabel('academic', true)}</h1>
+                <p class="page-sub">${t('catAcademicDesc')}</p>
+              </div>
+            </div>
+            <div class="row gap8 wrap">
+              ${renderMiniSearchHtml('academic')}
+              ${batchToolbarHtml()}
+              <button class="btn btn-filled sm" onclick="openNewModalWithType('academic')">＋ ${t('addBtn')}</button>
+            </div>
+          </div>
+          ${capsuleHtml}
+          <div id="catCardGrid" class="card-grid" data-cols="${cardGridCols}">
+            ${filtered.length ? filtered.map((n, i) => renderCompactCardHtml(n, i)).join('') : `<div class="empty"><div class="empty-icon">${ICON.emptyTray}</div><div>${t('emptyNotes')}</div></div>`}
+          </div>`;
+        return;
+      }
+
+      // View B: Single Course Workspace
+      const metaParts = [
+        formatCourseScheduleSummary(selectedCourse),
+        selectedCourse.room,
+        selectedCourse.teacher
+      ].filter(Boolean);
+      const courseNotesAll = notes.filter(n => n.type === 'academic' && n.courseId === selectedCourse.id && !n.isOptimistic);
+      const filtered = getFilteredCategoryNotes('academic');
+      currentViewIds = filtered.map(n => n.id);
+
+      const courseworkHtml = `
+        <div class="worktag-filter-row">
+          <button type="button" class="worktag-chip ${academicWorkTagFilter === 'all' ? 'active' : ''}" onclick="setAcademicWorkTagFilter('all')">
+            ${esc(t('workTagAll'))} (${courseNotesAll.length})
+          </button>
+          ${WORK_TAGS.map(wt => {
+            const cnt = courseNotesAll.filter(n => n.workTag === wt).length;
+            return `<button type="button" class="worktag-chip ${academicWorkTagFilter === wt ? 'active' : ''}" onclick="setAcademicWorkTagFilter('${esc(wt)}')">${esc(wt)}${cnt ? ` (${cnt})` : ''}</button>`;
+          }).join('')}
+        </div>
+        <div id="catCardGrid" class="card-grid" data-cols="${cardGridCols}">
+          ${filtered.length ? filtered.map((n, i) => renderCompactCardHtml(n, i)).join('') : `<div class="empty"><div class="empty-icon">${ICON.emptyTray}</div><div>${t('emptyNotes')}</div></div>`}
+        </div>`;
+
+      container.innerHTML = `
+        <div class="page-head">
+          <div class="cat-hero cat-academic">
+            <div class="cat-hero-icon">${ICON.academic}</div>
+            <div>
+              <h1 class="display">${catLabel('academic', true)}</h1>
+              <p class="page-sub">${t('catAcademicDesc')}</p>
+            </div>
+          </div>
+          <div class="row gap8 wrap">
+            ${academicSubTab === 'coursework' ? renderMiniSearchHtml('academic') : ''}
+            ${academicSubTab === 'coursework' ? batchToolbarHtml() : ''}
+            <button class="btn btn-filled sm" onclick="openNewModalForCourse('${esc(selectedCourse.id)}')">${esc(t('courseAddWork'))}</button>
+          </div>
+        </div>
+        ${capsuleHtml}
+        <div class="course-workspace-bar">
+          <div class="course-workspace-info">
+            <span class="course-workspace-swatch" style="background:${esc(selectedCourse.color)}"></span>
+            <div style="min-width:0;">
+              <div class="course-workspace-title">${esc(selectedCourse.name)}</div>
+              ${metaParts.length ? `<div class="course-workspace-meta">${esc(metaParts.join(' · '))}</div>` : ''}
+            </div>
+          </div>
+          <div class="row gap8 wrap">
+            <button type="button" class="btn btn-outlined sm" onclick="openCourseModal('${esc(selectedCourse.id)}')">${esc(t('courseEditBtn'))}</button>
+            <button type="button" class="btn btn-filled sm" onclick="openNewModalForCourse('${esc(selectedCourse.id)}')">${esc(t('courseAddWork'))}</button>
+          </div>
+        </div>
+        <div class="course-subtabs" role="tablist">
+          <button type="button" class="course-subtab-btn ${academicSubTab === 'coursework' ? 'active' : ''}" onclick="setAcademicSubTab('coursework')">
+            ${esc(t('courseTabWork'))} (${courseNotesAll.length})
+          </button>
+          <button type="button" class="course-subtab-btn ${academicSubTab === 'syllabus' ? 'active' : ''}" onclick="setAcademicSubTab('syllabus')">
+            ${esc(t('courseTabSyllabus'))}
+          </button>
+        </div>
+        ${academicSubTab === 'coursework' ? courseworkHtml : renderCourseSyllabusHtml(selectedCourse)}`;
     }
 
     // Calendar View
@@ -6603,30 +7988,723 @@
         <div class="card-grid">${selList.length ? selList.map((n, i) => renderCompactCardHtml(n, i)).join('') : `<div class="empty"><div class="empty-icon">${ICON.emptyLeaf}</div><div>${t('emptyDay')}</div></div>`}</div>`;
     }
 
-    // Search View
-    let searchKw = '';
-    function toggleSearchTag(tag) {
-      searchKw = searchKw === tag ? '' : tag;
-      const inp = $('searchInput');
-      if (inp) inp.value = searchKw;
-      updateSearchResults();
+    // ==========================================
+    // 8.4 Timetable View, Custom Time Slots Editor & AI Import (Timetable + Syllabus)
+    // ==========================================
+    let editingCourseId = null;
+    let draftCourseColor = COURSE_PALETTE[1];
+    let draftCourseSessions = new Set(); // "day|slotId"
+    let draftSlotsList = [];
+    let aiTtState = { imageBase64: '', mimeType: '', previewUrl: '', parsed: null, loading: false };
+    let aiSylState = { courseId: '', imageBase64: '', mimeType: '', previewUrl: '', parsed: null, loading: false };
+
+    function updateTimetableSemester(val) {
+      const clean = String(val || '').trim();
+      if (!clean) return;
+      timetableConfig.semester = clean;
+      timetableConfig.updatedAt = Date.now();
+      commitLocalChange({ skipRender: true });
     }
-    function renderSearchView(container) {
+
+    function renderTimetableView(container) {
+      const activeCourses = getActiveCourses();
+      const slots = timetableConfig.slots || [];
+      const dayCount = timetableConfig.showWeekend ? 7 : 5;
+      const dayLabels = t('ttDays');
+      const todayDow = ((new Date().getDay() + 6) % 7) + 1; // 1=Mon .. 7=Sun
+      const slotIndexMap = new Map(slots.map((s, idx) => [s.id, idx]));
+
+      // Build day x slotIndex occupancy matrix
+      const gridMap = Array.from({ length: dayCount + 1 }, () => Array(slots.length).fill(null));
+      activeCourses.forEach(course => {
+        (course.sessions || []).forEach(sess => {
+          if (sess.day < 1 || sess.day > dayCount) return;
+          (sess.slotIds || []).forEach(sid => {
+            const rIdx = slotIndexMap.get(String(sid));
+            if (rIdx !== undefined && !gridMap[sess.day][rIdx]) {
+              gridMap[sess.day][rIdx] = course;
+            }
+          });
+        });
+      });
+
+      const cellsHtml = [];
+      // Corner + Day Headers
+      cellsHtml.push(`<div class="tt-corner">${esc(t('ttCorner'))}</div>`);
+      for (let d = 1; d <= dayCount; d++) {
+        cellsHtml.push(`<div class="tt-day-head ${d === todayDow ? 'is-today' : ''}" style="grid-column:${d + 1}; grid-row:1;">${esc(dayLabels[d - 1] || `D${d}`)}</div>`);
+      }
+
+      // Left Slot Axis
+      slots.forEach((slot, rIdx) => {
+        cellsHtml.push(`
+          <div class="tt-slot-axis" style="grid-column:1; grid-row:${rIdx + 2};">
+            <span class="tt-slot-time">${esc(slot.start)}</span>
+            <span class="tt-slot-circle">${esc(slot.label)}</span>
+            <span class="tt-slot-time">${esc(slot.end)}</span>
+          </div>`);
+      });
+
+      // Body cells with contiguous vertical run merging
+      const jumpSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>';
+      for (let d = 1; d <= dayCount; d++) {
+        let rIdx = 0;
+        while (rIdx < slots.length) {
+          const course = gridMap[d][rIdx];
+          if (!course) {
+            const sid = slots[rIdx].id;
+            cellsHtml.push(`<div class="tt-empty-cell" style="grid-column:${d + 1}; grid-row:${rIdx + 2};" onclick="openCourseModal(null, { day:${d}, slotId:'${esc(sid)}' })" title="${esc(t('ttCourseNew'))}"></div>`);
+            rIdx += 1;
+            continue;
+          }
+          let span = 1;
+          while (rIdx + span < slots.length && gridMap[d][rIdx + span]?.id === course.id) {
+            span += 1;
+          }
+          const subText = [course.room, course.teacher].filter(Boolean).join(' · ');
+          cellsHtml.push(`
+            <div class="tt-course-block"
+                 style="grid-column:${d + 1}; grid-row:${rIdx + 2} / span ${span}; --c-accent:${esc(course.color)}; --c-tint:${hexToRgba(course.color, 0.12)};"
+                 onclick="openCourseModal('${esc(course.id)}')">
+              <button type="button" class="tt-course-jump" onclick="event.stopPropagation(); openCourseInAcademic('${esc(course.id)}')" title="${esc(t('ttOpenWorkspace'))}" aria-label="${esc(t('ttOpenWorkspace'))}">${jumpSvg}</button>
+              <div class="tt-course-title">${esc(course.name)}</div>
+              ${subText ? `<div class="tt-course-sub">${esc(subText)}</div>` : ''}
+            </div>`);
+          rIdx += span;
+        }
+      }
+
       container.innerHTML = `
-        <div class="page-head"><div><div class="eyebrow">${t('searchTitle')}</div><h1 class="display">${t('searchTitle')}</h1></div></div>
-        <div class="search-field">${ICON.search}<input id="searchInput" class="modal-input" placeholder="${t('searchPh')}" value="${esc(searchKw)}" oninput="searchKw=this.value; updateSearchResults();"></div>
-        <div id="tagCloud" class="row gap6 wrap" style="margin-bottom:20px;"></div>
-        <div id="searchResults"></div>`;
-      updateSearchResults();
+        <div class="tt-toolbar">
+          <div class="tt-semester-wrap">
+            <div>
+              <div class="eyebrow">${esc(t('ttTitle'))}</div>
+              <input class="tt-semester-input" value="${esc(timetableConfig.semester)}" onchange="updateTimetableSemester(this.value)" aria-label="Semester">
+            </div>
+          </div>
+          <div class="row gap8 wrap">
+            <button type="button" class="btn btn-outlined sm" onclick="openTimeSlotsModal()">${esc(t('ttEditSlots'))}</button>
+            <button type="button" class="btn btn-outlined sm" onclick="openCourseModal()">${esc(t('ttAddCourse'))}</button>
+            <button type="button" class="btn btn-ask-gemini sm" onclick="openAiTimetableModal()">${ICON.spark}<span>${esc(t('ttAiImport'))}</span></button>
+          </div>
+        </div>
+        <section class="tt-panel">
+          <div class="tt-scroll-wrap">
+            <div class="tt-grid" style="--tt-days:${dayCount};">
+              ${cellsHtml.join('')}
+            </div>
+          </div>
+        </section>
+        ${!activeCourses.length ? `<p style="margin-top:12px; text-align:center; font-size:13px; color:#64748B;">${esc(t('ttEmptyHint'))}</p>` : ''}`;
     }
-    function updateSearchResults() {
-      const map = {};
-      notes.forEach(n => (n.tags || []).forEach(x => { map[x] = n.type; }));
-      $('tagCloud').innerHTML = Object.keys(map).map(x => `<button class="fchip cat-${map[x]} ${searchKw === x ? 'selected' : ''}" data-tag="${esc(x)}" onclick="toggleSearchTag(this.dataset.tag)"><span class="dot"></span>${esc(x)}</button>`).join('');
-      const q = searchKw.trim().toLowerCase();
-      const filtered = sortNotes(notes.filter(n => !n.isOptimistic && (!q || n.title.toLowerCase().includes(q) || (n.content || '').toLowerCase().includes(q) || (n.tags || []).some(x => x.toLowerCase().includes(q)))), 'due');
-      currentViewIds = filtered.map(n => n.id);
-      $('searchResults').innerHTML = `<div class="card-grid">${filtered.length ? filtered.map((n, i) => renderCompactCardHtml(n, i)).join('') : `<div class="empty"><div class="empty-icon">${ICON.search}</div><div>${t('searchEmpty')}</div></div>`}</div>`;
+
+    // Course Add / Edit Modal
+    function openCourseModal(courseId = null, prefillSlot = null) {
+      const existing = courseId ? getCourseById(courseId) : null;
+      editingCourseId = existing ? existing.id : null;
+      draftCourseColor = existing ? existing.color : COURSE_PALETTE[getActiveCourses().length % COURSE_PALETTE.length];
+      draftCourseSessions = new Set();
+
+      if (existing) {
+        (existing.sessions || []).forEach(s => {
+          (s.slotIds || []).forEach(sid => draftCourseSessions.add(`${s.day}|${sid}`));
+        });
+      } else if (prefillSlot && prefillSlot.day && prefillSlot.slotId) {
+        draftCourseSessions.add(`${prefillSlot.day}|${prefillSlot.slotId}`);
+      }
+
+      $('courseModalHeading').textContent = existing ? t('ttCourseEdit') : t('ttCourseNew');
+      $('courseFormName').placeholder = t('ttCourseNamePh');
+      $('courseFormName').value = existing ? existing.name : '';
+      $('courseFormTeacher').placeholder = t('ttTeacherPh');
+      $('courseFormTeacher').value = existing ? (existing.teacher || '') : '';
+      $('courseFormRoom').placeholder = t('ttRoomPh');
+      $('courseFormRoom').value = existing ? (existing.room || '') : '';
+      $('courseFormColorLabel').textContent = t('ttColorLbl');
+      $('courseFormSessionsLabel').textContent = t('ttSessionsLbl');
+      $('courseCancelBtn').textContent = t('cancel');
+      $('courseSaveBtn').textContent = t('save');
+
+      const delBtn = $('courseDeleteBtn');
+      if (delBtn) {
+        delBtn.textContent = t('ttDelCourse');
+        delBtn.style.display = existing ? 'inline-flex' : 'none';
+      }
+      const cta = $('courseModalWorkspaceCta');
+      if (cta) {
+        if (existing) {
+          cta.style.display = 'block';
+          cta.innerHTML = `<button type="button" class="btn btn-tonal sm" style="width:100%; justify-content:center;" onclick="closeModal('courseModal'); openCourseInAcademic('${esc(existing.id)}')">${esc(t('ttOpenWorkspace'))}</button>`;
+        } else {
+          cta.style.display = 'none';
+          cta.innerHTML = '';
+        }
+      }
+
+      renderCourseModalSwatches();
+      renderCourseSessionPicker();
+      openModal('courseModal');
+      setTimeout(() => $('courseFormName')?.focus(), 180);
+    }
+
+    function renderCourseModalSwatches() {
+      const box = $('courseColorSwatches');
+      if (!box) return;
+      box.innerHTML = COURSE_PALETTE.map(hex => `
+        <button type="button" class="course-swatch-btn ${draftCourseColor.toLowerCase() === hex.toLowerCase() ? 'selected' : ''}"
+                style="background:${hex};" onclick="draftCourseColor='${hex}'; renderCourseModalSwatches();" aria-label="${hex}"></button>`).join('');
+    }
+
+    function renderCourseSessionPicker() {
+      const wrap = $('courseSessionPicker');
+      if (!wrap) return;
+      const hasWeekendSel = [...draftCourseSessions].some(k => Number(k.split('|')[0]) > 5);
+      const dayCount = (timetableConfig.showWeekend || hasWeekendSel) ? 7 : 5;
+      const dayLabels = t('ttDays');
+      const slots = timetableConfig.slots || [];
+      wrap.innerHTML = `
+        <table class="session-picker-table">
+          <thead>
+            <tr>
+              <th>${esc(t('ttCorner'))}</th>
+              ${Array.from({ length: dayCount }, (_, i) => `<th>${esc(dayLabels[i] || `D${i + 1}`)}</th>`).join('')}
+            </tr>
+          </thead>
+          <tbody>
+            ${slots.map(s => `
+              <tr>
+                <td style="font-weight:700; color:#475569; background:#FAFCFF;">${esc(s.label)}</td>
+                ${Array.from({ length: dayCount }, (_, i) => {
+                  const d = i + 1;
+                  const key = `${d}|${s.id}`;
+                  const on = draftCourseSessions.has(key);
+                  return `<td><button type="button" class="session-cell-btn ${on ? 'selected' : ''}" onclick="toggleCourseDraftSession(${d}, '${esc(s.id)}')">${on ? '✓' : '·'}</button></td>`;
+                }).join('')}
+              </tr>`).join('')}
+          </tbody>
+        </table>`;
+    }
+
+    function toggleCourseDraftSession(day, slotId) {
+      const key = `${day}|${slotId}`;
+      if (draftCourseSessions.has(key)) draftCourseSessions.delete(key);
+      else draftCourseSessions.add(key);
+      renderCourseSessionPicker();
+    }
+
+    function saveCourseForm() {
+      const name = ($('courseFormName')?.value || '').trim();
+      if (!name) { $('courseFormName')?.focus(); return; }
+      const teacher = ($('courseFormTeacher')?.value || '').trim();
+      const room = ($('courseFormRoom')?.value || '').trim();
+      const slotOrder = timetableConfig.slots.map(s => s.id);
+      const byDay = new Map();
+      draftCourseSessions.forEach(k => {
+        const [dStr, sid] = k.split('|');
+        const day = Number(dStr);
+        if (!byDay.has(day)) byDay.set(day, []);
+        byDay.get(day).push(sid);
+      });
+      const sessions = [...byDay.entries()]
+        .sort((a, b) => a[0] - b[0])
+        .map(([day, sids]) => ({
+          day,
+          slotIds: sids.sort((a, b) => slotOrder.indexOf(a) - slotOrder.indexOf(b))
+        }));
+
+      const nowMs = Date.now();
+      if (editingCourseId) {
+        courses = courses.map(c => c.id === editingCourseId
+          ? { ...c, name, teacher, room, color: draftCourseColor, sessions, updatedAt: nowMs, deleted: false }
+          : c);
+      } else {
+        courses.push(normalizeCourse({
+          id: uid('course'),
+          name, teacher, room,
+          color: draftCourseColor,
+          sessions,
+          syllabus: [],
+          updatedAt: nowMs,
+          deleted: false
+        }, courses.length));
+      }
+      commitLocalChange();
+      closeModal('courseModal');
+      playTickChime();
+    }
+
+    async function deleteEditingCourse() {
+      if (!editingCourseId) return;
+      const target = getCourseById(editingCourseId);
+      if (!target) return;
+      const ok = await askConfirm(t('ttDelCourse'), `${target.name}?`);
+      if (!ok) return;
+      const nowMs = Date.now();
+      courses = courses.map(c => c.id === editingCourseId ? { ...c, deleted: true, updatedAt: nowMs } : c);
+      if (selectedAcademicCourseId === editingCourseId) selectedAcademicCourseId = 'all';
+      commitLocalChange();
+      closeModal('courseModal');
+      playTickChime();
+    }
+
+    // Custom Time Slots Editor Modal
+    function openTimeSlotsModal() {
+      draftSlotsList = timetableConfig.slots.map(s => ({ ...s }));
+      $('slotsModalHeading').textContent = t('ttSlotsHeading');
+      $('slotsWeekendLabel').textContent = t('ttShowWeekend');
+      $('slotsShowWeekendCheck').checked = Boolean(timetableConfig.showWeekend);
+      $('slotsColId').textContent = t('ttColId');
+      $('slotsColStart').textContent = t('ttColStart');
+      $('slotsColEnd').textContent = t('ttColEnd');
+      $('slotsAddBtn').textContent = t('ttAddSlot');
+      $('slotsCancelBtn').textContent = t('cancel');
+      $('slotsSaveBtn').textContent = t('save');
+      renderSlotsEditorList();
+      openModal('slotsEditorModal');
+    }
+
+    function renderSlotsEditorList() {
+      const box = $('slotsEditorList');
+      if (!box) return;
+      box.innerHTML = draftSlotsList.map((s, idx) => `
+        <div class="slot-editor-row">
+          <input class="modal-input" value="${esc(s.label)}" oninput="draftSlotsList[${idx}].label=this.value; draftSlotsList[${idx}].id=this.value.trim()||'${idx + 1}';" placeholder="${idx + 1}">
+          <input type="time" class="modal-input" value="${esc(s.start)}" oninput="draftSlotsList[${idx}].start=this.value">
+          <input type="time" class="modal-input" value="${esc(s.end)}" oninput="draftSlotsList[${idx}].end=this.value">
+          <button type="button" class="icon-btn sm" onclick="removeDraftTimeSlot(${idx})" ${draftSlotsList.length <= 1 ? 'disabled' : ''} aria-label="Remove">✕</button>
+        </div>`).join('');
+    }
+
+    function addDraftTimeSlot() {
+      const nextNum = draftSlotsList.length + 1;
+      const last = draftSlotsList[draftSlotsList.length - 1];
+      let nextStart = '17:30', nextEnd = '18:20';
+      if (last && /^\d{2}:\d{2}$/.test(last.end)) {
+        const [hh, mm] = last.end.split(':').map(Number);
+        const startMins = hh * 60 + mm + 10;
+        const endMins = startMins + 50;
+        nextStart = `${pad(Math.floor(startMins / 60) % 24)}:${pad(startMins % 60)}`;
+        nextEnd = `${pad(Math.floor(endMins / 60) % 24)}:${pad(endMins % 60)}`;
+      }
+      draftSlotsList.push({ id: String(nextNum), label: String(nextNum), start: nextStart, end: nextEnd });
+      renderSlotsEditorList();
+    }
+
+    function removeDraftTimeSlot(idx) {
+      if (draftSlotsList.length <= 1) return;
+      draftSlotsList.splice(idx, 1);
+      renderSlotsEditorList();
+    }
+
+    function saveTimeSlotsEditor() {
+      const cleaned = draftSlotsList
+        .map((s, idx) => {
+          const lbl = String(s.label || s.id || (idx + 1)).trim() || String(idx + 1);
+          return {
+            id: lbl,
+            label: lbl,
+            start: normalizeDueTime(s.start) || '08:00',
+            end: normalizeDueTime(s.end) || '08:50'
+          };
+        });
+      if (!cleaned.length) return;
+      timetableConfig = {
+        ...timetableConfig,
+        showWeekend: Boolean($('slotsShowWeekendCheck')?.checked),
+        slots: cleaned,
+        updatedAt: Date.now()
+      };
+      commitLocalChange();
+      closeModal('slotsEditorModal');
+      playTickChime();
+    }
+
+    // Shared File -> Base64 helper for AI Timetable & AI Syllabus modals
+    function readImageFileAsBase64(file) {
+      return new Promise((resolve, reject) => {
+        if (!file) return reject(new Error('No file'));
+        const reader = new FileReader();
+        reader.onload = () => {
+          const dataUrl = String(reader.result || '');
+          const m = dataUrl.match(/^data:([^;]+);base64,(.+)$/);
+          if (!m) return reject(new Error('Invalid image data'));
+          resolve({ mimeType: m[1], base64: m[2], dataUrl });
+        };
+        reader.onerror = () => reject(new Error('File read failed'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // AI Timetable Import Modal
+    function openAiTimetableModal() {
+      aiTtState = { imageBase64: '', mimeType: '', previewUrl: '', parsed: null, loading: false };
+      $('aiTtModalHeading').textContent = t('ttAiHeading');
+      $('aiTtDropLabel').textContent = t('ttAiDropTitle');
+      $('aiTtDropSub').textContent = t('ttAiDropSub');
+      $('aiTtImagePreview').innerHTML = '';
+      $('aiTtTextInput').placeholder = t('ttAiTextPh');
+      $('aiTtTextInput').value = '';
+      $('aiTtResultPreview').innerHTML = '';
+      $('aiTtCancelBtn').textContent = t('cancel');
+      $('aiTtParseBtn').innerHTML = `${ICON.spark}<span>${esc(t('ttAiParseBtn'))}</span>`;
+      $('aiTtParseBtn').disabled = false;
+      $('aiTtConfirmBtn').textContent = t('ttAiConfirmBtn');
+      $('aiTtConfirmBtn').style.display = 'none';
+      openModal('aiTimetableModal');
+    }
+
+    async function handleAiTimetableFile(file) {
+      if (!file) return;
+      try {
+        const res = await readImageFileAsBase64(file);
+        aiTtState.imageBase64 = res.base64;
+        aiTtState.mimeType = res.mimeType;
+        aiTtState.previewUrl = res.dataUrl;
+        $('aiTtImagePreview').innerHTML = `<img class="ai-dropzone-thumb" src="${res.dataUrl}" alt="Timetable preview">`;
+      } catch (err) {
+        showToast(err.message || 'Image load failed', 'api');
+      }
+    }
+
+    async function aiParseTimetable({ imageBase64, mimeType, rawText }) {
+      const slotIds = timetableConfig.slots.map(s => `${s.id} (${s.start}-${s.end})`).join(', ');
+      const prompt = [
+        `你是一位精準的大學課表解析器。請從使用者提供的課表截圖或文字中，萃取出所有課程與上課節次。`,
+        `目前系統的節次對照參考：${slotIds}。`,
+        `請嚴格回傳 JSON（不要加 markdown 圍欄），格式如下：`,
+        `{`,
+        `  "semester": "115-1 學期（若有標註則填入，否則空字串）",`,
+        `  "slots": [{"id":"1","label":"1","start":"08:00","end":"08:50"}],`,
+        `  "courses": [`,
+        `    {`,
+        `      "name": "課程名稱",`,
+        `      "teacher": "教師姓名（無則空字串）",`,
+        `      "room": "教室地點（無則空字串）",`,
+        `      "sessions": [`,
+        `        { "day": 1, "slotIds": ["3", "4"] }`,
+        `      ]`,
+        `    }`,
+        `  ]`,
+        `}`,
+        `規則：`,
+        `1. day 必須為數字 1（週一）到 7（週日）。`,
+        `2. slotIds 陣列必須對應系統節次代號（若課表截圖有明確標示完全不同的節次與起迄時間，請一併填入頂層 "slots" 陣列，否則將 "slots" 留空陣列 []）。`,
+        `3. 同一門課在不同天上課，請合併在同一個 course 物件的 sessions 陣列內。`,
+        rawText ? `使用者貼上的課表文字：\n${rawText}` : '請直接解析附圖中的完整每週課表。'
+      ].join('\n');
+
+      const extraParts = imageBase64 ? [{ inlineData: { mimeType: mimeType || 'image/png', data: imageBase64 } }] : [];
+      const res = await callGeminiJsonWithMeta(prompt, 3600, 0.2, extraParts, 'chat');
+      return res;
+    }
+
+    async function runAiParseTimetable() {
+      if (aiTtState.loading) return;
+      const rawText = ($('aiTtTextInput')?.value || '').trim();
+      if (!aiTtState.imageBase64 && !rawText) {
+        $('aiTtTextInput')?.focus();
+        return;
+      }
+      if (!getStoredGeminiKey()) {
+        showToast(t('formAiStepsNeedKey'), 'api');
+        return;
+      }
+      aiTtState.loading = true;
+      const btn = $('aiTtParseBtn');
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = `${ICON.spinner}<span>${esc(t('ttAiParsing'))}</span>`;
+      }
+      try {
+        const res = await aiParseTimetable({ imageBase64: aiTtState.imageBase64, mimeType: aiTtState.mimeType, rawText });
+        const data = res?.data;
+        if (!data || !Array.isArray(data.courses) || !data.courses.length) {
+          showToast('AI 未解析到有效課程，請補充文字或更換更清晰的截圖', 'api');
+          return;
+        }
+        aiTtState.parsed = {
+          semester: String(data.semester || '').trim(),
+          slots: Array.isArray(data.slots) && data.slots.length ? data.slots : [],
+          applySlots: Array.isArray(data.slots) && data.slots.length > 0,
+          courses: data.courses.map((c, idx) => ({
+            ...normalizeCourse(c, getActiveCourses().length + idx),
+            checked: true
+          }))
+        };
+        renderAiTimetablePreview();
+        if (res.model) showToast(t('generatedByModel')(res.model), 'api');
+      } finally {
+        aiTtState.loading = false;
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = `${ICON.spark}<span>${esc(t('ttAiParseBtn'))}</span>`;
+        }
+      }
+    }
+
+    function renderAiTimetablePreview() {
+      const box = $('aiTtResultPreview');
+      const confirmBtn = $('aiTtConfirmBtn');
+      if (!box || !aiTtState.parsed) return;
+      const { slots, courses: parsedCourses } = aiTtState.parsed;
+      const dayLabels = t('ttDays');
+      box.innerHTML = `
+        <div class="ai-preview-box">
+          ${slots.length ? `
+            <label class="row gap8" style="font-size:12.5px; color:#1D4ED8; font-weight:600; margin-bottom:10px; cursor:pointer;">
+              <input type="checkbox" ${aiTtState.parsed.applySlots ? 'checked' : ''} onchange="aiTtState.parsed.applySlots=this.checked" style="accent-color:#0B1F44;">
+              <span>${esc(t('ttAiSlotsUpdated')(slots.length))}</span>
+            </label>` : ''}
+          ${parsedCourses.map((c, i) => {
+            const sessText = (c.sessions || []).map(s => `${dayLabels[(s.day - 1) % 7] || 'D' + s.day} [${(s.slotIds || []).join(',')}]`).join(' · ');
+            return `
+              <label class="ai-preview-item" style="cursor:pointer;">
+                <input type="checkbox" ${c.checked ? 'checked' : ''} onchange="aiTtState.parsed.courses[${i}].checked=this.checked" style="margin-top:3px; accent-color:#0B1F44;">
+                <div style="min-width:0; flex:1;">
+                  <div style="font-weight:700; color:#0F172A;">${esc(c.name)}</div>
+                  <div style="font-size:12px; color:#64748B;">${esc([sessText, c.room, c.teacher].filter(Boolean).join(' · '))}</div>
+                </div>
+              </label>`;
+          }).join('')}
+        </div>`;
+      if (confirmBtn) confirmBtn.style.display = 'inline-flex';
+    }
+
+    function confirmAiTimetableImport() {
+      if (!aiTtState.parsed) return;
+      const nowMs = Date.now();
+      if (aiTtState.parsed.semester) {
+        timetableConfig.semester = aiTtState.parsed.semester;
+        timetableConfig.updatedAt = nowMs;
+      }
+      if (aiTtState.parsed.applySlots && aiTtState.parsed.slots.length) {
+        timetableConfig = normalizeTimetableConfig({
+          ...timetableConfig,
+          slots: aiTtState.parsed.slots,
+          updatedAt: nowMs
+        });
+      }
+      const chosen = aiTtState.parsed.courses.filter(c => c.checked);
+      let importedCount = 0;
+      let hasWeekend = false;
+      chosen.forEach(item => {
+        if ((item.sessions || []).some(s => s.day > 5)) hasWeekend = true;
+        const match = courses.find(c => !c.deleted && c.name.trim().toLowerCase() === item.name.trim().toLowerCase());
+        if (match) {
+          match.teacher = item.teacher || match.teacher;
+          match.room = item.room || match.room;
+          match.sessions = item.sessions;
+          match.updatedAt = nowMs;
+        } else {
+          courses.push(normalizeCourse({
+            id: uid('course'),
+            name: item.name,
+            teacher: item.teacher,
+            room: item.room,
+            color: COURSE_PALETTE[getActiveCourses().length % COURSE_PALETTE.length],
+            sessions: item.sessions,
+            syllabus: [],
+            updatedAt: nowMs,
+            deleted: false
+          }, courses.length));
+        }
+        importedCount++;
+      });
+      if (hasWeekend && !timetableConfig.showWeekend) {
+        timetableConfig.showWeekend = true;
+        timetableConfig.updatedAt = nowMs;
+      }
+      commitLocalChange();
+      closeModal('aiTimetableModal');
+      playSuccessChime();
+      showToast(t('ttAiImportedToast')(importedCount), 'api');
+    }
+
+    // AI Syllabus Import Modal (inside Academic Course Workspace)
+    function openAiSyllabusModal(courseId) {
+      const course = getCourseById(courseId);
+      if (!course) return;
+      aiSylState = { courseId: course.id, imageBase64: '', mimeType: '', previewUrl: '', parsed: null, loading: false };
+      $('aiSylModalHeading').textContent = `${t('syllabusAiHeading')} · ${course.name}`;
+      $('aiSylDropLabel').textContent = t('syllabusAiDropTitle');
+      $('aiSylDropSub').textContent = t('syllabusAiDropSub');
+      $('aiSylImagePreview').innerHTML = '';
+      $('aiSylTextInput').placeholder = t('syllabusAiTextPh');
+      $('aiSylTextInput').value = '';
+      $('aiSylResultPreview').innerHTML = '';
+      $('aiSylCancelBtn').textContent = t('cancel');
+      $('aiSylParseBtn').innerHTML = `${ICON.spark}<span>${esc(t('ttAiParseBtn'))}</span>`;
+      $('aiSylParseBtn').disabled = false;
+      $('aiSylConfirmBtn').textContent = t('ttAiConfirmBtn');
+      $('aiSylConfirmBtn').style.display = 'none';
+      openModal('aiSyllabusModal');
+    }
+
+    async function handleAiSyllabusFile(file) {
+      if (!file) return;
+      try {
+        const res = await readImageFileAsBase64(file);
+        aiSylState.imageBase64 = res.base64;
+        aiSylState.mimeType = res.mimeType;
+        aiSylState.previewUrl = res.dataUrl;
+        $('aiSylImagePreview').innerHTML = `<img class="ai-dropzone-thumb" src="${res.dataUrl}" alt="Syllabus preview">`;
+      } catch (err) {
+        showToast(err.message || 'Image load failed', 'api');
+      }
+    }
+
+    async function runAiParseSyllabus() {
+      if (aiSylState.loading) return;
+      const course = getCourseById(aiSylState.courseId);
+      if (!course) return;
+      const rawText = ($('aiSylTextInput')?.value || '').trim();
+      if (!aiSylState.imageBase64 && !rawText) {
+        $('aiSylTextInput')?.focus();
+        return;
+      }
+      if (!getStoredGeminiKey()) {
+        showToast(t('formAiStepsNeedKey'), 'api');
+        return;
+      }
+      aiSylState.loading = true;
+      const btn = $('aiSylParseBtn');
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = `${ICON.spinner}<span>${esc(t('syllabusAiParsing'))}</span>`;
+      }
+      try {
+        const prompt = [
+          `Today is ${todayStr()}. You are an academic syllabus parser for the course "${course.name}".`,
+          `Extract weekly topics with hierarchical outline bullet points (indent 0..2), AND any exams, quizzes, presentations, or assignments mentioned in the syllabus.`,
+          `Return VALID JSON ONLY (no markdown fences) matching:`,
+          `{`,
+          `  "weeks": [`,
+          `    { "week": 1, "topic": "週次主題", "outline": [ { "text": "核心重點", "indent": 0 }, { "text": "子重點", "indent": 1 } ] }`,
+          `  ],`,
+          `  "tasks": [`,
+          `    { "title": "精煉任務標題", "workTag": "期中/期末", "dueDate": "YYYY-MM-DD 或空字串", "content": "備註（無則空字串）" }`,
+          `  ]`,
+          `}`,
+          `Rules:`,
+          `1. Keep the exact language of the syllabus.`,
+          `2. workTag MUST be one of: ${WORK_TAGS.join(', ')}.`,
+          `3. Keep outline bullet points concise and study-ready.`,
+          rawText ? `Syllabus text:\n${rawText}` : 'Parse the attached syllabus image.'
+        ].join('\n');
+        const extraParts = aiSylState.imageBase64 ? [{ inlineData: { mimeType: aiSylState.mimeType || 'image/png', data: aiSylState.imageBase64 } }] : [];
+        const res = await callGeminiJsonWithMeta(prompt, 4000, 0.2, extraParts, 'chat');
+        const data = res?.data;
+        const weeks = Array.isArray(data?.weeks) ? data.weeks.filter(w => w && (w.topic || (Array.isArray(w.outline) && w.outline.length))) : [];
+        const tasks = Array.isArray(data?.tasks) ? data.tasks.filter(x => x && x.title).map(x => ({
+          title: String(x.title).trim(),
+          workTag: WORK_TAGS.includes(x.workTag) ? x.workTag : '作業',
+          dueDate: x.dueDate ? normalizeAiDueDate(x.dueDate, '') : '',
+          content: String(x.content || '').trim(),
+          checked: true
+        })) : [];
+        if (!weeks.length && !tasks.length) {
+          showToast('AI 未解析到課綱週次或評量項目，請補充文字', 'api');
+          return;
+        }
+        aiSylState.parsed = { weeks, tasks };
+        renderAiSyllabusPreview();
+        if (res.model) showToast(t('generatedByModel')(res.model), 'api');
+      } finally {
+        aiSylState.loading = false;
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = `${ICON.spark}<span>${esc(t('ttAiParseBtn'))}</span>`;
+        }
+      }
+    }
+
+    function renderAiSyllabusPreview() {
+      const box = $('aiSylResultPreview');
+      const confirmBtn = $('aiSylConfirmBtn');
+      if (!box || !aiSylState.parsed) return;
+      const { weeks, tasks } = aiSylState.parsed;
+      box.innerHTML = `
+        <div class="ai-preview-box">
+          ${weeks.length ? `
+            <div style="font-size:12.5px; font-weight:700; color:#0F172A; margin-bottom:8px;">${esc(t('syllabusAiWeeksFound')(weeks.length))}</div>
+            ${weeks.slice(0, 8).map(w => `
+              <div style="font-size:12.5px; color:#475569; padding:3px 0;">
+                <b>Week ${Number(w.week) || 1}</b> · ${esc(w.topic || '')}
+              </div>`).join('')}
+            ${weeks.length > 8 ? `<div style="font-size:12px; color:#94A3B8; margin-top:2px;">+${weeks.length - 8} more…</div>` : ''}` : ''}
+          ${tasks.length ? `
+            <div style="font-size:12.5px; font-weight:700; color:#1D4ED8; margin:12px 0 6px;">${esc(t('syllabusAiTasksFound')(tasks.length))}</div>
+            ${tasks.map((tk, i) => `
+              <label class="ai-preview-item" style="cursor:pointer;">
+                <input type="checkbox" ${tk.checked ? 'checked' : ''} onchange="aiSylState.parsed.tasks[${i}].checked=this.checked" style="margin-top:3px; accent-color:#0B1F44;">
+                <div style="min-width:0; flex:1;">
+                  <div style="font-weight:600; color:#0F172A;">${esc(tk.title)}</div>
+                  <div style="font-size:12px; color:#64748B;">${esc([tk.workTag, tk.dueDate].filter(Boolean).join(' · '))}</div>
+                </div>
+              </label>`).join('')}` : ''}
+        </div>`;
+      if (confirmBtn) confirmBtn.style.display = 'inline-flex';
+    }
+
+    function confirmAiSyllabusImport() {
+      const course = getCourseById(aiSylState.courseId);
+      if (!course || !aiSylState.parsed) return;
+      const { weeks, tasks } = aiSylState.parsed;
+      const maxWk = Math.max(16, ...weeks.map(w => Math.max(1, Math.round(Number(w.week) || 1))));
+      ensureCourseSyllabusWeeks(course, maxWk);
+
+      weeks.forEach(w => {
+        const wkNum = Math.max(1, Math.round(Number(w.week) || 1));
+        const target = course.syllabus.find(x => x.week === wkNum);
+        if (!target) return;
+        if (w.topic) target.topic = String(w.topic).trim();
+        if (Array.isArray(w.outline) && w.outline.length) {
+          const newNodes = w.outline
+            .filter(o => o && String(o.text || '').trim())
+            .map((o, idx) => normalizeOutlineNode({
+              id: `b-${Date.now()}-${wkNum}-${idx}-${Math.random().toString(36).slice(2, 5)}`,
+              text: String(o.text).trim(),
+              indent: Number(o.indent) || 0,
+              collapsed: false
+            }));
+          if (newNodes.length) {
+            const hasExistingText = target.outline.some(n => n.text && n.text.trim());
+            target.outline = hasExistingText ? [...target.outline, ...newNodes] : newNodes;
+          }
+        }
+      });
+      if (weeks.length) {
+        const firstWk = Math.max(1, Math.round(Number(weeks[0].week) || 1));
+        expandedSyllabusWeeks[`${course.id}:${firstWk}`] = true;
+      }
+
+      const nowIso = new Date().toISOString();
+      const chosenTasks = tasks.filter(x => x.checked);
+      chosenTasks.forEach(tk => {
+        notes.unshift(normalizeNote({
+          id: uid('note'),
+          type: 'academic',
+          title: tk.title,
+          content: tk.content || '',
+          reason: '',
+          createdAt: nowIso,
+          updatedAt: nowIso,
+          dueDate: tk.dueDate || '',
+          dueTime: '',
+          starred: false,
+          completed: false,
+          courseId: course.id,
+          workTag: tk.workTag || '作業',
+          tags: [],
+          steps: []
+        }));
+      });
+
+      course.updatedAt = Date.now();
+      commitLocalChange();
+      closeModal('aiSyllabusModal');
+      playSuccessChime();
+      showToast(t('syllabusAiImportedToast')(weeks.length, chosenTasks.length), 'api');
     }
 
     // Settings View (Custom Frosted Model Dropdowns + Hollow Status Rings + Smart Auto-Select)
@@ -7968,7 +10046,12 @@
       }
     }
     function exportJsonBackup() {
-      const blob = new Blob([JSON.stringify({ notes: notes.filter(n => !n.isOptimistic), exportedAt: new Date().toISOString() }, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify({
+        notes: notes.filter(n => !n.isOptimistic),
+        courses,
+        timetableConfig,
+        exportedAt: new Date().toISOString()
+      }, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob), a = document.createElement('a');
       a.href = url; a.download = `MindNote_${todayStr()}.json`; a.click(); URL.revokeObjectURL(url);
     }
@@ -7980,10 +10063,12 @@
           const d = JSON.parse(ev.target.result);
           if (Array.isArray(d.notes)) {
             notes = d.notes.filter(n => n && !n.isOptimistic).map(normalizeNote);
+            if (Array.isArray(d.courses)) courses = d.courses.filter(Boolean).map((c, i) => normalizeCourse(c, i));
+            if (d.timetableConfig && typeof d.timetableConfig === 'object') timetableConfig = normalizeTimetableConfig(d.timetableConfig);
             commitLocalChange();
-            showToast('✅ Imported');
+            showToast('✅ Imported', 'api');
           }
-        } catch (err) { showToast('⚠️ Invalid JSON'); }
+        } catch (err) { showToast('⚠️ Invalid JSON', 'api'); }
         e.target.value = '';
       };
       r.readAsText(file);
@@ -8020,7 +10105,8 @@
 
       $('lightboxTitle').textContent = note.title;
       const lbDue = getDueBadgeHtml(note.dueDate, note.dueTime);
-      $('lightboxBadge').innerHTML = `<div class="row gap8 wrap">${catChip(note.type, true)}${lbDue ? '<span class="meta-sep">·</span>' + lbDue : ''}</div>`;
+      const lbCourseMeta = renderNoteCourseMetaHtml(note);
+      $('lightboxBadge').innerHTML = `<div class="row gap8 wrap">${catChip(note.type, true)}${lbCourseMeta ? '<span class="meta-sep">·</span>' + lbCourseMeta : ''}${lbDue ? '<span class="meta-sep">·</span>' + lbDue : ''}</div>`;
       $('lightboxContentBox').innerHTML = (note.content && note.content !== note.title) ? `<div class="callout neutral">${esc(note.content)}</div>` : '';
       $('lightboxReasonBox').innerHTML = note.reason ? `<div class="callout purple"><div class="callout-title">${ICON.bulb}<span>${t('formReasonLbl')}</span></div><div>${esc(note.reason)}</div></div>` : '';
 
@@ -8166,13 +10252,38 @@
       return normalizeDueTime(syncFormDueTimeHidden());
     }
 
+    function populateFormAcademicSelects(selectedCourseId = '', selectedWorkTag = '') {
+      const cSel = $('formCourseId');
+      const wSel = $('formWorkTag');
+      if ($('formCourseLabel')) $('formCourseLabel').textContent = t('formCourseLbl');
+      if ($('formWorkTagLabel')) $('formWorkTagLabel').textContent = t('formWorkTagLbl');
+      if (cSel) {
+        const activeCourses = getActiveCourses();
+        cSel.innerHTML = `<option value="">${esc(t('courseUnassigned'))}</option>` +
+          activeCourses.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
+        cSel.value = activeCourses.some(c => c.id === selectedCourseId) ? selectedCourseId : '';
+      }
+      if (wSel) {
+        wSel.innerHTML = `<option value="">${esc(t('workTagNone'))}</option>` +
+          WORK_TAGS.map(wt => `<option value="${esc(wt)}">${esc(wt)}</option>`).join('');
+        wSel.value = WORK_TAGS.includes(selectedWorkTag) ? selectedWorkTag : '';
+      }
+    }
+
     function openNewModal(dateStr) {
       editingNoteId = null; $('modalFormHeading').textContent = t('formNew');
       ['formTitle', 'formContent', 'formReason', 'formSteps', 'formTags'].forEach(id => $(id).value = '');
       setFormDueTime12h('');
       $('formDueDate').value = typeof dateStr === 'string' ? dateStr : todayStr();
+      const defaultCourseId = (currentTab === 'academic' && selectedAcademicCourseId !== 'all') ? selectedAcademicCourseId : '';
+      populateFormAcademicSelects(defaultCourseId, '');
       setModalCategory(currentTab === 'memo' ? 'memo' : 'academic');
       openModal('createModal'); setTimeout(() => $('formTitle').focus(), 200);
+    }
+    function openNewModalForCourse(courseId) {
+      openNewModal();
+      setModalCategory('academic');
+      populateFormAcademicSelects(courseId || '', '');
     }
     function openEditModal(id, skipHistory = false) {
       const n = notes.find(x => x.id === id); if (!n) return;
@@ -8181,6 +10292,7 @@
       $('formReason').value = n.reason || ''; $('formSteps').value = (n.steps || []).map(s => s.text).join('\n');
       $('formDueDate').value = n.dueDate || ''; setFormDueTime12h(n.dueTime);
       $('formTags').value = (n.tags || []).join(' ');
+      populateFormAcademicSelects(n.courseId || '', n.workTag || '');
       setModalCategory(n.type); openModal('createModal', skipHistory);
     }
     function openNewModalWithType(type) { openNewModal(); setModalCategory(type); }
@@ -8192,7 +10304,12 @@
       if (quickSelectedType !== 'auto') setModalCategory(quickSelectedType);
     }
     function closeNewModal(fromPopstate = false) { closeModal('createModal', fromPopstate); }
-    function setModalCategory(type) { modalCategory = type; ['academic', 'memo'].forEach(x => $(`modalType-${x}`).classList.toggle('selected', x === type)); }
+    function setModalCategory(type) {
+      modalCategory = type;
+      ['academic', 'memo'].forEach(x => $(`modalType-${x}`).classList.toggle('selected', x === type));
+      const metaRow = $('formAcademicMetaRow');
+      if (metaRow) metaRow.style.display = type === 'academic' ? 'grid' : 'none';
+    }
 
     async function generateFormStepsWithAi() {
       if (isGeneratingFormSteps) return;
@@ -8256,6 +10373,8 @@
       let content = $('formContent').value.trim(); if (content === title) content = '';
       const reason = $('formReason').value.trim(), dueDate = $('formDueDate').value;
       const dueTime = getFormDueTime24h();
+      const courseId = modalCategory === 'academic' ? String($('formCourseId')?.value || '').trim() : '';
+      const workTag = modalCategory === 'academic' ? String($('formWorkTag')?.value || '').trim() : '';
       const tags = $('formTags').value.trim().split(/[\s,，]+/).filter(Boolean).map(x => x.startsWith('#') ? x : '#' + x);
       const stepLines = $('formSteps').value.split('\n').map(s => s.trim()).filter(Boolean);
 
@@ -8265,10 +10384,10 @@
           if (n.id !== editingNoteId) return n;
           const old = n.steps || [];
           const steps = stepLines.map(text => old.find(s => s.text === text) || { id: uid('s'), text, completed: false });
-          return { ...n, type: modalCategory, title, content, reason, dueDate, dueTime, tags, steps, updatedAt: nowIso };
+          return { ...n, type: modalCategory, title, content, reason, dueDate, dueTime, courseId, workTag, tags, steps, updatedAt: nowIso };
         });
       } else {
-        notes.unshift({ id: uid('note'), type: modalCategory, title, content, reason, createdAt: nowIso, updatedAt: nowIso, dueDate, dueTime, starred: false, completed: false, tags, steps: stepLines.map(text => ({ id: uid('s'), text, completed: false })) });
+        notes.unshift({ id: uid('note'), type: modalCategory, title, content, reason, createdAt: nowIso, updatedAt: nowIso, dueDate, dueTime, courseId, workTag, starred: false, completed: false, tags, steps: stepLines.map(text => ({ id: uid('s'), text, completed: false })) });
       }
       commitLocalChange(); closeNewModal(); playTickChime();
     }
@@ -8647,6 +10766,8 @@
                   dueDate: { type: 'STRING', description: 'Due date in YYYY-MM-DD format (default today if unspecified).' },
                   dueTime: { type: 'STRING', description: 'Optional due time in 24-hour HH:mm format, or empty string "".' },
                   content: { type: 'STRING', description: 'Optional supplementary note or details; empty string "" if none.' },
+                  courseId: { type: 'STRING', description: 'Optional course ID (from Weekly Timetable & Courses in context) to link an academic card to its course workspace.' },
+                  workTag: { type: 'STRING', enum: ['作業', 'Presentation', '小考', '期中/期末', '筆記'], description: 'Optional academic coursework tag.' },
                   steps: {
                     type: 'ARRAY',
                     items: { type: 'STRING' },
@@ -8662,7 +10783,7 @@
       },
       {
         name: 'update_note',
-        description: 'Update an existing MindNote card (title, category, dueDate, dueTime, content, completed status, or action steps). Prefer exact noteId from the context snapshot, or pass titleKeyword to match.',
+        description: 'Update an existing MindNote card (title, category, dueDate, dueTime, content, courseId, workTag, completed status, or action steps). Prefer exact noteId from the context snapshot, or pass titleKeyword to match.',
         parameters: {
           type: 'OBJECT',
           properties: {
@@ -8673,6 +10794,8 @@
             dueDate: { type: 'STRING', description: 'Updated due date in YYYY-MM-DD format, or empty string "" to clear.' },
             dueTime: { type: 'STRING', description: 'Updated due time in 24-hour HH:mm format, or empty string "" to clear.' },
             content: { type: 'STRING', description: 'Updated content/notes.' },
+            courseId: { type: 'STRING', description: 'Optional course ID (or empty string "" to unlink).' },
+            workTag: { type: 'STRING', enum: ['作業', 'Presentation', '小考', '期中/期末', '筆記'], description: 'Optional updated coursework tag.' },
             completed: { type: 'BOOLEAN', description: 'Set true to mark task completed, or false to reopen.' },
             steps: {
               type: 'ARRAY',
@@ -8701,8 +10824,8 @@
           properties: {
             tab: {
               type: 'STRING',
-              enum: ['home', 'academic', 'memo', 'calendar', 'settings'],
-              description: 'Target tab: home (Today Flow), academic, memo, calendar, or settings.'
+              enum: ['home', 'academic', 'memo', 'timetable', 'calendar', 'settings'],
+              description: 'Target tab: home (Today Flow), academic, memo, timetable, calendar, or settings.'
             }
           },
           required: ['tab']
@@ -8716,7 +10839,7 @@
         academic: t('catAcademic'),
         memo: t('catMemo'),
         calendar: t('navCal'),
-        search: t('navSearch'),
+        timetable: t('navTimetable'),
         settings: t('navSettings')
       };
       return map[tab] || tab;
@@ -8729,11 +10852,16 @@
       const completed = realNotes.filter(n => n.completed);
       const dueToday = pending.filter(n => daysUntil(n.dueDate) === 0).length;
       const overdue = pending.filter(n => { const d = daysUntil(n.dueDate); return d !== null && d < 0; }).length;
+      const activeCourses = getActiveCourses();
 
       const viewDetails = [];
       if (currentTab === 'home') viewDetails.push(`flowSort=${flowSort}, allNotesSort=${allNotesSort}`);
       else if (currentTab === 'calendar') viewDetails.push(`selectedDate=${calSelected}`);
-      else if (currentTab === 'search' && searchKw) viewDetails.push(`searchQuery=${JSON.stringify(searchKw)}`);
+      else if (currentTab === 'timetable') viewDetails.push(`semester=${JSON.stringify(timetableConfig.semester)}`);
+      else if (currentTab === 'academic' && selectedAcademicCourseId !== 'all') {
+        const sc = getCourseById(selectedAcademicCourseId);
+        if (sc) viewDetails.push(`course=${JSON.stringify(sc.name)}, subTab=${academicSubTab}`);
+      }
 
       const lines = [
         `[App State Snapshot]`,
@@ -8741,6 +10869,17 @@
         `- Active Page/Tab: ${currentTab} (${getTabDisplayName(currentTab)})${viewDetails.length ? ` [${viewDetails.join(', ')}]` : ''}`,
         `- Task Summary: dueToday=${dueToday}, overdue=${overdue}, pending=${pending.length}, completed=${completed.length}`
       ];
+
+      lines.push(`[Weekly Timetable & Courses (${activeCourses.length}) — ${timetableConfig.semester}]:`);
+      if (activeCourses.length) {
+        activeCourses.forEach((c, idx) => {
+          const sched = formatCourseScheduleSummary(c) || '未排時段';
+          const extra = [c.room ? `room="${c.room}"` : '', c.teacher ? `teacher="${c.teacher}"` : ''].filter(Boolean).join(' | ');
+          lines.push(`${idx + 1}. courseId="${c.id}" | name="${c.name}" | schedule="${sched}"${extra ? ' | ' + extra : ''}`);
+        });
+      } else {
+        lines.push('(No courses configured in timetable yet)');
+      }
 
       if (chatIncludeContext) {
         const activeSlice = pending.slice(0, 25);
@@ -8751,7 +10890,10 @@
             const stepsDone = Array.isArray(n.steps) ? n.steps.filter(s => s.completed).length : 0;
             const stepsTotal = Array.isArray(n.steps) ? n.steps.length : 0;
             const snippet = n.content ? ` | note: ${n.content.replace(/\s+/g, ' ').slice(0, 60)}` : '';
-            lines.push(`${idx + 1}. id="${n.id}" | type="${n.type}" | title="${n.title}" | due="${n.dueDate || 'none'}${timePart}" | completed=false${n.starred ? ' | starred=true' : ''} | steps=${stepsDone}/${stepsTotal}${snippet}`);
+            const linkedCourse = getCourseById(n.courseId);
+            const coursePart = linkedCourse ? ` | course="${linkedCourse.name}" (${linkedCourse.id})` : '';
+            const tagPart = n.workTag ? ` | workTag="${n.workTag}"` : '';
+            lines.push(`${idx + 1}. id="${n.id}" | type="${n.type}" | title="${n.title}" | due="${n.dueDate || 'none'}${timePart}"${coursePart}${tagPart} | completed=false${n.starred ? ' | starred=true' : ''} | steps=${stepsDone}/${stepsTotal}${snippet}`);
           });
         } else {
           lines.push('(No active tasks right now)');
@@ -8840,6 +10982,8 @@
             updatedAt: nowIso,
             dueDate: norm.dueDate || todayStr(),
             dueTime: norm.dueTime || '',
+            courseId: norm.courseId || '',
+            workTag: norm.workTag || '',
             completed: false,
             starred: false,
             tags: norm.tags || [],
@@ -8864,7 +11008,9 @@
             title: n.title,
             type: n.type,
             dueDate: n.dueDate,
-            dueTime: n.dueTime
+            dueTime: n.dueTime,
+            courseId: n.courseId,
+            workTag: n.workTag
           }))
         };
       }
@@ -8893,6 +11039,17 @@
         if (typeof safeArgs.content === 'string') {
           updated.content = safeArgs.content.trim();
         }
+        if (typeof safeArgs.courseId === 'string') {
+          updated.courseId = safeArgs.courseId.trim() ? resolveCourseIdInput(safeArgs.courseId) : '';
+        }
+        if (typeof safeArgs.workTag === 'string') {
+          const wt = safeArgs.workTag.trim();
+          updated.workTag = WORK_TAGS.includes(wt) ? wt : '';
+        }
+        if (updated.type !== 'academic') {
+          updated.courseId = '';
+          updated.workTag = '';
+        }
         if (typeof safeArgs.completed === 'boolean') {
           updated.completed = safeArgs.completed;
         }
@@ -8917,6 +11074,8 @@
           type: updated.type,
           dueDate: updated.dueDate,
           dueTime: updated.dueTime,
+          courseId: updated.courseId,
+          workTag: updated.workTag,
           completed: updated.completed,
           stepsCount: updated.steps.length
         };
@@ -8940,7 +11099,7 @@
       }
 
       if (name === 'navigate_view') {
-        const validTabs = ['home', 'academic', 'memo', 'calendar', 'settings'];
+        const validTabs = ['home', 'academic', 'memo', 'timetable', 'calendar', 'settings'];
         const tab = String(safeArgs.tab || '').trim().toLowerCase();
         if (!validTabs.includes(tab)) {
           return { ok: false, error: `Invalid tab "${tab}". Allowed: ${validTabs.join(', ')}` };
@@ -9825,8 +11984,8 @@
         if (document.querySelector('.attach-menu.open')) { closeAllAttachMenus(); return; }
         if (chatOpen) { closeChatDrawer(); return; }
         if ($('confirmModal').classList.contains('open')) { resolveConfirm(false); return; }
-        ['lightboxModal', 'createModal', 'sprintModal'].forEach(id => {
-          if ($(id).classList.contains('open')) {
+        ['lightboxModal', 'createModal', 'sprintModal', 'courseModal', 'slotsEditorModal', 'aiTimetableModal', 'aiSyllabusModal'].forEach(id => {
+          if ($(id)?.classList.contains('open')) {
             if (id === 'sprintModal') closeSprintModal();
             else if (id === 'lightboxModal') closeLightboxModal();
             else closeModal(id);
@@ -10084,7 +12243,7 @@
       }
 
       // 1. 優先關閉最上層 Modal
-      const openModals = ['confirmModal', 'sprintModal', 'createModal', 'lightboxModal'];
+      const openModals = ['confirmModal', 'aiSyllabusModal', 'aiTimetableModal', 'slotsEditorModal', 'courseModal', 'sprintModal', 'createModal', 'lightboxModal'];
       for (const id of openModals) {
         const el = $(id);
         if (el && el.classList.contains('open')) {
