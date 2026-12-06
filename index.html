@@ -8447,13 +8447,14 @@
       const box = $(containerId);
       if (!box) return;
       const status = errInfo?.status;
-      let statusBadge = 'Error';
+      let statusBadge = '';
       if (errInfo?.isParseError) statusBadge = 'JSON Parse Error';
       else if (errInfo?.isTimeout) statusBadge = 'Timeout';
       else if (typeof status === 'number' && status > 0) statusBadge = `HTTP ${status}`;
       else if (status === 0) statusBadge = 'Network Error';
 
-      const modelText = errInfo?.model ? ` · ${errInfo.model}` : '';
+      const metaParts = [statusBadge, errInfo?.model || ''].filter(Boolean);
+      const metaText = metaParts.length ? ` (${metaParts.join(' · ')})` : '';
       const message = String(errInfo?.errorMessage || errInfo?.error || 'Unknown error');
       const extraRaw = errInfo?.isParseError && errInfo?.rawText
         ? `\n\nRaw output preview:\n${String(errInfo.rawText).slice(0, 320)}`
@@ -8462,7 +8463,7 @@
       box.innerHTML = `
         <div class="ai-error-box" role="alert">
           <div class="ai-error-box-title">
-            <span>${esc(contextLabel)} (${esc(statusBadge)}${esc(modelText)})</span>
+            <span>${esc(contextLabel)}${esc(metaText)}</span>
           </div>
           <div class="ai-error-box-code">${esc(message + extraRaw)}</div>
         </div>`;
@@ -8626,62 +8627,162 @@
     }
 
     async function aiParseTimetable({ imageBase64, mimeType, rawText }) {
-      const slotIds = timetableConfig.slots.map(s => `${s.id} (${s.start}-${s.end})`).join(', ');
-      const prompt = [
-        `你是一位精準的大學課表解析器。請從使用者提供的課表截圖或文字中，萃取出所有課程與上課節次（包含日間與夜間／進修部／傍晚時段）。`,
-        `目前系統既有節次對照參考：${slotIds}。`,
-        `請嚴格回傳合法 JSON（不要加任何 markdown 標記或解說文字），格式如下：`,
-        `{`,
-        `  "semester": "115-1 學期（若有標註則填入，否則空字串）",`,
-        `  "slots": [{"id":"9","label":"9","start":"17:30","end":"18:20"}],`,
-        `  "courses": [`,
-        `    {`,
-        `      "name": "課程名稱",`,
-        `      "teacher": "教師姓名（無則空字串）",`,
-        `      "room": "教室地點（無則空字串）",`,
-        `      "sessions": [`,
-        `        { "day": 1, "slotIds": ["3", "4"] }`,
-        `      ]`,
-        `    }`,
-        `  ]`,
-        `}`,
-        `重要規則：`,
-        `1. day 必須為數字 1（週一）到 7（週日）。`,
-        `2. slotIds 陣列必須與系統既有節次代號或你於頂層 "slots" 定義的新節次 id 完全一致。`,
-        `3. 若圖片或文字中出現超出預設第 8 節的時段（例如夜間／傍晚 17:30-18:20、18:30-19:20、19:30-20:20，或第 9/10/11/12/A/B/C/E 節等），「務必」將這些額外或自訂節次完整填入頂層 "slots" 陣列（含 id、label、24小時制 start 與 end），絕對不可遺漏任何晚間或延伸時段課程。`,
-        `4. 若所有課程皆完全落在既有節次且時間相同，"slots" 可為空陣列 []。`,
-        `5. 同一門課在不同天上課，請合併在同一個 course 物件的 sessions 陣列內。`,
-        rawText ? `使用者補充的課表文字：\n${rawText}` : '使用者僅上傳課表圖片（未提供文字），請直接完整辨識圖片中的所有時段與課程。'
-      ].join('\n');
+      const apiKey = getStoredGeminiKey().trim();
+      const model = getStoredModel('chat');
+      if (!apiKey) throw new Error('請先至 Settings 填寫 Google Gemini API Key');
+      if (!imageBase64 && (!rawText || !rawText.trim())) {
+        throw new Error('請上傳課表截圖或貼上課表文字');
+      }
 
-      const pureBase64 = String(imageBase64 || '').replace(/^data:[^;]+;base64,/i, '').replace(/\s+/g, '');
-      const extraParts = pureBase64 ? [{ inlineData: { mimeType: mimeType || 'image/jpeg', data: pureBase64 } }] : [];
-      const res = await callGeminiJsonWithMeta(prompt, 8192, 0.2, extraParts, 'chat', {
-        timeoutMs: 60000,
-        returnErrors: true
+      const currentSlots = (timetableConfig.slots || []).map(s => ({ ...s }));
+      const prompt = `你是大學課表解析引擎。請從圖片或文字中萃取出所有課程。
+目前預設節次如下（若輸入包含 17:30 之後的晚間課程或不同時間，請在 "slots" 補齊完整節次表）：
+${JSON.stringify(currentSlots)}
+
+請只輸出純 JSON，格式如下（不可加任何額外說明）：
+{
+  "semester": "",
+  "slots": [
+    { "id": "1", "label": "1", "start": "08:00", "end": "08:50" }
+  ],
+  "courses": [
+    {
+      "name": "課程名稱",
+      "teacher": "",
+      "room": "教室名稱",
+      "sessions": [
+        { "day": 1, "slotIds": ["2", "3", "4"] }
+      ]
+    }
+  ]
+}
+規則：
+1. day 必須是 1~7 的整數（1=週一, 2=週二, 3=週三, 4=週四, 5=週五, 6=週六, 7=週日）。
+2. slotIds 必須對應 slots 裡的 id 字串（例如 09:00-12:00 對應 ["2","3","4"]，15:30-18:20 若原本沒第9節，請在 slots 補上 id:"9", start:"17:30", end:"18:20"，並填 ["7","8","9"]）。
+3. 同一門課在不同天上課（例如有機化學一在週三和週五），請合併在同一個 course 的 sessions 陣列裡。`;
+
+      const parts = [{ text: prompt }];
+      if (rawText && rawText.trim()) {
+        parts.push({ text: `以下為課表文字內容：\n${rawText.trim()}` });
+      }
+      if (imageBase64) {
+        // 強制剝離 data:image/...;base64, 前綴
+        const match = String(imageBase64).match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
+        const cleanMime = match ? match[1] : (mimeType || 'image/jpeg');
+        const cleanData = (match ? match[2] : (String(imageBase64).includes(',') ? String(imageBase64).split(',')[1] : String(imageBase64))).replace(/\s+/g, '');
+        parts.push({ inlineData: { mimeType: cleanMime, data: cleanData } });
+      }
+
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ role: 'user', parts }],
+          generationConfig: {
+            temperature: 0.1,
+            responseMimeType: 'application/json'
+          }
+        })
       });
-      return res;
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const errMsg = data?.error?.message || res.statusText || `HTTP ${res.status}`;
+        if (!/API_KEY_INVALID|API key not valid/i.test(errMsg)) recordModelStatus(model, 'error', String(res.status));
+        console.error('[Timetable AI Error]', res.status, data);
+        throw new Error(`API 請求失敗 (${res.status})：${errMsg}`);
+      }
+      recordModelStatus(model, 'ok');
+
+      // 【關鍵修復 1】過濾掉思考模型的 thought part，只取最終文字輸出
+      const respParts = data?.candidates?.[0]?.content?.parts || [];
+      const rawOutput = respParts
+        .filter(p => !p.thought && typeof p.text === 'string')
+        .map(p => p.text)
+        .join('\n')
+        .trim();
+
+      if (!rawOutput) {
+        console.error('[Timetable Empty Response]', data);
+        throw new Error('模型回傳空白內容，請檢查設定頁的 Deep Intelligence Model 是否正常');
+      }
+
+      // 【關鍵修復 2】強容錯擷取 JSON（清掉 markdown 區塊與多餘前後文字）
+      const cleaned = rawOutput.replace(/```json|```/gi, '').trim();
+      const startIdx = cleaned.search(/[\{\[]/);
+      const endIdx = Math.max(cleaned.lastIndexOf('}'), cleaned.lastIndexOf(']'));
+      if (startIdx === -1 || endIdx === -1 || endIdx < startIdx) {
+        console.error('[Timetable Non-JSON]', rawOutput);
+        throw new Error(`模型未回傳 JSON：${rawOutput.slice(0, 120)}`);
+      }
+
+      let parsed;
+      try {
+        parsed = JSON.parse(cleaned.slice(startIdx, endIdx + 1));
+      } catch (e) {
+        console.error('[Timetable JSON Parse Failed]', cleaned);
+        throw new Error(`JSON 解析失敗：${e.message}`);
+      }
+
+      // 【關鍵修復 3】寬鬆正規化 courses 與 slots，不可因型別差異把課程濾光
+      const rawCourses = Array.isArray(parsed) ? parsed : (parsed.courses || parsed.timetable || []);
+      const newSlots = Array.isArray(parsed.slots) && parsed.slots.length > 0
+        ? parsed.slots.map(s => ({
+            id: String(s.id ?? s.label),
+            label: String(s.label ?? s.id),
+            start: String(s.start || ''),
+            end: String(s.end || '')
+          }))
+        : currentSlots;
+
+      const validSlotIdSet = new Set(newSlots.map(s => String(s.id)));
+
+      const normalizedCourses = rawCourses
+        .filter(c => c && (c.name || c.title))
+        .map(c => {
+          const sessions = (Array.isArray(c.sessions) ? c.sessions : [])
+            .map(sess => {
+              const dayNum = Number(sess.day);
+              const ids = (Array.isArray(sess.slotIds) ? sess.slotIds : [sess.slotId])
+                .filter(Boolean)
+                .map(id => String(id));
+              // 若 AI 給了新節次 ID 但忘記寫進 slots，自動補齊而不丟棄課程
+              ids.forEach(id => {
+                if (!validSlotIdSet.has(id)) {
+                  newSlots.push({ id, label: id, start: '', end: '' });
+                  validSlotIdSet.add(id);
+                }
+              });
+              return { day: dayNum, slotIds: ids };
+            })
+            .filter(sess => sess.day >= 1 && sess.day <= 7 && sess.slotIds.length > 0);
+
+          return {
+            name: String(c.name || c.title).trim(),
+            teacher: String(c.teacher || '').trim(),
+            room: String(c.room || c.location || '').trim(),
+            sessions
+          };
+        })
+        .filter(c => c.sessions.length > 0);
+
+      if (normalizedCourses.length === 0) {
+        console.error('[Timetable Zero Valid Courses]', parsed);
+        throw new Error('解析結果中沒有包含有效上課節次的課程，請打開 Console 查看完整回傳');
+      }
+
+      return {
+        semester: String(parsed?.semester || '').trim(),
+        slots: newSlots,
+        courses: normalizedCourses,
+        model
+      };
     }
 
     async function runAiParseTimetable() {
       if (aiTtState.loading) return;
       const rawText = ($('aiTtTextInput')?.value || '').trim();
-      const hasImage = Boolean(aiTtState.imageBase64);
-      if (!hasImage && !rawText) {
-        renderAiImportErrorBox('aiTtResultPreview', 'Input Required', {
-          status: 400,
-          errorMessage: '請先上傳課表截圖，或在下方輸入／貼上課表文字（兩者擇一即可）。'
-        });
-        $('aiTtTextInput')?.focus();
-        return;
-      }
-      if (!getStoredGeminiKey()) {
-        renderAiImportErrorBox('aiTtResultPreview', 'API Key Missing', {
-          status: 401,
-          errorMessage: t('formAiStepsNeedKey')
-        });
-        return;
-      }
       aiTtState.loading = true;
       aiTtState.parsed = null;
       $('aiTtResultPreview').innerHTML = '';
@@ -8692,34 +8793,20 @@
         btn.innerHTML = `${ICON.spinner}<span>${esc(t('ttAiParsing'))}</span>`;
       }
       try {
-        const res = await aiParseTimetable({
+        const result = await aiParseTimetable({
           imageBase64: aiTtState.imageBase64,
           mimeType: aiTtState.mimeType,
           rawText
         });
-        if (!res || !res.ok) {
-          renderAiImportErrorBox('aiTtResultPreview', 'AI Timetable Parse Error', res || { status: 0, errorMessage: 'No response returned from Gemini API' });
-          return;
-        }
-        const data = res.data;
-        if (!data || !Array.isArray(data.courses) || !data.courses.length) {
-          renderAiImportErrorBox('aiTtResultPreview', 'AI Timetable Empty Result', {
-            status: 200,
-            model: res.model,
-            errorMessage: 'Gemini API returned HTTP 200 JSON, but "courses" array was empty. Please verify the image clearly shows course names and time slots.',
-            rawResponse: data
-          });
-          return;
-        }
-        const normalizedCourses = data.courses.map((c, idx) => ({
+        const normalizedCourses = result.courses.map((c, idx) => ({
           ...normalizeCourse(c, getActiveCourses().length + idx),
           checked: true
         }));
-        const rawSlots = Array.isArray(data.slots) ? data.slots : [];
+        const rawSlots = Array.isArray(result.slots) ? result.slots : [];
         const mergedInfo = mergeTimetableSlots(timetableConfig.slots, rawSlots, normalizedCourses);
         const hasSlotChanges = rawSlots.length > 0 || mergedInfo.addedCount > 0;
         aiTtState.parsed = {
-          semester: String(data.semester || '').trim(),
+          semester: String(result.semester || '').trim(),
           slots: rawSlots,
           mergedSlots: mergedInfo.slots,
           addedSlotsCount: mergedInfo.addedCount,
@@ -8727,13 +8814,15 @@
           courses: normalizedCourses
         };
         renderAiTimetablePreview();
-        if (res.model) showToast(t('generatedByModel')(res.model), 'api');
+        if (result.model) showToast(t('generatedByModel')(result.model), 'api');
       } catch (err) {
-        renderAiImportErrorBox('aiTtResultPreview', 'AI Timetable Unexpected Error', {
-          status: 0,
-          errorMessage: err?.message || String(err),
+        const errMsg = err?.message || String(err || '未知錯誤');
+        renderAiImportErrorBox('aiTtResultPreview', '課表 AI 解析失敗', {
+          model: getStoredModel('chat'),
+          errorMessage: errMsg,
           rawResponse: err
         });
+        showToast(errMsg, 'api');
       } finally {
         aiTtState.loading = false;
         if (btn) {
@@ -8865,27 +8954,131 @@
       }
     }
 
+    async function aiParseSyllabus({ courseName, imageBase64, mimeType, rawText }) {
+      const apiKey = getStoredGeminiKey().trim();
+      const model = getStoredModel('chat');
+      if (!apiKey) throw new Error('請先至 Settings 填寫 Google Gemini API Key');
+      if (!imageBase64 && (!rawText || !rawText.trim())) {
+        throw new Error('請上傳課綱截圖或貼上課綱文字');
+      }
+
+      const prompt = [
+        `Today is ${todayStr()}. You are an academic syllabus parser for the course "${courseName}".`,
+        `Extract weekly topics with hierarchical outline bullet points (indent 0..2), AND any exams, quizzes, presentations, or assignments mentioned in the syllabus.`,
+        `Return VALID JSON ONLY (no markdown fences or extra text) matching:`,
+        `{`,
+        `  "weeks": [`,
+        `    { "week": 1, "topic": "週次主題", "outline": [ { "text": "核心重點", "indent": 0 }, { "text": "子重點", "indent": 1 } ] }`,
+        `  ],`,
+        `  "tasks": [`,
+        `    { "title": "精煉任務標題", "workTag": "期中/期末", "dueDate": "YYYY-MM-DD 或空字串", "content": "備註（無則空字串）" }`,
+        `  ]`,
+        `}`,
+        `Rules:`,
+        `1. Keep the exact language of the syllabus.`,
+        `2. workTag MUST be one of: ${WORK_TAGS.join(', ')}.`,
+        `3. Keep outline bullet points concise and study-ready.`
+      ].join('\n');
+
+      const parts = [{ text: prompt }];
+      if (rawText && rawText.trim()) {
+        parts.push({ text: `以下為課綱文字內容：\n${rawText.trim()}` });
+      }
+      if (imageBase64) {
+        const match = String(imageBase64).match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
+        const cleanMime = match ? match[1] : (mimeType || 'image/jpeg');
+        const cleanData = (match ? match[2] : (String(imageBase64).includes(',') ? String(imageBase64).split(',')[1] : String(imageBase64))).replace(/\s+/g, '');
+        parts.push({ inlineData: { mimeType: cleanMime, data: cleanData } });
+      }
+
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ role: 'user', parts }],
+          generationConfig: {
+            temperature: 0.1,
+            responseMimeType: 'application/json'
+          }
+        })
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const errMsg = data?.error?.message || res.statusText || `HTTP ${res.status}`;
+        if (!/API_KEY_INVALID|API key not valid/i.test(errMsg)) recordModelStatus(model, 'error', String(res.status));
+        console.error('[Syllabus AI Error]', res.status, data);
+        throw new Error(`API 請求失敗 (${res.status})：${errMsg}`);
+      }
+      recordModelStatus(model, 'ok');
+
+      // 過濾思考模型的 thought part，只取最終文字輸出
+      const respParts = data?.candidates?.[0]?.content?.parts || [];
+      const rawOutput = respParts
+        .filter(p => !p.thought && typeof p.text === 'string')
+        .map(p => p.text)
+        .join('\n')
+        .trim();
+
+      if (!rawOutput) {
+        console.error('[Syllabus Empty Response]', data);
+        throw new Error('模型回傳空白內容，請檢查設定頁的 Deep Intelligence Model 是否正常');
+      }
+
+      // 強容錯擷取 JSON（清掉 markdown 區塊與多餘前後文字）
+      const cleaned = rawOutput.replace(/```json|```/gi, '').trim();
+      const startIdx = cleaned.search(/[\{\[]/);
+      const endIdx = Math.max(cleaned.lastIndexOf('}'), cleaned.lastIndexOf(']'));
+      if (startIdx === -1 || endIdx === -1 || endIdx < startIdx) {
+        console.error('[Syllabus Non-JSON]', rawOutput);
+        throw new Error(`模型未回傳 JSON：${rawOutput.slice(0, 120)}`);
+      }
+
+      let parsed;
+      try {
+        parsed = JSON.parse(cleaned.slice(startIdx, endIdx + 1));
+      } catch (e) {
+        console.error('[Syllabus JSON Parse Failed]', cleaned);
+        throw new Error(`JSON 解析失敗：${e.message}`);
+      }
+
+      const rawWeeks = Array.isArray(parsed) ? parsed : (parsed.weeks || parsed.syllabus || []);
+      const rawTasks = Array.isArray(parsed?.tasks) ? parsed.tasks : (Array.isArray(parsed?.assignments) ? parsed.assignments : []);
+
+      const weeks = Array.isArray(rawWeeks)
+        ? rawWeeks.filter(w => w && (w.topic || w.title || (Array.isArray(w.outline) && w.outline.length))).map((w, idx) => ({
+            week: Number(w.week) || (idx + 1),
+            topic: String(w.topic || w.title || '').trim(),
+            outline: Array.isArray(w.outline)
+              ? w.outline.map(o => (typeof o === 'string' ? { text: o, indent: 0 } : { text: String(o?.text || '').trim(), indent: Number(o?.indent) || 0 })).filter(o => o.text)
+              : []
+          }))
+        : [];
+
+      const tasks = Array.isArray(rawTasks)
+        ? rawTasks.filter(x => x && (x.title || x.name)).map(x => ({
+            title: String(x.title || x.name).trim(),
+            workTag: WORK_TAGS.includes(x.workTag) ? x.workTag : '作業',
+            dueDate: x.dueDate ? normalizeAiDueDate(x.dueDate, '') : '',
+            content: String(x.content || x.description || '').trim(),
+            checked: true
+          }))
+        : [];
+
+      if (!weeks.length && !tasks.length) {
+        console.error('[Syllabus Zero Valid Items]', parsed);
+        throw new Error('解析結果中沒有包含有效課綱週次或評量任務，請打開 Console 查看完整回傳');
+      }
+
+      return { weeks, tasks, model };
+    }
+
     async function runAiParseSyllabus() {
       if (aiSylState.loading) return;
       const course = getCourseById(aiSylState.courseId);
       if (!course) return;
       const rawText = ($('aiSylTextInput')?.value || '').trim();
-      const hasImage = Boolean(aiSylState.imageBase64);
-      if (!hasImage && !rawText) {
-        renderAiImportErrorBox('aiSylResultPreview', 'Input Required', {
-          status: 400,
-          errorMessage: '請先上傳課綱截圖，或在下方輸入／貼上課綱文字（兩者擇一即可）。'
-        });
-        $('aiSylTextInput')?.focus();
-        return;
-      }
-      if (!getStoredGeminiKey()) {
-        renderAiImportErrorBox('aiSylResultPreview', 'API Key Missing', {
-          status: 401,
-          errorMessage: t('formAiStepsNeedKey')
-        });
-        return;
-      }
       aiSylState.loading = true;
       aiSylState.parsed = null;
       $('aiSylResultPreview').innerHTML = '';
@@ -8896,61 +9089,23 @@
         btn.innerHTML = `${ICON.spinner}<span>${esc(t('syllabusAiParsing'))}</span>`;
       }
       try {
-        const prompt = [
-          `Today is ${todayStr()}. You are an academic syllabus parser for the course "${course.name}".`,
-          `Extract weekly topics with hierarchical outline bullet points (indent 0..2), AND any exams, quizzes, presentations, or assignments mentioned in the syllabus.`,
-          `Return VALID JSON ONLY (no markdown fences) matching:`,
-          `{`,
-          `  "weeks": [`,
-          `    { "week": 1, "topic": "週次主題", "outline": [ { "text": "核心重點", "indent": 0 }, { "text": "子重點", "indent": 1 } ] }`,
-          `  ],`,
-          `  "tasks": [`,
-          `    { "title": "精煉任務標題", "workTag": "期中/期末", "dueDate": "YYYY-MM-DD 或空字串", "content": "備註（無則空字串）" }`,
-          `  ]`,
-          `}`,
-          `Rules:`,
-          `1. Keep the exact language of the syllabus.`,
-          `2. workTag MUST be one of: ${WORK_TAGS.join(', ')}.`,
-          `3. Keep outline bullet points concise and study-ready.`,
-          rawText ? `Syllabus text:\n${rawText}` : 'The user uploaded a syllabus image only (no text). Parse all visible weeks, topics, and graded tasks from the attached image.'
-        ].join('\n');
-        const pureBase64 = String(aiSylState.imageBase64 || '').replace(/^data:[^;]+;base64,/i, '').replace(/\s+/g, '');
-        const extraParts = pureBase64 ? [{ inlineData: { mimeType: aiSylState.mimeType || 'image/jpeg', data: pureBase64 } }] : [];
-        const res = await callGeminiJsonWithMeta(prompt, 8192, 0.2, extraParts, 'chat', {
-          timeoutMs: 60000,
-          returnErrors: true
+        const result = await aiParseSyllabus({
+          courseName: course.name,
+          imageBase64: aiSylState.imageBase64,
+          mimeType: aiSylState.mimeType,
+          rawText
         });
-        if (!res || !res.ok) {
-          renderAiImportErrorBox('aiSylResultPreview', 'AI Syllabus Parse Error', res || { status: 0, errorMessage: 'No response returned from Gemini API' });
-          return;
-        }
-        const data = res.data;
-        const weeks = Array.isArray(data?.weeks) ? data.weeks.filter(w => w && (w.topic || (Array.isArray(w.outline) && w.outline.length))) : [];
-        const tasks = Array.isArray(data?.tasks) ? data.tasks.filter(x => x && x.title).map(x => ({
-          title: String(x.title).trim(),
-          workTag: WORK_TAGS.includes(x.workTag) ? x.workTag : '作業',
-          dueDate: x.dueDate ? normalizeAiDueDate(x.dueDate, '') : '',
-          content: String(x.content || '').trim(),
-          checked: true
-        })) : [];
-        if (!weeks.length && !tasks.length) {
-          renderAiImportErrorBox('aiSylResultPreview', 'AI Syllabus Empty Result', {
-            status: 200,
-            model: res.model,
-            errorMessage: 'Gemini API returned HTTP 200 JSON, but neither "weeks" nor "tasks" contained items.',
-            rawResponse: data
-          });
-          return;
-        }
-        aiSylState.parsed = { weeks, tasks };
+        aiSylState.parsed = { weeks: result.weeks, tasks: result.tasks };
         renderAiSyllabusPreview();
-        if (res.model) showToast(t('generatedByModel')(res.model), 'api');
+        if (result.model) showToast(t('generatedByModel')(result.model), 'api');
       } catch (err) {
-        renderAiImportErrorBox('aiSylResultPreview', 'AI Syllabus Unexpected Error', {
-          status: 0,
-          errorMessage: err?.message || String(err),
+        const errMsg = err?.message || String(err || '未知錯誤');
+        renderAiImportErrorBox('aiSylResultPreview', '課綱 AI 解析失敗', {
+          model: getStoredModel('chat'),
+          errorMessage: errMsg,
           rawResponse: err
         });
+        showToast(errMsg, 'api');
       } finally {
         aiSylState.loading = false;
         if (btn) {
