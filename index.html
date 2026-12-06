@@ -1423,6 +1423,132 @@
     .btn-refresh-icon:active:not(:disabled) { transform: scale(.94); }
     .btn-refresh-icon:disabled { opacity: .5; cursor: not-allowed; }
 
+    /* Gemini Live Voice Preferences (30 Voices + Circular Progress Preview + Pace Slider) */
+    .live-voice-pref-box {
+      margin: 4px 0 14px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid var(--outline-soft);
+      background: linear-gradient(180deg, rgba(248, 250, 252, .85), rgba(255, 255, 255, .95));
+    }
+    .live-voice-pref-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 10px;
+    }
+    .live-voice-pref-title {
+      font-size: 12.5px; font-weight: 700; color: var(--on-surface);
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .live-voice-select-menu {
+      max-height: 280px;
+    }
+    .custom-select-option.voice-option {
+      padding: 7px 10px 7px 12px;
+      cursor: pointer;
+    }
+    .voice-name-wrap {
+      display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1;
+    }
+    .voice-name-main {
+      font-weight: 600; color: inherit; white-space: nowrap;
+    }
+    .voice-trait-tag {
+      font-size: 11.5px; font-weight: 500; color: var(--muted);
+      padding: 2px 7px; border-radius: 999px;
+      background: rgba(15, 23, 42, .05);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .custom-select-option.selected .voice-trait-tag {
+      background: rgba(11, 87, 208, .12);
+      color: var(--primary);
+    }
+    .voice-preview-btn {
+      position: relative; width: 32px; height: 32px; flex-shrink: 0;
+      border-radius: 50%; border: none; padding: 0;
+      background: rgba(11, 87, 208, .08); color: var(--primary);
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: background-color .18s ease, transform .24s var(--spring), color .18s ease;
+    }
+    .voice-preview-btn:hover { background: rgba(11, 87, 208, .16); transform: scale(1.06); }
+    .voice-preview-btn:active { transform: scale(.92); }
+    .voice-preview-btn.is-loading,
+    .voice-preview-btn.is-playing {
+      background: rgba(11, 87, 208, .12);
+      color: #0B57D0;
+    }
+    .preview-ring-svg {
+      position: absolute; inset: 0; width: 32px; height: 32px;
+      transform: rotate(-90deg); pointer-events: none;
+    }
+    .preview-ring-track {
+      fill: none; stroke: rgba(11, 87, 208, .14); stroke-width: 2.2;
+    }
+    .preview-ring-progress {
+      fill: none; stroke: #0B57D0; stroke-width: 2.4; stroke-linecap: round;
+      stroke-dasharray: 84.823; stroke-dashoffset: 84.823;
+      transition: stroke-dashoffset 0.08s linear;
+    }
+    @keyframes previewRingSpin {
+      from { transform: rotate(-90deg); }
+      to { transform: rotate(270deg); }
+    }
+    .voice-preview-btn.is-loading .preview-ring-svg {
+      animation: previewRingSpin 1.1s linear infinite;
+    }
+    .voice-preview-btn.is-loading .preview-ring-progress {
+      stroke-dashoffset: 60;
+      transition: none;
+    }
+    .voice-preview-icon {
+      position: relative; z-index: 1;
+      display: inline-flex; align-items: center; justify-content: center;
+      pointer-events: none;
+    }
+
+    .live-pace-box {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--outline-soft);
+    }
+    .live-pace-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 8px;
+    }
+    .live-pace-badge {
+      font-size: 12px; font-weight: 700; color: var(--primary);
+      background: rgba(11, 87, 208, .09);
+      padding: 2px 9px; border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+    .live-pace-sample-row {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 10px; margin-bottom: 10px;
+      border-radius: 12px; background: var(--surface-card);
+      border: 1px solid var(--outline-soft);
+    }
+    .live-pace-sample-text {
+      flex: 1; min-width: 0; font-size: 12.5px; line-height: 1.45;
+      color: var(--on-surface-variant);
+    }
+    .live-pace-shuffle-btn {
+      width: 28px; height: 28px; border-radius: 50%; border: none;
+      background: transparent; color: var(--muted); flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: background-color .18s ease, color .18s ease, transform .28s var(--spring);
+    }
+    .live-pace-shuffle-btn:hover { background: var(--surface-dim); color: var(--on-surface); }
+    .live-pace-shuffle-btn:active { transform: rotate(120deg) scale(.92); }
+    .live-pace-slider {
+      width: 100%; height: 6px; border-radius: 999px;
+      accent-color: #0B57D0; cursor: pointer;
+    }
+    .live-pace-scale {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 4px; font-size: 11px; color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
     /* Custom 12-hour AM/PM Time Picker */
     .time12-picker {
       display: flex; align-items: center; gap: 6px;
@@ -1785,6 +1911,74 @@
       animation: googleLiveBreathe 2.8s ease-in-out infinite;
       transition: box-shadow 0.12s ease-out, border-color 0.3s ease;
     }
+    .chat-drawer.is-live-active.is-live-muted .chat-input-wrap {
+      animation: none;
+      border-color: #CBD5E1;
+      box-shadow: 0 0 0 2px rgba(148, 163, 184, .18), 0 4px 14px rgba(15, 23, 42, .06);
+    }
+    .chat-drawer.is-live-active #chatSendBtn {
+      display: none !important;
+    }
+    .chat-drawer:not(.is-live-active) #chatScreenShareBtn {
+      display: none;
+    }
+    .chat-screenshare-btn {
+      width: 34px; height: 34px; border-radius: 50%; border: none;
+      background: transparent; color: var(--on-surface-variant);
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; flex-shrink: 0;
+      transition: background-color .18s ease, color .18s ease, transform .26s var(--spring);
+    }
+    .chat-screenshare-btn:hover:not(:disabled) {
+      background: var(--surface-dim); color: var(--on-surface);
+    }
+    .chat-screenshare-btn:active:not(:disabled) { transform: scale(.92); }
+    .chat-screenshare-btn:disabled { opacity: .45; cursor: not-allowed; }
+    .chat-screenshare-btn.active {
+      background: #DBEAFE; color: #1D4ED8;
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, .16);
+    }
+    .chat-screenshare-btn.active:hover:not(:disabled) {
+      background: #BFDBFE; color: #1E40AF;
+    }
+    #chatVoiceBtn.is-live-muted {
+      background: #FEE2E2 !important;
+      color: #DC2626 !important;
+    }
+    #chatVoiceBtn.is-live-muted:hover:not(:disabled) {
+      background: #FECACA !important;
+      color: #B91C1C !important;
+    }
+    .chat-screenshare-bar {
+      display: none;
+      align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 8px; padding: 6px 10px 6px 12px;
+      border-radius: 14px;
+      background: linear-gradient(90deg, rgba(219, 234, 254, .92), rgba(238, 242, 255, .92));
+      border: 1px solid rgba(59, 130, 246, .28);
+      color: #1E40AF; font-size: 12px; font-weight: 600;
+    }
+    .chat-screenshare-bar.visible { display: flex; }
+    .chat-screenshare-bar-left {
+      display: inline-flex; align-items: center; gap: 7px; min-width: 0;
+    }
+    .chat-screenshare-dot {
+      width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+      background: #2563EB;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, .24);
+      animation: pulseDot 1.6s ease-in-out infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .55; transform: scale(.86); }
+    }
+    .chat-screenshare-stop-btn {
+      border: none; border-radius: 999px; padding: 3px 10px;
+      background: rgba(29, 78, 216, .12); color: #1D4ED8;
+      font-size: 11.5px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+      transition: background-color .16s ease, color .16s ease;
+    }
+    .chat-screenshare-stop-btn:hover { background: #DC2626; color: #fff; }
     .chat-drawer.is-live-active .chat-live-btn.active {
       transform: scale(calc(1 + var(--live-rms, 0) * 0.16));
       transition: transform 0.08s ease-out, background-color .2s ease, box-shadow .2s ease;
@@ -2550,6 +2744,13 @@
     <div class="chat-foot">
       <input type="file" id="chatImageInput" accept="image/*" multiple style="display:none" onchange="handleAttachmentFiles('chat', this.files); this.value='';">
       <input type="file" id="chatFileInput" accept=".pdf,.txt,.md,.csv,.json,image/*" multiple style="display:none" onchange="handleAttachmentFiles('chat', this.files); this.value='';">
+      <div id="chatScreenShareBar" class="chat-screenshare-bar" role="status" aria-live="polite">
+        <span class="chat-screenshare-bar-left">
+          <span class="chat-screenshare-dot" aria-hidden="true"></span>
+          <span id="chatScreenShareBarText">正在共享畫面給 Gemini Live</span>
+        </span>
+        <button type="button" id="chatScreenShareStopBtn" class="chat-screenshare-stop-btn" onclick="stopLiveScreenShare()">停止</button>
+      </div>
       <div class="chat-composer chat-input-wrap">
         <span id="chatVoiceBadge" class="voice-status-badge" aria-live="polite"></span>
         <div id="chatAttachmentStrip" class="attachment-strip"></div>
@@ -2582,7 +2783,16 @@
             </div>
           </div>
           <div class="chat-toolbar-right">
-            <button type="button" id="chatVoiceBtn" class="icon-btn sm voice-btn" onmousedown="event.preventDefault()" onclick="toggleUnifiedVoice('chatInput', 'chatVoiceBtn')" title="Gemini 語音輸入" aria-label="Gemini Voice Input">
+            <button type="button" id="chatScreenShareBtn" class="chat-screenshare-btn" onmousedown="event.preventDefault()" onclick="toggleLiveScreenShare()" title="共享畫面給 Gemini Live" aria-label="Share screen with Gemini Live">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2.5"/>
+                <path d="M8 21h8"/>
+                <path d="M12 17v4"/>
+                <path d="M12 13V7.5"/>
+                <path d="m9.5 10 2.5-2.5 2.5 2.5"/>
+              </svg>
+            </button>
+            <button type="button" id="chatVoiceBtn" class="icon-btn sm voice-btn" onmousedown="event.preventDefault()" onclick="handleChatVoiceBtnClick()" title="Gemini 語音輸入" aria-label="Gemini Voice Input">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg>
             </button>
             <button type="button" id="chatLiveBtn" class="chat-live-btn rp" onmousedown="event.preventDefault()" onclick="toggleLiveVoiceSession()" title="Gemini Live 即時語音" aria-label="Gemini Live">
@@ -2695,7 +2905,23 @@
         syncTipSynced: '雲端已同步（點擊立即手動同步）',
         syncTipSyncing: '正在與 GitHub Gist 同步…',
         syncTipOffline: '同步暫停或離線（點擊重試）',
-        syncTipUnconfigured: '尚未設定跨裝置同步（點擊前往設定）'
+        syncTipUnconfigured: '尚未設定跨裝置同步（點擊前往設定）',
+        livePrefTitle: 'Live 語音偏好',
+        liveVoiceLabel: '語音音色（官方 30 款，點擊右側試聽）',
+        liveVoicePreviewTitle: '試聽音色',
+        liveVoiceStopTitle: '停止試聽',
+        livePaceLabel: '語速調整（放開滑桿自動試唸例句）',
+        livePaceSlow: '偏慢',
+        livePaceNormal: '正常',
+        livePaceFast: '明快',
+        livePaceShuffleTitle: '換一句試唸例句',
+        liveMuteTitle: '靜音麥克風',
+        liveUnmuteTitle: '取消靜音麥克風',
+        liveScreenShareTitle: '共享畫面給 Gemini Live',
+        liveScreenShareStopTitle: '停止共享畫面',
+        liveScreenSharingBar: '正在共享畫面給 Gemini Live',
+        liveScreenStopBtn: '停止',
+        liveScreenUnsupported: '目前瀏覽器不支援畫面共享，請於電腦端使用'
       },
       'zh-CN': {
         brandSub: '极简快速 · 有序行动', newNote: '快速新增笔记', navHome: '今日行动', navCat: '分类',
@@ -2784,7 +3010,23 @@
         syncTipSynced: '云端已同步（点击立即手动同步）',
         syncTipSyncing: '正在与 GitHub Gist 同步…',
         syncTipOffline: '同步暂停或离线（点击重试）',
-        syncTipUnconfigured: '尚未配置跨设备同步（点击前往设置）'
+        syncTipUnconfigured: '尚未配置跨设备同步（点击前往设置）',
+        livePrefTitle: 'Live 语音偏好',
+        liveVoiceLabel: '语音音色（官方 30 款，点击右侧试听）',
+        liveVoicePreviewTitle: '试听音色',
+        liveVoiceStopTitle: '停止试听',
+        livePaceLabel: '语速调整（松开滑块自动试念例句）',
+        livePaceSlow: '偏慢',
+        livePaceNormal: '正常',
+        livePaceFast: '明快',
+        livePaceShuffleTitle: '换一句试念例句',
+        liveMuteTitle: '静音麦克风',
+        liveUnmuteTitle: '取消静音麦克风',
+        liveScreenShareTitle: '共享画面给 Gemini Live',
+        liveScreenShareStopTitle: '停止共享画面',
+        liveScreenSharingBar: '正在共享画面给 Gemini Live',
+        liveScreenStopBtn: '停止',
+        liveScreenUnsupported: '当前浏览器不支持画面共享，请在电脑端使用'
       },
       'en': {
         brandSub: 'Minimal · Action First', newNote: 'New Note', navHome: 'Today Flow', navCat: 'Categories',
@@ -2873,7 +3115,23 @@
         syncTipSynced: 'Cloud synced (click to sync now)',
         syncTipSyncing: 'Syncing with GitHub Gist…',
         syncTipOffline: 'Sync paused or offline (click to retry)',
-        syncTipUnconfigured: 'Cross-device sync not configured (click to set up)'
+        syncTipUnconfigured: 'Cross-device sync not configured (click to set up)',
+        livePrefTitle: 'Live Voice Preferences',
+        liveVoiceLabel: 'Voice Tone (30 official voices · tap right to preview)',
+        liveVoicePreviewTitle: 'Preview voice',
+        liveVoiceStopTitle: 'Stop preview',
+        livePaceLabel: 'Speaking Pace (release slider to preview)',
+        livePaceSlow: 'Slow',
+        livePaceNormal: 'Normal',
+        livePaceFast: 'Brisk',
+        livePaceShuffleTitle: 'Shuffle sample sentence',
+        liveMuteTitle: 'Mute microphone',
+        liveUnmuteTitle: 'Unmute microphone',
+        liveScreenShareTitle: 'Share screen with Gemini Live',
+        liveScreenShareStopTitle: 'Stop screen sharing',
+        liveScreenSharingBar: 'Sharing screen with Gemini Live',
+        liveScreenStopBtn: 'Stop',
+        liveScreenUnsupported: 'Screen sharing is not supported in this browser; please use a desktop browser'
       }
     };
 
@@ -2946,6 +3204,13 @@
         $('chatLiveBtn').title = (typeof liveSession !== 'undefined' && liveSession.active) ? '結束 Live 對話' : t('liveBtnTitle');
         $('chatLiveBtn').setAttribute('aria-label', t('liveBtnTitle'));
       }
+      if ($('chatScreenShareBtn')) {
+        const sharing = typeof liveSession !== 'undefined' && liveSession.screenSharing;
+        $('chatScreenShareBtn').title = sharing ? t('liveScreenShareStopTitle') : t('liveScreenShareTitle');
+        $('chatScreenShareBtn').setAttribute('aria-label', $('chatScreenShareBtn').title);
+      }
+      if ($('chatScreenShareBarText')) $('chatScreenShareBarText').textContent = t('liveScreenSharingBar');
+      if ($('chatScreenShareStopBtn')) $('chatScreenShareStopBtn').textContent = t('liveScreenStopBtn');
       if (typeof updateSyncCloudButtons === 'function') updateSyncCloudButtons();
     }
 
@@ -3764,6 +4029,13 @@
     }
 
     function switchNavTab(tab) {
+      const prevTab = currentTab;
+      if (prevTab === 'settings' && tab !== 'settings' && typeof stopVoicePreview === 'function') {
+        stopVoicePreview();
+      }
+      if (tab === 'settings' && typeof pickRandomLivePaceSample === 'function') {
+        pickRandomLivePaceSample();
+      }
       currentTab = tab;
       if (isBatchMode) {
         isBatchMode = false;
@@ -5820,6 +6092,565 @@
         </div>`;
     }
 
+    // ==========================================
+    // Gemini Live Voice Preferences (30 Official Voices + Circular Progress Preview + Pace Slider)
+    // ==========================================
+    const LIVE_VOICE_STORAGE_KEY = 'mindnote_live_voice';
+    const LIVE_PACE_STORAGE_KEY = 'mindnote_live_pace';
+    const PREVIEW_RING_CIRCUMFERENCE = 84.823; // 2 * Math.PI * 13.5
+
+    const GEMINI_LIVE_VOICES = [
+      { name: 'Zephyr', en: 'Bright', zhTW: '明亮', zhCN: '明亮' },
+      { name: 'Puck', en: 'Upbeat', zhTW: '輕快', zhCN: '轻快' },
+      { name: 'Charon', en: 'Informative', zhTW: '知性', zhCN: '知性' },
+      { name: 'Kore', en: 'Firm', zhTW: '沉穩', zhCN: '沉稳' },
+      { name: 'Fenrir', en: 'Excitable', zhTW: '熱情', zhCN: '热情' },
+      { name: 'Leda', en: 'Youthful', zhTW: '年輕', zhCN: '年轻' },
+      { name: 'Orus', en: 'Firm', zhTW: '堅定', zhCN: '坚定' },
+      { name: 'Aoede', en: 'Breezy', zhTW: '輕鬆', zhCN: '轻松' },
+      { name: 'Callirrhoe', en: 'Easy-going', zhTW: '隨和', zhCN: '随和' },
+      { name: 'Autonoe', en: 'Bright', zhTW: '朝氣', zhCN: '朝气' },
+      { name: 'Enceladus', en: 'Breathy', zhTW: '柔和氣音', zhCN: '柔和气音' },
+      { name: 'Iapetus', en: 'Clear', zhTW: '清晰', zhCN: '清晰' },
+      { name: 'Umbriel', en: 'Easy-going', zhTW: '愜意', zhCN: '惬意' },
+      { name: 'Algieba', en: 'Smooth', zhTW: '滑順', zhCN: '顺滑' },
+      { name: 'Despina', en: 'Smooth', zhTW: '溫潤', zhCN: '温润' },
+      { name: 'Erinome', en: 'Clear', zhTW: '俐落', zhCN: '利落' },
+      { name: 'Algenib', en: 'Gravelly', zhTW: '低沉磁性', zhCN: '低沉磁性' },
+      { name: 'Rasalgethi', en: 'Informative', zhTW: '沉靜敘事', zhCN: '沉静叙事' },
+      { name: 'Laomedeia', en: 'Upbeat', zhTW: '活潑', zhCN: '活泼' },
+      { name: 'Achernar', en: 'Soft', zhTW: '輕柔', zhCN: '轻柔' },
+      { name: 'Alnilam', en: 'Firm', zhTW: '果斷', zhCN: '果断' },
+      { name: 'Schedar', en: 'Even', zhTW: '平穩', zhCN: '平稳' },
+      { name: 'Gacrux', en: 'Mature', zhTW: '成熟', zhCN: '成熟' },
+      { name: 'Pulcherrima', en: 'Forward', zhTW: '自信', zhCN: '自信' },
+      { name: 'Achird', en: 'Friendly', zhTW: '親切', zhCN: '亲切' },
+      { name: 'Zubenelgenubi', en: 'Casual', zhTW: '自然隨性', zhCN: '自然随性' },
+      { name: 'Vindemiatrix', en: 'Gentle', zhTW: '溫婉', zhCN: '温婉' },
+      { name: 'Sadachbia', en: 'Lively', zhTW: '生動', zhCN: '生动' },
+      { name: 'Sadaltager', en: 'Knowledgeable', zhTW: '博學', zhCN: '博学' },
+      { name: 'Sulafat', en: 'Warm', zhTW: '溫暖', zhCN: '温暖' }
+    ];
+
+    const LIVE_PACE_SAMPLES = {
+      'zh-TW': [
+        '早安，先花十五分鐘把最重要的一件事推進一步吧。',
+        '別急著追求完美，把大任務拆成三個小步驟就輕鬆多了。',
+        '今天下午三點前完成報告初稿，晚上就能安心休息。',
+        '如果覺得有點卡關，我們先從最容易開始的那一項動手。',
+        '深呼吸一下，專注十五分鐘，看看自己能完成多少進度。',
+        '明天的考試重點已經整理好了，現在複習前兩章剛剛好。'
+      ],
+      'zh-CN': [
+        '早安，先花十五分钟把最重要的一件事推进一步吧。',
+        '别急着追求完美，把大任务拆成三个小步骤就轻松多了。',
+        '今天下午三点前完成报告初稿，晚上就能安心休息。',
+        '如果觉得有点卡壳，我们先从最容易开始的那一项动手。',
+        '深呼吸一下，专注十五分钟，看看自己能完成多少进度。',
+        '明天的考试重点已经整理好了，现在复习前两章刚刚好。'
+      ],
+      'en': [
+        'Good morning. Let us spend fifteen focused minutes on your top priority.',
+        'Progress beats perfection. Break the big task into three simple steps.',
+        'Finish the draft before three PM so your evening stays completely free.',
+        'Feeling stuck? Start with the easiest two-minute step to build momentum.',
+        'Take a deep breath and sprint for fifteen minutes without distractions.',
+        'Your study outline is ready. Let us review the first two chapters now.'
+      ]
+    };
+
+    const PREVIEW_PLAY_SVG = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l10.8-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14Z"/></svg>';
+    const PREVIEW_STOP_SVG = '<svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2.5"/></svg>';
+    const SHUFFLE_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
+
+    let currentLivePaceSample = '';
+    let currentLivePaceSampleLang = '';
+    let voicePreviewRunId = 0;
+
+    const voicePreviewState = {
+      active: false,
+      ws: null,
+      audioCtx: null,
+      source: null,
+      rafId: 0,
+      timeoutId: 0,
+      btnEl: null,
+      voiceName: ''
+    };
+
+    function getStoredLiveVoice() {
+      const saved = (localStorage.getItem(LIVE_VOICE_STORAGE_KEY) || '').trim();
+      return GEMINI_LIVE_VOICES.some(v => v.name === saved) ? saved : 'Zephyr';
+    }
+
+    function getStoredLivePace() {
+      const raw = parseFloat(localStorage.getItem(LIVE_PACE_STORAGE_KEY));
+      if (!Number.isFinite(raw)) return 1.0;
+      const clamped = Math.min(1.35, Math.max(0.75, raw));
+      return Math.round(clamped * 20) / 20;
+    }
+
+    function formatVoiceTraitLabel(v) {
+      if (!v) return '';
+      if (currentLang === 'en') return v.en;
+      const zh = currentLang === 'zh-CN' ? v.zhCN : v.zhTW;
+      return `${v.en} ${zh}`;
+    }
+
+    function getLivePaceLabel(pace) {
+      const p = Number(pace) || 1.0;
+      const tag = p <= 0.9 ? t('livePaceSlow') : (p >= 1.15 ? t('livePaceFast') : t('livePaceNormal'));
+      return `${p.toFixed(2)}x · ${tag}`;
+    }
+
+    function getLivePaceInstruction(pace) {
+      const p = Number(pace) || 1.0;
+      if (p <= 0.8) return 'Speaking pace preference: speak noticeably slowly, calmly, and clearly (around 0.8x normal speed) with clear articulation.';
+      if (p <= 0.92) return 'Speaking pace preference: speak slightly slower and steadily (around 0.9x normal speed) so every word is easy to follow.';
+      if (p >= 1.25) return 'Speaking pace preference: speak briskly, crisply, and energetically (around 1.3x normal speed) without dragging out pauses.';
+      if (p >= 1.12) return 'Speaking pace preference: speak slightly faster and crisply (around 1.15x normal speed) with concise rhythm.';
+      return 'Speaking pace preference: speak at a natural, balanced conversational pace (1.0x normal speed).';
+    }
+
+    function pickRandomLivePaceSample(avoidCurrent = false) {
+      const pool = LIVE_PACE_SAMPLES[currentLang] || LIVE_PACE_SAMPLES['zh-TW'];
+      let candidates = pool;
+      if (avoidCurrent && pool.length > 1 && currentLivePaceSample) {
+        candidates = pool.filter(s => s !== currentLivePaceSample);
+      }
+      currentLivePaceSample = candidates[Math.floor(Math.random() * candidates.length)] || pool[0];
+      currentLivePaceSampleLang = currentLang;
+      return currentLivePaceSample;
+    }
+
+    function getCurrentLivePaceSample() {
+      if (!currentLivePaceSample || currentLivePaceSampleLang !== currentLang) {
+        return pickRandomLivePaceSample(false);
+      }
+      return currentLivePaceSample;
+    }
+
+    function buildVoicePreviewSentence(voiceName) {
+      if (currentLang === 'en') return `Hi, I am ${voiceName}. Which task should we focus on first today?`;
+      if (currentLang === 'zh-CN') return `你好，我是 ${voiceName}，今天想先从哪一件任务开始？`;
+      return `你好，我是 ${voiceName}，今天想先從哪一件任務開始？`;
+    }
+
+    function setVoicePreviewBtnVisual(btnEl, mode, progress01 = 0) {
+      if (!btnEl) return;
+      const iconEl = btnEl.querySelector('.voice-preview-icon');
+      const progEl = btnEl.querySelector('.preview-ring-progress');
+      btnEl.classList.toggle('is-loading', mode === 'loading');
+      btnEl.classList.toggle('is-playing', mode === 'playing');
+      if (iconEl) iconEl.innerHTML = (mode === 'loading' || mode === 'playing') ? PREVIEW_STOP_SVG : PREVIEW_PLAY_SVG;
+      btnEl.title = (mode === 'loading' || mode === 'playing') ? t('liveVoiceStopTitle') : t('liveVoicePreviewTitle');
+      if (progEl) {
+        if (mode === 'loading') {
+          progEl.style.strokeDashoffset = '60';
+        } else if (mode === 'playing') {
+          const clamped = Math.min(1, Math.max(0, progress01));
+          progEl.style.strokeDashoffset = (PREVIEW_RING_CIRCUMFERENCE * (1 - clamped)).toFixed(2);
+        } else {
+          progEl.style.strokeDashoffset = String(PREVIEW_RING_CIRCUMFERENCE);
+        }
+      }
+    }
+
+    function stopVoicePreview() {
+      voicePreviewRunId += 1;
+      if (voicePreviewState.timeoutId) {
+        clearTimeout(voicePreviewState.timeoutId);
+        voicePreviewState.timeoutId = 0;
+      }
+      if (voicePreviewState.rafId) {
+        cancelAnimationFrame(voicePreviewState.rafId);
+        voicePreviewState.rafId = 0;
+      }
+      if (voicePreviewState.ws) {
+        const wsRef = voicePreviewState.ws;
+        voicePreviewState.ws = null;
+        try { wsRef.onopen = null; wsRef.onmessage = null; wsRef.onerror = null; wsRef.onclose = null; wsRef.close(1000, 'Preview stopped'); } catch (e) {}
+      }
+      if (voicePreviewState.source) {
+        try { voicePreviewState.source.onended = null; voicePreviewState.source.stop(); } catch (e) {}
+        voicePreviewState.source = null;
+      }
+      if (voicePreviewState.audioCtx) {
+        try { voicePreviewState.audioCtx.close(); } catch (e) {}
+        voicePreviewState.audioCtx = null;
+      }
+      if (voicePreviewState.btnEl) {
+        setVoicePreviewBtnVisual(voicePreviewState.btnEl, 'idle', 0);
+        voicePreviewState.btnEl = null;
+      }
+      voicePreviewState.active = false;
+      voicePreviewState.voiceName = '';
+    }
+
+    function decodePcm24kBase64ToFloat32(base64Str) {
+      try {
+        const bin = atob(base64Str);
+        const sampleCount = Math.floor(bin.length / 2);
+        if (!sampleCount) return null;
+        const float32 = new Float32Array(sampleCount);
+        for (let i = 0; i < sampleCount; i++) {
+          let val = (bin.charCodeAt(i * 2 + 1) << 8) | bin.charCodeAt(i * 2);
+          if (val >= 0x8000) val -= 0x10000;
+          float32[i] = val / 32768;
+        }
+        return float32;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function playVoicePreview(voiceName, pace, sentenceText, btnEl) {
+      // Toggle stop if clicking the currently active button
+      if (voicePreviewState.active && btnEl && voicePreviewState.btnEl === btnEl) {
+        stopVoicePreview();
+        return;
+      }
+
+      stopVoicePreview();
+
+      const apiKey = getStoredGeminiKey();
+      if (!apiKey) {
+        showToast(t('voiceNeedKey'), 'api');
+        return;
+      }
+
+      const A = window.AudioContext || window.webkitAudioContext;
+      if (!A) return;
+
+      // Synchronously create & resume 24kHz AudioContext inside user gesture
+      let audioCtx = null;
+      try {
+        audioCtx = new A({ sampleRate: 24000 });
+        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      } catch (e) {
+        return;
+      }
+
+      const runId = ++voicePreviewRunId;
+      const storedLive = getStoredLiveModel();
+      const liveModel = isNativeLiveModel(storedLive)
+        ? storedLive
+        : (getLiveSelectableModels().find(m => isNativeLiveModel(m)) || storedLive);
+
+      voicePreviewState.active = true;
+      voicePreviewState.audioCtx = audioCtx;
+      voicePreviewState.btnEl = btnEl || null;
+      voicePreviewState.voiceName = voiceName;
+      setVoicePreviewBtnVisual(btnEl, 'loading', 0);
+
+      const wsUrl = `wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=${encodeURIComponent(apiKey)}`;
+      let ws;
+      try {
+        ws = new WebSocket(wsUrl);
+      } catch (err) {
+        stopVoicePreview();
+        return;
+      }
+      voicePreviewState.ws = ws;
+
+      const pcmChunks = [];
+      let totalSamples = 0;
+      let playbackStarted = false;
+
+      // 15s safety timeout
+      voicePreviewState.timeoutId = setTimeout(() => {
+        if (runId !== voicePreviewRunId) return;
+        if (!playbackStarted) {
+          if (totalSamples > 0) {
+            startBufferedPlayback();
+          } else {
+            stopVoicePreview();
+          }
+        }
+      }, 15000);
+
+      function startBufferedPlayback() {
+        if (playbackStarted || runId !== voicePreviewRunId) return;
+        playbackStarted = true;
+        if (voicePreviewState.timeoutId) {
+          clearTimeout(voicePreviewState.timeoutId);
+          voicePreviewState.timeoutId = 0;
+        }
+        // Immediately close short-lived preview WebSocket
+        if (voicePreviewState.ws) {
+          const wsRef = voicePreviewState.ws;
+          voicePreviewState.ws = null;
+          try { wsRef.onopen = null; wsRef.onmessage = null; wsRef.onerror = null; wsRef.onclose = null; wsRef.close(1000, 'Preview complete'); } catch (e) {}
+        }
+        if (!totalSamples || !voicePreviewState.audioCtx) {
+          stopVoicePreview();
+          return;
+        }
+
+        const ctx = voicePreviewState.audioCtx;
+        if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+
+        const merged = new Float32Array(totalSamples);
+        let offset = 0;
+        for (const chunk of pcmChunks) {
+          merged.set(chunk, offset);
+          offset += chunk.length;
+        }
+
+        const audioBuffer = ctx.createBuffer(1, totalSamples, 24000);
+        audioBuffer.getChannelData(0).set(merged);
+        const totalDuration = Math.max(0.05, audioBuffer.duration);
+
+        const src = ctx.createBufferSource();
+        src.buffer = audioBuffer;
+        src.connect(ctx.destination);
+        voicePreviewState.source = src;
+
+        const startAt = ctx.currentTime;
+        setVoicePreviewBtnVisual(btnEl, 'playing', 0);
+
+        const tick = () => {
+          if (runId !== voicePreviewRunId || !voicePreviewState.active) return;
+          const elapsed = Math.max(0, ctx.currentTime - startAt);
+          const progress = Math.min(1, elapsed / totalDuration);
+          setVoicePreviewBtnVisual(btnEl, 'playing', progress);
+          if (progress < 1) {
+            voicePreviewState.rafId = requestAnimationFrame(tick);
+          }
+        };
+        voicePreviewState.rafId = requestAnimationFrame(tick);
+
+        src.onended = () => {
+          if (runId !== voicePreviewRunId) return;
+          setVoicePreviewBtnVisual(btnEl, 'playing', 1);
+          setTimeout(() => {
+            if (runId === voicePreviewRunId) stopVoicePreview();
+          }, 90);
+        };
+
+        try {
+          src.start(startAt);
+        } catch (err) {
+          stopVoicePreview();
+        }
+      }
+
+      ws.onopen = () => {
+        if (runId !== voicePreviewRunId || ws !== voicePreviewState.ws) {
+          try { ws.close(); } catch (e) {}
+          return;
+        }
+        try {
+          ws.send(JSON.stringify({
+            setup: {
+              model: `models/${liveModel}`,
+              generationConfig: {
+                responseModalities: ['AUDIO'],
+                speechConfig: {
+                  voiceConfig: {
+                    prebuiltVoiceConfig: {
+                      voiceName
+                    }
+                  }
+                }
+              }
+            }
+          }));
+        } catch (e) {
+          stopVoicePreview();
+        }
+      };
+
+      ws.onmessage = async event => {
+        if (runId !== voicePreviewRunId || ws !== voicePreviewState.ws) return;
+        let raw = '';
+        try {
+          raw = event.data instanceof Blob ? await event.data.text() : String(event.data || '');
+        } catch (e) {
+          return;
+        }
+        if (!raw) return;
+        let msg;
+        try { msg = JSON.parse(raw); } catch (e) { return; }
+
+        if (msg.error) {
+          stopVoicePreview();
+          return;
+        }
+
+        if (msg.setupComplete) {
+          const paceGuide = getLivePaceInstruction(pace);
+          const readPrompt = currentLang === 'en'
+            ? `Read ONLY the following sentence aloud naturally with no extra words, greeting, or commentary. ${paceGuide} Sentence: "${sentenceText}"`
+            : `請直接自然朗讀以下這句話，不要多說任何開場白或額外文字。${paceGuide} 句子：「${sentenceText}」`;
+          try {
+            ws.send(JSON.stringify({
+              clientContent: {
+                turns: [{ role: 'user', parts: [{ text: readPrompt }] }],
+                turnComplete: true
+              }
+            }));
+          } catch (e) {
+            stopVoicePreview();
+          }
+          return;
+        }
+
+        const sc = msg.serverContent;
+        if (!sc) return;
+
+        const parts = sc.modelTurn?.parts || [];
+        for (const p of parts) {
+          if (p?.inlineData?.data && /audio\/pcm/i.test(p.inlineData.mimeType || '')) {
+            const f32 = decodePcm24kBase64ToFloat32(p.inlineData.data);
+            if (f32 && f32.length) {
+              pcmChunks.push(f32);
+              totalSamples += f32.length;
+            }
+          }
+        }
+
+        if (sc.turnComplete) {
+          startBufferedPlayback();
+        }
+      };
+
+      ws.onerror = () => {
+        if (runId !== voicePreviewRunId) return;
+        if (!playbackStarted) stopVoicePreview();
+      };
+
+      ws.onclose = () => {
+        if (runId !== voicePreviewRunId) return;
+        if (!playbackStarted) {
+          if (totalSamples > 0) startBufferedPlayback();
+          else stopVoicePreview();
+        }
+      };
+    }
+
+    function selectLiveVoice(voiceName, e) {
+      if (e) { e.preventDefault(); e.stopPropagation(); }
+      if (!GEMINI_LIVE_VOICES.some(v => v.name === voiceName)) return;
+      localStorage.setItem(LIVE_VOICE_STORAGE_KEY, voiceName);
+      const voiceObj = GEMINI_LIVE_VOICES.find(v => v.name === voiceName);
+      const trigVal = $('liveVoiceSelectedLabel');
+      if (trigVal && voiceObj) {
+        trigVal.innerHTML = `<span class="voice-name-main">${esc(voiceObj.name)}</span><span class="voice-trait-tag">${esc(formatVoiceTraitLabel(voiceObj))}</span>`;
+      }
+      document.querySelectorAll('#customSelect-liveVoice .voice-option').forEach(opt => {
+        const isSel = opt.dataset.voice === voiceName;
+        opt.classList.toggle('selected', isSel);
+        opt.setAttribute('aria-selected', String(isSel));
+      });
+      closeAllCustomSelects();
+    }
+
+    function handleVoicePreviewBtnClick(voiceName, btnEl, e) {
+      if (e) { e.preventDefault(); e.stopPropagation(); }
+      playVoicePreview(voiceName, getStoredLivePace(), buildVoicePreviewSentence(voiceName), btnEl);
+    }
+
+    function handlePacePreviewBtnClick(btnEl, e) {
+      if (e) { e.preventDefault(); e.stopPropagation(); }
+      playVoicePreview(getStoredLiveVoice(), getStoredLivePace(), getCurrentLivePaceSample(), btnEl);
+    }
+
+    function onLivePaceInput(val) {
+      const pace = Math.round(Math.min(1.35, Math.max(0.75, parseFloat(val) || 1.0)) * 20) / 20;
+      localStorage.setItem(LIVE_PACE_STORAGE_KEY, pace.toFixed(2));
+      if ($('livePaceValueBadge')) $('livePaceValueBadge').textContent = getLivePaceLabel(pace);
+    }
+
+    function onLivePaceChange(val) {
+      const pace = Math.round(Math.min(1.35, Math.max(0.75, parseFloat(val) || 1.0)) * 20) / 20;
+      localStorage.setItem(LIVE_PACE_STORAGE_KEY, pace.toFixed(2));
+      if ($('livePaceValueBadge')) $('livePaceValueBadge').textContent = getLivePaceLabel(pace);
+      if (getStoredGeminiKey()) {
+        playVoicePreview(getStoredLiveVoice(), pace, getCurrentLivePaceSample(), $('livePacePreviewBtn'));
+      }
+    }
+
+    function refreshLivePaceSample(e) {
+      if (e) { e.preventDefault(); e.stopPropagation(); }
+      const nextSample = pickRandomLivePaceSample(true);
+      if ($('livePaceSampleText')) $('livePaceSampleText').textContent = nextSample;
+    }
+
+    function renderVoicePreviewBtnHtml(idAttr, onclickAttr) {
+      return `
+        <button type="button" ${idAttr ? `id="${idAttr}"` : ''} class="voice-preview-btn" onclick="${onclickAttr}" title="${esc(t('liveVoicePreviewTitle'))}" aria-label="${esc(t('liveVoicePreviewTitle'))}">
+          <svg class="preview-ring-svg" viewBox="0 0 32 32" aria-hidden="true">
+            <circle class="preview-ring-track" cx="16" cy="16" r="13.5"/>
+            <circle class="preview-ring-progress" cx="16" cy="16" r="13.5"/>
+          </svg>
+          <span class="voice-preview-icon">${PREVIEW_PLAY_SVG}</span>
+        </button>`;
+    }
+
+    function renderLiveVoicePrefsHtml() {
+      const selectedVoiceName = getStoredLiveVoice();
+      const selectedVoice = GEMINI_LIVE_VOICES.find(v => v.name === selectedVoiceName) || GEMINI_LIVE_VOICES[0];
+      const pace = getStoredLivePace();
+      const sampleText = getCurrentLivePaceSample();
+
+      return `
+        <div class="live-voice-pref-box">
+          <div class="live-voice-pref-head">
+            <span class="live-voice-pref-title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              <span>${esc(t('livePrefTitle'))}</span>
+            </span>
+          </div>
+
+          <label class="field-label">${esc(t('liveVoiceLabel'))}</label>
+          <div class="custom-select" id="customSelect-liveVoice">
+            <button type="button" class="custom-select-trigger" onclick="toggleCustomSelect('liveVoice', event)">
+              <span class="voice-name-wrap" id="liveVoiceSelectedLabel">
+                <span class="voice-name-main">${esc(selectedVoice.name)}</span>
+                <span class="voice-trait-tag">${esc(formatVoiceTraitLabel(selectedVoice))}</span>
+              </span>
+              <span class="custom-select-right">
+                <svg class="custom-select-chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </span>
+            </button>
+            <div class="custom-select-menu live-voice-select-menu" role="listbox">
+              ${GEMINI_LIVE_VOICES.map(v => {
+                const isSel = v.name === selectedVoice.name;
+                return `
+                  <div class="custom-select-option voice-option ${isSel ? 'selected' : ''}" role="option" tabindex="0" data-voice="${esc(v.name)}" aria-selected="${isSel}" onclick="selectLiveVoice('${esc(v.name)}', event)">
+                    <span class="voice-name-wrap">
+                      <span class="voice-name-main">${esc(v.name)}</span>
+                      <span class="voice-trait-tag">${esc(formatVoiceTraitLabel(v))}</span>
+                    </span>
+                    ${renderVoicePreviewBtnHtml('', `handleVoicePreviewBtnClick('${esc(v.name)}', this, event)`)}
+                  </div>`;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="live-pace-box">
+            <div class="live-pace-header">
+              <label class="field-label" for="livePaceSlider" style="margin:0;">${esc(t('livePaceLabel'))}</label>
+              <span id="livePaceValueBadge" class="live-pace-badge">${esc(getLivePaceLabel(pace))}</span>
+            </div>
+            <div class="live-pace-sample-row">
+              <div id="livePaceSampleText" class="live-pace-sample-text">${esc(sampleText)}</div>
+              <button type="button" class="live-pace-shuffle-btn" onclick="refreshLivePaceSample(event)" title="${esc(t('livePaceShuffleTitle'))}" aria-label="${esc(t('livePaceShuffleTitle'))}">
+                ${SHUFFLE_SVG}
+              </button>
+              ${renderVoicePreviewBtnHtml('livePacePreviewBtn', 'handlePacePreviewBtnClick(this, event)')}
+            </div>
+            <input type="range" id="livePaceSlider" class="live-pace-slider" min="0.75" max="1.35" step="0.05" value="${pace.toFixed(2)}" oninput="onLivePaceInput(this.value)" onchange="onLivePaceChange(this.value)">
+            <div class="live-pace-scale">
+              <span>0.75x ${esc(t('livePaceSlow'))}</span>
+              <span>1.00x ${esc(t('livePaceNormal'))}</span>
+              <span>1.35x ${esc(t('livePaceFast'))}</span>
+            </div>
+          </div>
+        </div>`;
+    }
+
     function renderSettingsView(container) {
       const currentKey = getStoredGeminiKey();
       const currentLiteModel = getStoredLiteModel();
@@ -5867,6 +6698,7 @@
           <label class="field-label">${esc(t('liveModelLabel'))}${!liveIsNative ? `<span class="live-mode-tag">${esc(t('liveContinuousBadge'))}</span>` : ''}</label>
           <input type="hidden" id="geminiLiveModelInput" value="${esc(currentLiveModel)}">
           ${renderCustomModelSelect('live', currentLiveModel, liveOptions)}
+          ${renderLiveVoicePrefsHtml()}
 
           <div class="model-actions-row">
             <button type="button" class="btn-refresh-icon" onclick="refreshModelListOnly()" ${isRefreshingModels || isTestingSync ? 'disabled' : ''}>
@@ -6493,14 +7325,58 @@
       <line x1="17.5" y1="8.5" x2="17.5" y2="15.5"/>
     </svg>`;
     const LIVE_STOP_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>`;
+    const VOICE_MIC_OFF_SVG = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="2" x2="22" y2="22"/><path d="M18.89 13.23A7.12 7.12 0 0 0 19 12v-2"/><path d="M5 10v2a7 7 0 0 0 12 5"/><path d="M15 9.34V5a3 3 0 0 0-5.68-1.33"/><path d="M9 9v3a3 3 0 0 0 5.12 2.12"/><line x1="12" y1="19" x2="12" y2="22"/></svg>`;
+
+    function updateChatLiveMicUi() {
+      const hasKey = Boolean(getStoredGeminiKey());
+      const drawer = $('chatDrawer');
+      if (drawer) {
+        drawer.classList.toggle('is-live-active', liveSession.active);
+        drawer.classList.toggle('is-live-muted', liveSession.active && liveSession.muted);
+      }
+      const vBtn = $('chatVoiceBtn');
+      if (!vBtn) return;
+      if (liveSession.active) {
+        vBtn.disabled = !hasKey;
+        vBtn.classList.toggle('is-live-muted', liveSession.muted);
+        vBtn.innerHTML = liveSession.muted ? VOICE_MIC_OFF_SVG : VOICE_MIC_SVG;
+        const label = liveSession.muted ? t('liveUnmuteTitle') : t('liveMuteTitle');
+        vBtn.title = label;
+        vBtn.setAttribute('aria-label', label);
+      } else {
+        vBtn.disabled = !hasKey || isChatLoading;
+        vBtn.classList.remove('is-live-muted');
+        const isSttChatActive = typeof voiceState !== 'undefined' && voiceState.active && voiceState.btnId === 'chatVoiceBtn';
+        if (!isSttChatActive) {
+          vBtn.innerHTML = VOICE_MIC_SVG;
+          vBtn.title = t('voiceTitle');
+          vBtn.setAttribute('aria-label', t('voiceTitle'));
+        }
+      }
+    }
+
+    function updateChatScreenShareUi() {
+      const hasKey = Boolean(getStoredGeminiKey());
+      const sharing = Boolean(liveSession.active && liveSession.screenSharing);
+      const btn = $('chatScreenShareBtn');
+      if (btn) {
+        btn.disabled = !hasKey || !liveSession.active;
+        btn.classList.toggle('active', sharing);
+        const label = sharing ? t('liveScreenShareStopTitle') : t('liveScreenShareTitle');
+        btn.title = label;
+        btn.setAttribute('aria-label', label);
+      }
+      const bar = $('chatScreenShareBar');
+      if (bar) bar.classList.toggle('visible', sharing);
+      if ($('chatScreenShareBarText')) $('chatScreenShareBarText').textContent = t('liveScreenSharingBar');
+      if ($('chatScreenShareStopBtn')) $('chatScreenShareStopBtn').textContent = t('liveScreenStopBtn');
+    }
 
     function renderChatDrawer() {
       const body = $('chatBody');
       if (!body) return;
       const hasKey = Boolean(getStoredGeminiKey());
       const pendingCount = notes.filter(n => !n.completed && !n.isOptimistic).length;
-      const drawer = $('chatDrawer');
-      if (drawer) drawer.classList.toggle('is-live-active', liveSession.active);
       if ($('chatModelBadge')) $('chatModelBadge').textContent = hasKey ? (liveSession.active ? liveSession.modelName : getStoredChatModel()) : '';
       if ($('chatContextCount')) $('chatContextCount').textContent = `(${pendingCount})`;
       if ($('chatContextToggle')) $('chatContextToggle').checked = chatIncludeContext;
@@ -6510,7 +7386,8 @@
         $('chatAttachBtn').disabled = !hasKey || isChatLoading;
         $('chatAttachBtn').classList.toggle('has-context', chatIncludeContext);
       }
-      if ($('chatVoiceBtn')) $('chatVoiceBtn').disabled = !hasKey || isChatLoading || liveSession.active;
+      updateChatLiveMicUi();
+      updateChatScreenShareUi();
       if ($('chatLiveBtn')) {
         $('chatLiveBtn').disabled = !hasKey;
         $('chatLiveBtn').classList.toggle('active', liveSession.active);
@@ -6634,6 +7511,12 @@
     // ==========================================
     const liveSession = {
       active: false,
+      muted: false,
+      screenSharing: false,
+      screenStream: null,
+      screenVideo: null,
+      screenCanvas: null,
+      screenTimer: 0,
       ws: null,
       wsReady: false,
       hadError: false,
@@ -6725,6 +7608,10 @@
 
     function sendLiveMicFloat32Chunk(float32Array, inputSampleRate) {
       if (!liveSession.active || !float32Array || !float32Array.length) return;
+      if (liveSession.muted) {
+        updateLiveMicGlow(null);
+        return;
+      }
       const pcm16 = downsampleTo16kInt16(float32Array, inputSampleRate, 16000);
       if (!pcm16.length) return;
       updateLiveMicGlow(pcm16);
@@ -6933,9 +7820,11 @@
         return;
       }
       if (liveSession.active) return;
+      if (typeof stopVoicePreview === 'function') stopVoicePreview();
       if (typeof voiceState !== 'undefined' && voiceState.active) stopUnifiedVoice();
 
       liveSession.active = true;
+      liveSession.muted = false;
       liveSession.wsReady = false;
       liveSession.hadError = false;
       liveSession.userInitiatedClose = false;
@@ -6974,6 +7863,7 @@
           stream.getTracks().forEach(tr => tr.stop());
           return;
         }
+        stream.getAudioTracks().forEach(tr => { tr.enabled = !liveSession.muted; });
         liveSession.stream = stream;
         await setupLiveMicCapture(stream);
         if (!liveSession.active) return;
@@ -7001,11 +7891,24 @@
           return;
         }
         try {
+          const selectedVoice = typeof getStoredLiveVoice === 'function' ? getStoredLiveVoice() : 'Zephyr';
+          const selectedPace = typeof getStoredLivePace === 'function' ? getStoredLivePace() : 1.0;
+          const paceInstruction = typeof getLivePaceInstruction === 'function' ? getLivePaceInstruction(selectedPace) : '';
+          const systemText = [buildChatSystemContextHeader(), paceInstruction].filter(Boolean).join('\n');
           ws.send(JSON.stringify({
             setup: {
               model: `models/${liveSession.modelName}`,
-              generationConfig: { responseModalities: ['AUDIO'] },
-              systemInstruction: { parts: [{ text: buildChatSystemContextHeader() }] },
+              generationConfig: {
+                responseModalities: ['AUDIO'],
+                speechConfig: {
+                  voiceConfig: {
+                    prebuiltVoiceConfig: {
+                      voiceName: selectedVoice
+                    }
+                  }
+                }
+              },
+              systemInstruction: { parts: [{ text: systemText }] },
               inputAudioTranscription: {},
               outputAudioTranscription: {}
             }
@@ -7112,16 +8015,146 @@
       };
     }
 
+    function handleChatVoiceBtnClick() {
+      if (liveSession.active) {
+        toggleLiveMicMute();
+        return;
+      }
+      toggleUnifiedVoice('chatInput', 'chatVoiceBtn');
+    }
+
+    function toggleLiveMicMute() {
+      if (!liveSession.active) return;
+      liveSession.muted = !liveSession.muted;
+      if (liveSession.stream) {
+        liveSession.stream.getAudioTracks().forEach(tr => { tr.enabled = !liveSession.muted; });
+      }
+      if (liveSession.muted) {
+        updateLiveMicGlow(null);
+      }
+      updateChatLiveMicUi();
+    }
+
+    function stopLiveScreenShare() {
+      if (liveSession.screenTimer) {
+        clearInterval(liveSession.screenTimer);
+        liveSession.screenTimer = 0;
+      }
+      if (liveSession.screenStream) {
+        try {
+          liveSession.screenStream.getTracks().forEach(tr => {
+            tr.onended = null;
+            tr.stop();
+          });
+        } catch (e) {}
+        liveSession.screenStream = null;
+      }
+      if (liveSession.screenVideo) {
+        try { liveSession.screenVideo.pause(); liveSession.screenVideo.srcObject = null; } catch (e) {}
+        liveSession.screenVideo = null;
+      }
+      liveSession.screenCanvas = null;
+      liveSession.screenSharing = false;
+      updateChatScreenShareUi();
+    }
+
+    async function toggleLiveScreenShare() {
+      if (!liveSession.active) return;
+      if (liveSession.screenSharing) {
+        stopLiveScreenShare();
+        return;
+      }
+      if (!navigator.mediaDevices || typeof navigator.mediaDevices.getDisplayMedia !== 'function') {
+        appendLiveSystemNotice(t('liveScreenUnsupported'));
+        return;
+      }
+      let stream;
+      try {
+        stream = await navigator.mediaDevices.getDisplayMedia({
+          video: { frameRate: 2 },
+          audio: false
+        });
+      } catch (err) {
+        // User cancelled screen picker or denied permission — handle silently
+        return;
+      }
+      if (!liveSession.active) {
+        try { stream.getTracks().forEach(tr => tr.stop()); } catch (e) {}
+        return;
+      }
+
+      const videoTrack = stream.getVideoTracks()[0];
+      if (!videoTrack) {
+        try { stream.getTracks().forEach(tr => tr.stop()); } catch (e) {}
+        return;
+      }
+
+      liveSession.screenStream = stream;
+      liveSession.screenSharing = true;
+      videoTrack.onended = () => {
+        stopLiveScreenShare();
+      };
+
+      const video = document.createElement('video');
+      video.muted = true;
+      video.playsInline = true;
+      video.srcObject = stream;
+      liveSession.screenVideo = video;
+      const canvas = document.createElement('canvas');
+      liveSession.screenCanvas = canvas;
+
+      try {
+        await video.play();
+      } catch (e) {}
+
+      const captureAndSendFrame = () => {
+        if (!liveSession.active || !liveSession.screenSharing) return;
+        if (!liveSession.wsReady || !liveSession.ws || liveSession.ws.readyState !== 1) return;
+        const vw = video.videoWidth;
+        const vh = video.videoHeight;
+        if (!vw || !vh) return;
+        const scale = Math.min(1, 1024 / vw);
+        const tw = Math.max(1, Math.round(vw * scale));
+        const th = Math.max(1, Math.round(vh * scale));
+        if (canvas.width !== tw || canvas.height !== th) {
+          canvas.width = tw;
+          canvas.height = th;
+        }
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        try {
+          ctx.drawImage(video, 0, 0, tw, th);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.7);
+          const base64Jpeg = dataUrl.split(',')[1];
+          if (!base64Jpeg) return;
+          liveSession.ws.send(JSON.stringify({
+            realtimeInput: {
+              video: {
+                mimeType: 'image/jpeg',
+                data: base64Jpeg
+              }
+            }
+          }));
+        } catch (e) {}
+      };
+
+      updateChatScreenShareUi();
+      setTimeout(captureAndSendFrame, 250);
+      liveSession.screenTimer = setInterval(captureAndSendFrame, 1000);
+    }
+
     function stopLiveVoiceSession(fromSystemOrDrawer = false) {
       const wasActive = liveSession.active;
       liveSession.userInitiatedClose = !fromSystemOrDrawer;
       liveSession.active = false;
+      liveSession.muted = false;
       liveSession.wsReady = false;
       liveSession.hadError = false;
       liveSession.currentUserMsgId = null;
       liveSession.currentAiMsgId = null;
       liveSession.smoothedRms = 0;
 
+      stopLiveScreenShare();
       updateLiveMicGlow(null);
       clearLiveAudioQueue();
 
