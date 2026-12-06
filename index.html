@@ -1386,7 +1386,8 @@
       background: rgba(255, 255, 255, .98); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(15, 23, 42, .09); border-radius: 16px;
       box-shadow: 0 12px 32px rgba(15, 23, 42, .12); padding: 6px;
-      max-height: 230px; overflow-y: auto;
+      max-height: 230px; overflow-y: auto; -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain; touch-action: pan-y;
       opacity: 0; transform: translateY(-6px) scale(.98); pointer-events: none;
       transition: opacity .2s ease, transform .24s cubic-bezier(0.2, 0, 0, 1);
     }
@@ -1507,40 +1508,53 @@
     }
     .setting-row-control .custom-select { margin-bottom: 0; }
 
-    /* Expandable Live Voice Preferences Card on Desktop */
-    .setting-row-accordion {
-      background: #FFFFFF;
-      border: 1px solid #E2E8F0;
-      border-radius: 14px;
+    /* Integrated Live Voice Model + Embedded Voice & Speaking Pace Card on Desktop */
+    .setting-row-card.setting-row-card-live {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      padding: 0;
       overflow: visible;
     }
-    .setting-row-accordion-head {
+    .setting-row-card-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+      padding: 14px 18px;
+    }
+    .live-voice-embedded-trigger {
       width: 100%; border: none; background: transparent; text-align: left;
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
-      padding: 14px 18px; cursor: pointer;
-      border-radius: 14px;
+      border-top: 1px solid #F1F5F9;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 18px; cursor: pointer;
+      border-radius: 0 0 13px 13px;
       transition: background-color .16s ease;
     }
-    .setting-row-accordion-head:hover { background: #F8FAFC; }
-    .setting-row-accordion-right {
-      display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0;
+    .live-voice-embedded-trigger:hover { background: #F8FAFC; }
+    .setting-row-card-live.expanded .live-voice-embedded-trigger {
+      border-radius: 0;
+    }
+    .live-voice-embedded-label {
+      font-size: 12.5px; font-weight: 500; color: #64748B;
+      line-height: 1.3;
+    }
+    .live-voice-embedded-right {
+      display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0;
     }
     .setting-row-summary-val {
-      font-size: 13px; font-weight: 600; color: #2563EB;
+      font-size: 12.5px; font-weight: 600; color: #2563EB;
       white-space: nowrap;
     }
-    .setting-row-accordion-chev {
-      color: #64748B; transition: transform .22s ease;
+    .live-voice-embedded-chev {
+      color: #64748B; transition: transform .22s ease, color .18s ease;
     }
-    .setting-row-accordion.expanded .setting-row-accordion-chev {
+    .setting-row-card-live.expanded .live-voice-embedded-chev {
       transform: rotate(180deg); color: #2563EB;
     }
-    .setting-row-accordion-body {
+    .live-voice-embedded-body {
       display: none;
       padding: 0 18px 16px;
       border-top: 1px solid #F1F5F9;
     }
-    .setting-row-accordion.expanded .setting-row-accordion-body {
+    .setting-row-card-live.expanded .live-voice-embedded-body {
       display: block;
       padding-top: 14px;
     }
@@ -1598,7 +1612,10 @@
       border-color: #2563EB; box-shadow: 0 0 0 2px rgba(37, 99, 235, .14);
     }
     .voice-list-scroll {
-      overflow-y: auto; padding: 6px; max-height: 256px;
+      flex: 1 1 auto; min-height: 0;
+      overflow-y: auto; -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain; touch-action: pan-y;
+      padding: 6px; max-height: 256px;
     }
     .voice-empty-hint {
       padding: 20px 12px; text-align: center; font-size: 12.5px; color: #94A3B8;
@@ -1763,10 +1780,22 @@
       color: #94A3B8; flex-shrink: 0;
     }
 
+    body.mobile-subpage-open {
+      overflow: hidden;
+    }
     .mobile-subpage-sheet {
-      position: fixed; inset: 0; z-index: 120;
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      max-height: 100dvh;
+      z-index: 120;
       background: #F8FAFC;
-      display: flex; flex-direction: column;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      overscroll-behavior: contain;
       transform: translateX(100%);
       pointer-events: none;
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1777,14 +1806,14 @@
       pointer-events: auto;
     }
     .mobile-subpage-header {
-      position: sticky; top: 0; z-index: 2;
+      position: relative; z-index: 2;
       height: calc(54px + env(safe-area-inset-top));
       padding: env(safe-area-inset-top) 12px 0;
-      background: rgba(255, 255, 255, .94);
+      background: rgba(255, 255, 255, .96);
       backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid #E2E8F0;
       display: grid; grid-template-columns: 76px 1fr 76px; align-items: center;
-      flex-shrink: 0;
+      flex: 0 0 auto;
     }
     .mobile-subpage-back {
       height: 44px; padding: 0 6px; border: none; background: transparent;
@@ -1796,20 +1825,35 @@
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .mobile-subpage-body {
-      flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
-      padding: 14px 14px calc(28px + env(safe-area-inset-bottom));
-      display: flex; flex-direction: column; gap: 12px;
+      flex: 1 1 0%;
+      min-height: 0;
+      height: 0;
+      overflow-y: auto !important;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
+      touch-action: pan-y;
+      padding: 14px 14px calc(44px + env(safe-area-inset-bottom));
+      display: block;
+    }
+    .mobile-subpage-body > * + * {
+      margin-top: 12px;
     }
     .mobile-subpage-card {
       background: #FFFFFF; border-radius: 18px; overflow: hidden;
       border: 1px solid rgba(15, 23, 42, .06);
       box-shadow: 0 1px 4px rgba(15, 23, 42, .04);
+      flex-shrink: 0;
+      height: auto;
+      max-height: none;
+      touch-action: pan-y;
     }
     .mobile-subpage-option {
       position: relative; width: 100%; min-height: 54px; padding: 12px 16px;
       border: none; background: #FFFFFF; text-align: left;
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       font-size: 14.5px; color: #0F172A; cursor: pointer;
+      flex-shrink: 0; touch-action: pan-y;
     }
     .mobile-subpage-option + .mobile-subpage-option::before {
       content: ""; position: absolute; top: 0; left: 16px; right: 16px; height: 1px;
@@ -1828,14 +1872,29 @@
       background: #FFFFFF; border-radius: 18px; padding: 16px;
       border: 1px solid rgba(15, 23, 42, .06);
       box-shadow: 0 1px 4px rgba(15, 23, 42, .04);
+      flex-shrink: 0;
+      height: auto;
+      max-height: none;
+      touch-action: pan-y;
     }
     .mobile-subpage-voice-card {
       background: #FFFFFF; border-radius: 18px; overflow: hidden;
       border: 1px solid rgba(15, 23, 42, .06);
       box-shadow: 0 1px 4px rgba(15, 23, 42, .04);
+      flex-shrink: 0;
+      height: auto;
+      max-height: none;
+      touch-action: pan-y;
+    }
+    .mobile-subpage-voice-list {
+      height: auto;
+      max-height: none;
+      overflow: visible;
+      touch-action: pan-y;
     }
     .mobile-subpage-voice-list .custom-select-option.voice-option {
       position: relative; border-radius: 0; padding: 11px 14px 11px 16px; min-height: 54px;
+      flex-shrink: 0; touch-action: pan-y;
     }
     .mobile-subpage-voice-list .custom-select-option.voice-option + .custom-select-option.voice-option::before {
       content: ""; position: absolute; top: 0; left: 16px; right: 16px; height: 1px;
@@ -3239,6 +3298,7 @@
         liveModelTitle: '即時語音模型',
         liveModelDesc: 'Gemini Live 端對端雙向語音與畫面共享',
         livePrefDesc: '音色選擇（女聲 / 男聲 / 搜尋試聽）與語速',
+        liveVoicePaceLabel: '語音音色與語速',
         voiceFilterAll: '全部',
         voiceFilterFemale: '女聲',
         voiceFilterMale: '男聲',
@@ -3362,6 +3422,7 @@
         liveModelTitle: '实时语音模型',
         liveModelDesc: 'Gemini Live 端到端双向语音与画面共享',
         livePrefDesc: '音色选择（女声 / 男声 / 搜索试听）与语速',
+        liveVoicePaceLabel: '语音音色与语速',
         voiceFilterAll: '全部',
         voiceFilterFemale: '女声',
         voiceFilterMale: '男声',
@@ -3485,6 +3546,7 @@
         liveModelTitle: 'Live Voice Model',
         liveModelDesc: 'Gemini Live Real-Time Audio & Screen Share',
         livePrefDesc: 'Voice selection (Female / Male / Search) & speaking pace',
+        liveVoicePaceLabel: 'Voice & Speaking Pace',
         voiceFilterAll: 'All',
         voiceFilterFemale: 'Female',
         voiceFilterMale: 'Male',
@@ -6537,7 +6599,7 @@
     let currentLivePaceSampleLang = '';
     let liveVoiceGenderFilter = 'all';
     let liveVoiceSearchQuery = '';
-    let desktopLivePrefsExpanded = true;
+    let desktopLivePrefsExpanded = false;
     let voicePreviewRunId = 0;
     let voicesFetchInFlight = false;
     const voicePreviewCache = new Map();
@@ -7313,8 +7375,10 @@
 
     function toggleDesktopLivePrefsAccordion() {
       desktopLivePrefsExpanded = !desktopLivePrefsExpanded;
-      const box = $('desktopLivePrefsAccordion');
+      const box = $('desktopLiveModelCard');
       if (box) box.classList.toggle('expanded', desktopLivePrefsExpanded);
+      const trig = $('desktopLivePrefsTrigger');
+      if (trig) trig.setAttribute('aria-expanded', String(desktopLivePrefsExpanded));
     }
 
     function renderVoicePreviewBtnHtml(idAttr, onclickAttr) {
@@ -7386,7 +7450,6 @@
       lite: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
       chat: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2Z"/></svg>',
       live: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="9" x2="5" y2="15"/><line x1="9.5" y1="6" x2="9.5" y2="18"/><line x1="14.5" y1="4" x2="14.5" y2="20"/><line x1="19" y1="9" x2="19" y2="15"/></svg>',
-      voicePref: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
       chevRight: '<svg class="mobile-setting-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>',
       check: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>'
     };
@@ -7469,6 +7532,7 @@
       if (!wasOpen) {
         sheet.classList.add('open');
         sheet.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('mobile-subpage-open');
         try {
           history.pushState({ subpage: true, mindnoteOverlay: 'mobileSubpage' }, '', location.href);
           overlayHistoryDepth++;
@@ -7488,6 +7552,7 @@
       if (typeof stopVoicePreview === 'function') stopVoicePreview();
       sheet.classList.remove('open');
       sheet.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('mobile-subpage-open');
       activeMobileSubpage = null;
       if (wasOpen && !fromPopstate) {
         popOverlayHistoryIfNeeded();
@@ -7580,34 +7645,27 @@
               </div>
             </div>
 
-            <div class="setting-row-card">
-              <div class="setting-row-left">
-                <span class="setting-row-icon">${SETTINGS_ICON.live}</span>
-                <div class="setting-row-text">
-                  <div class="setting-row-title">${esc(t('liveModelTitle'))}${!liveIsNative ? `<span class="live-mode-tag">${esc(t('liveContinuousBadge'))}</span>` : ''}</div>
-                  <div class="setting-row-sub">${esc(t('liveModelDesc'))}</div>
-                </div>
-              </div>
-              <div class="setting-row-control">
-                ${renderCustomModelSelect('live', currentLiveModel, liveOptions)}
-              </div>
-            </div>
-
-            <div id="desktopLivePrefsAccordion" class="setting-row-accordion ${desktopLivePrefsExpanded ? 'expanded' : ''}">
-              <button type="button" class="setting-row-accordion-head" onclick="toggleDesktopLivePrefsAccordion()">
+            <div id="desktopLiveModelCard" class="setting-row-card setting-row-card-live ${desktopLivePrefsExpanded ? 'expanded' : ''}">
+              <div class="setting-row-card-top">
                 <div class="setting-row-left">
-                  <span class="setting-row-icon">${SETTINGS_ICON.voicePref}</span>
+                  <span class="setting-row-icon">${SETTINGS_ICON.live}</span>
                   <div class="setting-row-text">
-                    <div class="setting-row-title">${esc(t('livePrefTitle'))}</div>
-                    <div class="setting-row-sub">${esc(t('livePrefDesc'))}</div>
+                    <div class="setting-row-title">${esc(t('liveModelTitle'))}${!liveIsNative ? `<span class="live-mode-tag">${esc(t('liveContinuousBadge'))}</span>` : ''}</div>
+                    <div class="setting-row-sub">${esc(t('liveModelDesc'))}</div>
                   </div>
                 </div>
-                <span class="setting-row-accordion-right">
+                <div class="setting-row-control">
+                  ${renderCustomModelSelect('live', currentLiveModel, liveOptions)}
+                </div>
+              </div>
+              <button type="button" id="desktopLivePrefsTrigger" class="live-voice-embedded-trigger" aria-expanded="${desktopLivePrefsExpanded}" onclick="toggleDesktopLivePrefsAccordion()">
+                <span class="live-voice-embedded-label">${esc(t('liveVoicePaceLabel'))}</span>
+                <span class="live-voice-embedded-right">
                   <span id="desktopLivePrefsSummary" class="setting-row-summary-val">${esc(livePrefSummary)}</span>
-                  <svg class="setting-row-accordion-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                  <svg class="live-voice-embedded-chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                 </span>
               </button>
-              <div class="setting-row-accordion-body">
+              <div class="live-voice-embedded-body">
                 ${renderLiveVoicePrefsHtml()}
               </div>
             </div>
