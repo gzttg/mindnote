@@ -2725,6 +2725,17 @@
     }
     .cat-mini-search-clear:hover { color: #334155; }
 
+    /* Category Toolbar (Search + Sort + Batch + Add) */
+    .cat-toolbar-wrap {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .cat-toolbar-actions {
+      display: flex; align-items: center; gap: 8px; flex-wrap: nowrap;
+    }
+    .cat-toolbar-actions .btn {
+      white-space: nowrap; flex-shrink: 0;
+    }
+
     /* Course micro-metadata on cards */
     .card-course-meta {
       display: inline-flex; align-items: center; gap: 6px;
@@ -2740,19 +2751,19 @@
     .card-worktag-sep { color: #CBD5E1; flex-shrink: 0; }
     .card-worktag-text { color: #64748B; font-weight: 500; white-space: nowrap; flex-shrink: 0; }
 
-    /* Academic Course Capsule Bar */
-    .course-capsule-bar {
+    /* Academic Adaptive Single-Row Course Pill Bar */
+    .course-capsule-bar,
+    #academicCourseBar {
       display: flex; align-items: center; gap: 8px;
-      overflow-x: auto; padding: 2px 2px 10px; margin-bottom: 14px;
-      scrollbar-width: none; -webkit-overflow-scrolling: touch;
+      flex-wrap: nowrap; overflow: hidden;
+      padding: 2px 0 8px; margin-bottom: 14px;
     }
-    .course-capsule-bar::-webkit-scrollbar { display: none; }
     .course-capsule {
       display: inline-flex; align-items: center; gap: 7px;
       height: 34px; padding: 0 13px; border-radius: 999px;
       border: 1px solid #E2E8F0; background: #FFFFFF;
       color: #475569; font-size: 13px; font-weight: 600; font-family: inherit;
-      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0; word-break: keep-all;
       transition: background .16s var(--ease), border-color .16s var(--ease), color .16s var(--ease), box-shadow .16s var(--ease);
     }
     .course-capsule:hover { border-color: #CBD5E1; background: #F8FAFC; color: #0F172A; }
@@ -2764,36 +2775,95 @@
       border-style: dashed; border-color: #CBD5E1; background: transparent; color: #64748B;
     }
     .course-capsule.add-btn:hover { border-color: #94A3B8; color: #0F172A; background: #F8FAFC; }
+    .course-more-btn {
+      border-color: #CBD5E1; background: #F8FAFC; color: #334155;
+    }
+    .course-more-btn:hover { background: #EFF6FF; border-color: #93C5FD; color: #1D4ED8; }
     .course-capsule-dot {
       width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
     }
     .course-capsule.active .course-capsule-dot { box-shadow: 0 0 0 1.5px rgba(255,255,255,.85); }
 
+    /* All Courses Lightweight Single-Column Sheet */
+    .course-sheet-list {
+      display: flex; flex-direction: column; gap: 4px;
+      max-height: 55vh; overflow-y: auto; margin: 4px 0 14px;
+      padding-right: 2px;
+    }
+    .course-sheet-row {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 11px 14px; border-radius: 12px;
+      border: 1px solid transparent; background: #FFFFFF;
+      text-align: left; font-family: inherit; cursor: pointer;
+      transition: background .15s var(--ease), border-color .15s var(--ease);
+    }
+    .course-sheet-row:hover { background: #F8FAFC; border-color: #E2E8F0; }
+    .course-sheet-row.active { background: #EFF6FF; border-color: #BFDBFE; }
+    .course-sheet-left {
+      display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1;
+    }
+    .course-sheet-dot {
+      width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+    }
+    .course-sheet-name {
+      font-size: 14.5px; font-weight: 600; color: #0F172A;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .course-sheet-right {
+      display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0;
+      font-size: 12px; color: #64748B; white-space: nowrap; font-variant-numeric: tabular-nums;
+    }
+    .course-sheet-count {
+      padding: 2px 8px; border-radius: 999px; background: #F1F5F9; color: #475569; font-weight: 600;
+    }
+    .course-sheet-row.active .course-sheet-count {
+      background: #DBEAFE; color: #1D4ED8;
+    }
+
+    /* Global Protection Against Vertical Text Stacking */
+    .course-pill-item,
+    .course-more-btn,
+    .academic-tab-btn,
+    .course-action-btn {
+      white-space: nowrap;
+      flex-shrink: 0;
+      word-break: keep-all;
+    }
+
     /* Course Workspace Header & Subtabs */
+    .course-workspace-header,
     .course-workspace-bar {
-      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
       padding: 16px 20px; margin-bottom: 16px;
       background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px;
     }
-    .course-workspace-info { display: flex; align-items: flex-start; gap: 12px; min-width: 0; flex: 1; }
+    .course-workspace-title-wrap,
+    .course-workspace-info { display: flex; align-items: flex-start; gap: 12px; min-width: 0; flex: 1 1 auto; }
     .course-workspace-swatch {
       width: 12px; height: 12px; border-radius: 50%; margin-top: 7px; flex-shrink: 0;
     }
+    .course-workspace-title-wrap h2,
     .course-workspace-title {
-      font-size: 19px; font-weight: 700; color: #0F172A; line-height: 1.3;
+      margin: 0; font-size: 19px; font-weight: 700; color: #0F172A; line-height: 1.3;
+      word-break: break-word;
     }
     .course-workspace-meta {
       font-size: 12.5px; color: #64748B; margin-top: 3px; line-height: 1.5;
-      font-variant-numeric: tabular-nums;
+      font-variant-numeric: tabular-nums; word-break: break-word;
+    }
+    .course-workspace-actions {
+      display: flex; align-items: center; gap: 8px; flex-shrink: 0; flex-wrap: wrap;
     }
     .course-subtabs {
       display: inline-flex; align-items: center; gap: 4px;
       padding: 4px; background: #F1F5F9; border-radius: 12px; margin-bottom: 16px;
+      max-width: 100%;
     }
     .course-subtab-btn {
       border: none; background: transparent; color: #64748B;
       padding: 7px 14px; border-radius: 9px; font-size: 13px; font-weight: 600; font-family: inherit;
-      cursor: pointer; white-space: nowrap; transition: background .16s var(--ease), color .16s var(--ease), box-shadow .16s var(--ease);
+      cursor: pointer; white-space: nowrap; flex-shrink: 0; word-break: keep-all;
+      transition: background .16s var(--ease), color .16s var(--ease), box-shadow .16s var(--ease);
     }
     .course-subtab-btn:hover { color: #0F172A; }
     .course-subtab-btn.active {
@@ -2810,7 +2880,29 @@
     .worktag-chip:hover { border-color: #CBD5E1; color: #0F172A; }
     .worktag-chip.active { background: #EBF1FF; border-color: #BFDBFE; color: #1D4ED8; }
 
+    /* Semester Settings Card inside Slots Editor */
+    .semester-settings-card {
+      background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 14px;
+      padding: 12px 14px; margin-bottom: 14px;
+    }
+    .semester-settings-grid {
+      display: grid; grid-template-columns: 1fr 120px; gap: 10px;
+    }
+    .semester-settings-card .modal-input { margin-bottom: 0; height: 38px; padding: 0 12px; font-size: 13.5px; }
+
     /* RemNote-Style Syllabus & Indented Outliner */
+    .syllabus-startdate-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 9px 14px; margin-bottom: 12px;
+      background: #F8FAFC; border: 1px dashed #CBD5E1; border-radius: 12px;
+      font-size: 12.5px; color: #475569;
+    }
+    .syllabus-startdate-btn {
+      border: none; background: transparent; color: #1D4ED8; font-size: 12.5px; font-weight: 600;
+      font-family: inherit; cursor: pointer; padding: 3px 6px; border-radius: 6px; white-space: nowrap;
+      transition: background .15s var(--ease);
+    }
+    .syllabus-startdate-btn:hover { background: #EFF6FF; }
     .syllabus-toolbar {
       display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
       margin-bottom: 14px;
@@ -2818,14 +2910,23 @@
     .syllabus-list { display: flex; flex-direction: column; gap: 10px; }
     .syllabus-week-card {
       background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px;
-      overflow: hidden; transition: border-color .16s var(--ease);
+      overflow: hidden; transition: border-color .16s var(--ease), box-shadow .16s var(--ease);
     }
     .syllabus-week-card:focus-within { border-color: #CBD5E1; }
+    .syllabus-week-card.is-current-week {
+      border-color: #93C5FD;
+      box-shadow: 0 0 0 1px rgba(59,130,246,.12);
+    }
+    .syllabus-week-header,
     .syllabus-week-head {
       display: flex; align-items: center; gap: 10px;
       padding: 10px 14px; background: #FAFCFF;
       border-bottom: 1px solid transparent;
+      cursor: pointer; user-select: none;
+      transition: background .15s var(--ease);
     }
+    .syllabus-week-header:hover { background: #F1F5F9; }
+    .syllabus-week-card.expanded .syllabus-week-header,
     .syllabus-week-card.expanded .syllabus-week-head { border-bottom-color: #F1F5F9; }
     .syllabus-chevron-btn {
       width: 26px; height: 26px; border-radius: 8px; border: none; background: transparent;
@@ -2834,18 +2935,43 @@
     }
     .syllabus-chevron-btn:hover { background: #EFF6FF; color: #1E293B; }
     .syllabus-week-card.expanded .syllabus-chevron-btn svg { transform: rotate(90deg); }
+    .week-badge-group {
+      display: inline-flex; align-items: center; gap: 6px;
+      flex-shrink: 0; white-space: nowrap;
+    }
     .syllabus-week-badge {
-      font-size: 12px; font-weight: 700; color: #334155;
+      font-size: 12.5px; font-weight: 700; color: #334155;
       font-variant-numeric: tabular-nums; white-space: nowrap; flex-shrink: 0;
-      min-width: 58px;
     }
+    .week-date-tag {
+      font-size: 11.5px; font-weight: 500; color: #64748B;
+      background: #F1F5F9; padding: 2px 7px; border-radius: 6px;
+      font-variant-numeric: tabular-nums; white-space: nowrap;
+    }
+    .week-current-badge {
+      font-size: 11px; font-weight: 700; color: #1D4ED8;
+      background: #DBEAFE; padding: 2px 7px; border-radius: 999px;
+      white-space: nowrap;
+    }
+    .week-topic-input,
     .syllabus-topic-input {
-      flex: 1; min-width: 0; border: none; outline: none; background: transparent;
+      flex: 0 1 280px; width: 280px; max-width: 44%; min-width: 120px;
+      border: 1px solid transparent; outline: none; background: transparent;
       font-size: 14px; font-weight: 600; color: #0F172A; font-family: inherit;
-      padding: 4px 6px; border-radius: 6px;
+      padding: 4px 8px; border-radius: 7px; cursor: text;
+      transition: background .15s var(--ease), border-color .15s var(--ease);
     }
-    .syllabus-topic-input:focus { background: #FFFFFF; box-shadow: inset 0 0 0 1px #DBEAFE; }
+    .week-topic-input:hover,
+    .syllabus-topic-input:hover { background: rgba(255,255,255,.78); border-color: #E2E8F0; }
+    .week-topic-input:focus,
+    .syllabus-topic-input:focus { background: #FFFFFF; border-color: #93C5FD; box-shadow: 0 0 0 2px rgba(59,130,246,.12); }
+    .week-topic-input::placeholder,
     .syllabus-topic-input::placeholder { color: #94A3B8; font-weight: 400; }
+    .week-expand-spacer {
+      flex: 1 1 auto; min-width: 24px; align-self: stretch;
+      display: flex; align-items: center; justify-content: flex-end; gap: 8px;
+      cursor: pointer;
+    }
     .syllabus-week-count {
       font-size: 11.5px; color: #94A3B8; font-variant-numeric: tabular-nums; white-space: nowrap;
     }
@@ -3080,8 +3206,43 @@
     @media (max-width: 768px) {
       .outline-indent-actions { opacity: 1; }
       .cat-mini-search { min-width: 124px; max-width: 170px; height: 34px; }
+      .cat-toolbar-wrap {
+        width: 100%; display: flex; flex-direction: column; align-items: stretch; gap: 8px;
+      }
+      .cat-toolbar-wrap .cat-mini-search {
+        width: 100%; max-width: none; min-width: 0; height: 38px;
+      }
+      .cat-toolbar-actions {
+        width: 100%; display: flex; align-items: center; gap: 8px; flex-wrap: nowrap;
+        overflow-x: auto; scrollbar-width: none;
+      }
+      .cat-toolbar-actions::-webkit-scrollbar { display: none; }
+      .cat-toolbar-actions .cat-sort-select {
+        flex: 1 1 auto; min-width: 0; max-width: 100%;
+      }
+      .cat-toolbar-actions .btn {
+        white-space: nowrap; flex-shrink: 0;
+      }
       .tt-semester-input { font-size: 21px; }
-      .course-workspace-bar { padding: 14px; }
+      .course-workspace-header,
+      .course-workspace-bar {
+        flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px;
+      }
+      .course-workspace-title-wrap { width: 100%; }
+      .course-workspace-title-wrap h2 { font-size: 17.5px; }
+      .course-workspace-actions {
+        width: 100%; display: flex; flex-wrap: wrap; gap: 8px;
+      }
+      .course-subtabs {
+        max-width: 100%; overflow-x: auto; scrollbar-width: none;
+      }
+      .course-subtabs::-webkit-scrollbar { display: none; }
+      .syllabus-week-header { padding: 9px 10px; gap: 7px; }
+      .week-topic-input {
+        flex: 1 1 130px; width: auto; max-width: 56%; min-width: 90px; font-size: 13.5px;
+      }
+      .week-expand-spacer { min-width: 14px; }
+      .semester-settings-grid { grid-template-columns: 1fr 100px; }
       .slot-editor-row { grid-template-columns: 52px 1fr 1fr 32px; gap: 6px; }
     }
   </style>
@@ -3512,15 +3673,31 @@
     </div>
   </div>
 
-  <!-- ================= Time Slots Editor Modal ================= -->
+  <!-- ================= Time Slots & Semester Settings Modal ================= -->
   <div id="slotsEditorModal" class="modal-overlay" onclick="if(event.target===this) closeModal('slotsEditorModal')">
-    <div class="modal-box" style="max-width:500px;" onclick="event.stopPropagation()">
+    <div class="modal-box" style="max-width:520px;" onclick="event.stopPropagation()">
       <div class="sheet-handle"></div>
       <div class="modal-head">
         <h2 class="modal-title" id="slotsModalHeading"></h2>
         <button class="icon-btn sm" onclick="closeModal('slotsEditorModal')">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
+      </div>
+      <div class="semester-settings-card">
+        <div style="margin-bottom:10px;">
+          <label class="field-label" for="slotsSemesterInput" id="slotsSemesterLabel"></label>
+          <input type="text" id="slotsSemesterInput" class="modal-input">
+        </div>
+        <div class="semester-settings-grid">
+          <div>
+            <label class="field-label" for="slotsStartDateInput" id="slotsStartDateLabel"></label>
+            <input type="date" id="slotsStartDateInput" class="modal-input">
+          </div>
+          <div>
+            <label class="field-label" for="slotsTotalWeeksInput" id="slotsTotalWeeksLabel"></label>
+            <input type="number" id="slotsTotalWeeksInput" class="modal-input" min="1" max="24" step="1">
+          </div>
+        </div>
       </div>
       <div class="row gap12" style="justify-content:space-between; margin-bottom:14px; padding:10px 12px; background:#F8FAFC; border-radius:12px; border:1px solid #E2E8F0;">
         <span id="slotsWeekendLabel" style="font-size:13.5px; font-weight:600; color:#1E293B;"></span>
@@ -3531,13 +3708,30 @@
       <div style="display:grid; grid-template-columns:64px 1fr 1fr 34px; gap:8px; margin-bottom:6px; font-size:11.5px; font-weight:600; color:#64748B; padding:0 2px;">
         <span id="slotsColId"></span><span id="slotsColStart"></span><span id="slotsColEnd"></span><span></span>
       </div>
-      <div id="slotsEditorList" style="max-height:290px; overflow-y:auto; padding-right:2px;"></div>
+      <div id="slotsEditorList" style="max-height:260px; overflow-y:auto; padding-right:2px;"></div>
       <div style="margin:10px 0 16px;">
         <button type="button" class="btn btn-outlined sm" onclick="addDraftTimeSlot()" id="slotsAddBtn"></button>
       </div>
       <div class="row gap8" style="justify-content:flex-end;">
         <button type="button" class="btn btn-text" onclick="closeModal('slotsEditorModal')" id="slotsCancelBtn"></button>
         <button type="button" class="btn btn-filled" onclick="saveTimeSlotsEditor()" id="slotsSaveBtn"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= All Courses Sheet Modal ================= -->
+  <div id="allCoursesSheet" class="modal-overlay" onclick="if(event.target===this) closeModal('allCoursesSheet')">
+    <div class="modal-box" style="max-width:440px;" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div>
+      <div class="modal-head">
+        <h2 class="modal-title" id="allCoursesSheetHeading"></h2>
+        <button class="icon-btn sm" onclick="closeModal('allCoursesSheet')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="allCoursesSheetList" class="course-sheet-list"></div>
+      <div class="row gap8" style="justify-content:space-between; padding-top:10px; border-top:1px solid #F1F5F9;">
+        <button type="button" class="btn btn-outlined sm" style="flex:1; justify-content:center;" onclick="closeModal('allCoursesSheet'); openCourseModal();" id="allCoursesAddBtn"></button>
       </div>
     </div>
   </div>
@@ -3897,7 +4091,16 @@
         syllabusAiParsing: 'AI 解析課綱中…',
         syllabusAiWeeksFound: n => `解析到 ${n} 週課綱主題與大綱重點`,
         syllabusAiTasksFound: n => `偵測到 ${n} 項考試／作業／報告（勾選可一鍵建卡）`,
-        syllabusAiImportedToast: (w, tCnt) => tCnt ? `已匯入 ${w} 週課綱並建立 ${tCnt} 張課業卡` : `已匯入 ${w} 週課綱`
+        syllabusAiImportedToast: (w, tCnt) => tCnt ? `已匯入 ${w} 週課綱並建立 ${tCnt} 張課業卡` : `已匯入 ${w} 週課綱`,
+        ttSemesterLbl: '學期名稱',
+        ttStartDateLbl: '開學日期（第 1 週起始日）',
+        ttTotalWeeksLbl: '學期總週數',
+        syllabusSetStartDatePrompt: '尚未設定開學日期，設定後即可自動顯示每週起迄日期。',
+        syllabusSetStartDateCta: '設定開學日期以顯示各週日期 ➔',
+        syllabusCurrentWeek: '本週',
+        moreCoursesMobile: n => `更多 (${n}) ⌄`,
+        allCoursesSheetTitle: '全部科目',
+        courseTaskCount: n => `${n} 筆課業`
       },
       'zh-CN': {
         brandSub: '极简快速 · 有序行动', newNote: '快速新增笔记', navHome: '今日行动', navCat: '分类',
@@ -4084,7 +4287,16 @@
         syllabusAiParsing: 'AI 解析课纲中…',
         syllabusAiWeeksFound: n => `解析到 ${n} 周课纲主题与大纲重点`,
         syllabusAiTasksFound: n => `检测到 ${n} 项考试／作业／报告（勾选可一键建卡）`,
-        syllabusAiImportedToast: (w, tCnt) => tCnt ? `已导入 ${w} 周课纲并创建 ${tCnt} 张课业卡` : `已导入 ${w} 周课纲`
+        syllabusAiImportedToast: (w, tCnt) => tCnt ? `已导入 ${w} 周课纲并创建 ${tCnt} 张课业卡` : `已导入 ${w} 周课纲`,
+        ttSemesterLbl: '学期名称',
+        ttStartDateLbl: '开学日期（第 1 周起始日）',
+        ttTotalWeeksLbl: '学期总周数',
+        syllabusSetStartDatePrompt: '尚未设置开学日期，设置后即可自动显示每周起止日期。',
+        syllabusSetStartDateCta: '设置开学日期以显示各周日期 ➔',
+        syllabusCurrentWeek: '本周',
+        moreCoursesMobile: n => `更多 (${n}) ⌄`,
+        allCoursesSheetTitle: '全部科目',
+        courseTaskCount: n => `${n} 项课业`
       },
       'en': {
         brandSub: 'Minimal · Action First', newNote: 'New Note', navHome: 'Today Flow', navCat: 'Categories',
@@ -4271,7 +4483,16 @@
         syllabusAiParsing: 'Parsing syllabus…',
         syllabusAiWeeksFound: n => `Parsed ${n} weeks of topics & outlines`,
         syllabusAiTasksFound: n => `Detected ${n} exams/assignments (check to create cards)`,
-        syllabusAiImportedToast: (w, tCnt) => tCnt ? `Imported ${w} weeks & created ${tCnt} coursework cards` : `Imported ${w} syllabus weeks`
+        syllabusAiImportedToast: (w, tCnt) => tCnt ? `Imported ${w} weeks & created ${tCnt} coursework cards` : `Imported ${w} syllabus weeks`,
+        ttSemesterLbl: 'Semester Name',
+        ttStartDateLbl: 'Semester Start Date (Week 1)',
+        ttTotalWeeksLbl: 'Total Weeks',
+        syllabusSetStartDatePrompt: 'Set your semester start date to display weekly date ranges.',
+        syllabusSetStartDateCta: 'Set start date to show week dates ➔',
+        syllabusCurrentWeek: 'This Week',
+        moreCoursesMobile: n => `More (${n}) ⌄`,
+        allCoursesSheetTitle: 'All Courses',
+        courseTaskCount: n => `${n} ${n === 1 ? 'task' : 'tasks'}`
       }
     };
 
@@ -4459,6 +4680,8 @@
 
     const DEFAULT_TIMETABLE_CONFIG = {
       semester: '115-1 學期',
+      semesterStartDate: '',
+      totalWeeks: 16,
       showWeekend: false,
       updatedAt: 0,
       slots: [
@@ -4505,8 +4728,16 @@
             };
           })
         : def.slots;
+      const rawStart = String(raw.semesterStartDate || '').trim();
+      const semesterStartDate = /^\d{4}-\d{2}-\d{2}$/.test(rawStart) ? rawStart : '';
+      const rawWeeks = Number(raw.totalWeeks);
+      const totalWeeks = Number.isFinite(rawWeeks) && rawWeeks > 0
+        ? Math.min(24, Math.max(1, Math.round(rawWeeks)))
+        : def.totalWeeks;
       return {
         semester: String(raw.semester || def.semester).trim() || def.semester,
+        semesterStartDate,
+        totalWeeks,
         showWeekend: Boolean(raw.showWeekend),
         updatedAt: Number.isFinite(Number(raw.updatedAt)) ? Number(raw.updatedAt) : 0,
         slots
@@ -5301,8 +5532,13 @@
     // 3. Navigation, Sort & Batch State
     // ==========================================
     let currentTab = 'home';
+    const VALID_TASK_SORT_MODES = ['all', '7days', 'today', 'due', 'starred', 'newest'];
     let flowSort = localStorage.getItem('mindnote_sort') || '7days';
     let allNotesSort = localStorage.getItem('mindnote_all_sort') || 'due';
+    let academicSortMode = localStorage.getItem('mindnote_academic_sort') || 'all';
+    if (!VALID_TASK_SORT_MODES.includes(academicSortMode)) academicSortMode = 'all';
+    let memoSortMode = localStorage.getItem('mindnote_memo_sort') || 'all';
+    if (!VALID_TASK_SORT_MODES.includes(memoSortMode)) memoSortMode = 'all';
     let cardGridCols = localStorage.getItem('mindnote_grid_cols') || 'auto';
     if (!['auto', '2', '3', '4'].includes(cardGridCols)) cardGridCols = 'auto';
     let quickSelectedType = 'auto';
@@ -5326,6 +5562,22 @@
     function setAllNotesSort(val) {
       allNotesSort = val;
       localStorage.setItem('mindnote_all_sort', val);
+      renderCurrentView();
+    }
+
+    function getCategorySortMode(type) {
+      return type === 'academic' ? academicSortMode : memoSortMode;
+    }
+
+    function setCategorySortMode(type, val) {
+      const next = VALID_TASK_SORT_MODES.includes(val) ? val : 'all';
+      if (type === 'academic') {
+        academicSortMode = next;
+        localStorage.setItem('mindnote_academic_sort', next);
+      } else {
+        memoSortMode = next;
+        localStorage.setItem('mindnote_memo_sort', next);
+      }
       renderCurrentView();
     }
 
@@ -7273,6 +7525,26 @@
       });
     }
 
+    function applyTaskFilterAndSort(list, mode = 'all') {
+      let filtered = Array.isArray(list) ? list : [];
+      if (mode === '7days') {
+        filtered = filtered.filter(n => {
+          if (n.isOptimistic) return true;
+          if (n.completed) return false;
+          const d = daysUntil(n.dueDate);
+          return d === null || d <= 7;
+        });
+      } else if (mode === 'today') {
+        filtered = filtered.filter(n => {
+          if (n.isOptimistic) return true;
+          if (n.completed) return false;
+          const d = daysUntil(n.dueDate);
+          return d !== null && d <= 0;
+        });
+      }
+      return sortNotes(filtered, mode);
+    }
+
     function renderNoteCourseMetaHtml(n) {
       if (!n || n.type !== 'academic') return '';
       const course = getCourseById(n.courseId);
@@ -7419,13 +7691,7 @@
       const doneCount = real.filter(n => n.completed).length;
 
       // Priority Flow Filtering & Sorting (Default: strict due date/time ascending, overdue first)
-      let flowList = notes.filter(n => !n.completed);
-      if (flowSort === '7days') {
-        flowList = flowList.filter(n => { if (n.isOptimistic) return true; const d = daysUntil(n.dueDate); return d === null || d <= 7; });
-      } else if (flowSort === 'today') {
-        flowList = flowList.filter(n => { if (n.isOptimistic) return true; const d = daysUntil(n.dueDate); return d !== null && d <= 0; });
-      }
-      flowList = sortNotes(flowList, flowSort);
+      const flowList = applyTaskFilterAndSort(notes.filter(n => !n.completed), flowSort);
 
       const allSorted = sortNotes(notes, allNotesSort);
       currentViewIds = allSorted.map(n => n.id);
@@ -7573,6 +7839,19 @@
         </div>`;
     }
 
+    function renderCategorySortSelectHtml(type) {
+      const mode = getCategorySortMode(type);
+      return `
+        <select class="sort-select cat-sort-select" aria-label="Sort" onchange="setCategorySortMode('${type}', this.value)">
+          <option value="all" ${mode === 'all' ? 'selected' : ''}>${t('sortAll')}</option>
+          <option value="7days" ${mode === '7days' ? 'selected' : ''}>${t('sort7d')}</option>
+          <option value="today" ${mode === 'today' ? 'selected' : ''}>${t('sortToday')}</option>
+          <option value="due" ${mode === 'due' ? 'selected' : ''}>${t('sortDue')}</option>
+          <option value="starred" ${mode === 'starred' ? 'selected' : ''}>${t('sortStar')}</option>
+          <option value="newest" ${mode === 'newest' ? 'selected' : ''}>${t('sortNew')}</option>
+        </select>`;
+    }
+
     function getFilteredCategoryNotes(type) {
       let list = notes.filter(n => n.type === type && matchesCategorySearch(n, categorySearchKw[type]));
       if (type === 'academic' && selectedAcademicCourseId !== 'all') {
@@ -7581,7 +7860,7 @@
           list = list.filter(n => n.workTag === academicWorkTagFilter);
         }
       }
-      return sortNotes(list, 'due');
+      return applyTaskFilterAndSort(list, getCategorySortMode(type));
     }
 
     function onCategorySearchInput(type, val) {
@@ -7619,10 +7898,13 @@
               <p class="page-sub">${t(type === 'academic' ? 'catAcademicDesc' : 'catMemoDesc')}</p>
             </div>
           </div>
-          <div class="row gap8 wrap">
+          <div class="cat-toolbar-wrap">
             ${renderMiniSearchHtml(type)}
-            ${batchToolbarHtml()}
-            <button class="btn btn-filled sm" onclick="openNewModalWithType('${type}')">＋ ${t('addBtn')}</button>
+            <div class="cat-toolbar-actions">
+              ${renderCategorySortSelectHtml(type)}
+              ${batchToolbarHtml()}
+              <button class="btn btn-filled sm" onclick="openNewModalWithType('${type}')">＋ ${t('addBtn')}</button>
+            </div>
           </div>
         </div>
         <div id="catCardGrid" class="card-grid" data-cols="${cardGridCols}">
@@ -7633,6 +7915,8 @@
     // ==========================================
     // 8.2 Academic Two-Tier Course Workspace & RemNote-Style Outliner
     // ==========================================
+    let academicCourseBarObserver = null;
+
     function selectAcademicCourse(courseId) {
       selectedAcademicCourseId = courseId || 'all';
       academicWorkTagFilter = 'all';
@@ -7660,11 +7944,29 @@
       switchNavTab('academic');
     }
 
-    function ensureCourseSyllabusWeeks(course, minWeeks = 16) {
+    function getWeekDateRange(weekNum, startDateStr) {
+      if (!startDateStr || !/^\d{4}-\d{2}-\d{2}$/.test(startDateStr)) return null;
+      const [y, m, d] = startDateStr.split('-').map(Number);
+      const start = new Date(y, m - 1, d);
+      if (Number.isNaN(start.getTime())) return null;
+      const weekStart = new Date(start.getTime() + (weekNum - 1) * 7 * 86400000);
+      const weekEnd = new Date(weekStart.getTime() + 6 * 86400000);
+      const fmt = dt => `${dt.getMonth() + 1}/${dt.getDate()}`;
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      const isCurrent = today >= weekStart.getTime() && today <= weekEnd.getTime();
+      return { label: `${fmt(weekStart)} – ${fmt(weekEnd)}`, isCurrent };
+    }
+
+    function ensureCourseSyllabusWeeks(course, minWeeks = null) {
       if (!course) return [];
+      const defaultWeeks = Math.min(24, Math.max(1, Math.round(Number(timetableConfig.totalWeeks) || 16)));
+      const targetMin = (minWeeks !== null && Number.isFinite(Number(minWeeks)) && Number(minWeeks) > 0)
+        ? Math.round(Number(minWeeks))
+        : defaultWeeks;
       if (!Array.isArray(course.syllabus)) course.syllabus = [];
       const existingMap = new Map(course.syllabus.map(w => [Number(w.week), w]));
-      const maxWeek = Math.max(minWeeks, ...course.syllabus.map(w => Number(w.week) || 0));
+      const maxWeek = Math.max(targetMin, ...course.syllabus.map(w => Number(w.week) || 0));
       const full = [];
       for (let w = 1; w <= maxWeek; w++) {
         const found = existingMap.get(w);
@@ -7772,8 +8074,9 @@
     function addSyllabusWeek(courseId) {
       const course = getCourseById(courseId);
       if (!course) return;
-      ensureCourseSyllabusWeeks(course);
-      const nextWeek = (course.syllabus[course.syllabus.length - 1]?.week || 16) + 1;
+      const defaultWks = Math.min(24, Math.max(1, Math.round(Number(timetableConfig.totalWeeks) || 16)));
+      ensureCourseSyllabusWeeks(course, defaultWks);
+      const nextWeek = (course.syllabus[course.syllabus.length - 1]?.week || defaultWks) + 1;
       course.syllabus.push({
         week: nextWeek,
         topic: '',
@@ -7784,7 +8087,7 @@
       commitLocalChange({ skipRender: true });
       renderAcademicView($('viewArea'));
       requestAnimationFrame(() => {
-        const inp = document.querySelector(`.syllabus-topic-input[data-week="${nextWeek}"]`);
+        const inp = document.querySelector(`.week-topic-input[data-week="${nextWeek}"]`);
         if (inp) inp.focus();
       });
     }
@@ -7874,13 +8177,29 @@
     }
 
     function renderCourseSyllabusHtml(course) {
-      const weeks = ensureCourseSyllabusWeeks(course);
+      const configuredWeeks = Math.min(24, Math.max(1, Math.round(Number(timetableConfig.totalWeeks) || 16)));
+      const allWeeks = ensureCourseSyllabusWeeks(course, configuredWeeks);
+      const weeks = allWeeks.filter(w => {
+        if (w.week <= configuredWeeks) return true;
+        const hasTopic = Boolean(w.topic && w.topic.trim());
+        const hasOutline = Array.isArray(w.outline) && w.outline.some(n => n.text && n.text.trim());
+        const isExp = Boolean(expandedSyllabusWeeks[`${course.id}:${w.week}`]);
+        return hasTopic || hasOutline || isExp;
+      });
+      const startDateBannerHtml = !timetableConfig.semesterStartDate
+        ? `<div class="syllabus-startdate-banner">
+             <span>${esc(t('syllabusSetStartDatePrompt'))}</span>
+             <button type="button" class="syllabus-startdate-btn" onclick="openTimeSlotsModal()">${esc(t('syllabusSetStartDateCta'))}</button>
+           </div>`
+        : '';
+
       return `
+        ${startDateBannerHtml}
         <div class="syllabus-toolbar">
           <div style="font-size:12.5px; color:#64748B;">${esc(t('syllabusNodePh'))}</div>
           <div class="row gap8 wrap">
-            <button type="button" class="btn btn-ask-gemini sm" onclick="openAiSyllabusModal('${esc(course.id)}')">${ICON.spark}<span>${esc(t('syllabusAiImport'))}</span></button>
-            <button type="button" class="btn btn-outlined sm" onclick="addSyllabusWeek('${esc(course.id)}')">${esc(t('syllabusAddWeek'))}</button>
+            <button type="button" class="btn btn-ask-gemini sm course-action-btn" onclick="openAiSyllabusModal('${esc(course.id)}')">${ICON.spark}<span>${esc(t('syllabusAiImport'))}</span></button>
+            <button type="button" class="btn btn-outlined sm course-action-btn" onclick="addSyllabusWeek('${esc(course.id)}')">${esc(t('syllabusAddWeek'))}</button>
           </div>
         </div>
         <div class="syllabus-list">
@@ -7888,16 +8207,24 @@
             const expanded = isSyllabusWeekExpanded(course.id, w.week);
             const filledCount = (w.outline || []).filter(n => n.text && n.text.trim()).length;
             const visibleNodes = expanded ? getVisibleOutlineNodes(w.outline || []) : [];
+            const dateRange = getWeekDateRange(w.week, timetableConfig.semesterStartDate);
             return `
-              <div class="syllabus-week-card ${expanded ? 'expanded' : ''}">
-                <div class="syllabus-week-head">
-                  <button type="button" class="syllabus-chevron-btn" onclick="toggleSyllabusWeek('${esc(course.id)}', ${w.week})" aria-label="Toggle Week ${w.week}">
+              <div class="syllabus-week-card ${expanded ? 'expanded' : ''} ${dateRange?.isCurrent ? 'is-current-week' : ''}">
+                <div class="syllabus-week-header" onclick="toggleSyllabusWeek('${esc(course.id)}', ${w.week})">
+                  <button type="button" class="syllabus-chevron-btn" onclick="event.stopPropagation(); toggleSyllabusWeek('${esc(course.id)}', ${w.week})" aria-label="Toggle Week ${w.week}">
                     ${ICON.chevR}
                   </button>
-                  <span class="syllabus-week-badge">Week ${w.week}</span>
-                  <input class="syllabus-topic-input" data-week="${w.week}" value="${esc(w.topic || '')}" placeholder="${esc(t('syllabusTopicPh'))}"
+                  <div class="week-badge-group">
+                    <span class="syllabus-week-badge">Week ${w.week}</span>
+                    ${dateRange ? `<span class="week-date-tag">${esc(dateRange.label)}</span>` : ''}
+                    ${dateRange?.isCurrent ? `<span class="week-current-badge">${esc(t('syllabusCurrentWeek'))}</span>` : ''}
+                  </div>
+                  <input class="week-topic-input" data-week="${w.week}" value="${esc(w.topic || '')}" placeholder="${esc(t('syllabusTopicPh'))}"
+                         onclick="event.stopPropagation()"
                          oninput="onSyllabusTopicInput('${esc(course.id)}', ${w.week}, this.value)">
-                  ${filledCount ? `<span class="syllabus-week-count">${filledCount}</span>` : ''}
+                  <div class="week-expand-spacer" aria-hidden="true">
+                    ${filledCount ? `<span class="syllabus-week-count">${filledCount}</span>` : ''}
+                  </div>
                 </div>
                 ${expanded ? `
                   <div class="outline-body">
@@ -7932,6 +8259,133 @@
         </div>`;
     }
 
+    function layoutAdaptiveCoursePills() {
+      const bar = document.getElementById('academicCourseBar');
+      if (!bar) return;
+      const allBtn = bar.querySelector('.course-pill-all');
+      const pills = Array.from(bar.querySelectorAll('.course-pill-item:not(.course-pill-all)'));
+      const moreBtn = bar.querySelector('#courseMoreBtn');
+      const addBtn = bar.querySelector('#courseQuickAddBtn');
+      if (!moreBtn) return;
+
+      // Reset to measure true natural widths
+      pills.forEach(p => { p.style.display = 'inline-flex'; });
+      moreBtn.style.display = 'none';
+      if (addBtn) addBtn.style.display = 'inline-flex';
+
+      const isMobile = window.innerWidth <= 768;
+      const maxMobileCourses = 4;
+      const gap = 8;
+      const barWidth = bar.clientWidth;
+      if (!barWidth) return;
+
+      const allWidth = allBtn ? allBtn.offsetWidth : 0;
+      const addWidth = addBtn ? (addBtn.offsetWidth + gap) : 0;
+
+      // Check if all pills + Add button fit cleanly on one row within mobile cap
+      let totalNatural = allWidth + addWidth;
+      pills.forEach(p => { totalNatural += gap + p.offsetWidth; });
+      if (totalNatural <= barWidth && (!isMobile || pills.length <= maxMobileCourses)) {
+        moreBtn.style.display = 'none';
+        return;
+      }
+
+      // Overflow detected: fold excess courses into "More" button (and move "+ Add Course" into sheet footer)
+      if (addBtn) addBtn.style.display = 'none';
+      moreBtn.textContent = isMobile ? t('moreCoursesMobile')(pills.length || 1) : `+${pills.length || 1} ⌄`;
+      moreBtn.style.display = 'inline-flex';
+      const moreReserve = moreBtn.offsetWidth + gap;
+
+      let used = allWidth + moreReserve;
+      let visibleCount = 0;
+      for (let i = 0; i < pills.length; i++) {
+        const p = pills[i];
+        const w = gap + p.offsetWidth;
+        const withinMobileCap = !isMobile || visibleCount < maxMobileCourses;
+        if (withinMobileCap && (used + w <= barWidth || visibleCount === 0)) {
+          used += w;
+          visibleCount++;
+        } else {
+          p.style.display = 'none';
+        }
+      }
+
+      const hiddenCount = pills.length - visibleCount;
+      if (hiddenCount > 0) {
+        moreBtn.textContent = isMobile ? t('moreCoursesMobile')(hiddenCount) : `+${hiddenCount} ⌄`;
+        moreBtn.style.display = 'inline-flex';
+      } else {
+        moreBtn.style.display = 'none';
+        if (addBtn && (used - moreReserve + addWidth <= barWidth)) {
+          addBtn.style.display = 'inline-flex';
+        }
+      }
+    }
+
+    function bindAcademicCourseBarObserver() {
+      if (academicCourseBarObserver) {
+        try { academicCourseBarObserver.disconnect(); } catch (e) {}
+        academicCourseBarObserver = null;
+      }
+      const bar = document.getElementById('academicCourseBar');
+      if (!bar) return;
+      requestAnimationFrame(() => layoutAdaptiveCoursePills());
+      if (window.ResizeObserver) {
+        let lastBarWidth = 0;
+        academicCourseBarObserver = new ResizeObserver(entries => {
+          const w = entries[0]?.contentRect?.width || 0;
+          if (Math.abs(w - lastBarWidth) < 1) return;
+          lastBarWidth = w;
+          layoutAdaptiveCoursePills();
+        });
+        academicCourseBarObserver.observe(bar);
+      }
+    }
+
+    function openAllCoursesSheet() {
+      const activeCourses = getActiveCourses();
+      const heading = $('allCoursesSheetHeading');
+      const addBtn = $('allCoursesAddBtn');
+      const listEl = $('allCoursesSheetList');
+      if (heading) heading.textContent = t('allCoursesSheetTitle');
+      if (addBtn) addBtn.textContent = t('addCourseChip');
+      if (listEl) {
+        const totalAcademic = notes.filter(n => n.type === 'academic' && !n.isOptimistic).length;
+        const allRow = `
+          <button type="button" class="course-sheet-row ${selectedAcademicCourseId === 'all' ? 'active' : ''}" onclick="selectCourseFromSheet('all')">
+            <div class="course-sheet-left">
+              <span class="course-sheet-dot" style="background:#0B1F44;"></span>
+              <span class="course-sheet-name">${esc(t('catAll'))}</span>
+            </div>
+            <div class="course-sheet-right">
+              <span class="course-sheet-count">${esc(t('courseTaskCount')(totalAcademic))}</span>
+            </div>
+          </button>`;
+        const courseRows = activeCourses.map(c => {
+          const cnt = notes.filter(n => n.type === 'academic' && n.courseId === c.id && !n.isOptimistic).length;
+          const roomTxt = c.room ? `<span>${esc(c.room)}</span>` : '';
+          return `
+            <button type="button" class="course-sheet-row ${selectedAcademicCourseId === c.id ? 'active' : ''}" onclick="selectCourseFromSheet('${esc(c.id)}')">
+              <div class="course-sheet-left">
+                <span class="course-sheet-dot" style="background:${esc(c.color)}"></span>
+                <span class="course-sheet-name">${esc(c.name)}</span>
+              </div>
+              <div class="course-sheet-right">
+                ${roomTxt}
+                <span class="course-sheet-count">${esc(t('courseTaskCount')(cnt))}</span>
+              </div>
+            </button>`;
+        }).join('');
+        listEl.innerHTML = allRow + courseRows;
+      }
+      openModal('allCoursesSheet');
+    }
+
+    function selectCourseFromSheet(courseId) {
+      closeModal('allCoursesSheet');
+      selectAcademicCourse(courseId);
+    }
+
     function renderAcademicView(container) {
       const activeCourses = getActiveCourses();
       const selectedCourse = selectedAcademicCourseId !== 'all' ? getCourseById(selectedAcademicCourseId) : null;
@@ -7939,17 +8393,23 @@
         selectedAcademicCourseId = 'all';
       }
 
+      // Pin selected course immediately after "All" so it is always visible and never folded into "More"
+      const orderedCourses = selectedCourse
+        ? [selectedCourse, ...activeCourses.filter(c => c.id !== selectedCourse.id)]
+        : activeCourses;
+
       const capsuleHtml = `
-        <div class="course-capsule-bar" role="tablist">
-          <button type="button" class="course-capsule ${selectedAcademicCourseId === 'all' ? 'active' : ''}" onclick="selectAcademicCourse('all')">
+        <div id="academicCourseBar" class="course-capsule-bar" role="tablist">
+          <button type="button" class="course-capsule course-pill-item course-pill-all ${selectedAcademicCourseId === 'all' ? 'active' : ''}" data-course-id="all" onclick="selectAcademicCourse('all')">
             ${esc(t('catAll'))}
           </button>
-          ${activeCourses.map(c => `
-            <button type="button" class="course-capsule ${selectedAcademicCourseId === c.id ? 'active' : ''}" onclick="selectAcademicCourse('${esc(c.id)}')">
+          ${orderedCourses.map(c => `
+            <button type="button" class="course-capsule course-pill-item ${selectedAcademicCourseId === c.id ? 'active' : ''}" data-course-id="${esc(c.id)}" onclick="selectAcademicCourse('${esc(c.id)}')">
               <span class="course-capsule-dot" style="background:${esc(c.color)}"></span>
               <span>${esc(c.name)}</span>
             </button>`).join('')}
-          <button type="button" class="course-capsule add-btn" onclick="openCourseModal()">
+          <button type="button" id="courseMoreBtn" class="course-capsule course-more-btn" style="display:none;" onclick="openAllCoursesSheet()"></button>
+          <button type="button" id="courseQuickAddBtn" class="course-capsule add-btn course-action-btn" onclick="openCourseModal()">
             ${esc(t('addCourseChip'))}
           </button>
         </div>`;
@@ -7967,16 +8427,20 @@
                 <p class="page-sub">${t('catAcademicDesc')}</p>
               </div>
             </div>
-            <div class="row gap8 wrap">
+            <div class="cat-toolbar-wrap">
               ${renderMiniSearchHtml('academic')}
-              ${batchToolbarHtml()}
-              <button class="btn btn-filled sm" onclick="openNewModalWithType('academic')">＋ ${t('addBtn')}</button>
+              <div class="cat-toolbar-actions">
+                ${renderCategorySortSelectHtml('academic')}
+                ${batchToolbarHtml()}
+                <button class="btn btn-filled sm course-action-btn" onclick="openNewModalWithType('academic')">＋ ${t('addBtn')}</button>
+              </div>
             </div>
           </div>
           ${capsuleHtml}
           <div id="catCardGrid" class="card-grid" data-cols="${cardGridCols}">
             ${filtered.length ? filtered.map((n, i) => renderCompactCardHtml(n, i)).join('') : `<div class="empty"><div class="empty-icon">${ICON.emptyTray}</div><div>${t('emptyNotes')}</div></div>`}
           </div>`;
+        bindAcademicCourseBarObserver();
         return;
       }
 
@@ -8013,35 +8477,43 @@
               <p class="page-sub">${t('catAcademicDesc')}</p>
             </div>
           </div>
-          <div class="row gap8 wrap">
-            ${academicSubTab === 'coursework' ? renderMiniSearchHtml('academic') : ''}
-            ${academicSubTab === 'coursework' ? batchToolbarHtml() : ''}
-            <button class="btn btn-filled sm" onclick="openNewModalForCourse('${esc(selectedCourse.id)}')">${esc(t('courseAddWork'))}</button>
-          </div>
+          ${academicSubTab === 'coursework' ? `
+            <div class="cat-toolbar-wrap">
+              ${renderMiniSearchHtml('academic')}
+              <div class="cat-toolbar-actions">
+                ${renderCategorySortSelectHtml('academic')}
+                ${batchToolbarHtml()}
+                <button class="btn btn-filled sm course-action-btn" onclick="openNewModalForCourse('${esc(selectedCourse.id)}')">${esc(t('courseAddWork'))}</button>
+              </div>
+            </div>` : `
+            <div class="cat-toolbar-actions">
+              <button class="btn btn-filled sm course-action-btn" onclick="openNewModalForCourse('${esc(selectedCourse.id)}')">${esc(t('courseAddWork'))}</button>
+            </div>`}
         </div>
         ${capsuleHtml}
-        <div class="course-workspace-bar">
-          <div class="course-workspace-info">
+        <div class="course-workspace-header">
+          <div class="course-workspace-title-wrap">
             <span class="course-workspace-swatch" style="background:${esc(selectedCourse.color)}"></span>
-            <div style="min-width:0;">
-              <div class="course-workspace-title">${esc(selectedCourse.name)}</div>
+            <div style="min-width:0; flex:1;">
+              <h2>${esc(selectedCourse.name)}</h2>
               ${metaParts.length ? `<div class="course-workspace-meta">${esc(metaParts.join(' · '))}</div>` : ''}
             </div>
           </div>
-          <div class="row gap8 wrap">
-            <button type="button" class="btn btn-outlined sm" onclick="openCourseModal('${esc(selectedCourse.id)}')">${esc(t('courseEditBtn'))}</button>
-            <button type="button" class="btn btn-filled sm" onclick="openNewModalForCourse('${esc(selectedCourse.id)}')">${esc(t('courseAddWork'))}</button>
+          <div class="course-workspace-actions">
+            <button type="button" class="btn btn-outlined sm course-action-btn" onclick="openCourseModal('${esc(selectedCourse.id)}')">${esc(t('courseEditBtn'))}</button>
+            <button type="button" class="btn btn-filled sm course-action-btn" onclick="openNewModalForCourse('${esc(selectedCourse.id)}')">${esc(t('courseAddWork'))}</button>
           </div>
         </div>
         <div class="course-subtabs" role="tablist">
-          <button type="button" class="course-subtab-btn ${academicSubTab === 'coursework' ? 'active' : ''}" onclick="setAcademicSubTab('coursework')">
+          <button type="button" class="course-subtab-btn academic-tab-btn ${academicSubTab === 'coursework' ? 'active' : ''}" onclick="setAcademicSubTab('coursework')">
             ${esc(t('courseTabWork'))} (${courseNotesAll.length})
           </button>
-          <button type="button" class="course-subtab-btn ${academicSubTab === 'syllabus' ? 'active' : ''}" onclick="setAcademicSubTab('syllabus')">
+          <button type="button" class="course-subtab-btn academic-tab-btn ${academicSubTab === 'syllabus' ? 'active' : ''}" onclick="setAcademicSubTab('syllabus')">
             ${esc(t('courseTabSyllabus'))}
           </button>
         </div>
         ${academicSubTab === 'coursework' ? courseworkHtml : renderCourseSyllabusHtml(selectedCourse)}`;
+      bindAcademicCourseBarObserver();
     }
 
     // Calendar View
@@ -8350,10 +8822,16 @@
       playTickChime();
     }
 
-    // Custom Time Slots Editor Modal
+    // Custom Time Slots & Semester Settings Modal
     function openTimeSlotsModal() {
       draftSlotsList = timetableConfig.slots.map(s => ({ ...s }));
       $('slotsModalHeading').textContent = t('ttSlotsHeading');
+      if ($('slotsSemesterLabel')) $('slotsSemesterLabel').textContent = t('ttSemesterLbl');
+      if ($('slotsSemesterInput')) $('slotsSemesterInput').value = timetableConfig.semester || DEFAULT_TIMETABLE_CONFIG.semester;
+      if ($('slotsStartDateLabel')) $('slotsStartDateLabel').textContent = t('ttStartDateLbl');
+      if ($('slotsStartDateInput')) $('slotsStartDateInput').value = timetableConfig.semesterStartDate || '';
+      if ($('slotsTotalWeeksLabel')) $('slotsTotalWeeksLabel').textContent = t('ttTotalWeeksLbl');
+      if ($('slotsTotalWeeksInput')) $('slotsTotalWeeksInput').value = String(timetableConfig.totalWeeks || 16);
       $('slotsWeekendLabel').textContent = t('ttShowWeekend');
       $('slotsShowWeekendCheck').checked = Boolean(timetableConfig.showWeekend);
       $('slotsColId').textContent = t('ttColId');
@@ -8411,12 +8889,22 @@
           };
         });
       if (!cleaned.length) return;
-      timetableConfig = {
+      const semesterInputVal = String($('slotsSemesterInput')?.value || '').trim();
+      const rawStartDate = String($('slotsStartDateInput')?.value || '').trim();
+      const semesterStartDate = /^\d{4}-\d{2}-\d{2}$/.test(rawStartDate) ? rawStartDate : '';
+      const rawWeeks = Number($('slotsTotalWeeksInput')?.value);
+      const totalWeeks = Number.isFinite(rawWeeks) && rawWeeks > 0
+        ? Math.min(24, Math.max(1, Math.round(rawWeeks)))
+        : (timetableConfig.totalWeeks || 16);
+      timetableConfig = normalizeTimetableConfig({
         ...timetableConfig,
+        semester: semesterInputVal || timetableConfig.semester,
+        semesterStartDate,
+        totalWeeks,
         showWeekend: Boolean($('slotsShowWeekendCheck')?.checked),
         slots: cleaned,
         updatedAt: Date.now()
-      };
+      });
       commitLocalChange();
       closeModal('slotsEditorModal');
       playTickChime();
@@ -9135,7 +9623,8 @@ ${JSON.stringify(currentSlots)}
       const course = getCourseById(aiSylState.courseId);
       if (!course || !aiSylState.parsed) return;
       const { weeks, tasks } = aiSylState.parsed;
-      const maxWk = Math.max(16, ...weeks.map(w => Math.max(1, Math.round(Number(w.week) || 1))));
+      const defaultWks = Math.min(24, Math.max(1, Math.round(Number(timetableConfig.totalWeeks) || 16)));
+      const maxWk = Math.max(defaultWks, ...weeks.map(w => Math.max(1, Math.round(Number(w.week) || 1))));
       ensureCourseSyllabusWeeks(course, maxWk);
 
       weeks.forEach(w => {
@@ -12469,7 +12958,7 @@ ${JSON.stringify(currentSlots)}
         if (document.querySelector('.attach-menu.open')) { closeAllAttachMenus(); return; }
         if (chatOpen) { closeChatDrawer(); return; }
         if ($('confirmModal').classList.contains('open')) { resolveConfirm(false); return; }
-        ['lightboxModal', 'createModal', 'sprintModal', 'courseModal', 'slotsEditorModal', 'aiTimetableModal', 'aiSyllabusModal'].forEach(id => {
+        ['lightboxModal', 'createModal', 'sprintModal', 'courseModal', 'slotsEditorModal', 'allCoursesSheet', 'aiTimetableModal', 'aiSyllabusModal'].forEach(id => {
           if ($(id)?.classList.contains('open')) {
             if (id === 'sprintModal') closeSprintModal();
             else if (id === 'lightboxModal') closeLightboxModal();
@@ -12728,7 +13217,7 @@ ${JSON.stringify(currentSlots)}
       }
 
       // 1. 優先關閉最上層 Modal
-      const openModals = ['confirmModal', 'aiSyllabusModal', 'aiTimetableModal', 'slotsEditorModal', 'courseModal', 'sprintModal', 'createModal', 'lightboxModal'];
+      const openModals = ['confirmModal', 'allCoursesSheet', 'aiSyllabusModal', 'aiTimetableModal', 'slotsEditorModal', 'courseModal', 'sprintModal', 'createModal', 'lightboxModal'];
       for (const id of openModals) {
         const el = $(id);
         if (el && el.classList.contains('open')) {
@@ -12847,6 +13336,7 @@ ${JSON.stringify(currentSlots)}
       window.addEventListener('resize', () => {
         applyDesktopChatSize();
         updateNavIndicator(Date.now() > navGlideUntil);
+        if (currentTab === 'academic') layoutAdaptiveCoursePills();
       });
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(() => updateNavIndicator(Date.now() > navGlideUntil));
