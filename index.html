@@ -1209,6 +1209,8 @@
     .card:active { transform: translateY(-2px) scale(.975); }
     .card.is-done { opacity: .58; }
     .card.is-done .card-title { text-decoration: line-through; text-decoration-color: rgba(15, 23, 42, .35); }
+    .card.is-past-coursework { opacity: 0.52; background: #F8FAFC; border-color: #E2E8F0; }
+    .card.is-past-coursework:hover { opacity: 0.86; }
     .card.batch-selected { background: #F0F6FF; border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary), var(--shadow-1); }
     .card.ai-picked { border-color: rgba(66, 133, 244, .55); box-shadow: 0 10px 28px rgba(66, 133, 244, .18); }
 
@@ -2270,6 +2272,32 @@
       font-size: 12px; color: var(--muted); padding-left: 0; margin-top: 2px;
       display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
     }
+    .chat-msg-wrap.user.is-failed .chat-bubble {
+      background: #FEF2F2;
+      color: #7F1D1D;
+      border: 1px solid #FECACA;
+    }
+    .chat-msg-failed-actions {
+      display: flex; align-items: center; justify-content: flex-end; gap: 6px; flex-wrap: wrap;
+      margin-top: 4px; padding-right: 2px;
+    }
+    .chat-failed-label {
+      font-size: 11.5px; font-weight: 600; color: #DC2626;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .chat-failed-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      height: 26px; padding: 0 10px; border-radius: 999px;
+      border: 1px solid #E2E8F0; background: #FFFFFF;
+      color: #334155; font-size: 12px; font-weight: 600; font-family: inherit;
+      cursor: pointer; transition: background-color .16s ease, border-color .16s ease, color .16s ease, transform .14s ease;
+    }
+    .chat-failed-btn:hover:not(:disabled) { background: #F1F5F9; border-color: #CBD5E1; color: #0B57D0; }
+    .chat-failed-btn:active:not(:disabled) { transform: scale(.95); }
+    .chat-failed-btn:disabled { opacity: .5; cursor: not-allowed; }
+    .chat-failed-btn.is-copied {
+      background: #ECFDF5; border-color: #A7F3D0; color: #047857;
+    }
 
     .chat-foot {
       padding: 0;
@@ -2645,11 +2673,14 @@
       .home-unified-controls {
         width: 100%;
         gap: 6px;
+        flex-wrap: wrap;
+        align-items: center;
       }
       .home-unified-controls .sort-select {
         height: 32px;
         font-size: 12.5px;
         padding: 0 24px 0 10px;
+        max-width: 100%;
       }
       .home-list-panel { padding: 6px 10px; }
 
@@ -3042,6 +3073,20 @@
       border-color: #93C5FD;
       box-shadow: 0 0 0 1px rgba(59,130,246,.12);
     }
+    .syllabus-week-card.is-past-week {
+      opacity: 0.48;
+      filter: grayscale(0.45);
+      background: #F8FAFC;
+    }
+    .syllabus-week-card.is-past-week .syllabus-week-header,
+    .syllabus-week-card.is-past-week .syllabus-week-head {
+      background: #F8FAFC;
+    }
+    .syllabus-week-card.is-past-week:hover,
+    .syllabus-week-card.is-past-week.expanded {
+      opacity: 0.72;
+      filter: grayscale(0.25);
+    }
     .syllabus-week-header,
     .syllabus-week-head {
       display: flex; align-items: center; gap: 10px;
@@ -3309,6 +3354,13 @@
       border-bottom: 1px solid #F1F5F9; font-size: 13px;
     }
     .ai-preview-item:last-child { border-bottom: none; }
+    .ai-preview-item.is-past-task { opacity: 0.56; }
+    .ai-past-badge {
+      display: inline-flex; align-items: center;
+      font-size: 11px; font-weight: 600; color: #64748B;
+      background: #E2E8F0; padding: 1px 7px; border-radius: 999px;
+      margin-left: 6px; vertical-align: middle; white-space: nowrap;
+    }
     .ai-error-box {
       border: 1px solid #FECACA; border-radius: 12px; padding: 12px 14px;
       background: #FEF2F2; color: #991B1B; margin-top: 12px;
@@ -3371,13 +3423,20 @@
         max-width: 100%; overflow-x: auto; scrollbar-width: none;
       }
       .course-subtabs::-webkit-scrollbar { display: none; }
-      .syllabus-week-header { padding: 9px 10px; gap: 7px; }
-      .week-topic-input {
-        flex: 1 1 130px; width: auto; max-width: 56%; min-width: 90px; font-size: 13.5px;
+      .syllabus-week-header {
+        padding: 9px 10px; gap: 6px 7px; flex-wrap: wrap;
       }
-      .week-expand-spacer { min-width: 14px; }
+      .week-badge-group {
+        flex-wrap: wrap; max-width: calc(100% - 58px);
+      }
+      .week-topic-input {
+        flex: 1 1 100%; width: 100%; max-width: 100%; min-width: 0;
+        font-size: 13.5px; order: 3; padding: 4px 6px 4px 32px;
+      }
+      .week-expand-spacer { min-width: 12px; margin-left: auto; }
       .semester-settings-grid { grid-template-columns: 1fr 100px; }
       .slot-editor-row { grid-template-columns: 52px 1fr 1fr 32px; gap: 6px; }
+      .chat-msg-failed-actions { justify-content: flex-end; gap: 5px; }
     }
   </style>
 </head>
@@ -4268,6 +4327,13 @@
         semesterSummaryBtn: (md, w) => `📅 ${md} 起 · ${w} 週`,
         semesterModalTitle: '學期日期設定',
         syllabusCurrentWeek: '本週',
+        syllabusCurrentWeekBadge: w => `本週 · Week ${w}`,
+        syllabusPastWeekTag: w => `已過去 · Week ${w}`,
+        syllabusPastDateTag: '已過去',
+        chatSendFailed: '發送失敗',
+        chatRetryBtn: '↻ 重新發送',
+        chatCopyBtn: '⧉ 複製',
+        chatCopiedBtn: '✓ 已複製',
         moreCoursesMobile: n => `更多 (${n}) ⌄`,
         allCoursesSheetTitle: '全部科目',
         courseTaskCount: n => `${n} 筆課業`,
@@ -4477,6 +4543,13 @@
         semesterSummaryBtn: (md, w) => `📅 ${md} 起 · ${w} 周`,
         semesterModalTitle: '学期日期设置',
         syllabusCurrentWeek: '本周',
+        syllabusCurrentWeekBadge: w => `本周 · Week ${w}`,
+        syllabusPastWeekTag: w => `已过去 · Week ${w}`,
+        syllabusPastDateTag: '已过去',
+        chatSendFailed: '发送失败',
+        chatRetryBtn: '↻ 重新发送',
+        chatCopyBtn: '⧉ 复制',
+        chatCopiedBtn: '✓ 已复制',
         moreCoursesMobile: n => `更多 (${n}) ⌄`,
         allCoursesSheetTitle: '全部科目',
         courseTaskCount: n => `${n} 项课业`,
@@ -4686,6 +4759,13 @@
         semesterSummaryBtn: (md, w) => `📅 ${md} · ${w}w`,
         semesterModalTitle: 'Semester Dates',
         syllabusCurrentWeek: 'This Week',
+        syllabusCurrentWeekBadge: w => `This Week · Week ${w}`,
+        syllabusPastWeekTag: w => `Past · Week ${w}`,
+        syllabusPastDateTag: 'Past',
+        chatSendFailed: 'Failed to send',
+        chatRetryBtn: '↻ Retry',
+        chatCopyBtn: '⧉ Copy',
+        chatCopiedBtn: '✓ Copied',
         moreCoursesMobile: n => `More (${n}) ⌄`,
         allCoursesSheetTitle: 'All Courses',
         courseTaskCount: n => `${n} ${n === 1 ? 'task' : 'tasks'}`,
@@ -7833,8 +7913,9 @@
       const stepTotal = n.steps?.length || 0;
       const stepDone = stepTotal ? n.steps.filter(s => s.completed).length : 0;
       const hasTags = Boolean(n.tags && n.tags.length);
+      const isPastCoursework = currentTab === 'academic' && isPastCourseworkNote(n);
       return `
-        <article class="card note-card cat-${n.type} ${sel ? 'batch-selected' : ''} ${n.completed ? 'is-done' : ''} ${picked ? 'ai-picked' : ''}" data-note-id="${esc(n.id)}" style="--i:${i}" onclick="handleCardClick('${esc(n.id)}', event)">
+        <article class="card note-card cat-${n.type} ${sel ? 'batch-selected' : ''} ${n.completed ? 'is-done' : ''} ${isPastCoursework ? 'is-past-coursework' : ''} ${picked ? 'ai-picked' : ''}" data-note-id="${esc(n.id)}" style="--i:${i}" onclick="handleCardClick('${esc(n.id)}', event)">
           <div class="card-top">
             <div class="row gap8">
               ${isBatchMode ? `<label class="round-check" style="--c:var(--primary)" onclick="event.stopPropagation()"><input type="checkbox" ${sel ? 'checked' : ''} onchange="toggleSelectNote('${esc(n.id)}', event)"><span></span></label>` : ''}
@@ -8161,7 +8242,17 @@
           list = list.filter(n => n.workTag === academicWorkTagFilter);
         }
       }
-      return applyTaskFilterAndSort(list, getCategorySortMode(type));
+      const sorted = applyTaskFilterAndSort(list, getCategorySortMode(type));
+      if (type === 'academic' && getCurrentSemesterWeek() !== null) {
+        const currentOrUpcoming = [];
+        const pastItems = [];
+        for (const item of sorted) {
+          if (!item.isOptimistic && isPastCourseworkNote(item)) pastItems.push(item);
+          else currentOrUpcoming.push(item);
+        }
+        return [...currentOrUpcoming, ...pastItems];
+      }
+      return sorted;
     }
 
     function onCategorySearchInput(type, val) {
@@ -8245,13 +8336,75 @@
       switchNavTab('academic');
     }
 
+    // 計算今天是第幾週（以 timetableConfig.semesterStartDate 為 Week 1 起始日）
+    function getCurrentSemesterWeek() {
+      const startStr = timetableConfig?.semesterStartDate;
+      if (!startStr || !/^\d{4}-\d{2}-\d{2}$/.test(startStr)) return null;
+      const [y, m, d] = startStr.split('-').map(Number);
+      if (!y || !m || !d) return null;
+      const start = new Date(y, m - 1, d);
+      if (Number.isNaN(start.getTime())) return null;
+      start.setHours(0, 0, 0, 0);
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const diffDays = Math.floor((today - start) / 86400000);
+      return Math.floor(diffDays / 7) + 1;
+    }
+
+    // 計算任意 YYYY-MM-DD 日期屬於學期第幾週
+    function getWeekNumberForDate(dateStr) {
+      const startStr = timetableConfig?.semesterStartDate;
+      if (!startStr || !dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(startStr) || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return null;
+      const [sy, sm, sd] = startStr.split('-').map(Number);
+      const [ty, tm, td] = dateStr.split('-').map(Number);
+      if (!sy || !sm || !sd || !ty || !tm || !td) return null;
+      const start = new Date(sy, sm - 1, sd);
+      const target = new Date(ty, tm - 1, td);
+      if (Number.isNaN(start.getTime()) || Number.isNaN(target.getTime())) return null;
+      start.setHours(0, 0, 0, 0);
+      target.setHours(0, 0, 0, 0);
+      const diffDays = Math.floor((target - start) / 86400000);
+      return Math.floor(diffDays / 7) + 1;
+    }
+
+    function isPastSemesterWeek(weekNum) {
+      const curr = getCurrentSemesterWeek();
+      const wn = Number(weekNum);
+      return curr !== null && Number.isFinite(wn) && wn < curr;
+    }
+
+    function isPastCourseworkNote(note) {
+      if (!note || note.type !== 'academic' || !note.dueDate) return false;
+      const curr = getCurrentSemesterWeek();
+      if (curr === null) return false;
+      const wk = getWeekNumberForDate(note.dueDate);
+      return wk !== null && wk < curr;
+    }
+
+    function buildSemesterWeekScheduleSummary() {
+      const startStr = timetableConfig?.semesterStartDate;
+      if (!startStr || !/^\d{4}-\d{2}-\d{2}$/.test(startStr)) return '';
+      const total = Math.min(24, Math.max(1, Math.round(Number(timetableConfig?.totalWeeks) || 16)));
+      const [y, m, d] = startStr.split('-').map(Number);
+      const start = new Date(y, m - 1, d);
+      if (Number.isNaN(start.getTime())) return '';
+      const fmtIso = dt => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+      const rows = [];
+      for (let w = 1; w <= total; w++) {
+        const ws = new Date(y, m - 1, d + (w - 1) * 7);
+        const we = new Date(y, m - 1, d + (w - 1) * 7 + 6);
+        rows.push(`Week ${w}: ${fmtIso(ws)}~${fmtIso(we)}`);
+      }
+      return rows.join('; ');
+    }
+
     function getWeekDateRange(weekNum, startDateStr) {
       if (!startDateStr || !/^\d{4}-\d{2}-\d{2}$/.test(startDateStr)) return null;
       const [y, m, d] = startDateStr.split('-').map(Number);
       const start = new Date(y, m - 1, d);
       if (Number.isNaN(start.getTime())) return null;
-      const weekStart = new Date(start.getTime() + (weekNum - 1) * 7 * 86400000);
-      const weekEnd = new Date(weekStart.getTime() + 6 * 86400000);
+      const weekStart = new Date(y, m - 1, d + (weekNum - 1) * 7);
+      const weekEnd = new Date(y, m - 1, d + (weekNum - 1) * 7 + 6);
       const fmt = dt => `${dt.getMonth() + 1}/${dt.getDate()}`;
       const now = new Date();
       const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
@@ -8368,6 +8521,11 @@
       const key = `${courseId}:${weekNum}`;
       if (Object.prototype.hasOwnProperty.call(expandedSyllabusWeeks, key)) {
         return Boolean(expandedSyllabusWeeks[key]);
+      }
+      const curr = getCurrentSemesterWeek();
+      const configuredWeeks = Math.min(24, Math.max(1, Math.round(Number(timetableConfig?.totalWeeks) || 16)));
+      if (curr !== null && curr >= 1 && curr <= configuredWeeks) {
+        return Number(weekNum) === curr;
       }
       return Number(weekNum) === 1;
     }
@@ -8487,6 +8645,10 @@
         const isExp = Boolean(expandedSyllabusWeeks[`${course.id}:${w.week}`]);
         return hasTopic || hasOutline || isExp;
       });
+      const currentWeek = getCurrentSemesterWeek();
+      const orderedWeeks = currentWeek !== null
+        ? [...weeks.filter(w => w.week >= currentWeek), ...weeks.filter(w => w.week < currentWeek)]
+        : weeks;
       return `
         <div class="syllabus-toolbar">
           <div style="font-size:12.5px; color:#64748B;">${esc(t('syllabusNodePh'))}</div>
@@ -8496,13 +8658,15 @@
           </div>
         </div>
         <div class="syllabus-list">
-          ${weeks.map(w => {
+          ${orderedWeeks.map(w => {
             const expanded = isSyllabusWeekExpanded(course.id, w.week);
             const filledCount = (w.outline || []).filter(n => n.text && n.text.trim()).length;
             const visibleNodes = expanded ? getVisibleOutlineNodes(w.outline || []) : [];
             const dateRange = getWeekDateRange(w.week, timetableConfig.semesterStartDate);
+            const isPast = isPastSemesterWeek(w.week);
+            const isCurrent = currentWeek !== null ? (w.week === currentWeek) : Boolean(dateRange?.isCurrent);
             return `
-              <div class="syllabus-week-card ${expanded ? 'expanded' : ''} ${dateRange?.isCurrent ? 'is-current-week' : ''}">
+              <div class="syllabus-week-card ${expanded ? 'expanded' : ''} ${isCurrent ? 'is-current-week' : ''} ${isPast ? 'is-past-week' : ''}">
                 <div class="syllabus-week-header" onclick="toggleSyllabusWeek('${esc(course.id)}', ${w.week})">
                   <button type="button" class="syllabus-chevron-btn" onclick="event.stopPropagation(); toggleSyllabusWeek('${esc(course.id)}', ${w.week})" aria-label="Toggle Week ${w.week}">
                     ${ICON.chevR}
@@ -8510,7 +8674,7 @@
                   <div class="week-badge-group">
                     <span class="syllabus-week-badge">Week ${w.week}</span>
                     ${dateRange ? `<span class="week-date-tag">${esc(dateRange.label)}</span>` : ''}
-                    ${dateRange?.isCurrent ? `<span class="week-current-badge">${esc(t('syllabusCurrentWeek'))}</span>` : ''}
+                    ${isCurrent ? `<span class="week-current-badge">${esc(t('syllabusCurrentWeekBadge')(w.week))}</span>` : ''}
                   </div>
                   <input class="week-topic-input" data-week="${w.week}" value="${esc(w.topic || '')}" placeholder="${esc(t('syllabusTopicPh'))}"
                          onclick="event.stopPropagation()"
@@ -9866,11 +10030,23 @@ ${JSON.stringify(currentSlots)}
         throw new Error('請上傳課綱截圖或貼上課綱文字');
       }
 
+      const currentWeek = getCurrentSemesterWeek();
+      const semStart = timetableConfig?.semesterStartDate || '';
+      const weekLookup = buildSemesterWeekScheduleSummary();
+      const semLines = semStart && currentWeek !== null
+        ? [
+            `Semester Start Date (Week 1): ${semStart}. Current Week today (${todayStr()}): Week ${currentWeek}.`,
+            `Semester Week Date Lookup: ${weekLookup}.`,
+            `Use this exact lookup table to map syllabus weeks to accurate YYYY-MM-DD dueDate values and include the matching integer "week" field on every task.`
+          ]
+        : [];
+
       const prompt = [
         `Today is ${todayStr()}. You are an academic syllabus parser for the course "${courseName}".`,
+        ...semLines,
         `Extract weekly topics with hierarchical outline bullet points (indent 0..2), AND any exams, quizzes, presentations, or assignments mentioned in the syllabus.`,
         `Return VALID compact single-line JSON ONLY (no markdown fences, no indentation, no newlines, no extra text) matching:`,
-        `{"weeks":[{"week":1,"topic":"週次主題","outline":[{"text":"核心重點","indent":0},{"text":"子重點","indent":1}]}],"tasks":[{"title":"精煉任務標題","workTag":"期中/期末","dueDate":"YYYY-MM-DD 或空字串","content":"備註（無則空字串）"}]}`,
+        `{"weeks":[{"week":1,"topic":"週次主題","outline":[{"text":"核心重點","indent":0},{"text":"子重點","indent":1}]}],"tasks":[{"title":"精煉任務標題","workTag":"期中/期末","week":9,"dueDate":"YYYY-MM-DD 或空字串","content":"備註（無則空字串）"}]}`,
         `Rules:`,
         `1. Keep the exact language of the syllabus.`,
         `2. workTag MUST be one of: ${WORK_TAGS.join(', ')}.`,
@@ -9922,13 +10098,23 @@ ${JSON.stringify(currentSlots)}
         : [];
 
       const tasks = Array.isArray(rawTasks)
-        ? rawTasks.filter(x => x && (x.title || x.name)).map(x => ({
-            title: String(x.title || x.name).trim(),
-            workTag: WORK_TAGS.includes(x.workTag) ? x.workTag : '作業',
-            dueDate: x.dueDate ? normalizeAiDueDate(x.dueDate, '') : '',
-            content: String(x.content || x.description || '').trim(),
-            checked: true
-          }))
+        ? rawTasks.filter(x => x && (x.title || x.name)).map(x => {
+            const dueDate = x.dueDate ? normalizeAiDueDate(x.dueDate, '') : '';
+            const rawWk = Number(x.week);
+            const parsedWeek = (Number.isFinite(rawWk) && rawWk > 0) ? Math.round(rawWk) : null;
+            const dateWeek = dueDate ? getWeekNumberForDate(dueDate) : null;
+            const taskWeek = parsedWeek || dateWeek;
+            const isPast = isPastSemesterWeek(taskWeek) || (dateWeek !== null && isPastSemesterWeek(dateWeek));
+            return {
+              title: String(x.title || x.name).trim(),
+              workTag: WORK_TAGS.includes(x.workTag) ? x.workTag : '作業',
+              week: taskWeek,
+              dueDate,
+              content: String(x.content || x.description || '').trim(),
+              isPast,
+              checked: !isPast
+            };
+          })
         : [];
 
       if (!weeks.length && !tasks.length) {
@@ -9997,11 +10183,14 @@ ${JSON.stringify(currentSlots)}
           ${tasks.length ? `
             <div style="font-size:12.5px; font-weight:700; color:#1D4ED8; margin:12px 0 6px;">${esc(t('syllabusAiTasksFound')(tasks.length))}</div>
             ${tasks.map((tk, i) => `
-              <label class="ai-preview-item" style="cursor:pointer;">
+              <label class="ai-preview-item ${tk.isPast ? 'is-past-task' : ''}" style="cursor:pointer;">
                 <input type="checkbox" ${tk.checked ? 'checked' : ''} onchange="aiSylState.parsed.tasks[${i}].checked=this.checked" style="margin-top:3px; accent-color:#0B1F44;">
                 <div style="min-width:0; flex:1;">
-                  <div style="font-weight:600; color:#0F172A;">${esc(tk.title)}</div>
-                  <div style="font-size:12px; color:#64748B;">${esc([tk.workTag, tk.dueDate].filter(Boolean).join(' · '))}</div>
+                  <div style="font-weight:600; color:#0F172A;">
+                    ${esc(tk.title)}
+                    ${tk.isPast ? `<span class="ai-past-badge">${esc(tk.week ? t('syllabusPastWeekTag')(tk.week) : t('syllabusPastDateTag'))}</span>` : ''}
+                  </div>
+                  <div style="font-size:12px; color:#64748B;">${esc([tk.workTag, tk.week ? `Week ${tk.week}` : '', tk.dueDate].filter(Boolean).join(' · '))}</div>
                 </div>
               </label>`).join('')}` : ''}
         </div>`;
@@ -10037,8 +10226,11 @@ ${JSON.stringify(currentSlots)}
         }
       });
       if (weeks.length) {
-        const firstWk = Math.max(1, Math.round(Number(weeks[0].week) || 1));
-        expandedSyllabusWeeks[`${course.id}:${firstWk}`] = true;
+        const currWk = getCurrentSemesterWeek();
+        const focusWk = (currWk !== null && weeks.some(w => Math.round(Number(w.week) || 1) === currWk))
+          ? currWk
+          : (weeks.find(w => !isPastSemesterWeek(Number(w.week) || 1))?.week || weeks[0].week);
+        expandedSyllabusWeeks[`${course.id}:${Math.max(1, Math.round(Number(focusWk) || 1))}`] = true;
       }
 
       const nowIso = new Date().toISOString();
@@ -11830,6 +12022,8 @@ ${JSON.stringify(currentSlots)}
           role: m.role,
           text: m.text || '',
           modelUsed: m.modelUsed || '',
+          status: m.status || '',
+          errorText: m.errorText || '',
           attachments: Array.isArray(m.attachments)
             ? m.attachments.map(a => ({
                 kind: a.kind,
@@ -12095,10 +12289,17 @@ ${JSON.stringify(currentSlots)}
         const modelTagHtml = (m.role === 'model' && m.modelUsed)
           ? `<div class="chat-ai-model-tag">${geminiStarSvg}<span>${esc(m.modelUsed)}</span></div>`
           : '';
+        const isFailedUser = m.role === 'user' && m.status === 'failed';
         return `
-        <div class="chat-msg-wrap ${m.role}">
+        <div class="chat-msg-wrap ${m.role} ${isFailedUser ? 'is-failed' : ''}">
           ${modelTagHtml}
           <div class="chat-bubble">${attHtml}${m.text ? formatChatBubbleHtml(m.text) : ''}</div>
+          ${isFailedUser ? `
+            <div class="chat-msg-failed-actions">
+              <span class="chat-failed-label" title="${esc(m.errorText || '')}">${esc(t('chatSendFailed'))}</span>
+              <button type="button" class="chat-failed-btn" onclick="retryChatMessage('${esc(m.id)}')" ${isChatLoading ? 'disabled' : ''}>${esc(t('chatRetryBtn'))}</button>
+              <button type="button" class="chat-failed-btn" onclick="copyChatMessageText('${esc(m.id)}', this)">${esc(t('chatCopyBtn'))}</button>
+            </div>` : ''}
           ${m.role === 'model' ? `
             <div class="chat-model-caption">
               <button type="button" class="chat-save-btn" onclick="saveChatReplyAsNote('${esc(m.id)}')">${esc(t('chatSaveAsNote'))}</button>
@@ -12229,9 +12430,20 @@ ${JSON.stringify(currentSlots)}
         if (sc) viewDetails.push(`course=${JSON.stringify(sc.name)}, subTab=${academicSubTab}`);
       }
 
+      const currentSemWeek = getCurrentSemesterWeek();
+      const semStart = timetableConfig?.semesterStartDate || '';
+      const semTotal = Math.min(24, Math.max(1, Math.round(Number(timetableConfig?.totalWeeks) || 16)));
+      const weekLookup = buildSemesterWeekScheduleSummary();
+
       const lines = [
         `[App State Snapshot]`,
         `- Local Date & Time: ${dt.date} (${dt.weekdayEn} / ${dt.weekdayZh}), ${dt.time12} (24h: ${dt.time24})`,
+        ...(semStart && currentSemWeek !== null
+          ? [
+              `- Semester Calendar: startDate=${semStart}, totalWeeks=${semTotal}, currentWeek=Week ${currentSemWeek} (today is ${dt.date})`,
+              `- Semester Week Date Lookup: ${weekLookup}`
+            ]
+          : []),
         `- Active Page/Tab: ${currentTab} (${getTabDisplayName(currentTab)})${viewDetails.length ? ` [${viewDetails.join(', ')}]` : ''}`,
         `- Task Summary: dueToday=${dueToday}, overdue=${overdue}, pending=${pending.length}, completed=${completed.length}`
       ];
@@ -12479,23 +12691,21 @@ ${JSON.stringify(currentSlots)}
       return { ok: false, error: `Unknown tool: ${name}` };
     }
 
-    async function sendChatMessage() {
-      const input = $('chatInput');
-      const text = (input?.value || '').trim();
-      const atts = [...(pendingAttachments.chat || [])];
-      if ((!text && !atts.length) || isChatLoading) return;
+    async function dispatchChatRequestForUserMsg(userMsg) {
+      if (!userMsg || isChatLoading) return;
       if (!getStoredGeminiKey()) { renderChatDrawer(); return; }
 
-      chatHistory.push({ id: uid('cm'), role: 'user', text, attachments: atts });
-      saveChatHistorySession();
-      input.value = '';
-      autoResizeTextarea(input, 120);
-      pendingAttachments.chat = [];
-      renderAttachmentStrip('chat');
+      userMsg.status = 'sent';
+      userMsg.errorText = '';
       isChatLoading = true;
+      saveChatHistorySession();
       renderChatDrawer();
 
-      const recent = chatHistory.filter(m => m.role === 'user' || m.role === 'model').slice(-14);
+      const msgIdx = chatHistory.findIndex(m => m.id === userMsg.id);
+      const sliceUpToUser = msgIdx >= 0 ? chatHistory.slice(0, msgIdx + 1) : chatHistory;
+      const recent = sliceUpToUser
+        .filter(m => (m.role === 'user' || m.role === 'model') && m.status !== 'failed')
+        .slice(-14);
       // Ensure contents always begins with a user turn for strict REST API compliance
       const firstUserIdx = recent.findIndex(m => m.role === 'user');
       const trimmedRecent = firstUserIdx > 0 ? recent.slice(firstUserIdx) : recent;
@@ -12513,65 +12723,135 @@ ${JSON.stringify(currentSlots)}
       let finalText = '';
       let finalModel = '';
       let executedAnyTool = false;
+      let caughtError = '';
 
-      for (let round = 0; round < MAX_TOOL_ROUNDS; round++) {
-        lastRes = await callGeminiWithFallback(
-          contents,
-          { temperature: 0.5, maxOutputTokens: 1500 },
-          {
-            silent: true,
-            timeoutMs: 28000,
-            role: 'chat',
-            systemInstruction: { parts: [{ text: buildChatSystemInstruction() }] },
-            tools: [{ functionDeclarations: APP_TOOL_DECLARATIONS }]
-          }
-        );
-        if (!lastRes.ok) break;
-        if (lastRes.model) finalModel = lastRes.model;
-
-        const fcs = Array.isArray(lastRes.functionCalls) ? lastRes.functionCalls : [];
-        if (!fcs.length) {
-          finalText = lastRes.text || '';
-          break;
-        }
-
-        executedAnyTool = true;
-        contents.push(lastRes.rawContent || {
-          role: 'model',
-          parts: fcs.map(fc => ({ functionCall: fc }))
-        });
-
-        const responseParts = fcs.map(fc => {
-          const toolResult = executeAppTool(fc.name, fc.args || {});
-          return {
-            functionResponse: {
-              name: fc.name,
-              response: { result: toolResult }
+      try {
+        for (let round = 0; round < MAX_TOOL_ROUNDS; round++) {
+          lastRes = await callGeminiWithFallback(
+            contents,
+            { temperature: 0.5, maxOutputTokens: 1500 },
+            {
+              silent: true,
+              timeoutMs: 28000,
+              role: 'chat',
+              systemInstruction: { parts: [{ text: buildChatSystemInstruction() }] },
+              tools: [{ functionDeclarations: APP_TOOL_DECLARATIONS }]
             }
-          };
-        });
-        contents.push({
-          role: 'user',
-          parts: responseParts
-        });
+          );
+          if (!lastRes || !lastRes.ok) break;
+          if (lastRes.model) finalModel = lastRes.model;
 
-        if (lastRes.text) finalText = lastRes.text;
-      }
+          const fcs = Array.isArray(lastRes.functionCalls) ? lastRes.functionCalls : [];
+          if (!fcs.length) {
+            finalText = lastRes.text || '';
+            break;
+          }
 
-      isChatLoading = false;
-      if (lastRes && lastRes.ok) {
-        const replyText = finalText || (executedAnyTool ? (currentLang === 'en' ? 'Done! I have updated your MindNote.' : (currentLang === 'zh-CN' ? '已完成操作。' : '已完成操作。')) : '');
-        if (replyText) {
-          chatHistory.push({ id: uid('cm'), role: 'model', text: replyText, modelUsed: finalModel || lastRes.model });
+          executedAnyTool = true;
+          contents.push(lastRes.rawContent || {
+            role: 'model',
+            parts: fcs.map(fc => ({ functionCall: fc }))
+          });
+
+          const responseParts = fcs.map(fc => {
+            const toolResult = executeAppTool(fc.name, fc.args || {});
+            return {
+              functionResponse: {
+                name: fc.name,
+                response: { result: toolResult }
+              }
+            };
+          });
+          contents.push({
+            role: 'user',
+            parts: responseParts
+          });
+
+          if (lastRes.text) finalText = lastRes.text;
         }
-        if ($('chatModelBadge') && (finalModel || lastRes.model)) $('chatModelBadge').textContent = finalModel || lastRes.model;
-        if (!executedAnyTool) playTickChime();
-      } else if (lastRes) {
-        chatHistory.push({ id: uid('cm'), role: 'model', text: `⚠️ ${lastRes.error}` });
+      } catch (err) {
+        caughtError = err?.message || String(err || 'Request failed');
+      } finally {
+        isChatLoading = false;
+        if (lastRes && lastRes.ok) {
+          userMsg.status = 'sent';
+          userMsg.errorText = '';
+          const replyText = finalText || (executedAnyTool ? (currentLang === 'en' ? 'Done! I have updated your MindNote.' : (currentLang === 'zh-CN' ? '已完成操作。' : '已完成操作。')) : '');
+          if (replyText) {
+            chatHistory.push({ id: uid('cm'), role: 'model', text: replyText, modelUsed: finalModel || lastRes.model });
+          }
+          if ($('chatModelBadge') && (finalModel || lastRes.model)) $('chatModelBadge').textContent = finalModel || lastRes.model;
+          if (!executedAnyTool) playTickChime();
+        } else {
+          userMsg.status = 'failed';
+          userMsg.errorText = lastRes?.error || caughtError || t('chatSendFailed');
+        }
+        saveChatHistorySession();
+        renderChatDrawer();
+        if (window.innerWidth > 768 && $('chatInput')) $('chatInput').focus();
       }
-      saveChatHistorySession();
-      renderChatDrawer();
-      if (window.innerWidth > 768 && $('chatInput')) $('chatInput').focus();
+    }
+
+    async function sendChatMessage() {
+      const input = $('chatInput');
+      const text = (input?.value || '').trim();
+      const atts = [...(pendingAttachments.chat || [])];
+      if ((!text && !atts.length) || isChatLoading) return;
+      if (!getStoredGeminiKey()) { renderChatDrawer(); return; }
+
+      const userMsg = { id: uid('cm'), role: 'user', text, attachments: atts, status: 'sent', errorText: '' };
+      chatHistory.push(userMsg);
+      input.value = '';
+      autoResizeTextarea(input, 120);
+      pendingAttachments.chat = [];
+      renderAttachmentStrip('chat');
+
+      await dispatchChatRequestForUserMsg(userMsg);
+    }
+
+    async function retryChatMessage(msgId) {
+      if (isChatLoading) return;
+      if (!getStoredGeminiKey()) { renderChatDrawer(); return; }
+      const userMsg = chatHistory.find(m => m.id === msgId && m.role === 'user');
+      if (!userMsg) return;
+      haptic(8);
+      await dispatchChatRequestForUserMsg(userMsg);
+    }
+
+    async function copyChatMessageText(msgId, btnEl) {
+      const msg = chatHistory.find(m => m.id === msgId);
+      const text = String(msg?.text || '');
+      let copied = false;
+      try {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          await navigator.clipboard.writeText(text);
+          copied = true;
+        }
+      } catch (e) {}
+      if (!copied) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          copied = document.execCommand('copy');
+          ta.remove();
+        } catch (e) {}
+      }
+      if (copied && btnEl) {
+        haptic(6);
+        btnEl.textContent = t('chatCopiedBtn');
+        btnEl.classList.add('is-copied');
+        clearTimeout(btnEl._copyResetTimer);
+        btnEl._copyResetTimer = setTimeout(() => {
+          btnEl.textContent = t('chatCopyBtn');
+          btnEl.classList.remove('is-copied');
+        }, 1600);
+      }
     }
 
     // ==========================================
