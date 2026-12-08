@@ -2761,6 +2761,8 @@
         background: #EFF6FF;
         border-color: #BFDBFE;
         color: #1D4ED8;
+      }
+      .chat-search-pill.is-searching .search-pill-text {
         animation: searchPillPulse 1.4s ease-in-out infinite;
       }
       .chat-search-pill.is-error {
@@ -2772,6 +2774,85 @@
       .chat-search-pill.is-error .search-pill-text {
         white-space: normal;
         word-break: break-word;
+      }
+      /* 3D 球體外層透視容器 */
+      .globe-3d-wrap {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 16px;
+        height: 16px;
+        perspective: 90px;
+        flex-shrink: 0;
+        color: #3B82F6;
+      }
+      .chat-search-pill.is-error .globe-3d-wrap {
+        color: currentColor;
+      }
+      /* 真 3D 旋轉核心（由 4 條空間交錯的經緯圓環組成，任何角度皆為立體球形） */
+      .globe-3d-sphere {
+        position: relative;
+        width: 14px;
+        height: 14px;
+        transform-style: preserve-3d;
+        transform: rotateX(15deg) rotateY(0deg) rotateZ(0deg);
+        will-change: transform;
+      }
+      /* 搜尋中啟動：快轉 -> 停 -> 換方向快轉 -> 噠噠噠 -> 停 */
+      .globe-3d-wrap.is-spinning .globe-3d-sphere {
+        animation: globeOmniCadence 3.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      }
+      /* 經緯線圓環（自動繼承柔和藍色或當前文字色） */
+      .globe-3d-ring {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        border: 1.35px solid currentColor;
+        box-sizing: border-box;
+      }
+      /* 3 條經線（間隔 60° 構成立體經線籠） + 1 條赤道緯線 */
+      .globe-3d-ring.r1 { transform: rotateY(0deg); }
+      .globe-3d-ring.r2 { transform: rotateY(60deg); opacity: 0.85; }
+      .globe-3d-ring.r3 { transform: rotateY(120deg); opacity: 0.85; }
+      .globe-3d-ring.r4 { transform: rotateX(90deg); opacity: 0.9; }
+      /* 全方位斜向旋轉 ＋ 機械節奏關鍵影格 */
+      @keyframes globeOmniCadence {
+        /* 1. 起點 */
+        0% {
+          transform: rotateX(15deg) rotateY(0deg) rotateZ(0deg);
+        }
+        /* 2. 第一段「斜向快轉」（同時跨 X/Y/Z 三軸斜切翻轉） */
+        20% {
+          transform: rotateX(195deg) rotateY(280deg) rotateZ(45deg);
+        }
+        /* 3. 急煞停頓 */
+        33% {
+          transform: rotateX(195deg) rotateY(280deg) rotateZ(45deg);
+        }
+        /* 4. 第二段「換方向斜向快轉」（反轉俯仰與偏航角） */
+        53% {
+          transform: rotateX(40deg) rotateY(50deg) rotateZ(-50deg);
+        }
+        /* 5. 噠噠噠（連續三下短促機械撥動） */
+        59% {
+          transform: rotateX(62deg) rotateY(92deg) rotateZ(-32deg);
+        }
+        63% {
+          transform: rotateX(62deg) rotateY(92deg) rotateZ(-32deg);
+        }
+        69% {
+          transform: rotateX(34deg) rotateY(138deg) rotateZ(-14deg);
+        }
+        73% {
+          transform: rotateX(34deg) rotateY(138deg) rotateZ(-14deg);
+        }
+        79% {
+          transform: rotateX(15deg) rotateY(180deg) rotateZ(0deg);
+        }
+        /* 6. 停頓收尾，準備進入下一個循環 */
+        100% {
+          transform: rotateX(15deg) rotateY(180deg) rotateZ(0deg);
+        }
       }
       .chat-search-sources {
         display: flex; flex-wrap: wrap; align-items: center; gap: 5px;
@@ -4753,7 +4834,7 @@
           liveWebSearchDesc: 'Live 語音對話時透過背景代理即時搜尋網路資訊（個人課表與任務一律優先讀取 App 工具）',
           liveWebSearchBadgeOn: 'App + Web',
           liveWebSearchBadgeOff: 'App Only',
-          liveSearchingPill: q => `🌐 搜尋中：${q}…`,
+          liveSearchingPill: q => `搜尋中：${q}…`,
           liveSourcesLabel: '參考來源'
         },
         'zh-CN': {
@@ -4977,7 +5058,7 @@
           liveWebSearchDesc: 'Live 语音对话时通过后台代理实时搜索网络信息（个人课表与任务一律优先读取 App 工具）',
           liveWebSearchBadgeOn: 'App + Web',
           liveWebSearchBadgeOff: 'App Only',
-          liveSearchingPill: q => `🌐 搜索中：${q}…`,
+          liveSearchingPill: q => `搜索中：${q}…`,
           liveSourcesLabel: '参考来源'
         },
         'en': {
@@ -5201,7 +5282,7 @@
           liveWebSearchDesc: 'Use background web search tool during Live voice calls (personal tasks & schedule always use App tools first)',
           liveWebSearchBadgeOn: 'App + Web',
           liveWebSearchBadgeOff: 'App Only',
-          liveSearchingPill: q => `🌐 Searching: ${q}…`,
+          liveSearchingPill: q => `Searching: ${q}…`,
           liveSourcesLabel: 'Sources'
         }
       };
@@ -12889,19 +12970,29 @@
           }
           if (m.role === 'search_pill') {
             const qText = String(m.query || m.text || '').trim();
+            const globe3dHtml = (isSpinning) => `
+              <span class="globe-3d-wrap${isSpinning ? ' is-spinning' : ''}" aria-hidden="true">
+                <span class="globe-3d-sphere">
+                  <span class="globe-3d-ring r1"></span>
+                  <span class="globe-3d-ring r2"></span>
+                  <span class="globe-3d-ring r3"></span>
+                  <span class="globe-3d-ring r4"></span>
+                </span>
+              </span>`;
             if (m.loading) {
               const searchingLabel = t('liveSearchingPill')(qText || '…');
               return `
                 <div class="chat-search-pill-wrap">
                   <div class="chat-search-pill is-searching" title="${esc(searchingLabel)}">
+                    ${globe3dHtml(true)}
                     <span class="search-pill-text">${esc(searchingLabel)}</span>
                   </div>
                 </div>`;
             }
             const hasErr = Boolean(m.errorText);
             const pillLabel = hasErr
-              ? `🌐 搜尋「${qText || '…'}」失敗：${m.errorText}`
-              : `🌐 已透過 Google 搜尋：${qText}`;
+              ? `搜尋「${qText || '…'}」失敗：${m.errorText}`
+              : `已透過 Google 搜尋：${qText}`;
             const validLinks = Array.isArray(m.sources)
               ? m.sources.filter(s => s && /^https?:\/\//i.test(String(s.url || s.uri || '').trim())).slice(0, 4)
               : [];
@@ -12918,6 +13009,7 @@
             return `
               <div class="chat-search-pill-wrap">
                 <div class="chat-search-pill${hasErr ? ' is-error' : ''}" title="${esc(pillLabel)}">
+                  ${globe3dHtml(false)}
                   <span class="search-pill-text">${esc(pillLabel)}</span>
                 </div>
                 ${linksHtml}
