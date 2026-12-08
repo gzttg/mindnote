@@ -2510,53 +2510,63 @@
         color: #7F1D1D;
         border: 1.5px solid #FCA5A5;
       }
-      .chat-user-actions,
-      .chat-msg-failed-actions {
-        display: flex; align-items: center; justify-content: flex-end; gap: 6px; flex-wrap: wrap;
-        margin-top: 4px; padding-right: 2px;
-        opacity: 0.65;
-        transition: opacity .16s ease;
+      .chat-user-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 4px;
+        margin-top: 4px;
+        opacity: 0.72;
+        transition: opacity 0.16s ease;
       }
-      .chat-msg-wrap.user:hover .chat-user-actions,
-      .chat-msg-wrap.user:focus-within .chat-user-actions,
-      .chat-msg-wrap.user.is-failed .chat-user-actions,
-      .chat-msg-wrap.user.is-failed .chat-msg-failed-actions {
+      .chat-user-msg-wrap:hover .chat-user-actions,
+      .chat-user-msg-wrap:focus-within .chat-user-actions,
+      .chat-user-msg-wrap.is-failed .chat-user-actions {
         opacity: 1;
       }
       @media (hover: none), (pointer: coarse) {
-        .chat-user-actions { opacity: 0.85; }
+        .chat-user-actions { opacity: 0.9; }
       }
-      .chat-failed-label {
-        font-size: 11.5px; font-weight: 600; color: #DC2626;
-        display: inline-flex; align-items: center; gap: 4px;
+      .chat-icon-action-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 26px;
+        height: 26px;
+        padding: 0;
+        border: none;
+        border-radius: 50%;
+        background: transparent;
+        color: #94A3B8;
+        cursor: pointer;
+        transition: background 0.15s ease, color 0.15s ease, transform 0.14s ease;
       }
-      .chat-user-action-btn,
-      .chat-failed-btn {
-        display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-        height: 25px; padding: 0 9px; border-radius: 999px;
-        border: 1px solid #E2E8F0; background: #FFFFFF;
-        color: #64748B; font-size: 11.5px; font-weight: 500; font-family: inherit;
-        cursor: pointer; transition: background-color .16s ease, border-color .16s ease, color .16s ease, transform .14s ease;
+      .chat-icon-action-btn:hover:not(:disabled) {
+        background: #F1F5F9;
+        color: #334155;
       }
-      .chat-user-action-btn:hover:not(:disabled),
-      .chat-failed-btn:hover:not(:disabled) {
-        background: #F1F5F9; border-color: #CBD5E1; color: #0B57D0;
+      .chat-icon-action-btn:active:not(:disabled) {
+        transform: scale(0.92);
       }
-      .chat-user-action-btn:active:not(:disabled),
-      .chat-failed-btn:active:not(:disabled) { transform: scale(.95); }
-      .chat-user-action-btn:disabled,
-      .chat-failed-btn:disabled { opacity: .5; cursor: not-allowed; }
-      .chat-msg-wrap.user.is-failed .chat-user-action-btn.retry-btn,
-      .chat-failed-btn.retry-btn {
-        border-color: #FECACA; color: #DC2626; background: #FEF2F2; font-weight: 600;
+      .chat-icon-action-btn:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
       }
-      .chat-msg-wrap.user.is-failed .chat-user-action-btn.retry-btn:hover:not(:disabled),
-      .chat-failed-btn.retry-btn:hover:not(:disabled) {
-        background: #FEE2E2; border-color: #FCA5A5; color: #B91C1C;
+      .chat-icon-action-btn svg {
+        width: 14px;
+        height: 14px;
       }
-      .chat-user-action-btn.is-copied,
-      .chat-failed-btn.is-copied {
-        background: #ECFDF5; border-color: #A7F3D0; color: #047857;
+      .chat-icon-action-btn.is-copied {
+        color: #059669;
+        background: #ECFDF5;
+      }
+      .chat-user-msg-wrap.is-failed .chat-icon-action-btn.retry-btn {
+        color: #DC2626;
+        background: #FEF2F2;
+      }
+      .chat-user-msg-wrap.is-failed .chat-icon-action-btn.retry-btn:hover:not(:disabled) {
+        background: #FEE2E2;
+        color: #B91C1C;
       }
 
       .chat-foot {
@@ -2642,12 +2652,51 @@
           border-color: #34A853;
         }
       }
+      @keyframes googleLiveThinkBreathe {
+        0%, 100% {
+          box-shadow:
+            0 0 calc(14px + var(--live-rms, 0) * 18px) calc(2px + var(--live-rms, 0) * 4px) rgba(79, 70, 229, 0.44),
+            0 0 calc(26px + var(--live-rms, 0) * 22px) calc(4px + var(--live-rms, 0) * 6px) rgba(56, 189, 248, 0.28),
+            inset 0 0 10px rgba(99, 102, 241, 0.16);
+          border-color: #4F46E5;
+        }
+        50% {
+          box-shadow:
+            0 0 calc(20px + var(--live-rms, 0) * 18px) calc(4px + var(--live-rms, 0) * 4px) rgba(56, 189, 248, 0.48),
+            0 0 calc(34px + var(--live-rms, 0) * 22px) calc(6px + var(--live-rms, 0) * 6px) rgba(129, 140, 248, 0.30),
+            inset 0 0 12px rgba(56, 189, 248, 0.20);
+          border-color: #0EA5E9;
+        }
+      }
+      @keyframes googleLiveSpeakBreathe {
+        0%, 100% {
+          box-shadow:
+            0 0 calc(14px + var(--live-rms, 0) * 22px) calc(3px + var(--live-rms, 0) * 5px) rgba(16, 185, 129, 0.46),
+            0 0 calc(28px + var(--live-rms, 0) * 26px) calc(5px + var(--live-rms, 0) * 7px) rgba(14, 165, 233, 0.28),
+            inset 0 0 10px rgba(16, 185, 129, 0.18);
+          border-color: #10B981;
+        }
+        50% {
+          box-shadow:
+            0 0 calc(20px + var(--live-rms, 0) * 24px) calc(4px + var(--live-rms, 0) * 6px) rgba(14, 165, 233, 0.48),
+            0 0 calc(34px + var(--live-rms, 0) * 28px) calc(7px + var(--live-rms, 0) * 8px) rgba(16, 185, 129, 0.32),
+            inset 0 0 12px rgba(52, 211, 153, 0.22);
+          border-color: #0EA5E9;
+        }
+      }
       .chat-drawer.is-live-active .chat-input-wrap {
         --live-rms: 0;
         border-width: 2px;
         background: #fff;
         animation: googleLiveBreathe 2.8s ease-in-out infinite;
         transition: box-shadow 0.12s ease-out, border-color 0.3s ease;
+      }
+      .chat-drawer.is-live-active.live-phase-thinking .chat-input-wrap,
+      .chat-drawer.is-live-active.live-phase-searching .chat-input-wrap {
+        animation: googleLiveThinkBreathe 1.9s ease-in-out infinite;
+      }
+      .chat-drawer.is-live-active.live-phase-speaking .chat-input-wrap {
+        animation: googleLiveSpeakBreathe 2.1s ease-in-out infinite;
       }
       .chat-drawer.is-live-active.is-live-muted .chat-input-wrap {
         animation: none;
@@ -2657,33 +2706,26 @@
       .chat-drawer.is-live-active #chatSendBtn {
         display: none !important;
       }
-      .chat-drawer:not(.is-live-active) #chatScreenShareBtn,
-      .chat-drawer:not(.is-live-active) #chatLiveSearchBtn {
+      .chat-drawer:not(.is-live-active) #chatScreenShareBtn {
         display: none;
       }
-      .chat-screenshare-btn,
-      .chat-livesearch-btn {
+      .chat-screenshare-btn {
         width: 34px; height: 34px; border-radius: 50%; border: none;
         background: transparent; color: var(--on-surface-variant);
         display: inline-flex; align-items: center; justify-content: center;
         cursor: pointer; flex-shrink: 0; position: relative;
         transition: background-color .18s ease, color .18s ease, transform .26s var(--spring), box-shadow .18s ease;
       }
-      .chat-screenshare-btn:hover:not(:disabled),
-      .chat-livesearch-btn:hover:not(:disabled) {
+      .chat-screenshare-btn:hover:not(:disabled) {
         background: var(--surface-dim); color: var(--on-surface);
       }
-      .chat-screenshare-btn:active:not(:disabled),
-      .chat-livesearch-btn:active:not(:disabled) { transform: scale(.92); }
-      .chat-screenshare-btn:disabled,
-      .chat-livesearch-btn:disabled { opacity: .45; cursor: not-allowed; }
-      .chat-screenshare-btn.active,
-      .chat-livesearch-btn.active {
+      .chat-screenshare-btn:active:not(:disabled) { transform: scale(.92); }
+      .chat-screenshare-btn:disabled { opacity: .45; cursor: not-allowed; }
+      .chat-screenshare-btn.active {
         background: #DBEAFE; color: #1D4ED8;
         box-shadow: 0 0 0 2px rgba(29, 78, 216, .16);
       }
-      .chat-screenshare-btn.active:hover:not(:disabled),
-      .chat-livesearch-btn.active:hover:not(:disabled) {
+      .chat-screenshare-btn.active:hover:not(:disabled) {
         background: #BFDBFE; color: #1E40AF;
       }
       #chatVoiceBtn.is-live-muted {
@@ -2693,73 +2735,6 @@
       #chatVoiceBtn.is-live-muted:hover:not(:disabled) {
         background: #FECACA !important;
         color: #B91C1C !important;
-      }
-      .chat-live-status-bar {
-        display: none;
-        align-items: center; justify-content: space-between; gap: 10px;
-        margin: 0 18px 8px; padding: 6px 12px;
-        border-radius: 14px;
-        background: #F8FAFC;
-        border: 1px solid #E2E8F0;
-        color: #334155; font-size: 12px; font-weight: 600;
-        transition: background-color .22s ease, border-color .22s ease, color .22s ease;
-      }
-      .chat-live-status-bar.visible { display: flex; }
-      .chat-live-status-bar.phase-searching,
-      .chat-live-status-bar.phase-thinking {
-        background: linear-gradient(90deg, #EFF6FF, #F5F3FF);
-        border-color: rgba(99, 102, 241, .28);
-        color: #3730A3;
-      }
-      .chat-live-status-bar.phase-speaking {
-        background: #ECFDF5;
-        border-color: #A7F3D0;
-        color: #065F46;
-      }
-      .chat-live-status-bar.phase-muted {
-        background: #F8FAFC;
-        border-color: #E2E8F0;
-        color: #64748B;
-      }
-      .chat-live-status-left {
-        display: inline-flex; align-items: center; gap: 8px; min-width: 0;
-      }
-      .chat-live-status-dot {
-        width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
-        background: #10B981;
-        box-shadow: 0 0 0 3px rgba(16, 185, 129, .20);
-      }
-      .chat-live-status-bar.phase-connecting .chat-live-status-dot,
-      .chat-live-status-bar.phase-searching .chat-live-status-dot,
-      .chat-live-status-bar.phase-thinking .chat-live-status-dot {
-        background: #4F46E5;
-        box-shadow: 0 0 0 3px rgba(79, 70, 229, .22);
-        animation: liveStatusBreathe 1.3s ease-in-out infinite;
-      }
-      .chat-live-status-bar.phase-speaking .chat-live-status-dot {
-        background: #059669;
-        box-shadow: 0 0 0 3px rgba(5, 150, 105, .24);
-        animation: pulseDot 1.1s ease-in-out infinite;
-      }
-      .chat-live-status-bar.phase-muted .chat-live-status-dot {
-        background: #94A3B8;
-        box-shadow: none;
-      }
-      @keyframes liveStatusBreathe {
-        0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 2px rgba(79, 70, 229, .18); }
-        50% { opacity: .55; transform: scale(1.22); box-shadow: 0 0 0 5px rgba(79, 70, 229, .10); }
-      }
-      .chat-live-status-badge {
-        display: inline-flex; align-items: center; gap: 4px;
-        padding: 2px 9px; border-radius: 999px;
-        background: #F1F5F9; border: 1px solid #E2E8F0; color: #64748B;
-        font-size: 11px; font-weight: 600; flex-shrink: 0;
-        transition: background-color .18s ease, border-color .18s ease, color .18s ease;
-      }
-      .chat-live-status-badge.is-web {
-        background: linear-gradient(135deg, #E0F2FE, #CCFBF1);
-        border-color: rgba(13, 148, 136, .24);
-        color: #0F766E;
       }
       .chat-search-pill-wrap {
         align-self: flex-start;
@@ -2777,6 +2752,16 @@
       }
       .chat-search-pill .search-pill-text {
         overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      }
+      @keyframes searchPillPulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.62; }
+      }
+      .chat-search-pill.is-searching {
+        background: #EFF6FF;
+        border-color: #BFDBFE;
+        color: #1D4ED8;
+        animation: searchPillPulse 1.4s ease-in-out infinite;
       }
       .chat-search-pill.is-error {
         background: #FEF2F2;
@@ -2838,36 +2823,6 @@
       .live-websearch-setting-desc {
         font-size: 11.5px; color: var(--on-surface-variant); margin-top: 2px; line-height: 1.45;
       }
-      .chat-screenshare-bar {
-        display: none;
-        align-items: center; justify-content: space-between; gap: 10px;
-        margin: 0 18px 8px; padding: 6px 10px 6px 12px;
-        border-radius: 14px;
-        background: linear-gradient(90deg, rgba(219, 234, 254, .92), rgba(238, 242, 255, .92));
-        border: 1px solid rgba(59, 130, 246, .28);
-        color: #1E40AF; font-size: 12px; font-weight: 600;
-      }
-      .chat-screenshare-bar.visible { display: flex; }
-      .chat-screenshare-bar-left {
-        display: inline-flex; align-items: center; gap: 7px; min-width: 0;
-      }
-      .chat-screenshare-dot {
-        width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
-        background: #2563EB;
-        box-shadow: 0 0 0 3px rgba(37, 99, 235, .24);
-        animation: pulseDot 1.6s ease-in-out infinite;
-      }
-      @keyframes pulseDot {
-        0%, 100% { opacity: 1; transform: scale(1); }
-        50% { opacity: .55; transform: scale(.86); }
-      }
-      .chat-screenshare-stop-btn {
-        border: none; border-radius: 999px; padding: 3px 10px;
-        background: rgba(29, 78, 216, .12); color: #1D4ED8;
-        font-size: 11.5px; font-weight: 700; cursor: pointer; flex-shrink: 0;
-        transition: background-color .16s ease, color .16s ease;
-      }
-      .chat-screenshare-stop-btn:hover { background: #DC2626; color: #fff; }
       .chat-drawer.is-live-active .chat-live-btn.active {
         transform: scale(calc(1 + var(--live-rms, 0) * 0.16));
         transition: transform 0.08s ease-out, background-color .2s ease, box-shadow .2s ease;
@@ -3897,8 +3852,7 @@
         .week-expand-spacer { min-width: 12px; margin-left: auto; }
         .semester-settings-grid { grid-template-columns: 1fr 100px; }
         .slot-editor-row { grid-template-columns: 52px 1fr 1fr 32px; gap: 6px; }
-        .chat-user-actions,
-        .chat-msg-failed-actions { justify-content: flex-end; gap: 5px; }
+        .chat-user-actions { justify-content: flex-end; gap: 4px; }
       }
     </style>
   </head>
@@ -4506,20 +4460,6 @@
       <div class="chat-foot">
         <input type="file" id="chatImageInput" accept="image/*" multiple style="display:none" onchange="handleAttachmentFiles('chat', this.files); this.value='';">
         <input type="file" id="chatFileInput" accept=".pdf,.txt,.md,.csv,.json,image/*" multiple style="display:none" onchange="handleAttachmentFiles('chat', this.files); this.value='';">
-        <div id="chatLiveStatusBar" class="chat-live-status-bar" role="status" aria-live="polite">
-          <span class="chat-live-status-left">
-            <span class="chat-live-status-dot" aria-hidden="true"></span>
-            <span id="chatLiveStatusText">連線中…</span>
-          </span>
-          <span id="chatLiveStatusModeBadge" class="chat-live-status-badge" style="display:none;"></span>
-        </div>
-        <div id="chatScreenShareBar" class="chat-screenshare-bar" role="status" aria-live="polite">
-          <span class="chat-screenshare-bar-left">
-            <span class="chat-screenshare-dot" aria-hidden="true"></span>
-            <span id="chatScreenShareBarText">正在共享畫面給 Gemini Live</span>
-          </span>
-          <button type="button" id="chatScreenShareStopBtn" class="chat-screenshare-stop-btn" onclick="stopLiveScreenShare()">停止</button>
-        </div>
         <div class="chat-composer chat-input-wrap">
           <span id="chatVoiceBadge" class="voice-status-badge" aria-live="polite"></span>
           <div id="chatAttachmentStrip" class="attachment-strip"></div>
@@ -4553,13 +4493,6 @@
               </div>
             </div>
             <div class="chat-toolbar-right">
-              <button type="button" id="chatLiveSearchBtn" class="chat-livesearch-btn" onmousedown="event.preventDefault()" onclick="toggleLiveWebSearch()" title="Google 聯網搜尋" aria-label="Google Web Search">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="9"/>
-                  <path d="M3.6 9h16.8M3.6 15h16.8"/>
-                  <path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z"/>
-                </svg>
-              </button>
               <button type="button" id="chatScreenShareBtn" class="chat-screenshare-btn" onmousedown="event.preventDefault()" onclick="toggleLiveScreenShare()" title="共享畫面給 Gemini Live" aria-label="Share screen with Gemini Live">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="2" y="3" width="20" height="14" rx="2.5"/>
@@ -4810,9 +4743,9 @@
           syllabusPastWeekTag: w => `已過去 · Week ${w}`,
           syllabusPastDateTag: '已過去',
           chatSendFailed: '發送失敗',
-          chatRetryBtn: '↻ 重新發送',
-          chatCopyBtn: '⧉ 複製',
-          chatCopiedBtn: '✓ 已複製',
+          chatRetryBtn: '重新發送',
+          chatCopyBtn: '複製',
+          chatCopiedBtn: '已複製',
           moreCoursesMobile: n => `更多 (${n}) ⌄`,
           allCoursesSheetTitle: '全部科目',
           courseTaskCount: n => `${n} 筆課業`,
@@ -4826,16 +4759,9 @@
           emptyDone: '目前還沒有已完成的任務。',
           liveWebSearchTitle: 'Google 聯網搜尋',
           liveWebSearchDesc: 'Live 語音對話時透過背景代理即時搜尋網路資訊（個人課表與任務一律優先讀取 App 工具）',
-          liveWebSearchOnTitle: 'Google 聯網搜尋：已開啟（App + Web）',
-          liveWebSearchOffTitle: 'Google 聯網搜尋：已關閉（App Only）',
           liveWebSearchBadgeOn: 'App + Web',
           liveWebSearchBadgeOff: 'App Only',
-          liveStatusConnecting: '正在連線 Gemini Live…',
-          liveStatusListening: '聆聽中…',
-          liveStatusSearching: '聯網搜尋中…',
-          liveStatusThinking: '思考中…',
-          liveStatusSpeaking: '說話中…',
-          liveStatusMuted: '麥克風已靜音',
+          liveSearchingPill: q => `🌐 搜尋中：${q}…`,
           liveSourcesLabel: '參考來源'
         },
         'zh-CN': {
@@ -5041,9 +4967,9 @@
           syllabusPastWeekTag: w => `已过去 · Week ${w}`,
           syllabusPastDateTag: '已过去',
           chatSendFailed: '发送失败',
-          chatRetryBtn: '↻ 重新发送',
-          chatCopyBtn: '⧉ 复制',
-          chatCopiedBtn: '✓ 已复制',
+          chatRetryBtn: '重新发送',
+          chatCopyBtn: '复制',
+          chatCopiedBtn: '已复制',
           moreCoursesMobile: n => `更多 (${n}) ⌄`,
           allCoursesSheetTitle: '全部科目',
           courseTaskCount: n => `${n} 项课业`,
@@ -5057,16 +4983,9 @@
           emptyDone: '目前还没有已完成的任务。',
           liveWebSearchTitle: 'Google 联网搜索',
           liveWebSearchDesc: 'Live 语音对话时通过后台代理实时搜索网络信息（个人课表与任务一律优先读取 App 工具）',
-          liveWebSearchOnTitle: 'Google 联网搜索：已开启（App + Web）',
-          liveWebSearchOffTitle: 'Google 联网搜索：已关闭（App Only）',
           liveWebSearchBadgeOn: 'App + Web',
           liveWebSearchBadgeOff: 'App Only',
-          liveStatusConnecting: '正在连接 Gemini Live…',
-          liveStatusListening: '聆听中…',
-          liveStatusSearching: '联网搜索中…',
-          liveStatusThinking: '思考中…',
-          liveStatusSpeaking: '说话中…',
-          liveStatusMuted: '麦克风已静音',
+          liveSearchingPill: q => `🌐 搜索中：${q}…`,
           liveSourcesLabel: '参考来源'
         },
         'en': {
@@ -5272,9 +5191,9 @@
           syllabusPastWeekTag: w => `Past · Week ${w}`,
           syllabusPastDateTag: 'Past',
           chatSendFailed: 'Failed to send',
-          chatRetryBtn: '↻ Retry',
-          chatCopyBtn: '⧉ Copy',
-          chatCopiedBtn: '✓ Copied',
+          chatRetryBtn: 'Retry',
+          chatCopyBtn: 'Copy',
+          chatCopiedBtn: 'Copied',
           moreCoursesMobile: n => `More (${n}) ⌄`,
           allCoursesSheetTitle: 'All Courses',
           courseTaskCount: n => `${n} ${n === 1 ? 'task' : 'tasks'}`,
@@ -5288,16 +5207,9 @@
           emptyDone: 'No completed tasks yet.',
           liveWebSearchTitle: 'Google Web Search',
           liveWebSearchDesc: 'Use background web search tool during Live voice calls (personal tasks & schedule always use App tools first)',
-          liveWebSearchOnTitle: 'Google Web Search: ON (App + Web)',
-          liveWebSearchOffTitle: 'Google Web Search: OFF (App Only)',
           liveWebSearchBadgeOn: 'App + Web',
           liveWebSearchBadgeOff: 'App Only',
-          liveStatusConnecting: 'Connecting to Gemini Live…',
-          liveStatusListening: 'Listening…',
-          liveStatusSearching: 'Searching web…',
-          liveStatusThinking: 'Thinking…',
-          liveStatusSpeaking: 'Speaking…',
-          liveStatusMuted: 'Mic muted',
+          liveSearchingPill: q => `🌐 Searching: ${q}…`,
           liveSourcesLabel: 'Sources'
         }
       };
@@ -5378,9 +5290,6 @@
           $('chatScreenShareBtn').title = sharing ? t('liveScreenShareStopTitle') : t('liveScreenShareTitle');
           $('chatScreenShareBtn').setAttribute('aria-label', $('chatScreenShareBtn').title);
         }
-        if ($('chatScreenShareBarText')) $('chatScreenShareBarText').textContent = t('liveScreenSharingBar');
-        if ($('chatScreenShareStopBtn')) $('chatScreenShareStopBtn').textContent = t('liveScreenStopBtn');
-        if (typeof updateChatLiveSearchUi === 'function') updateChatLiveSearchUi();
         if (typeof updateChatLiveStatusUi === 'function') updateChatLiveStatusUi();
         if (typeof updateSyncCloudButtons === 'function') updateSyncCloudButtons();
       }
@@ -11261,8 +11170,6 @@
           liveSession.usedSearch = next;
         }
         syncLivePrefSummaryLabels();
-        if (typeof updateChatLiveSearchUi === 'function') updateChatLiveSearchUi();
-        if (typeof updateChatLiveStatusUi === 'function') updateChatLiveStatusUi();
       }
 
       function renderLiveWebSearchToggleHtml(scope = 'desktop') {
@@ -12744,7 +12651,7 @@
 
       function saveChatHistorySession() {
         try {
-          const compact = chatHistory.slice(-60).map(m => ({
+          const compact = chatHistory.filter(m => !(m.role === 'search_pill' && m.loading)).slice(-60).map(m => ({
             id: m.id,
             role: m.role,
             text: m.text || '',
@@ -12941,6 +12848,10 @@
         }
       }
 
+      const CHAT_COPY_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
+      const CHAT_CHECK_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`;
+      const CHAT_RETRY_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>`;
+
       function updateChatScreenShareUi() {
         const hasKey = Boolean(getStoredGeminiKey());
         const sharing = Boolean(liveSession.active && liveSession.screenSharing);
@@ -12952,51 +12863,17 @@
           btn.title = label;
           btn.setAttribute('aria-label', label);
         }
-        const bar = $('chatScreenShareBar');
-        if (bar) bar.classList.toggle('visible', sharing);
-        if ($('chatScreenShareBarText')) $('chatScreenShareBarText').textContent = t('liveScreenSharingBar');
-        if ($('chatScreenShareStopBtn')) $('chatScreenShareStopBtn').textContent = t('liveScreenStopBtn');
-      }
-
-      function updateChatLiveSearchUi() {
-        const hasKey = Boolean(getStoredGeminiKey());
-        const btn = $('chatLiveSearchBtn');
-        if (!btn) return;
-        const enabled = isLiveWebSearchEnabled();
-        btn.disabled = !hasKey || !liveSession.active;
-        btn.classList.toggle('active', Boolean(liveSession.active && enabled));
-        const label = enabled ? t('liveWebSearchOnTitle') : t('liveWebSearchOffTitle');
-        btn.title = label;
-        btn.setAttribute('aria-label', label);
-        btn.setAttribute('aria-pressed', String(enabled));
       }
 
       function updateChatLiveStatusUi() {
-        const bar = $('chatLiveStatusBar');
-        const textEl = $('chatLiveStatusText');
-        const badgeEl = $('chatLiveStatusModeBadge');
-        if (!bar || !textEl) return;
+        const drawer = $('chatDrawer');
+        if (!drawer) return;
+        drawer.classList.remove('live-phase-connecting', 'live-phase-listening', 'live-phase-searching', 'live-phase-thinking', 'live-phase-speaking');
         const active = Boolean(typeof liveSession !== 'undefined' && liveSession.active);
-        bar.classList.toggle('visible', active);
-        bar.classList.remove('phase-connecting', 'phase-listening', 'phase-searching', 'phase-thinking', 'phase-speaking', 'phase-muted');
-        if (!active) return;
-
-        const phase = liveSession.phase || (liveSession.wsReady ? (liveSession.muted ? 'muted' : 'listening') : 'connecting');
-        bar.classList.add(`phase-${phase}`);
-        const labelMap = {
-          connecting: t('liveStatusConnecting'),
-          listening: t('liveStatusListening'),
-          searching: t('liveStatusSearching'),
-          thinking: t('liveStatusThinking'),
-          speaking: t('liveStatusSpeaking'),
-          muted: t('liveStatusMuted')
-        };
-        textEl.textContent = liveSession.customStatusText || labelMap[phase] || t('liveStatusListening');
-        if (badgeEl) {
-          badgeEl.style.display = 'inline-flex';
-          const webOn = isLiveWebSearchEnabled();
-          badgeEl.classList.toggle('is-web', webOn);
-          badgeEl.textContent = webOn ? `🌐 ${t('liveWebSearchBadgeOn')}` : t('liveWebSearchBadgeOff');
+        if (!active || liveSession.muted) return;
+        const phase = liveSession.phase || (liveSession.wsReady ? 'listening' : 'connecting');
+        if (phase !== 'muted' && phase !== 'idle') {
+          drawer.classList.add(`live-phase-${phase}`);
         }
       }
 
@@ -13016,7 +12893,6 @@
         }
         updateChatLiveMicUi();
         updateChatScreenShareUi();
-        updateChatLiveSearchUi();
         updateChatLiveStatusUi();
         if ($('chatLiveBtn')) {
           $('chatLiveBtn').disabled = !hasKey;
@@ -13059,6 +12935,15 @@
           }
           if (m.role === 'search_pill') {
             const qText = String(m.query || m.text || '').trim();
+            if (m.loading) {
+              const searchingLabel = t('liveSearchingPill')(qText || '…');
+              return `
+                <div class="chat-search-pill-wrap">
+                  <div class="chat-search-pill is-searching" title="${esc(searchingLabel)}">
+                    <span class="search-pill-text">${esc(searchingLabel)}</span>
+                  </div>
+                </div>`;
+            }
             const hasErr = Boolean(m.errorText);
             const pillLabel = hasErr
               ? `🌐 搜尋「${qText || '…'}」失敗：${m.errorText}`
@@ -13108,16 +12993,18 @@
               </div>`
             : '';
           const isFailedUser = m.role === 'user' && m.status === 'failed';
+          const retryTooltip = isFailedUser && m.errorText
+            ? `${t('chatRetryBtn')} (${m.errorText})`
+            : t('chatRetryBtn');
           return `
-          <div class="chat-msg-wrap ${m.role} ${isFailedUser ? 'is-failed' : ''}">
+          <div class="chat-msg-wrap ${m.role === 'user' ? 'chat-user-msg-wrap ' : ''}${m.role} ${isFailedUser ? 'is-failed' : ''}">
             ${modelTagHtml}
             <div class="chat-bubble">${attHtml}${displayText ? formatChatBubbleHtml(displayText) : ''}</div>
             ${sourcesHtml}
             ${m.role === 'user' ? `
-              <div class="chat-user-actions${isFailedUser ? ' chat-msg-failed-actions' : ''}">
-                ${isFailedUser ? `<span class="chat-failed-label" title="${esc(m.errorText || '')}">${esc(t('chatSendFailed'))}</span>` : ''}
-                <button type="button" class="chat-user-action-btn" onclick="copyChatMessageText('${esc(m.id)}', this)">${esc(t('chatCopyBtn'))}</button>
-                <button type="button" class="chat-user-action-btn${isFailedUser ? ' retry-btn' : ''}" onclick="retryChatMessage('${esc(m.id)}')" ${isChatLoading ? 'disabled' : ''}>${esc(t('chatRetryBtn'))}</button>
+              <div class="chat-user-actions">
+                <button type="button" class="chat-icon-action-btn copy-btn" onclick="copyChatMessageText('${esc(m.id)}', this)" title="${esc(t('chatCopyBtn'))}" aria-label="${esc(t('chatCopyBtn'))}">${CHAT_COPY_SVG}</button>
+                <button type="button" class="chat-icon-action-btn retry-btn" onclick="retryChatMessage('${esc(m.id)}')" title="${esc(retryTooltip)}" aria-label="${esc(t('chatRetryBtn'))}" ${isChatLoading ? 'disabled' : ''}>${CHAT_RETRY_SVG}</button>
               </div>` : ''}
             ${m.role === 'model' ? `
               <div class="chat-model-caption">
@@ -13730,11 +13617,15 @@
         }
         if (copied && btnEl) {
           haptic(6);
-          btnEl.textContent = t('chatCopiedBtn');
+          btnEl.innerHTML = CHAT_CHECK_SVG;
+          btnEl.title = t('chatCopiedBtn');
+          btnEl.setAttribute('aria-label', t('chatCopiedBtn'));
           btnEl.classList.add('is-copied');
           clearTimeout(btnEl._copyResetTimer);
           btnEl._copyResetTimer = setTimeout(() => {
-            btnEl.textContent = t('chatCopyBtn');
+            btnEl.innerHTML = CHAT_COPY_SVG;
+            btnEl.title = t('chatCopyBtn');
+            btnEl.setAttribute('aria-label', t('chatCopyBtn'));
             btnEl.classList.remove('is-copied');
           }, 1500);
         }
@@ -13799,14 +13690,7 @@
       }
 
       function setLiveStatusPhase(nextPhase) {
-        liveSession.customStatusText = '';
         liveSession.phase = nextPhase;
-        updateChatLiveStatusUi();
-      }
-
-      function updateLiveStatus(customText = '', phaseOverride = null) {
-        liveSession.customStatusText = String(customText || '');
-        if (phaseOverride) liveSession.phase = phaseOverride;
         updateChatLiveStatusUi();
       }
 
@@ -13821,27 +13705,57 @@
         }, 550);
       }
 
-      function appendLiveSearchPill(query, sources = [], errorMsg = null) {
+      function createLiveSearchPill(query) {
         const cleanQ = String(query || '').trim();
         if (typeof liveSession !== 'undefined' && liveSession.active) {
           liveSession.currentAiMsgId = null;
         }
+        const pillId = uid('search');
+        chatHistory.push({
+          id: pillId,
+          role: 'search_pill',
+          query: cleanQ,
+          text: cleanQ,
+          loading: true,
+          sources: [],
+          errorText: ''
+        });
+        renderChatDrawer();
+        return pillId;
+      }
+
+      function updateLiveSearchPill(pillId, query, sources = [], errorMsg = null) {
+        const cleanQ = String(query || '').trim();
         const safeSources = Array.isArray(sources)
           ? sources.filter(s => s && /^https?:\/\//i.test(String(s.url || s.uri || '').trim())).slice(0, 4).map(s => ({
               title: String(s.title || '').trim() || String(s.url || s.uri).trim(),
               url: String(s.url || s.uri).trim()
             }))
           : [];
-        chatHistory.push({
-          id: uid('search'),
-          role: 'search_pill',
-          query: cleanQ,
-          text: cleanQ,
-          sources: safeSources,
-          errorText: errorMsg ? String(errorMsg) : ''
-        });
+        const existing = pillId ? chatHistory.find(m => m.id === pillId && m.role === 'search_pill') : null;
+        if (existing) {
+          existing.query = cleanQ;
+          existing.text = cleanQ;
+          existing.loading = false;
+          existing.sources = safeSources;
+          existing.errorText = errorMsg ? String(errorMsg) : '';
+        } else {
+          chatHistory.push({
+            id: pillId || uid('search'),
+            role: 'search_pill',
+            query: cleanQ,
+            text: cleanQ,
+            loading: false,
+            sources: safeSources,
+            errorText: errorMsg ? String(errorMsg) : ''
+          });
+        }
         saveChatHistorySession();
         renderChatDrawer();
+      }
+
+      function appendLiveSearchPill(query, sources = [], errorMsg = null) {
+        updateLiveSearchPill(null, query, sources, errorMsg);
       }
 
       async function executeWebSearchProxy(query) {
@@ -14309,7 +14223,6 @@
               ? [...APP_TOOL_DECLARATIONS, WEB_SEARCH_TOOL_DECLARATION]
               : [...APP_TOOL_DECLARATIONS];
             liveSession.usedSearch = webSearchOn;
-            updateChatLiveSearchUi();
             updateChatLiveStatusUi();
 
             const systemText = buildLiveSystemInstruction(webSearchOn);
@@ -14370,7 +14283,6 @@
           if (msg.setupComplete) {
             liveSession.wsReady = true;
             setLiveStatusPhase(liveSession.muted ? 'muted' : 'listening');
-            updateChatLiveSearchUi();
             playTickChime();
             return;
           }
@@ -14384,11 +14296,12 @@
                 let result;
                 if (fc.name === 'web_search') {
                   const q = String(fc.args?.query || '').trim();
-                  updateLiveStatus(`🌐 正在搜尋「${q || '...'}」...`, 'searching');
+                  setLiveStatusPhase('searching');
+                  const pillId = createLiveSearchPill(q);
                   result = await executeWebSearchProxy(q);
-                  appendLiveSearchPill(q, result.ok ? (result.sources || []) : [], result.ok ? null : result.error);
+                  updateLiveSearchPill(pillId, q, result.ok ? (result.sources || []) : [], result.ok ? null : result.error);
                   if (liveSession.active) {
-                    updateLiveStatus('', liveSession.muted ? 'muted' : 'listening');
+                    setLiveStatusPhase(liveSession.muted ? 'muted' : 'listening');
                   }
                 } else {
                   setLiveStatusPhase('thinking');
@@ -14505,11 +14418,6 @@
             stopLiveVoiceSession(true);
           }
         };
-      }
-
-      function toggleLiveWebSearch() {
-        haptic(8);
-        setLiveWebSearchEnabled(!isLiveWebSearchEnabled());
       }
 
       async function startLiveVoiceSession(playCtxResumePromise = null) {
