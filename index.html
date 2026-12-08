@@ -2767,6 +2767,11 @@
         background: #FEF2F2;
         border-color: #FECACA;
         color: #B91C1C;
+        border-radius: 14px;
+      }
+      .chat-search-pill.is-error .search-pill-text {
+        white-space: normal;
+        word-break: break-word;
       }
       .chat-search-sources {
         display: flex; flex-wrap: wrap; align-items: center; gap: 5px;
@@ -2809,19 +2814,6 @@
       }
       .chat-grounding-chip span {
         overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-      }
-      .live-websearch-setting-row {
-        display: flex; align-items: center; justify-content: space-between; gap: 12px;
-        padding: 10px 12px; margin-bottom: 12px;
-        border-radius: 12px; background: #F8FAFC; border: 1px solid #E2E8F0;
-      }
-      .live-websearch-setting-text { min-width: 0; flex: 1; }
-      .live-websearch-setting-title {
-        font-size: 13px; font-weight: 600; color: var(--on-surface);
-        display: flex; align-items: center; gap: 6px;
-      }
-      .live-websearch-setting-desc {
-        font-size: 11.5px; color: var(--on-surface-variant); margin-top: 2px; line-height: 1.45;
       }
       .chat-drawer.is-live-active .chat-live-btn.active {
         transform: scale(calc(1 + var(--live-rms, 0) * 0.16));
@@ -11154,45 +11146,11 @@
         return '<span class="voice-gender-badge neutral" aria-hidden="true">◦</span>';
       }
 
-      const LIVE_WEB_SEARCH_KEY = 'mindnote_live_web_search';
-
-      function isLiveWebSearchEnabled() {
-        return localStorage.getItem(LIVE_WEB_SEARCH_KEY) !== '0';
-      }
-
-      function setLiveWebSearchEnabled(enabled) {
-        const next = Boolean(enabled);
-        localStorage.setItem(LIVE_WEB_SEARCH_KEY, next ? '1' : '0');
-        document.querySelectorAll('[data-live-websearch-toggle]').forEach(cb => {
-          cb.checked = next;
-        });
-        if (typeof liveSession !== 'undefined' && liveSession.active) {
-          liveSession.usedSearch = next;
-        }
-        syncLivePrefSummaryLabels();
-      }
-
-      function renderLiveWebSearchToggleHtml(scope = 'desktop') {
-        const checked = isLiveWebSearchEnabled();
-        return `
-          <div class="live-websearch-setting-row">
-            <div class="live-websearch-setting-text">
-              <div class="live-websearch-setting-title">🌐 <span>${esc(t('liveWebSearchTitle'))}</span></div>
-              <div class="live-websearch-setting-desc">${esc(t('liveWebSearchDesc'))}</div>
-            </div>
-            <label class="chat-switch" style="flex-shrink:0;" aria-label="${esc(t('liveWebSearchTitle'))}">
-              <input type="checkbox" data-live-websearch-toggle="${esc(scope)}" ${checked ? 'checked' : ''} onchange="setLiveWebSearchEnabled(this.checked)">
-              <span class="chat-switch-track"></span>
-            </label>
-          </div>`;
-      }
-
       function formatLiveVoiceSummary() {
         const v = getVoiceObjectByName(getStoredLiveVoice());
         const pace = getStoredLivePace();
         const gWord = formatVoiceGenderWord(v.gender);
-        const webTag = isLiveWebSearchEnabled() ? ` · ${t('liveWebSearchBadgeOn')}` : '';
-        return `${v.name}${gWord ? ` (${gWord})` : ''} · ${pace.toFixed(2)}x${webTag}`;
+        return `${v.name}${gWord ? ` (${gWord})` : ''} · ${pace.toFixed(2)}x`;
       }
 
       function getLivePaceLabel(pace) {
@@ -11828,7 +11786,6 @@
         const selectedVoice = getVoiceObjectByName(getStoredLiveVoice());
         return `
           <div class="live-voice-pref-box">
-            ${renderLiveWebSearchToggleHtml('desktop')}
             <label class="field-label">${esc(t('liveVoiceLabel'))}</label>
             <div class="custom-select" id="customSelect-liveVoice">
               <button type="button" class="custom-select-trigger" onclick="toggleCustomSelect('liveVoice', event)">
@@ -11928,10 +11885,7 @@
           if (k) fetchAvailableVoices(k, { silent: true });
           bodyEl.innerHTML = `
             <div class="mobile-subpage-pace-card" style="padding:12px 14px;">
-              ${renderLiveWebSearchToggleHtml('mobile')}
-              <div style="margin-top:4px;">
-                ${renderLivePaceControlHtml('mobileLivePaceSlider', 'mobileLivePacePreviewBtn', 'mobileLivePaceSampleText')}
-              </div>
+              ${renderLivePaceControlHtml('mobileLivePaceSlider', 'mobileLivePacePreviewBtn', 'mobileLivePaceSampleText')}
             </div>
             <div class="mobile-subpage-voice-card">
               ${renderVoiceFilterBarHtml('mobile')}
@@ -13242,21 +13196,15 @@
         return buildChatSystemInstruction();
       }
 
-      function buildLiveSystemInstruction(searchEnabled = false) {
+      function buildLiveSystemInstruction() {
         const selectedPace = typeof getStoredLivePace === 'function' ? getStoredLivePace() : 1.0;
         const paceInstruction = typeof getLivePaceInstruction === 'function' ? getLivePaceInstruction(selectedPace) : '';
-        const routingRules = searchEnabled
-          ? [
-              `[工具呼叫規則 — 嚴格遵守]:`,
-              `1. 涉及用戶個人筆記、課表、課程進度與待辦事項，優先查閱系統上下文快照並使用 App 工具（create_notes、update_note、delete_note、navigate_view）。`,
-              `2. 當用戶要求查詢即時價格、股價、天氣、新聞、外部知識或明確說『幫我用 Google 搜尋』時，請直接呼叫 web_search 工具取得即時結果後口頭簡潔回覆，絕對不要回答自己無法聯網。`,
-              `3. 日常寒暄、閒聊或簡單討論請勿呼叫 web_search，保持最低語音延遲；回覆 web_search 結果時請濃縮為自然簡潔的口語摘要，不要朗讀網址。`
-            ].join('\n')
-          : [
-              `[工具呼叫規則]:`,
-              `1. 涉及用戶個人筆記、課表、課程進度與待辦事項，優先查閱系統上下文快照並使用 App 工具（create_notes、update_note、delete_note、navigate_view）。`,
-              `2. 目前用戶已關閉聯網搜尋開關（App Only 模式）。`
-            ].join('\n');
+        const routingRules = [
+          `[工具呼叫規則 — 嚴格遵守]:`,
+          `1. 涉及用戶個人筆記、課表、課程進度與待辦事項，優先查閱系統上下文快照並使用 App 工具（create_notes、update_note、delete_note、navigate_view）。`,
+          `2. 你隨時具備 web_search 聯網能力。當用戶詢問股價、價格、天氣、新聞或任何外部資訊時，請直接呼叫 web_search 工具查詢後再回覆，切勿回覆未開啟聯網。`,
+          `3. 日常寒暄、閒聊或簡單討論請勿呼叫 web_search，保持最低語音延遲；回覆 web_search 結果時請濃縮為自然簡潔的口語摘要，不要朗讀網址。`
+        ].join('\n');
         return [buildChatSystemInstruction(), routingRules, paceInstruction].filter(Boolean).join('\n\n');
       }
 
@@ -13759,9 +13707,6 @@
       }
 
       async function executeWebSearchProxy(query) {
-        if (!isLiveWebSearchEnabled()) {
-          return { ok: false, error: '用戶目前已關閉聯網搜尋開關（App Only 模式）' };
-        }
         const cleanQuery = String(query || '').trim();
         if (!cleanQuery) return { ok: false, error: '缺少搜尋關鍵字' };
 
@@ -13795,8 +13740,15 @@
 
           if (!res.ok) {
             const errData = await res.json().catch(() => ({}));
-            const msg = errData?.error?.message || `HTTP ${res.status}`;
-            return { ok: false, error: `聯網搜尋失敗：${msg}` };
+            const errMsg = errData?.error?.message || res.statusText || 'Unknown error';
+            console.error('[Live web_search Proxy Error]', {
+              status: res.status,
+              model: fastModel,
+              query: cleanQuery,
+              message: errMsg,
+              error: errData
+            });
+            return { ok: false, error: `HTTP ${res.status} (${fastModel}): ${errMsg}` };
           }
 
           const data = await res.json();
@@ -13829,8 +13781,13 @@
             sources
           };
         } catch (err) {
+          console.error('[Live web_search Proxy Exception]', {
+            model: fastModel,
+            query: cleanQuery,
+            err
+          });
           if (err?.name === 'AbortError') {
-            return { ok: false, error: '聯網搜尋逾時，請稍後再試' };
+            return { ok: false, error: `聯網搜尋逾時 (${fastModel})，請稍後再試` };
           }
           return { ok: false, error: err?.message || '聯網搜尋發生錯誤' };
         } finally {
@@ -14218,14 +14175,11 @@
           }
           try {
             const selectedVoice = typeof getStoredLiveVoice === 'function' ? getStoredLiveVoice() : 'Zephyr';
-            const webSearchOn = isLiveWebSearchEnabled();
-            const liveDeclarations = webSearchOn
-              ? [...APP_TOOL_DECLARATIONS, WEB_SEARCH_TOOL_DECLARATION]
-              : [...APP_TOOL_DECLARATIONS];
-            liveSession.usedSearch = webSearchOn;
+            const liveDeclarations = [...APP_TOOL_DECLARATIONS, WEB_SEARCH_TOOL_DECLARATION];
+            liveSession.usedSearch = true;
             updateChatLiveStatusUi();
 
-            const systemText = buildLiveSystemInstruction(webSearchOn);
+            const systemText = buildLiveSystemInstruction();
             ws.send(JSON.stringify({
               setup: {
                 model: `models/${liveModelId}`,
@@ -14433,7 +14387,7 @@
         liveSession.active = true;
         liveSession.muted = false;
         liveSession.wsReady = false;
-        liveSession.usedSearch = isLiveWebSearchEnabled();
+        liveSession.usedSearch = true;
         liveSession.phase = 'connecting';
         liveSession.customStatusText = '';
         liveSession.hadError = false;
@@ -15069,6 +15023,7 @@
 
       // Boot & Liquid-Mercury Nav Indicator Sync
       function boot() {
+        try { localStorage.removeItem('mindnote_live_web_search'); } catch (e) {}
         initSingleFilePwa();
         initExitBackGuard();
         initFormTimePickerOptions();
