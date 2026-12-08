@@ -2686,9 +2686,6 @@
       .chat-livesearch-btn.active:hover:not(:disabled) {
         background: #BFDBFE; color: #1E40AF;
       }
-      .chat-livesearch-btn.is-unsupported {
-        background: #F1F5F9; color: #94A3B8;
-      }
       #chatVoiceBtn.is-live-muted {
         background: #FEE2E2 !important;
         color: #DC2626 !important;
@@ -2754,12 +2751,56 @@
       }
       .chat-live-status-badge {
         display: inline-flex; align-items: center; gap: 4px;
-        padding: 2px 8px; border-radius: 999px;
-        background: rgba(15, 23, 42, .05); color: #475569;
+        padding: 2px 9px; border-radius: 999px;
+        background: #F1F5F9; border: 1px solid #E2E8F0; color: #64748B;
         font-size: 11px; font-weight: 600; flex-shrink: 0;
+        transition: background-color .18s ease, border-color .18s ease, color .18s ease;
       }
       .chat-live-status-badge.is-web {
-        background: rgba(37, 99, 235, .10); color: #1D4ED8;
+        background: linear-gradient(135deg, #E0F2FE, #CCFBF1);
+        border-color: rgba(13, 148, 136, .24);
+        color: #0F766E;
+      }
+      .chat-search-pill-wrap {
+        align-self: flex-start;
+        display: flex; flex-direction: column; align-items: flex-start; gap: 5px;
+        max-width: 92%;
+        margin: 2px 0;
+      }
+      .chat-search-pill {
+        display: inline-flex; align-items: center; gap: 6px;
+        padding: 5px 11px; border-radius: 999px;
+        background: #F1F5F9;
+        border: 1px solid #CBD5E1;
+        color: #334155; font-size: 11.5px; font-weight: 600; line-height: 1.35;
+        max-width: 100%;
+      }
+      .chat-search-pill .search-pill-text {
+        overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      }
+      .chat-search-pill.is-error {
+        background: #FEF2F2;
+        border-color: #FECACA;
+        color: #B91C1C;
+      }
+      .chat-search-sources {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 5px;
+        padding-left: 2px;
+      }
+      .chat-search-source-chip {
+        display: inline-flex; align-items: center; gap: 4px;
+        max-width: 195px; height: 22px; padding: 0 8px;
+        border-radius: 999px;
+        background: #F8FAFC; border: 1px solid #DBEAFE;
+        color: #2563EB; font-size: 11px; font-weight: 500;
+        text-decoration: none;
+        transition: background-color .16s ease, border-color .16s ease, color .16s ease;
+      }
+      .chat-search-source-chip:hover {
+        background: #EFF6FF; border-color: #93C5FD; color: #1D4ED8;
+      }
+      .chat-search-source-chip span {
+        overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
       }
       .chat-grounding-sources {
         display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
@@ -4784,19 +4825,17 @@
           emptyOverdue: '太棒了！目前沒有逾期任務。',
           emptyDone: '目前還沒有已完成的任務。',
           liveWebSearchTitle: 'Google 聯網搜尋',
-          liveWebSearchDesc: 'Live 語音對話時自動查詢即時資訊與學術百科（個人課表與任務一律優先讀取 App 工具）',
-          liveWebSearchOnTitle: 'Google 聯網搜尋：已開啟（點擊關閉以降低延遲）',
-          liveWebSearchOffTitle: 'Google 聯網搜尋：已關閉（點擊開啟）',
-          liveWebSearchUnsupportedTitle: '目前 Live 模型不支援同時聯網（已切換為純 App 模式）',
-          liveWebSearchBadgeOn: '聯網已開',
-          liveWebSearchBadgeOff: '純 App 模式',
+          liveWebSearchDesc: 'Live 語音對話時透過背景代理即時搜尋網路資訊（個人課表與任務一律優先讀取 App 工具）',
+          liveWebSearchOnTitle: 'Google 聯網搜尋：已開啟（App + Web）',
+          liveWebSearchOffTitle: 'Google 聯網搜尋：已關閉（App Only）',
+          liveWebSearchBadgeOn: 'App + Web',
+          liveWebSearchBadgeOff: 'App Only',
           liveStatusConnecting: '正在連線 Gemini Live…',
           liveStatusListening: '聆聽中…',
-          liveStatusSearching: '思考 / 檢索中…',
+          liveStatusSearching: '聯網搜尋中…',
           liveStatusThinking: '思考中…',
           liveStatusSpeaking: '說話中…',
           liveStatusMuted: '麥克風已靜音',
-          liveSearchFallbackToast: '目前 Live 模型節點不支援同時聯網，已自動切換為純 App 操作模式',
           liveSourcesLabel: '參考來源'
         },
         'zh-CN': {
@@ -5017,19 +5056,17 @@
           emptyOverdue: '太棒了！目前没有逾期任务。',
           emptyDone: '目前还没有已完成的任务。',
           liveWebSearchTitle: 'Google 联网搜索',
-          liveWebSearchDesc: 'Live 语音对话时自动查询实时信息与学术百科（个人课表与任务一律优先读取 App 工具）',
-          liveWebSearchOnTitle: 'Google 联网搜索：已开启（点击关闭以降低延迟）',
-          liveWebSearchOffTitle: 'Google 联网搜索：已关闭（点击开启）',
-          liveWebSearchUnsupportedTitle: '当前 Live 模型不支持同时联网（已切换为纯 App 模式）',
-          liveWebSearchBadgeOn: '联网已开',
-          liveWebSearchBadgeOff: '纯 App 模式',
+          liveWebSearchDesc: 'Live 语音对话时通过后台代理实时搜索网络信息（个人课表与任务一律优先读取 App 工具）',
+          liveWebSearchOnTitle: 'Google 联网搜索：已开启（App + Web）',
+          liveWebSearchOffTitle: 'Google 联网搜索：已关闭（App Only）',
+          liveWebSearchBadgeOn: 'App + Web',
+          liveWebSearchBadgeOff: 'App Only',
           liveStatusConnecting: '正在连接 Gemini Live…',
           liveStatusListening: '聆听中…',
-          liveStatusSearching: '思考 / 检索中…',
+          liveStatusSearching: '联网搜索中…',
           liveStatusThinking: '思考中…',
           liveStatusSpeaking: '说话中…',
           liveStatusMuted: '麦克风已静音',
-          liveSearchFallbackToast: '当前 Live 模型节点不支持同时联网，已自动切换为纯 App 操作模式',
           liveSourcesLabel: '参考来源'
         },
         'en': {
@@ -5250,19 +5287,17 @@
           emptyOverdue: 'Great! No overdue tasks.',
           emptyDone: 'No completed tasks yet.',
           liveWebSearchTitle: 'Google Web Search',
-          liveWebSearchDesc: 'Enable live web grounding for real-time facts & references (personal tasks/schedule always use App tools first)',
-          liveWebSearchOnTitle: 'Google Web Search: ON (click to disable for lower latency)',
-          liveWebSearchOffTitle: 'Google Web Search: OFF (click to enable)',
-          liveWebSearchUnsupportedTitle: 'Current Live model does not support mixed Web Search (App-only mode)',
-          liveWebSearchBadgeOn: 'Web On',
+          liveWebSearchDesc: 'Use background web search tool during Live voice calls (personal tasks & schedule always use App tools first)',
+          liveWebSearchOnTitle: 'Google Web Search: ON (App + Web)',
+          liveWebSearchOffTitle: 'Google Web Search: OFF (App Only)',
+          liveWebSearchBadgeOn: 'App + Web',
           liveWebSearchBadgeOff: 'App Only',
           liveStatusConnecting: 'Connecting to Gemini Live…',
           liveStatusListening: 'Listening…',
-          liveStatusSearching: 'Thinking / Searching…',
+          liveStatusSearching: 'Searching web…',
           liveStatusThinking: 'Thinking…',
           liveStatusSpeaking: 'Speaking…',
           liveStatusMuted: 'Mic muted',
-          liveSearchFallbackToast: 'Current Live model does not support mixed Web Search; auto-switched to App-only mode',
           liveSourcesLabel: 'Sources'
         }
       };
@@ -11211,30 +11246,23 @@
       }
 
       const LIVE_WEB_SEARCH_KEY = 'mindnote_live_web_search';
-      const unsupportedLiveSearchModels = new Set();
 
       function isLiveWebSearchEnabled() {
         return localStorage.getItem(LIVE_WEB_SEARCH_KEY) !== '0';
       }
 
-      function setLiveWebSearchEnabled(enabled, opts = {}) {
+      function setLiveWebSearchEnabled(enabled) {
         const next = Boolean(enabled);
         localStorage.setItem(LIVE_WEB_SEARCH_KEY, next ? '1' : '0');
         document.querySelectorAll('[data-live-websearch-toggle]').forEach(cb => {
           cb.checked = next;
         });
+        if (typeof liveSession !== 'undefined' && liveSession.active) {
+          liveSession.usedSearch = next;
+        }
         syncLivePrefSummaryLabels();
         if (typeof updateChatLiveSearchUi === 'function') updateChatLiveSearchUi();
         if (typeof updateChatLiveStatusUi === 'function') updateChatLiveStatusUi();
-        if (!opts.skipReconnect && typeof liveSession !== 'undefined' && liveSession.active) {
-          if (next && unsupportedLiveSearchModels.has(liveSession.modelName)) {
-            showToast(t('liveSearchFallbackToast'), 'api');
-            return;
-          }
-          if (typeof reconnectLiveWebSocketWithCurrentSettings === 'function') {
-            reconnectLiveWebSocketWithCurrentSettings();
-          }
-        }
       }
 
       function renderLiveWebSearchToggleHtml(scope = 'desktop') {
@@ -12709,7 +12737,7 @@
           const raw = sessionStorage.getItem(CHAT_SESSION_KEY);
           const parsed = raw ? JSON.parse(raw) : [];
           if (Array.isArray(parsed)) {
-            chatHistory = parsed.filter(m => m && (m.role === 'user' || m.role === 'model' || m.role === 'divider' || m.role === 'system' || m.role === 'tool_action')).slice(-60);
+            chatHistory = parsed.filter(m => m && (m.role === 'user' || m.role === 'model' || m.role === 'divider' || m.role === 'system' || m.role === 'tool_action' || m.role === 'search_pill')).slice(-60);
           }
         } catch (e) {}
       }
@@ -12720,10 +12748,14 @@
             id: m.id,
             role: m.role,
             text: m.text || '',
+            query: m.query || '',
             modelUsed: m.modelUsed || '',
             status: m.status || '',
             errorText: m.errorText || '',
             isLive: Boolean(m.isLive),
+            sources: Array.isArray(m.sources)
+              ? m.sources.slice(0, 6).map(s => ({ title: s.title || '', url: s.url || s.uri || '' }))
+              : [],
             groundingSources: Array.isArray(m.groundingSources)
               ? m.groundingSources.slice(0, 8).map(s => ({ title: s.title || '', uri: s.uri || '' }))
               : [],
@@ -12930,15 +12962,10 @@
         const hasKey = Boolean(getStoredGeminiKey());
         const btn = $('chatLiveSearchBtn');
         if (!btn) return;
-        const activeModel = liveSession.active ? liveSession.modelName : getStoredLiveModel();
-        const isUnsupported = Boolean(activeModel && unsupportedLiveSearchModels.has(activeModel));
-        const enabled = isLiveWebSearchEnabled() && !isUnsupported;
+        const enabled = isLiveWebSearchEnabled();
         btn.disabled = !hasKey || !liveSession.active;
         btn.classList.toggle('active', Boolean(liveSession.active && enabled));
-        btn.classList.toggle('is-unsupported', Boolean(liveSession.active && isUnsupported));
-        const label = isUnsupported
-          ? t('liveWebSearchUnsupportedTitle')
-          : (isLiveWebSearchEnabled() ? t('liveWebSearchOnTitle') : t('liveWebSearchOffTitle'));
+        const label = enabled ? t('liveWebSearchOnTitle') : t('liveWebSearchOffTitle');
         btn.title = label;
         btn.setAttribute('aria-label', label);
         btn.setAttribute('aria-pressed', String(enabled));
@@ -12964,10 +12991,10 @@
           speaking: t('liveStatusSpeaking'),
           muted: t('liveStatusMuted')
         };
-        textEl.textContent = labelMap[phase] || t('liveStatusListening');
+        textEl.textContent = liveSession.customStatusText || labelMap[phase] || t('liveStatusListening');
         if (badgeEl) {
           badgeEl.style.display = 'inline-flex';
-          const webOn = Boolean(liveSession.usedSearch);
+          const webOn = isLiveWebSearchEnabled();
           badgeEl.classList.toggle('is-web', webOn);
           badgeEl.textContent = webOn ? `🌐 ${t('liveWebSearchBadgeOn')}` : t('liveWebSearchBadgeOff');
         }
@@ -13029,6 +13056,33 @@
           }
           if (m.role === 'tool_action') {
             return `<div class="chat-tool-pill"><span class="tool-spark" aria-hidden="true">✦</span><span>${esc(m.text)}</span></div>`;
+          }
+          if (m.role === 'search_pill') {
+            const qText = String(m.query || m.text || '').trim();
+            const hasErr = Boolean(m.errorText);
+            const pillLabel = hasErr
+              ? `🌐 搜尋「${qText || '…'}」失敗：${m.errorText}`
+              : `🌐 已透過 Google 搜尋：${qText}`;
+            const validLinks = Array.isArray(m.sources)
+              ? m.sources.filter(s => s && /^https?:\/\//i.test(String(s.url || s.uri || '').trim())).slice(0, 4)
+              : [];
+            const linksHtml = validLinks.length
+              ? `<div class="chat-search-sources">${validLinks.map(s => {
+                  const href = String(s.url || s.uri).trim();
+                  let title = String(s.title || '').trim();
+                  if (!title) {
+                    try { title = new URL(href).hostname.replace(/^www\./, ''); } catch (e) { title = href; }
+                  }
+                  return `<a class="chat-search-source-chip" href="${esc(href)}" target="_blank" rel="noopener noreferrer" title="${esc(title)}"><span>${esc(title)}</span></a>`;
+                }).join('')}</div>`
+              : '';
+            return `
+              <div class="chat-search-pill-wrap">
+                <div class="chat-search-pill${hasErr ? ' is-error' : ''}" title="${esc(pillLabel)}">
+                  <span class="search-pill-text">${esc(pillLabel)}</span>
+                </div>
+                ${linksHtml}
+              </div>`;
           }
           const attHtml = (m.attachments && m.attachments.length)
             ? `<div class="chat-msg-attachments">${m.attachments.map(a =>
@@ -13165,6 +13219,21 @@
         }
       ];
 
+      const WEB_SEARCH_TOOL_DECLARATION = {
+        name: 'web_search',
+        description: '透過 Google 搜尋即時外部網路資訊（商品價格、股價、天氣、最新新聞、學術名詞查證或任何公開事實）。凡涉及用戶個人課表、作業、考試日期或筆記卡片請勿使用此工具。',
+        parameters: {
+          type: 'OBJECT',
+          properties: {
+            query: {
+              type: 'STRING',
+              description: '精準的 Google 搜尋關鍵字'
+            }
+          },
+          required: ['query']
+        }
+      };
+
       function getTabDisplayName(tab) {
         const map = {
           home: t('navHome'),
@@ -13291,12 +13360,16 @@
         const paceInstruction = typeof getLivePaceInstruction === 'function' ? getLivePaceInstruction(selectedPace) : '';
         const routingRules = searchEnabled
           ? [
-              `[Live Tool Routing Priority — STRICT]:`,
-              `1. 個人資料與 App 控制絕對優先：只要問題涉及使用者的個人課表、課程進度、學期週次、考試與作業日期、待辦任務或筆記卡片，一律直接從上方 MindNote Context 快照讀取並呼叫 App 內建工具（create_notes / update_note / delete_note / navigate_view），嚴禁使用 Google Search 聯網搜尋個人資料。`,
-              `2. 僅在外部知識查詢時聯網：只有當使用者明確詢問外部即時資訊（如天氣、新聞、最新日期事件）、客觀百科知識或學術名詞／原理查證時，才呼叫 Google Search。`,
-              `3. 低延遲語音風格：日常寒暄、閒聊或簡單靈感討論請勿觸發聯網，保持最低語音延遲；若觸發 Google Search，請將搜尋結果濃縮為簡明自然的口語回答（不要朗讀冗長網址）。`
+              `[工具呼叫規則 — 嚴格遵守]:`,
+              `1. 涉及用戶個人筆記、課表、課程進度與待辦事項，優先查閱系統上下文快照並使用 App 工具（create_notes、update_note、delete_note、navigate_view）。`,
+              `2. 當用戶要求查詢即時價格、股價、天氣、新聞、外部知識或明確說『幫我用 Google 搜尋』時，請直接呼叫 web_search 工具取得即時結果後口頭簡潔回覆，絕對不要回答自己無法聯網。`,
+              `3. 日常寒暄、閒聊或簡單討論請勿呼叫 web_search，保持最低語音延遲；回覆 web_search 結果時請濃縮為自然簡潔的口語摘要，不要朗讀網址。`
             ].join('\n')
-          : '';
+          : [
+              `[工具呼叫規則]:`,
+              `1. 涉及用戶個人筆記、課表、課程進度與待辦事項，優先查閱系統上下文快照並使用 App 工具（create_notes、update_note、delete_note、navigate_view）。`,
+              `2. 目前用戶已關閉聯網搜尋開關（App Only 模式）。`
+            ].join('\n');
         return [buildChatSystemInstruction(), routingRules, paceInstruction].filter(Boolean).join('\n\n');
       }
 
@@ -13680,9 +13753,9 @@
         screenTimer: 0,
         ws: null,
         wsReady: false,
-        reconnecting: false,
         usedSearch: false,
         phase: 'idle',
+        customStatusText: '',
         waitTimer: 0,
         hadError: false,
         userInitiatedClose: false,
@@ -13726,7 +13799,14 @@
       }
 
       function setLiveStatusPhase(nextPhase) {
+        liveSession.customStatusText = '';
         liveSession.phase = nextPhase;
+        updateChatLiveStatusUi();
+      }
+
+      function updateLiveStatus(customText = '', phaseOverride = null) {
+        liveSession.customStatusText = String(customText || '');
+        if (phaseOverride) liveSession.phase = phaseOverride;
         updateChatLiveStatusUi();
       }
 
@@ -13736,9 +13816,112 @@
         liveSession.waitTimer = setTimeout(() => {
           liveSession.waitTimer = 0;
           if (!liveSession.active || !liveSession.wsReady) return;
-          if (liveSession.activeAudioSources.length > 0 || liveSession.phase === 'speaking') return;
-          setLiveStatusPhase(liveSession.usedSearch ? 'searching' : 'thinking');
+          if (liveSession.activeAudioSources.length > 0 || liveSession.phase === 'speaking' || liveSession.phase === 'searching') return;
+          setLiveStatusPhase('thinking');
         }, 550);
+      }
+
+      function appendLiveSearchPill(query, sources = [], errorMsg = null) {
+        const cleanQ = String(query || '').trim();
+        if (typeof liveSession !== 'undefined' && liveSession.active) {
+          liveSession.currentAiMsgId = null;
+        }
+        const safeSources = Array.isArray(sources)
+          ? sources.filter(s => s && /^https?:\/\//i.test(String(s.url || s.uri || '').trim())).slice(0, 4).map(s => ({
+              title: String(s.title || '').trim() || String(s.url || s.uri).trim(),
+              url: String(s.url || s.uri).trim()
+            }))
+          : [];
+        chatHistory.push({
+          id: uid('search'),
+          role: 'search_pill',
+          query: cleanQ,
+          text: cleanQ,
+          sources: safeSources,
+          errorText: errorMsg ? String(errorMsg) : ''
+        });
+        saveChatHistorySession();
+        renderChatDrawer();
+      }
+
+      async function executeWebSearchProxy(query) {
+        if (!isLiveWebSearchEnabled()) {
+          return { ok: false, error: '用戶目前已關閉聯網搜尋開關（App Only 模式）' };
+        }
+        const cleanQuery = String(query || '').trim();
+        if (!cleanQuery) return { ok: false, error: '缺少搜尋關鍵字' };
+
+        const apiKey = (typeof getStoredGeminiKey === 'function' ? getStoredGeminiKey() : '').trim();
+        if (!apiKey) return { ok: false, error: '尚未設定 Gemini API Key' };
+
+        const fastModel = (typeof getStoredLiteModel === 'function' ? getStoredLiteModel() : '') || 'gemini-2.5-flash-lite';
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 12000);
+
+        try {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(fastModel)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            signal: controller.signal,
+            body: JSON.stringify({
+              contents: [{
+                role: 'user',
+                parts: [{
+                  text: `請使用 Google 搜尋查詢以下問題，直接給出最新、精準的數據、價格或事實重點（繁體中文、精簡適合語音播報，200字以內）：\n${cleanQuery}`
+                }]
+              }],
+              tools: [{ googleSearch: {} }],
+              generationConfig: {
+                temperature: 0.1,
+                maxOutputTokens: 512
+              }
+            })
+          });
+
+          if (!res.ok) {
+            const errData = await res.json().catch(() => ({}));
+            const msg = errData?.error?.message || `HTTP ${res.status}`;
+            return { ok: false, error: `聯網搜尋失敗：${msg}` };
+          }
+
+          const data = await res.json();
+          const parts = data?.candidates?.[0]?.content?.parts || [];
+          const answer = parts
+            .filter(p => !p.thought && typeof p.text === 'string')
+            .map(p => p.text)
+            .join('\n')
+            .trim();
+
+          const chunks = data?.candidates?.[0]?.groundingMetadata?.groundingChunks || [];
+          const seenUrls = new Set();
+          const sources = [];
+          for (const c of chunks) {
+            const rawUrl = String(c?.web?.uri || '').trim();
+            if (!/^https?:\/\//i.test(rawUrl) || seenUrls.has(rawUrl)) continue;
+            seenUrls.add(rawUrl);
+            let title = String(c?.web?.title || '').trim();
+            if (!title) {
+              try { title = new URL(rawUrl).hostname.replace(/^www\./, ''); } catch (e) { title = rawUrl; }
+            }
+            sources.push({ title, url: rawUrl });
+            if (sources.length >= 4) break;
+          }
+
+          return {
+            ok: true,
+            query: cleanQuery,
+            answer: answer || '查無明確結果',
+            sources
+          };
+        } catch (err) {
+          if (err?.name === 'AbortError') {
+            return { ok: false, error: '聯網搜尋逾時，請稍後再試' };
+          }
+          return { ok: false, error: err?.message || '聯網搜尋發生錯誤' };
+        } finally {
+          clearTimeout(timer);
+        }
       }
 
       function extractGroundingSourcesFromMetadata(meta) {
@@ -14094,17 +14277,13 @@
         return null;
       }
 
-      function connectLiveWebSocket(apiKey, options = {}) {
+      function connectLiveWebSocket(apiKey) {
         if (!liveSession.active) return;
-        const forceDisableSearch = Boolean(options && options.forceDisableSearch);
         const liveModelId = liveSession.modelName;
-        let setupCompleted = false;
-        let usedSearchInThisAttempt = false;
 
         clearLiveWaitTimer();
         liveSession.wsReady = false;
         liveSession.hadError = false;
-        liveSession.reconnecting = false;
         setLiveStatusPhase('connecting');
 
         const wsUrl = `wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=${encodeURIComponent(apiKey)}`;
@@ -14118,19 +14297,6 @@
         }
         liveSession.ws = ws;
 
-        const triggerSearchAutoFallback = () => {
-          unsupportedLiveSearchModels.add(liveModelId);
-          console.warn('[Gemini Live] Model rejected mixed googleSearch + functionDeclarations, auto-falling back:', liveModelId);
-          liveSession.ws = null;
-          liveSession.wsReady = false;
-          liveSession.hadError = false;
-          liveSession.usedSearch = false;
-          try { ws.onopen = null; ws.onmessage = null; ws.onerror = null; ws.onclose = null; ws.close(1000, 'Fallback'); } catch (e) {}
-          showToast(t('liveSearchFallbackToast'), 'api');
-          updateChatLiveSearchUi();
-          connectLiveWebSocket(apiKey, { forceDisableSearch: true });
-        };
-
         ws.onopen = () => {
           if (!liveSession.active || ws !== liveSession.ws) {
             try { ws.close(); } catch (e) {}
@@ -14138,17 +14304,15 @@
           }
           try {
             const selectedVoice = typeof getStoredLiveVoice === 'function' ? getStoredLiveVoice() : 'Zephyr';
-            const liveTools = [];
-            if (!forceDisableSearch && isLiveWebSearchEnabled() && !unsupportedLiveSearchModels.has(liveModelId)) {
-              liveTools.push({ googleSearch: {} });
-              usedSearchInThisAttempt = true;
-            }
-            liveTools.push({ functionDeclarations: APP_TOOL_DECLARATIONS });
-            liveSession.usedSearch = usedSearchInThisAttempt;
+            const webSearchOn = isLiveWebSearchEnabled();
+            const liveDeclarations = webSearchOn
+              ? [...APP_TOOL_DECLARATIONS, WEB_SEARCH_TOOL_DECLARATION]
+              : [...APP_TOOL_DECLARATIONS];
+            liveSession.usedSearch = webSearchOn;
             updateChatLiveSearchUi();
             updateChatLiveStatusUi();
 
-            const systemText = buildLiveSystemInstruction(usedSearchInThisAttempt);
+            const systemText = buildLiveSystemInstruction(webSearchOn);
             ws.send(JSON.stringify({
               setup: {
                 model: `models/${liveModelId}`,
@@ -14163,7 +14327,7 @@
                   }
                 },
                 systemInstruction: { parts: [{ text: systemText }] },
-                tools: liveTools,
+                tools: [{ functionDeclarations: liveDeclarations }],
                 inputAudioTranscription: {},
                 outputAudioTranscription: {}
               }
@@ -14195,10 +14359,6 @@
           console.log('[Gemini Live RX]', Object.keys(msg), msg.serverContent ? Object.keys(msg.serverContent) : msg);
 
           if (msg.error) {
-            if (!setupCompleted && usedSearchInThisAttempt && !liveSession.userInitiatedClose) {
-              triggerSearchAutoFallback();
-              return;
-            }
             liveSession.hadError = true;
             console.error('[Gemini Live Error]', msg.error);
             const errMsg = msg.error.message || JSON.stringify(msg.error);
@@ -14208,7 +14368,6 @@
           }
 
           if (msg.setupComplete) {
-            setupCompleted = true;
             liveSession.wsReady = true;
             setLiveStatusPhase(liveSession.muted ? 'muted' : 'listening');
             updateChatLiveSearchUi();
@@ -14216,25 +14375,41 @@
             return;
           }
 
-          // Native Gemini Live Function Calling (Tool Calls -> Execute -> Tool Response)
+          // Native Gemini Live Async Function Calling Dispatcher (App Tools + web_search Proxy)
           if (msg.toolCall && Array.isArray(msg.toolCall.functionCalls)) {
             clearLiveWaitTimer();
-            setLiveStatusPhase('thinking');
-            const functionResponses = msg.toolCall.functionCalls.map(fc => {
-              const result = executeAppTool(fc.name, fc.args || {});
-              return {
-                id: fc.id,
-                name: fc.name,
-                response: { result }
-              };
-            });
-            try {
-              ws.send(JSON.stringify({
-                toolResponse: { functionResponses }
-              }));
-            } catch (toolSendErr) {
-              console.warn('[Gemini Live] Failed to send toolResponse:', toolSendErr);
-            }
+            (async () => {
+              const functionResponses = [];
+              for (const fc of msg.toolCall.functionCalls) {
+                let result;
+                if (fc.name === 'web_search') {
+                  const q = String(fc.args?.query || '').trim();
+                  updateLiveStatus(`🌐 正在搜尋「${q || '...'}」...`, 'searching');
+                  result = await executeWebSearchProxy(q);
+                  appendLiveSearchPill(q, result.ok ? (result.sources || []) : [], result.ok ? null : result.error);
+                  if (liveSession.active) {
+                    updateLiveStatus('', liveSession.muted ? 'muted' : 'listening');
+                  }
+                } else {
+                  setLiveStatusPhase('thinking');
+                  result = await Promise.resolve(executeAppTool(fc.name, fc.args || {}));
+                }
+                functionResponses.push({
+                  id: fc.id,
+                  name: fc.name,
+                  response: { result }
+                });
+              }
+              if (liveSession.active && ws && ws === liveSession.ws && ws.readyState === WebSocket.OPEN) {
+                try {
+                  ws.send(JSON.stringify({
+                    toolResponse: { functionResponses }
+                  }));
+                } catch (toolSendErr) {
+                  console.warn('[Gemini Live] Failed to send toolResponse:', toolSendErr);
+                }
+              }
+            })();
             return;
           }
 
@@ -14246,7 +14421,7 @@
           const sc = msg.serverContent;
           if (!sc) return;
 
-          // Grounding Metadata (Google Search citations)
+          // Grounding Metadata (if present)
           const gMeta = sc.groundingMetadata || sc.modelTurn?.groundingMetadata || msg.groundingMetadata;
           if (gMeta) {
             attachLiveGroundingMetadata(gMeta);
@@ -14320,12 +14495,7 @@
 
         ws.onclose = ev => {
           if (ws !== liveSession.ws) return;
-          console.log('[Gemini Live WS Close]', { code: ev.code, reason: ev.reason, wasClean: ev.wasClean, setupCompleted, usedSearchInThisAttempt });
-          if (liveSession.reconnecting) return;
-          if (!setupCompleted && usedSearchInThisAttempt && !liveSession.userInitiatedClose && liveSession.active) {
-            triggerSearchAutoFallback();
-            return;
-          }
+          console.log('[Gemini Live WS Close]', { code: ev.code, reason: ev.reason, wasClean: ev.wasClean });
           const wasUnexpected = !liveSession.userInitiatedClose && (!liveSession.wsReady || ev.code !== 1000 || liveSession.hadError);
           if (wasUnexpected && liveSession.active) {
             const reasonPart = ev.reason ? ` — ${ev.reason}` : '';
@@ -14337,37 +14507,12 @@
         };
       }
 
-      function reconnectLiveWebSocketWithCurrentSettings(options = {}) {
-        if (!liveSession.active) return;
-        const apiKey = getStoredGeminiKey();
-        if (!apiKey) return;
-        clearLiveWaitTimer();
-        clearLiveAudioQueue();
-        liveSession.reconnecting = true;
-        liveSession.wsReady = false;
-        if (liveSession.ws) {
-          const oldWs = liveSession.ws;
-          liveSession.ws = null;
-          try { oldWs.onopen = null; oldWs.onmessage = null; oldWs.onerror = null; oldWs.onclose = null; oldWs.close(1000, 'Reconfiguring tools'); } catch (e) {}
-        }
-        connectLiveWebSocket(apiKey, options);
-      }
-
       function toggleLiveWebSearch() {
-        if (!liveSession.active) {
-          setLiveWebSearchEnabled(!isLiveWebSearchEnabled(), { skipReconnect: true });
-          return;
-        }
-        const liveModelId = liveSession.modelName;
-        if (!isLiveWebSearchEnabled() && unsupportedLiveSearchModels.has(liveModelId)) {
-          showToast(t('liveSearchFallbackToast'), 'api');
-          return;
-        }
         haptic(8);
         setLiveWebSearchEnabled(!isLiveWebSearchEnabled());
       }
 
-      async function startLiveVoiceSession(playCtxResumePromise = null, options = {}) {
+      async function startLiveVoiceSession(playCtxResumePromise = null) {
         const apiKey = getStoredGeminiKey();
         if (!apiKey) {
           showToast(t('voiceNeedKey'), 'api');
@@ -14380,9 +14525,9 @@
         liveSession.active = true;
         liveSession.muted = false;
         liveSession.wsReady = false;
-        liveSession.reconnecting = false;
-        liveSession.usedSearch = false;
+        liveSession.usedSearch = isLiveWebSearchEnabled();
         liveSession.phase = 'connecting';
+        liveSession.customStatusText = '';
         liveSession.hadError = false;
         liveSession.userInitiatedClose = false;
         liveSession.modelName = getStoredLiveModel();
@@ -14431,12 +14576,12 @@
           return;
         }
 
-        // 3. Open Native Gemini Live BidiGenerateContent WebSocket (with Google Search + Auto-Fallback)
-        connectLiveWebSocket(apiKey, options);
+        // 3. Open Native Gemini Live BidiGenerateContent WebSocket (Custom web_search Proxy + App Tools)
+        connectLiveWebSocket(apiKey);
       }
 
       function startGeminiLiveSession(options = {}) {
-        return startLiveVoiceSession(options.playCtxResumePromise || null, options);
+        return startLiveVoiceSession(options.playCtxResumePromise || null);
       }
 
       function handleChatVoiceBtnClick() {
@@ -14576,9 +14721,9 @@
         liveSession.active = false;
         liveSession.muted = false;
         liveSession.wsReady = false;
-        liveSession.reconnecting = false;
         liveSession.usedSearch = false;
         liveSession.phase = 'idle';
+        liveSession.customStatusText = '';
         liveSession.hadError = false;
         liveSession.currentUserMsgId = null;
         liveSession.currentAiMsgId = null;
