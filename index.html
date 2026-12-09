@@ -2593,17 +2593,34 @@
         flex-shrink: 0;
         overflow: visible;
       }
+      .chat-composer-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 0 18px;
+      }
+      .chat-composer-meta:not(:has(.voice-status-badge.recording, .voice-status-badge.transcribing, .attachment-strip:not(:empty))) {
+        display: none;
+      }
       .chat-composer,
       .chat-composer-capsule {
-        display: flex; flex-direction: column; gap: 6px;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
         margin: 10px 18px 16px;
-        padding: 10px 12px 10px 18px;
-        border-radius: 28px;
+        padding: 6px 8px 6px 8px;
+        min-height: 52px;
+        border-radius: 999px;
         border: 1.5px solid #E2E8F0;
         background: #FFFFFF;
         box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
         overflow: visible;
         transition: none;
+      }
+      .chat-composer-capsule.is-multiline:not(.is-live-active) {
+        border-radius: 26px;
+        align-items: flex-end;
       }
       .chat-drawer:not(.is-live-active) .chat-composer-capsule:focus-within,
       .chat-drawer:not(.is-live-active) .chat-input-wrap:focus-within {
@@ -2613,9 +2630,21 @@
         background: #FFFFFF !important;
       }
       .chat-input {
-        width: 100%; min-width: 0; min-height: 36px; max-height: 120px;
-        padding: 4px 2px; border: none; outline: none; resize: none; overflow-y: auto;
-        background: transparent; font-size: 14px; line-height: 1.48; color: var(--on-surface);
+        flex: 1;
+        width: auto;
+        min-width: 0;
+        min-height: 24px;
+        max-height: 120px;
+        padding: 6px 4px;
+        border: none;
+        outline: none;
+        resize: none;
+        overflow-y: auto;
+        background: transparent;
+        font-size: 14px;
+        line-height: 1.45;
+        color: var(--on-surface);
+        align-self: center;
       }
       .chat-composer-capsule textarea:focus,
       .chat-composer-capsule input:focus,
@@ -2625,32 +2654,57 @@
         border-color: transparent !important;
       }
       .chat-input::placeholder { color: var(--muted); }
-      .live-wave-wrap {
+      /* Live 啟動時，中間直接變成音頻波浪容器，左右邊界漸隱 */
+      .live-inline-wave-wrap {
+        flex: 1;
+        min-width: 0;
+        height: 36px;
         display: none;
-        width: 100%;
-        height: 44px;
         align-items: center;
         justify-content: center;
         overflow: hidden;
-        border-radius: 14px;
-        background: transparent;
+        position: relative;
+        /* 關鍵：左右兩側自然漸隱，無硬邊裁切感 */
+        -webkit-mask-image: linear-gradient(
+          to right,
+          transparent 0%,
+          #000000 18%,
+          #000000 82%,
+          transparent 100%
+        );
+        mask-image: linear-gradient(
+          to right,
+          transparent 0%,
+          #000000 18%,
+          #000000 82%,
+          transparent 100%
+        );
       }
-      #liveWaveCanvas {
-        width: 100%;
-        height: 44px;
-        display: block;
+      .chat-composer-capsule.is-live-active .live-inline-wave-wrap,
+      .chat-drawer.is-live-active .live-inline-wave-wrap {
+        display: flex;
       }
+      .chat-composer-capsule.is-live-active textarea,
       .chat-drawer.is-live-active #chatInput {
         display: none !important;
       }
-      .chat-drawer.is-live-active #liveWaveWrap {
-        display: flex !important;
+      .live-inline-wave-wrap canvas,
+      #liveWaveCanvas {
+        width: 100%;
+        height: 100%;
+        display: block;
       }
-      .chat-toolbar {
-        display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      .chat-toolbar-right {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        flex-shrink: 0;
       }
-      .chat-toolbar-right { display: flex; align-items: center; gap: 6px; }
-      .chat-toolbar .btn-send-up { width: 34px; height: 34px; }
+      .chat-composer-capsule .btn-send-up {
+        width: 34px;
+        height: 34px;
+        flex-shrink: 0;
+      }
 
       /* Gemini Live In-Place Voice Button, Google 4-Color Breathing Glow & Dividers */
       .chat-live-btn {
@@ -3359,35 +3413,41 @@
           text-overflow: clip;
           max-width: none;
         }
+        .chat-composer-meta {
+          padding: 0 12px;
+        }
         .chat-composer,
         .chat-composer-capsule {
           margin: 8px 12px 14px;
-          padding: 10px 12px 10px 16px;
+          padding: 5px 6px 5px 6px;
+          gap: 6px;
+          min-height: 52px;
+          border-radius: 999px;
         }
         .chat-input {
           font-size: 16px !important;
-          min-height: 44px;
-          padding: 8px 4px;
+          min-height: 24px;
+          padding: 6px 2px;
+          line-height: 1.38;
         }
-        .chat-toolbar,
         .chat-toolbar-right {
-          gap: 8px;
+          gap: 4px;
         }
         #chatAttachBtn,
         #chatVoiceBtn,
         #chatScreenShareBtn,
         #chatLiveBtn,
         #chatSendBtn {
-          width: 42px !important;
-          height: 42px !important;
+          width: 40px !important;
+          height: 40px !important;
         }
         #chatAttachBtn svg,
         #chatVoiceBtn svg,
         #chatScreenShareBtn svg,
         #chatLiveBtn svg,
         #chatSendBtn svg {
-          width: 20px !important;
-          height: 20px !important;
+          width: 19px !important;
+          height: 19px !important;
         }
         #appToast { bottom: calc(150px + env(safe-area-inset-bottom)); }
       }
@@ -4711,65 +4771,65 @@
       <div class="chat-foot">
         <input type="file" id="chatImageInput" accept="image/*" multiple style="display:none" onchange="handleAttachmentFiles('chat', this.files); this.value='';">
         <input type="file" id="chatFileInput" accept=".pdf,.txt,.md,.csv,.json,image/*" multiple style="display:none" onchange="handleAttachmentFiles('chat', this.files); this.value='';">
-        <div class="chat-composer chat-input-wrap chat-composer-capsule">
+        <div class="chat-composer-meta">
           <span id="chatVoiceBadge" class="voice-status-badge" aria-live="polite"></span>
           <div id="chatAttachmentStrip" class="attachment-strip"></div>
+        </div>
+        <div class="chat-composer chat-input-wrap chat-composer-capsule">
+          <div class="attach-wrap">
+            <button type="button" id="chatAttachBtn" tabindex="-1" class="icon-btn attach-btn has-context" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" onclick="toggleAttachMenu('chat', event)" title="附加檔案與選項" aria-label="Attach files and context">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+            <span id="chatContextDot" class="has-context-dot visible" aria-hidden="true"></span>
+            <div id="chatAttachMenu" class="attach-menu upward chat-plus-popover" onclick="event.stopPropagation()">
+              <div class="chat-plus-context-row" onclick="event.stopPropagation()">
+                <label class="chat-switch">
+                  <input type="checkbox" id="chatContextToggle" checked onchange="toggleChatContext(this.checked)">
+                  <span class="chat-switch-track"></span>
+                  <span id="chatContextLabel">附帶目前待辦清單（Context）</span>
+                </label>
+                <span id="chatContextCount" class="chat-context-count"></span>
+              </div>
+              <div class="chat-plus-divider" aria-hidden="true"></div>
+              <button type="button" class="attach-menu-item" onclick="closeAllAttachMenus(); $('chatImageInput').click();">
+                <span>🖼️</span><span data-i18n="attachImage">圖片 / 拍照</span>
+              </button>
+              <button type="button" class="attach-menu-item" onclick="closeAllAttachMenus(); $('chatFileInput').click();">
+                <span>📄</span><span data-i18n="attachFile">文件 / PDF / 雲端檔案</span>
+              </button>
+            </div>
+          </div>
           <textarea id="chatInput" class="chat-input" rows="1" name="mn_chat_query"
                     autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false"
                     data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other"
                     oninput="autoResizeTextarea(this, 120)"
                     onkeydown="handleChatKeydown(event)"></textarea>
-          <div id="liveWaveWrap" class="live-wave-wrap" aria-hidden="true">
+          <div id="liveWaveWrap" class="live-inline-wave-wrap" aria-hidden="true">
             <canvas id="liveWaveCanvas"></canvas>
           </div>
-          <div class="chat-toolbar">
-            <div class="attach-wrap">
-              <button type="button" id="chatAttachBtn" tabindex="-1" class="icon-btn attach-btn has-context" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" onclick="toggleAttachMenu('chat', event)" title="附加檔案與選項" aria-label="Attach files and context">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-              </button>
-              <span id="chatContextDot" class="has-context-dot visible" aria-hidden="true"></span>
-              <div id="chatAttachMenu" class="attach-menu upward chat-plus-popover" onclick="event.stopPropagation()">
-                <div class="chat-plus-context-row" onclick="event.stopPropagation()">
-                  <label class="chat-switch">
-                    <input type="checkbox" id="chatContextToggle" checked onchange="toggleChatContext(this.checked)">
-                    <span class="chat-switch-track"></span>
-                    <span id="chatContextLabel">附帶目前待辦清單（Context）</span>
-                  </label>
-                  <span id="chatContextCount" class="chat-context-count"></span>
-                </div>
-                <div class="chat-plus-divider" aria-hidden="true"></div>
-                <button type="button" class="attach-menu-item" onclick="closeAllAttachMenus(); $('chatImageInput').click();">
-                  <span>🖼️</span><span data-i18n="attachImage">圖片 / 拍照</span>
-                </button>
-                <button type="button" class="attach-menu-item" onclick="closeAllAttachMenus(); $('chatFileInput').click();">
-                  <span>📄</span><span data-i18n="attachFile">文件 / PDF / 雲端檔案</span>
-                </button>
-              </div>
-            </div>
-            <div class="chat-toolbar-right">
-              <button type="button" id="chatScreenShareBtn" class="chat-screenshare-btn" onmousedown="event.preventDefault()" onclick="toggleLiveScreenShare()" title="共享畫面給 Gemini Live" aria-label="Share screen with Gemini Live">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="2" y="3" width="20" height="14" rx="2.5"/>
-                  <path d="M8 21h8"/>
-                  <path d="M12 17v4"/>
-                  <path d="M12 13V7.5"/>
-                  <path d="m9.5 10 2.5-2.5 2.5 2.5"/>
-                </svg>
-              </button>
-              <button type="button" id="chatVoiceBtn" class="icon-btn sm voice-btn" onmousedown="event.preventDefault()" onclick="handleChatVoiceBtnClick()" title="Gemini 語音輸入" aria-label="Gemini Voice Input">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg>
-              </button>
-              <button type="button" id="chatLiveBtn" class="chat-live-btn rp" onmousedown="event.preventDefault()" onclick="toggleLiveVoiceSession()" title="Gemini Live 即時語音" aria-label="Gemini Live">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-                  <line x1="6.5" y1="8.5" x2="6.5" y2="15.5"/>
-                  <line x1="12" y1="4.5" x2="12" y2="19.5"/>
-                  <line x1="17.5" y1="8.5" x2="17.5" y2="15.5"/>
-                </svg>
-              </button>
-              <button type="button" id="chatSendBtn" class="btn-send-up rp" onmousedown="event.preventDefault()" onclick="sendChatMessage()" aria-label="Send">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
-              </button>
-            </div>
+          <div class="chat-toolbar-right">
+            <button type="button" id="chatScreenShareBtn" class="chat-screenshare-btn" onmousedown="event.preventDefault()" onclick="toggleLiveScreenShare()" title="共享畫面給 Gemini Live" aria-label="Share screen with Gemini Live">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2.5"/>
+                <path d="M8 21h8"/>
+                <path d="M12 17v4"/>
+                <path d="M12 13V7.5"/>
+                <path d="m9.5 10 2.5-2.5 2.5 2.5"/>
+              </svg>
+            </button>
+            <button type="button" id="chatVoiceBtn" class="icon-btn sm voice-btn" onmousedown="event.preventDefault()" onclick="handleChatVoiceBtnClick()" title="Gemini 語音輸入" aria-label="Gemini Voice Input">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg>
+            </button>
+            <button type="button" id="chatLiveBtn" class="chat-live-btn rp" onmousedown="event.preventDefault()" onclick="toggleLiveVoiceSession()" title="Gemini Live 即時語音" aria-label="Gemini Live">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                <line x1="6.5" y1="8.5" x2="6.5" y2="15.5"/>
+                <line x1="12" y1="4.5" x2="12" y2="19.5"/>
+                <line x1="17.5" y1="8.5" x2="17.5" y2="15.5"/>
+              </svg>
+            </button>
+            <button type="button" id="chatSendBtn" class="btn-send-up rp" onmousedown="event.preventDefault()" onclick="sendChatMessage()" aria-label="Send">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+            </button>
           </div>
         </div>
       </div>
@@ -6752,8 +6812,23 @@
           el.style.height = '';
           return;
         }
+        if (el.id === 'chatInput') {
+          const capsule = el.closest('.chat-composer-capsule');
+          if (!el.value) {
+            el.style.height = '';
+            if (capsule) capsule.classList.remove('is-multiline');
+            return;
+          }
+          el.style.height = 'auto';
+          const singleLineH = 34;
+          const nextH = Math.min(el.scrollHeight, maxH);
+          const isMulti = nextH > 44 || el.value.includes('\n');
+          el.style.height = isMulti ? `${Math.max(nextH, singleLineH)}px` : '';
+          if (capsule) capsule.classList.toggle('is-multiline', isMulti);
+          return;
+        }
         el.style.height = 'auto';
-        const minH = el.id === 'chatInput' ? 36 : 50;
+        const minH = 50;
         const nextH = Math.min(el.scrollHeight, maxH);
         el.style.height = `${Math.max(nextH, minH)}px`;
       }
@@ -13115,6 +13190,11 @@
         if (drawer) {
           drawer.classList.toggle('is-live-active', liveSession.active);
           drawer.classList.toggle('is-live-muted', liveSession.active && liveSession.muted);
+          const capsule = drawer.querySelector('.chat-composer-capsule');
+          if (capsule) {
+            capsule.classList.toggle('is-live-active', liveSession.active);
+            if (liveSession.active) capsule.classList.remove('is-multiline');
+          }
         }
         const vBtn = $('chatVoiceBtn');
         if (!vBtn) return;
@@ -13562,6 +13642,7 @@
       function appendChatToolPill(summaryText) {
         if (!summaryText) return;
         if (typeof liveSession !== 'undefined' && liveSession.active) {
+          currentLiveAiMsgId = null;
           liveSession.currentAiMsgId = null;
         }
         chatHistory.push({ id: uid('tool'), role: 'tool_action', text: String(summaryText) });
@@ -13971,6 +14052,17 @@
         smoothedRms: 0
       };
 
+      // Independent turn-scoped Live bubble trackers (prevents AI bubble splitting)
+      let currentLiveUserMsgId = null;
+      let currentLiveAiMsgId = null;
+
+      function resetLiveTurnBubbles() {
+        currentLiveUserMsgId = null;
+        currentLiveAiMsgId = null;
+        liveSession.currentUserMsgId = null;
+        liveSession.currentAiMsgId = null;
+      }
+
       function cleanCjkTranscriptionSpaces(text) {
         if (!text) return '';
         return String(text)
@@ -14012,6 +14104,7 @@
       function createLiveSearchPill(query) {
         const cleanQ = String(query || '').trim();
         if (typeof liveSession !== 'undefined' && liveSession.active) {
+          currentLiveAiMsgId = null;
           liveSession.currentAiMsgId = null;
         }
         const pillId = uid('search');
@@ -14353,8 +14446,8 @@
             return;
           }
           const rect = canvas.getBoundingClientRect();
-          const cssW = Math.max(120, Math.round(rect.width || 240));
-          const cssH = Math.max(36, Math.round(rect.height || 44));
+          const cssW = Math.max(40, Math.round(rect.width || 120));
+          const cssH = Math.max(24, Math.round(rect.height || 36));
           const dpr = Math.min(window.devicePixelRatio || 1, 2);
           if (canvas.width !== Math.round(cssW * dpr) || canvas.height !== Math.round(cssH * dpr)) {
             canvas.width = Math.round(cssW * dpr);
@@ -14450,12 +14543,22 @@
         liveSession.waveRafId = requestAnimationFrame(drawFrame);
       }
 
+      function stopAllLiveAudioPlayback() {
+        if (Array.isArray(liveSession.activeAudioSources)) {
+          liveSession.activeAudioSources.forEach(source => {
+            try {
+              source.onended = null;
+              source.stop(0);
+              source.disconnect();
+            } catch (e) {}
+          });
+          liveSession.activeAudioSources = [];
+        }
+        liveSession.nextPlayTime = 0;
+      }
+
       function clearLiveAudioQueue() {
-        liveSession.activeAudioSources.forEach(src => {
-          try { src.onended = null; src.stop(); } catch (e) {}
-        });
-        liveSession.activeAudioSources = [];
-        liveSession.nextPlayTime = liveSession.playCtx ? liveSession.playCtx.currentTime : 0;
+        stopAllLiveAudioPlayback();
       }
 
       function playPcm24kBase64(base64Str) {
@@ -14485,7 +14588,7 @@
           src.buffer = buf;
           const analyser = ensureLivePlayAnalyser();
           src.connect(analyser || liveSession.playCtx.destination);
-          const startAt = Math.max(liveSession.playCtx.currentTime, liveSession.nextPlayTime);
+          const startAt = Math.max(liveSession.playCtx.currentTime, liveSession.nextPlayTime || 0);
           src.start(startAt);
           liveSession.nextPlayTime = startAt + buf.duration;
           liveSession.activeAudioSources.push(src);
@@ -14511,9 +14614,9 @@
         const piece = String(chunk || '');
         if (!piece) return;
         if (role === 'user') {
-          liveSession.currentAiMsgId = null;
-          let msg = liveSession.currentUserMsgId
-            ? chatHistory.find(m => m.id === liveSession.currentUserMsgId)
+          // 絕不在此重置 currentLiveAiMsgId，避免延遲抵達的用戶轉錄把 AI 氣泡腰斬
+          let msg = currentLiveUserMsgId
+            ? chatHistory.find(m => m.id === currentLiveUserMsgId)
             : null;
           if (!msg) {
             msg = {
@@ -14524,16 +14627,25 @@
               attachments: [],
               isLive: true
             };
-            chatHistory.push(msg);
+            const aiIdx = currentLiveAiMsgId
+              ? chatHistory.findIndex(m => m.id === currentLiveAiMsgId)
+              : -1;
+            if (aiIdx >= 0) {
+              // 延遲抵達的用戶轉錄插入至當前 AI 氣泡正前方，不破壞 AI 氣泡完整性
+              chatHistory.splice(aiIdx, 0, msg);
+            } else {
+              chatHistory.push(msg);
+            }
+            currentLiveUserMsgId = msg.id;
             liveSession.currentUserMsgId = msg.id;
           } else {
             msg._rawText = (typeof msg._rawText === 'string' ? msg._rawText : (msg.text || '')) + piece;
             msg.text = cleanCjkTranscriptionSpaces(msg._rawText);
           }
         } else {
-          liveSession.currentUserMsgId = null;
-          let msg = liveSession.currentAiMsgId
-            ? chatHistory.find(m => m.id === liveSession.currentAiMsgId)
+          // AI 轉錄始終追加到同一個 currentLiveAiMsgId 氣泡，不因中間夾雜用戶轉錄而分裂
+          let msg = currentLiveAiMsgId
+            ? chatHistory.find(m => m.id === currentLiveAiMsgId)
             : null;
           if (!msg) {
             const pendingSources = Array.isArray(liveSession.pendingGroundingSources) && liveSession.pendingGroundingSources.length
@@ -14550,6 +14662,7 @@
               isLive: true
             };
             chatHistory.push(msg);
+            currentLiveAiMsgId = msg.id;
             liveSession.currentAiMsgId = msg.id;
           } else {
             msg._rawText = (typeof msg._rawText === 'string' ? msg._rawText : (msg.text || '')) + piece;
@@ -14827,46 +14940,51 @@
           if (sc.interrupted === true) {
             console.log('[Gemini Live] interrupted');
             clearLiveWaitTimer();
-            clearLiveAudioQueue();
-            liveSession.currentAiMsgId = null;
+            stopAllLiveAudioPlayback();
+            resetLiveTurnBubbles();
             liveSession.pendingGroundingSources = [];
             setLiveStatusPhase(liveSession.muted ? 'muted' : 'listening');
           }
 
           // User speech live transcription (right-side bubble)
-          if (sc.inputTranscription && sc.inputTranscription.text) {
-            console.log('[Gemini Live inputTranscription]', sc.inputTranscription.text);
-            appendLiveTranscriptBubble('user', sc.inputTranscription.text);
+          const liveInputText = sc.inputAudioTranscription?.text || sc.inputTranscription?.text || '';
+          if (liveInputText) {
+            console.log('[Gemini Live inputTranscription]', liveInputText);
+            appendLiveTranscriptBubble('user', liveInputText);
             scheduleLiveWaitingIndicator();
           }
 
+          // AI speech live transcription (left-side bubble with model tag)
+          const liveOutputText = sc.outputAudioTranscription?.text || sc.outputTranscription?.text || '';
+
           // AI audio chunks (24kHz PCM) & optional direct text parts
           const parts = sc.modelTurn?.parts || [];
-          for (const p of parts) {
-            if (p?.inlineData?.data && /audio\/pcm/i.test(p.inlineData.mimeType || '')) {
-              playPcm24kBase64(p.inlineData.data);
-            }
-            if (p?.text && !sc.outputTranscription?.text) {
-              clearLiveWaitTimer();
-              if (liveSession.phase !== 'speaking') setLiveStatusPhase('speaking');
-              appendLiveTranscriptBubble('model', p.text);
+          if (!sc.interrupted) {
+            for (const p of parts) {
+              if (p?.inlineData?.data && /audio\/pcm/i.test(p.inlineData.mimeType || '')) {
+                playPcm24kBase64(p.inlineData.data);
+              }
+              if (p?.text && !liveOutputText) {
+                clearLiveWaitTimer();
+                if (liveSession.phase !== 'speaking') setLiveStatusPhase('speaking');
+                appendLiveTranscriptBubble('model', p.text);
+              }
             }
           }
 
-          // AI speech live transcription (left-side bubble with model tag)
-          if (sc.outputTranscription && sc.outputTranscription.text) {
-            console.log('[Gemini Live outputTranscription]', sc.outputTranscription.text);
+          if (liveOutputText && !sc.interrupted) {
+            console.log('[Gemini Live outputTranscription]', liveOutputText);
             clearLiveWaitTimer();
             if (liveSession.phase !== 'speaking') setLiveStatusPhase('speaking');
-            appendLiveTranscriptBubble('model', sc.outputTranscription.text);
+            appendLiveTranscriptBubble('model', liveOutputText);
           }
 
           if (sc.turnComplete) {
             console.log('[Gemini Live] turnComplete');
             clearLiveWaitTimer();
             if (Array.isArray(liveSession.pendingGroundingSources) && liveSession.pendingGroundingSources.length) {
-              const fallbackAi = liveSession.currentAiMsgId
-                ? chatHistory.find(m => m.id === liveSession.currentAiMsgId)
+              const fallbackAi = currentLiveAiMsgId
+                ? chatHistory.find(m => m.id === currentLiveAiMsgId)
                 : [...chatHistory].reverse().find(m => m.role === 'model' && m.isLive);
               if (fallbackAi) {
                 fallbackAi.groundingSources = mergeGroundingSources(fallbackAi.groundingSources, liveSession.pendingGroundingSources);
@@ -14874,8 +14992,7 @@
               }
               liveSession.pendingGroundingSources = [];
             }
-            liveSession.currentUserMsgId = null;
-            liveSession.currentAiMsgId = null;
+            resetLiveTurnBubbles();
             saveChatHistorySession();
             if (liveSession.activeAudioSources.length === 0) {
               setLiveStatusPhase(liveSession.muted ? 'muted' : 'listening');
@@ -14922,8 +15039,7 @@
         liveSession.hadError = false;
         liveSession.userInitiatedClose = false;
         liveSession.modelName = getStoredLiveModel();
-        liveSession.currentUserMsgId = null;
-        liveSession.currentAiMsgId = null;
+        resetLiveTurnBubbles();
         liveSession.pendingGroundingSources = [];
         liveSession.smoothedRms = 0;
 
@@ -15117,8 +15233,7 @@
         liveSession.phase = 'idle';
         liveSession.customStatusText = '';
         liveSession.hadError = false;
-        liveSession.currentUserMsgId = null;
-        liveSession.currentAiMsgId = null;
+        resetLiveTurnBubbles();
         liveSession.pendingGroundingSources = [];
         liveSession.smoothedRms = 0;
 
