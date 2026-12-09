@@ -28,6 +28,7 @@
         Design Tokens — Material 3 Expressive inspired
         ========================================================= */
       :root {
+        --font-scale: 1;
         --font: "Google Sans Flex", "Google Sans", "Product Sans", "Roboto",
                 "Noto Sans TC", "Noto Sans SC", "PingFang TC", "PingFang SC",
                 "Microsoft JhengHei", "Microsoft YaHei", sans-serif;
@@ -76,7 +77,7 @@
       *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
       html, body { overscroll-behavior-x: none; }
-      html { font-size: 14px; }
+      html { font-size: calc(14px * var(--font-scale, 1)); }
       body {
         background: var(--surface);
         color: var(--on-surface);
@@ -2291,9 +2292,9 @@
         position: fixed; right: 24px; bottom: 24px; z-index: 45;
         width: 54px; height: 54px; border-radius: 50%;
         border: 1px solid rgba(15, 23, 42, .08);
-        background: rgba(255, 255, 255, .94);
+        background: rgba(255, 255, 255, .96);
         backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-        box-shadow: 0 10px 28px rgba(11, 87, 208, .16), 0 2px 8px rgba(15, 23, 42, .08);
+        box-shadow: 0 8px 24px rgba(15, 23, 42, .16), 0 2px 6px rgba(15, 23, 42, .08);
         display: flex; align-items: center; justify-content: center;
         transition: transform .42s var(--spring), box-shadow .28s var(--ease), border-color .25s ease;
       }
@@ -2304,7 +2305,7 @@
       }
       .chat-fab:active { transform: scale(.93); }
       .chat-fab.open { transform: rotate(90deg) scale(.95); }
-      .chat-fab svg { fill: url(#gemGradBrand); transition: transform .4s var(--spring); }
+      .chat-fab svg { width: 26px; height: 26px; fill: url(#gemGradBrand); transition: transform .4s var(--spring); }
 
       .chat-fab-wave {
         position: fixed;
@@ -2378,18 +2379,34 @@
         flex-shrink: 0;
       }
       .chat-head-title {
-        display: flex; align-items: center; gap: 8px; min-width: 0;
+        display: flex; align-items: center; gap: 7px; flex: 1 1 auto; min-width: 0;
         font-size: 14.5px; font-weight: 700; color: var(--on-surface);
+        white-space: nowrap;
       }
-      .chat-head-title svg { fill: url(#gemGradBrand); }
+      .chat-head-title svg { fill: url(#gemGradBrand); flex-shrink: 0; }
+      #chatTitleLabel { flex-shrink: 0; }
       .chat-model-label {
-        font-size: 11px; font-weight: 500; color: var(--muted);
-        overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 110px;
+        font-size: 12px; font-weight: 500; color: var(--muted);
+        white-space: nowrap; overflow: visible; text-overflow: clip; max-width: none;
+        flex-shrink: 0;
       }
+      .chat-head-actions {
+        display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
+      }
+      .chat-clear-icon-btn {
+        width: 34px; height: 34px; padding: 0; border: none; border-radius: 50%;
+        background: transparent; color: #64748B;
+        display: inline-flex; align-items: center; justify-content: center;
+        cursor: pointer; flex-shrink: 0;
+        transition: background-color .16s ease, color .16s ease, transform .22s var(--spring);
+      }
+      .chat-clear-icon-btn:hover { background: #F1F5F9; color: #1E293B; }
+      .chat-clear-icon-btn:active { transform: scale(.92); }
       #closeChatDrawerBtn, .chat-close-btn {
-        min-width: 48px; height: 36px; width: auto;
-        padding: 0 14px; border-radius: 9999px;
+        width: 34px; height: 34px; min-width: 34px;
+        padding: 0; border-radius: 50%;
         background: var(--surface-dim); color: var(--on-surface-variant);
+        flex-shrink: 0;
       }
       #closeChatDrawerBtn:hover, .chat-close-btn:hover {
         background: rgba(15, 23, 42, .10); color: var(--on-surface);
@@ -2576,27 +2593,59 @@
         flex-shrink: 0;
         overflow: visible;
       }
-      .chat-composer {
+      .chat-composer,
+      .chat-composer-capsule {
         display: flex; flex-direction: column; gap: 6px;
         margin: 10px 18px 16px;
         padding: 10px 12px 10px 18px;
         border-radius: 28px;
-        border: 1.5px solid transparent;
-        background: #F0F4F9;
-        overflow: visible;
-        transition: all 0.2s ease;
-      }
-      .chat-composer:focus-within {
+        border: 1.5px solid #E2E8F0;
         background: #FFFFFF;
-        border-color: #CBD5E1;
-        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+        overflow: visible;
+        transition: none;
+      }
+      .chat-drawer:not(.is-live-active) .chat-composer-capsule:focus-within,
+      .chat-drawer:not(.is-live-active) .chat-input-wrap:focus-within {
+        border-color: #E2E8F0 !important;
+        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04) !important;
+        outline: none !important;
+        background: #FFFFFF !important;
       }
       .chat-input {
         width: 100%; min-width: 0; min-height: 36px; max-height: 120px;
         padding: 4px 2px; border: none; outline: none; resize: none; overflow-y: auto;
         background: transparent; font-size: 14px; line-height: 1.48; color: var(--on-surface);
       }
+      .chat-composer-capsule textarea:focus,
+      .chat-composer-capsule input:focus,
+      .chat-input:focus {
+        outline: none !important;
+        box-shadow: none !important;
+        border-color: transparent !important;
+      }
       .chat-input::placeholder { color: var(--muted); }
+      .live-wave-wrap {
+        display: none;
+        width: 100%;
+        height: 44px;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        border-radius: 14px;
+        background: transparent;
+      }
+      #liveWaveCanvas {
+        width: 100%;
+        height: 44px;
+        display: block;
+      }
+      .chat-drawer.is-live-active #chatInput {
+        display: none !important;
+      }
+      .chat-drawer.is-live-active #liveWaveWrap {
+        display: flex !important;
+      }
       .chat-toolbar {
         display: flex; align-items: center; justify-content: space-between; gap: 6px;
       }
@@ -3247,11 +3296,17 @@
           display: none;
         }
 
-        /* 懸浮 Gemini 聊天按鈕在手機版上移避開底部輸入框，輸入框啟用或鍵盤開啟時平滑隱藏 */
+        /* 懸浮 Gemini 聊天按鈕在手機版放大並上移避開底部輸入框，輸入框啟用或鍵盤開啟時平滑隱藏 */
         .chat-fab, #chatFabBtn {
           right: 16px; bottom: calc(146px + env(safe-area-inset-bottom)) !important;
-          width: 48px; height: 48px; z-index: 35;
+          width: 58px; height: 58px; z-index: 35;
+          background: #FFFFFF;
+          backdrop-filter: none; -webkit-backdrop-filter: none;
+          box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16), 0 2px 6px rgba(15, 23, 42, 0.08);
           transition: transform .25s cubic-bezier(0.2, 0, 0, 1), opacity .22s ease, bottom .24s ease;
+        }
+        .chat-fab svg, #chatFabBtn svg {
+          width: 26px; height: 26px;
         }
         body.prompt-expanded .chat-fab,
         body.prompt-expanded #chatFabBtn {
@@ -3278,19 +3333,61 @@
           max-height: none !important;
           border-radius: 0 !important;
           border: none;
+          background: #FFFFFF !important;
+          backdrop-filter: none !important;
+          -webkit-backdrop-filter: none !important;
+          box-shadow: none !important;
           padding-top: env(safe-area-inset-top);
           padding-bottom: env(safe-area-inset-bottom);
-          transform: scale(.96);
-          transform-origin: bottom right;
-          clip-path: circle(24px at calc(100% - 40px) calc(100% - 170px));
+          clip-path: none !important;
+          transform: translate3d(0, 20px, 0) scale(0.98);
+          transform-origin: center bottom;
+          opacity: 0;
+          transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+          will-change: transform, opacity;
           z-index: 90 !important;
         }
         .chat-drawer.open {
-          transform: scale(1);
-          clip-path: circle(155% at calc(100% - 40px) calc(100% - 170px));
+          clip-path: none !important;
+          transform: translate3d(0, 0, 0) scale(1);
+          opacity: 1;
         }
-        .chat-composer {
-          margin: 8px 14px 14px;
+        .chat-model-label {
+          font-size: 12.5px;
+          white-space: nowrap;
+          overflow: visible;
+          text-overflow: clip;
+          max-width: none;
+        }
+        .chat-composer,
+        .chat-composer-capsule {
+          margin: 8px 12px 14px;
+          padding: 10px 12px 10px 16px;
+        }
+        .chat-input {
+          font-size: 16px !important;
+          min-height: 44px;
+          padding: 8px 4px;
+        }
+        .chat-toolbar,
+        .chat-toolbar-right {
+          gap: 8px;
+        }
+        #chatAttachBtn,
+        #chatVoiceBtn,
+        #chatScreenShareBtn,
+        #chatLiveBtn,
+        #chatSendBtn {
+          width: 42px !important;
+          height: 42px !important;
+        }
+        #chatAttachBtn svg,
+        #chatVoiceBtn svg,
+        #chatScreenShareBtn svg,
+        #chatLiveBtn svg,
+        #chatSendBtn svg {
+          width: 20px !important;
+          height: 20px !important;
         }
         #appToast { bottom: calc(150px + env(safe-area-inset-bottom)); }
       }
@@ -3927,6 +4024,79 @@
         .slot-editor-row { grid-template-columns: 52px 1fr 1fr 32px; gap: 6px; }
         .chat-user-actions { justify-content: flex-end; gap: 4px; }
       }
+
+      /* =========================================================
+        Global Font Size Scale Bindings & Settings Segmented Control
+        ========================================================= */
+      .font-scale-segmented {
+        display: inline-grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+        width: 100%;
+        max-width: 440px;
+        background: #F1F5F9;
+        padding: 4px;
+        border-radius: 14px;
+      }
+      .font-scale-btn {
+        border: none;
+        border-radius: 10px;
+        background: transparent;
+        color: #475569;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 8px 6px;
+        line-height: 1.25;
+        cursor: pointer;
+        transition: background-color .16s ease, color .16s ease, box-shadow .16s ease;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+      }
+      .font-scale-btn:hover { color: #0F172A; }
+      .font-scale-btn.active {
+        background: #FFFFFF;
+        color: #0B57D0;
+        box-shadow: 0 1px 4px rgba(15, 23, 42, 0.10);
+      }
+      .font-scale-btn .fs-pct {
+        font-size: 11px;
+        font-weight: 500;
+        opacity: 0.78;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .card-title { font-size: calc(16px * var(--font-scale, 1)); }
+      .card-desc { font-size: calc(13px * var(--font-scale, 1)); }
+      .task-row-title { font-size: calc(14.5px * var(--font-scale, 1)); }
+      .li-title { font-size: calc(14.5px * var(--font-scale, 1)); }
+      .modal-title { font-size: calc(21px * var(--font-scale, 1)); }
+      .callout, .step-edit-input { font-size: calc(13.5px * var(--font-scale, 1)); }
+      .chat-bubble { font-size: calc(14px * var(--font-scale, 1)); }
+      .chat-msg-wrap.model .chat-bubble { font-size: calc(14.5px * var(--font-scale, 1)); }
+      .chat-welcome { font-size: calc(13.5px * var(--font-scale, 1)); }
+      .syllabus-week-badge { font-size: calc(12.5px * var(--font-scale, 1)); }
+      .week-topic-input, .syllabus-topic-input { font-size: calc(14px * var(--font-scale, 1)); }
+      .outline-text-input { font-size: calc(13.8px * var(--font-scale, 1)); }
+      .cal-pill, .calendar-event-pill, .cal-event-item { font-size: calc(11.5px * var(--font-scale, 1)); }
+      .cal-num { font-size: calc(13px * var(--font-scale, 1)); }
+      .tt-course-title { font-size: calc(13px * var(--font-scale, 1)); }
+      .tt-course-sub { font-size: calc(11px * var(--font-scale, 1)); }
+      .tt-day-head { font-size: calc(13px * var(--font-scale, 1)); }
+      .tt-slot-time { font-size: calc(10.5px * var(--font-scale, 1)); }
+      .floating-input { font-size: calc(15px * var(--font-scale, 1)); }
+      .modal-input { font-size: calc(14px * var(--font-scale, 1)); }
+      .chat-input { font-size: calc(14px * var(--font-scale, 1)); }
+      @media (max-width: 768px) {
+        .card-title { font-size: calc(15px * var(--font-scale, 1)); }
+        .card-desc { font-size: calc(12.5px * var(--font-scale, 1)); }
+        .chat-input { font-size: max(16px, calc(16px * var(--font-scale, 1))) !important; }
+      }
+      #mobileSubpageSheet:not(.open) {
+        visibility: hidden;
+      }
     </style>
   </head>
   <body data-tab="home" translate="no" class="notranslate">
@@ -4120,9 +4290,9 @@
           <div id="promptAttachmentStrip" class="attachment-strip"></div>
 
           <div class="prompt-main-row">
-            <textarea id="quickPromptInput" class="floating-input" rows="1" name="mindnote_capture_field"
-                      autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
-                      data-lpignore="true" data-1p-ignore="true" data-form-type="other"
+            <textarea id="quickPromptInput" class="floating-input" rows="1" name="mn_capture_field"
+                      autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false"
+                      data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other"
                       oninput="autoResizeTextarea(this); syncPromptHasText();"
                       onkeydown="handlePromptKeydown(event)"></textarea>
             <span class="kbd">/</span>
@@ -4229,24 +4399,24 @@
           </div>
         </div>
 
-        <input id="formTitle" class="modal-input" style="font-size:15.5px; font-weight:600;" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other">
-        <textarea id="formContent" class="modal-input" rows="2" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other"></textarea>
+        <input id="formTitle" class="modal-input" style="font-size:15.5px; font-weight:600;" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
+        <textarea id="formContent" class="modal-input" rows="2" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other"></textarea>
 
         <div class="callout purple">
           <div class="callout-title" id="formReasonLabel"></div>
-          <input id="formReason" class="modal-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other">
+          <input id="formReason" class="modal-input" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
         </div>
 
         <div class="row gap8" style="justify-content:space-between; margin-bottom:6px;">
           <label class="field-label" id="formStepsLabel" style="margin-bottom:0;"></label>
           <button type="button" id="formAiStepsBtn" class="btn btn-ask-gemini xs" onclick="generateFormStepsWithAi()"></button>
         </div>
-        <textarea id="formSteps" class="modal-input" rows="3" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other"></textarea>
+        <textarea id="formSteps" class="modal-input" rows="3" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other"></textarea>
 
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
           <div>
             <label class="field-label" id="formDueLabel"></label>
-            <input type="date" id="formDueDate" class="modal-input" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-form-type="other">
+            <input type="date" id="formDueDate" class="modal-input" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
           </div>
           <div>
             <label class="field-label" id="formDueTimeLabel"></label>
@@ -4272,7 +4442,7 @@
 
         <div>
           <label class="field-label" id="formTagsLabel"></label>
-          <input id="formTags" class="modal-input" placeholder="#生物 #作業" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other">
+          <input id="formTags" class="modal-input" placeholder="#生物 #作業" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
         </div>
 
         <div class="row gap8" style="justify-content:flex-end; margin-top:6px;">
@@ -4336,10 +4506,10 @@
           </button>
         </div>
         <div id="courseModalWorkspaceCta" style="margin-bottom:14px; display:none;"></div>
-        <input id="courseFormName" class="modal-input" style="font-size:15.5px; font-weight:600;" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other">
+        <input id="courseFormName" class="modal-input" style="font-size:15.5px; font-weight:600;" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-          <input id="courseFormTeacher" class="modal-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other">
-          <input id="courseFormRoom" class="modal-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other">
+          <input id="courseFormTeacher" class="modal-input" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
+          <input id="courseFormRoom" class="modal-input" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
         </div>
         <label class="field-label" id="courseFormColorLabel"></label>
         <div id="courseColorSwatches" class="course-color-swatches"></div>
@@ -4368,16 +4538,16 @@
         <div class="semester-settings-card">
           <div style="margin-bottom:10px;">
             <label class="field-label" for="slotsSemesterInput" id="slotsSemesterLabel"></label>
-            <input type="text" id="slotsSemesterInput" class="modal-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other">
+            <input type="text" id="slotsSemesterInput" class="modal-input" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
           </div>
           <div class="semester-settings-grid">
             <div>
               <label class="field-label" for="slotsStartDateInput" id="slotsStartDateLabel"></label>
-              <input type="date" id="slotsStartDateInput" class="modal-input" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-form-type="other">
+              <input type="date" id="slotsStartDateInput" class="modal-input" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
             </div>
             <div>
               <label class="field-label" for="slotsTotalWeeksInput" id="slotsTotalWeeksLabel"></label>
-              <input type="number" id="slotsTotalWeeksInput" class="modal-input" min="1" max="24" step="1" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-form-type="other">
+              <input type="number" id="slotsTotalWeeksInput" class="modal-input" min="1" max="24" step="1" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
             </div>
           </div>
         </div>
@@ -4413,11 +4583,11 @@
         </div>
         <div style="margin-bottom:14px;">
           <label class="field-label" for="semModalStartDate" id="semModalStartDateLbl"></label>
-          <input type="date" id="semModalStartDate" class="modal-input" style="margin-bottom:0;" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-form-type="other">
+          <input type="date" id="semModalStartDate" class="modal-input" style="margin-bottom:0;" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
         </div>
         <div style="margin-bottom:18px;">
           <label class="field-label" for="semModalTotalWeeks" id="semModalTotalWeeksLbl"></label>
-          <input type="number" id="semModalTotalWeeks" class="modal-input" min="1" max="24" step="1" style="margin-bottom:0;" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-form-type="other">
+          <input type="number" id="semModalTotalWeeks" class="modal-input" min="1" max="24" step="1" style="margin-bottom:0;" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
         </div>
         <div class="row gap8" style="justify-content:flex-end;">
           <button type="button" class="btn btn-text" onclick="closeModal('semesterSettingsModal')" id="semModalCancelBtn"></button>
@@ -4465,7 +4635,7 @@
           </div>
           <div id="aiTtImagePreview"></div>
         </div>
-        <textarea id="aiTtTextInput" class="modal-input" rows="4" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other"></textarea>
+        <textarea id="aiTtTextInput" class="modal-input" rows="4" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other"></textarea>
         <div id="aiTtResultPreview"></div>
         <div class="row gap8" style="justify-content:flex-end; margin-top:12px;">
           <button type="button" class="btn btn-text" onclick="closeModal('aiTimetableModal')" id="aiTtCancelBtn"></button>
@@ -4497,7 +4667,7 @@
           </div>
           <div id="aiSylImagePreview"></div>
         </div>
-        <textarea id="aiSylTextInput" class="modal-input" rows="4" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other"></textarea>
+        <textarea id="aiSylTextInput" class="modal-input" rows="4" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other"></textarea>
         <div id="aiSylResultPreview"></div>
         <div class="row gap8" style="justify-content:flex-end; margin-top:12px;">
           <button type="button" class="btn btn-text" onclick="closeModal('aiSyllabusModal')" id="aiSylCancelBtn"></button>
@@ -4509,7 +4679,7 @@
 
     <!-- ================= Floating Gemini Chat Drawer ================= -->
     <button id="chatFabBtn" class="chat-fab rp" onclick="toggleChatDrawer()" title="Gemini Chat" aria-label="Gemini Chat">
-      <svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 2c.6 4.9 4.1 9 9 10-4.9.6-9 4.1-10 9-.6-4.9-4.1-9-9-10 4.9-.6 9-4.1 10-9z"/></svg>
+      <svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2c.6 4.9 4.1 9 9 10-4.9.6-9 4.1-10 9-.6-4.9-4.1-9-9-10 4.9-.6 9-4.1 10-9z"/></svg>
     </button>
 
     <aside id="chatDrawer" class="chat-drawer" aria-label="Gemini AI Chat">
@@ -4522,8 +4692,16 @@
           <span id="chatTitleLabel">Gemini 對話助手</span>
           <span id="chatModelBadge" class="chat-model-label"></span>
         </div>
-        <div class="row gap6">
-          <button type="button" id="chatClearBtn" class="btn btn-text xs" onclick="clearChatHistory()"></button>
+        <div class="chat-head-actions">
+          <button type="button" id="chatClearBtn" class="chat-clear-icon-btn" onclick="clearChatHistory()" title="清空對話" aria-label="清空對話">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4" />
+              <path d="M14 3l5 5v3" opacity="0.85" />
+              <path d="M9 9h4M9 13h3" opacity="0.9" />
+              <path d="M15 15h2M18 14h1.5" opacity="0.55" />
+              <path d="M14 18.5h1.5M17.5 18h1.5M19.5 16h1" opacity="0.3" />
+            </svg>
+          </button>
           <button type="button" id="closeChatDrawerBtn" class="icon-btn chat-close-btn" onclick="closeChatDrawer()" aria-label="Close Chat">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
           </button>
@@ -4533,14 +4711,17 @@
       <div class="chat-foot">
         <input type="file" id="chatImageInput" accept="image/*" multiple style="display:none" onchange="handleAttachmentFiles('chat', this.files); this.value='';">
         <input type="file" id="chatFileInput" accept=".pdf,.txt,.md,.csv,.json,image/*" multiple style="display:none" onchange="handleAttachmentFiles('chat', this.files); this.value='';">
-        <div class="chat-composer chat-input-wrap">
+        <div class="chat-composer chat-input-wrap chat-composer-capsule">
           <span id="chatVoiceBadge" class="voice-status-badge" aria-live="polite"></span>
           <div id="chatAttachmentStrip" class="attachment-strip"></div>
-          <textarea id="chatInput" class="chat-input" rows="1" name="mindnote_chat_query"
-                    autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
-                    data-lpignore="true" data-1p-ignore="true" data-form-type="other"
+          <textarea id="chatInput" class="chat-input" rows="1" name="mn_chat_query"
+                    autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false"
+                    data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other"
                     oninput="autoResizeTextarea(this, 120)"
                     onkeydown="handleChatKeydown(event)"></textarea>
+          <div id="liveWaveWrap" class="live-wave-wrap" aria-hidden="true">
+            <canvas id="liveWaveCanvas"></canvas>
+          </div>
           <div class="chat-toolbar">
             <div class="attach-wrap">
               <button type="button" id="chatAttachBtn" tabindex="-1" class="icon-btn attach-btn has-context" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" onclick="toggleAttachMenu('chat', event)" title="附加檔案與選項" aria-label="Attach files and context">
@@ -4835,7 +5016,13 @@
           liveWebSearchBadgeOn: 'App + Web',
           liveWebSearchBadgeOff: 'App Only',
           liveSearchingPill: q => `搜尋中：${q}…`,
-          liveSourcesLabel: '參考來源'
+          liveSourcesLabel: '參考來源',
+          fontSizeLabel: '字體大小',
+          fontScale100: '標準',
+          fontScale110: '舒適',
+          fontScale120: '偏大',
+          fontScale130: '特大',
+          chatRefiningSave: '精煉儲存中…'
         },
         'zh-CN': {
           brandSub: '极简快速 · 有序行动', newNote: '快速新增笔记', navHome: '今日行动', navCat: '分类',
@@ -5059,7 +5246,13 @@
           liveWebSearchBadgeOn: 'App + Web',
           liveWebSearchBadgeOff: 'App Only',
           liveSearchingPill: q => `搜索中：${q}…`,
-          liveSourcesLabel: '参考来源'
+          liveSourcesLabel: '参考来源',
+          fontSizeLabel: '字体大小',
+          fontScale100: '标准',
+          fontScale110: '舒适',
+          fontScale120: '偏大',
+          fontScale130: '特大',
+          chatRefiningSave: '精炼保存中…'
         },
         'en': {
           brandSub: 'Minimal · Action First', newNote: 'New Note', navHome: 'Today Flow', navCat: 'Categories',
@@ -5283,7 +5476,13 @@
           liveWebSearchBadgeOn: 'App + Web',
           liveWebSearchBadgeOff: 'App Only',
           liveSearchingPill: q => `Searching: ${q}…`,
-          liveSourcesLabel: 'Sources'
+          liveSourcesLabel: 'Sources',
+          fontSizeLabel: 'Font Size',
+          fontScale100: 'Standard',
+          fontScale110: 'Comfort',
+          fontScale120: 'Large',
+          fontScale130: 'XL',
+          chatRefiningSave: 'Refining…'
         }
       };
 
@@ -5346,7 +5545,10 @@
           $('localAddBtn').setAttribute('aria-label', t('localSendTitle'));
         }
         if ($('chatTitleLabel')) $('chatTitleLabel').textContent = t('chatTitle');
-        if ($('chatClearBtn')) $('chatClearBtn').textContent = t('chatClear');
+        if ($('chatClearBtn')) {
+          $('chatClearBtn').title = t('chatClear');
+          $('chatClearBtn').setAttribute('aria-label', t('chatClear'));
+        }
         if ($('chatContextLabel')) $('chatContextLabel').textContent = t('chatContextToggle');
         if ($('chatInput')) $('chatInput').placeholder = t('chatPlaceholder');
         if ($('chatSendBtn') && !isChatLoading) {
@@ -6173,7 +6375,7 @@
       }
 
       function saveGitHubSyncSettings() {
-        const val = $('githubTokenInput') ? sanitizeGhToken($('githubTokenInput').value) : getGhToken();
+        const val = $('mnCfgFieldB') ? sanitizeGhToken($('mnCfgFieldB').value) : getGhToken();
         if (val) {
           localStorage.setItem(GH_TOKEN_KEY, val);
         } else {
@@ -7443,7 +7645,7 @@
       }
 
       async function refreshModelListOnly() {
-        const inputKey = $('geminiApiKeyInput') ? sanitizeApiKey($('geminiApiKeyInput').value) : getStoredGeminiKey();
+        const inputKey = $('mnCfgFieldA') ? sanitizeApiKey($('mnCfgFieldA').value) : getStoredGeminiKey();
         if (!inputKey) {
           showToast('⚠️ Gemini API 提示: 請先輸入 API Key', 'api');
           return;
@@ -7472,7 +7674,7 @@
 
       // Exhaustive batch verification across ALL fetched models (batches of 3, 180ms interval, never early-returning)
       async function verifyAndAutoSelectModels() {
-        const inputKey = $('geminiApiKeyInput') ? sanitizeApiKey($('geminiApiKeyInput').value) : getStoredGeminiKey();
+        const inputKey = $('mnCfgFieldA') ? sanitizeApiKey($('mnCfgFieldA').value) : getStoredGeminiKey();
         if (!inputKey) {
           showToast('⚠️ Gemini API 提示: 請先輸入 API Key', 'api');
           return;
@@ -7946,13 +8148,13 @@
               ${copilotState.drafts.map((d, idx) => `
                 <div class="ai-draft-item">
                   <span style="color:var(--primary); font-weight:700; font-size:12px; font-variant-numeric:tabular-nums;">${idx + 1}.</span>
-                  <input value="${esc(d)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other" oninput="copilotState.drafts[${idx}]=this.value">
+                  <input value="${esc(d)}" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" oninput="copilotState.drafts[${idx}]=this.value">
                   <button class="icon-btn sm" onclick="copilotState.drafts.splice(${idx},1); renderLightboxCopilot();">✕</button>
                 </div>`).join('')}
             </div>
             <div class="row gap6" style="margin-bottom:10px;">
               <input id="copilotFeedbackInput" class="modal-input" style="margin:0; height:36px; font-size:13px;" placeholder="${t('copilotPh')}"
-                    autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other"
+                    autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other"
                     onkeydown="if(event.key==='Enter' && !event.isComposing) refineCopilotDrafts()">
               <button class="btn btn-outlined sm" onclick="refineCopilotDrafts()">${t('copilotRefine')}</button>
             </div>
@@ -8842,7 +9044,7 @@
           <div class="cat-mini-search">
             ${ICON.search}
             <input type="text" id="catMiniSearch-${type}" value="${esc(val)}" placeholder="${esc(t('catFilterPh'))}"
-                  oninput="onCategorySearchInput('${type}', this.value)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other">
+                  oninput="onCategorySearchInput('${type}', this.value)" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
             ${val ? `<button type="button" class="cat-mini-clear" onclick="onCategorySearchInput('${type}', ''); const el=$('catMiniSearch-${type}'); if(el){el.value=''; el.focus();}" aria-label="Clear">✕</button>` : ''}
           </div>`;
       }
@@ -9316,7 +9518,7 @@
                       ${isCurrent ? `<span class="week-current-badge">${esc(t('syllabusCurrentWeekBadge')(w.week))}</span>` : ''}
                     </div>
                     <input class="week-topic-input" data-week="${w.week}" value="${esc(w.topic || '')}" placeholder="${esc(t('syllabusTopicPh'))}"
-                          autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other"
+                          autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other"
                           onclick="event.stopPropagation()"
                           oninput="onSyllabusTopicInput('${esc(course.id)}', ${w.week}, this.value)">
                     <div class="week-expand-spacer" aria-hidden="true">
@@ -9340,7 +9542,7 @@
                                 <span class="outline-bullet-dot"></span>
                               </button>
                               <input class="outline-text-input" data-outline-id="${esc(node.id)}" value="${esc(node.text)}"
-                                    autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other"
+                                    autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other"
                                     placeholder="${index === 0 && !node.text ? esc(t('syllabusNodePh')) : ''}"
                                     oninput="onOutlineNodeInput('${esc(course.id)}', ${w.week}, ${index}, this.value)"
                                     onkeydown="handleOutlineKeydown(event, '${esc(course.id)}', ${w.week}, ${index})">
@@ -9774,7 +9976,7 @@
             <div class="tt-semester-wrap">
               <div>
                 <div class="eyebrow">${esc(t('ttTitle'))}</div>
-                <input class="tt-semester-input" value="${esc(timetableConfig.semester)}" onchange="updateTimetableSemester(this.value)" aria-label="Semester" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other">
+                <input class="tt-semester-input" value="${esc(timetableConfig.semester)}" onchange="updateTimetableSemester(this.value)" aria-label="Semester" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
               </div>
             </div>
             <div class="row gap8 wrap">
@@ -9969,9 +10171,9 @@
         if (!box) return;
         box.innerHTML = draftSlotsList.map((s, idx) => `
           <div class="slot-editor-row">
-            <input class="modal-input" value="${esc(s.label)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other" oninput="draftSlotsList[${idx}].label=this.value; draftSlotsList[${idx}].id=this.value.trim()||'${idx + 1}';" placeholder="${idx + 1}">
-            <input type="time" class="modal-input" value="${esc(s.start)}" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-form-type="other" oninput="draftSlotsList[${idx}].start=this.value">
-            <input type="time" class="modal-input" value="${esc(s.end)}" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-form-type="other" oninput="draftSlotsList[${idx}].end=this.value">
+            <input class="modal-input" value="${esc(s.label)}" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" oninput="draftSlotsList[${idx}].label=this.value; draftSlotsList[${idx}].id=this.value.trim()||'${idx + 1}';" placeholder="${idx + 1}">
+            <input type="time" class="modal-input" value="${esc(s.start)}" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" oninput="draftSlotsList[${idx}].start=this.value">
+            <input type="time" class="modal-input" value="${esc(s.end)}" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" oninput="draftSlotsList[${idx}].end=this.value">
             <button type="button" class="icon-btn sm" onclick="removeDraftTimeSlot(${idx})" ${draftSlotsList.length <= 1 ? 'disabled' : ''} aria-label="Remove">✕</button>
           </div>`).join('');
       }
@@ -11688,7 +11890,7 @@
             </div>
             <div class="voice-search-wrap">
               <span class="voice-search-icon">${VOICE_SEARCH_SVG}</span>
-              <input type="text" class="voice-search-input" data-voice-search="${scope}" value="${esc(liveVoiceSearchQuery)}" placeholder="${esc(t('voiceSearchPh'))}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other" oninput="onLiveVoiceSearchInput(this.value, '${scope}')" onclick="event.stopPropagation()">
+              <input type="text" class="voice-search-input" data-voice-search="${scope}" value="${esc(liveVoiceSearchQuery)}" placeholder="${esc(t('voiceSearchPh'))}" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" oninput="onLiveVoiceSearchInput(this.value, '${scope}')" onclick="event.stopPropagation()">
             </div>
           </div>`;
       }
@@ -11993,6 +12195,26 @@
         closeMobileSettingsSubpage(false);
       }
 
+      const FONT_SCALE_KEY = 'mindnote_font_scale';
+      const VALID_FONT_SCALES = [1, 1.1, 1.2, 1.3];
+
+      function getStoredFontScale() {
+        const raw = parseFloat(localStorage.getItem(FONT_SCALE_KEY) || '1');
+        return VALID_FONT_SCALES.includes(raw) ? raw : 1;
+      }
+
+      function applyFontScale(scale = getStoredFontScale()) {
+        const safe = VALID_FONT_SCALES.includes(Number(scale)) ? Number(scale) : 1;
+        document.documentElement.style.setProperty('--font-scale', String(safe));
+        return safe;
+      }
+
+      function setFontScale(scale) {
+        const safe = applyFontScale(scale);
+        try { localStorage.setItem(FONT_SCALE_KEY, String(safe)); } catch (e) {}
+        if (currentTab === 'settings') renderCurrentView();
+      }
+
       function closeMobileSettingsSubpage(fromPopstate = false) {
         const sheet = $('mobileSubpageSheet');
         if (!sheet) return;
@@ -12002,6 +12224,8 @@
         sheet.setAttribute('aria-hidden', 'true');
         document.body.classList.remove('mobile-subpage-open');
         activeMobileSubpage = null;
+        const subBody = $('mobileSubpageBody');
+        if (subBody) subBody.innerHTML = '';
         if (wasOpen && !fromPopstate) {
           popOverlayHistoryIfNeeded();
         }
@@ -12009,6 +12233,7 @@
 
       function renderSettingsView(container) {
         const currentKey = getStoredGeminiKey();
+        const currentFontScale = getStoredFontScale();
         const currentLiteModel = getStoredLiteModel();
         const currentChatModel = getStoredChatModel();
         const currentLiveModel = getStoredLiveModel();
@@ -12045,6 +12270,27 @@
           </section>
 
           <section class="panel">
+            <div class="panel-title" style="margin-bottom:12px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
+              <span>${esc(t('fontSizeLabel'))}</span>
+            </div>
+            <div class="font-scale-segmented" role="radiogroup" aria-label="${esc(t('fontSizeLabel'))}">
+              <button type="button" class="font-scale-btn ${currentFontScale === 1 ? 'active' : ''}" onclick="setFontScale(1)">
+                <span>${esc(t('fontScale100'))}</span><span class="fs-pct">100%</span>
+              </button>
+              <button type="button" class="font-scale-btn ${currentFontScale === 1.1 ? 'active' : ''}" onclick="setFontScale(1.1)">
+                <span>${esc(t('fontScale110'))}</span><span class="fs-pct">110%</span>
+              </button>
+              <button type="button" class="font-scale-btn ${currentFontScale === 1.2 ? 'active' : ''}" onclick="setFontScale(1.2)">
+                <span>${esc(t('fontScale120'))}</span><span class="fs-pct">120%</span>
+              </button>
+              <button type="button" class="font-scale-btn ${currentFontScale === 1.3 ? 'active' : ''}" onclick="setFontScale(1.3)">
+                <span>${esc(t('fontScale130'))}</span><span class="fs-pct">130%</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="panel">
             <div class="panel-title" style="margin-bottom:14px;"><span style="color:#9B72CB">${ICON.spark}</span> Google Gemini API</div>
 
             <div class="gemini-api-parent-card">
@@ -12057,10 +12303,9 @@
                   </div>
                   <span class="api-key-status-badge ${currentKey ? 'ok' : 'unset'}">${esc(keyBadgeText)}</span>
                 </div>
-                <input type="text" id="geminiApiKeyInput" name="mindnote_ai_cred_key" value="${esc(currentKey)}" class="modal-input api-key-hero-input" placeholder="AIza…"
-                      readonly onpointerdown="this.removeAttribute('readonly')" onfocus="this.removeAttribute('readonly')" onblur="this.setAttribute('readonly', 'readonly')"
-                      autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other"
-                      style="-webkit-text-security: disc;">
+                <input type="text" id="mnCfgFieldA" name="mn_cfg_a" value="${esc(currentKey)}" class="modal-input api-key-hero-input" placeholder="AIza…"
+                      autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false"
+                      data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
                 <div class="api-key-hero-actions">
                   <button class="btn btn-filled sm" onclick="saveGeminiApiKey()">${t('saveSettings')}</button>
                   ${currentKey ? `<button class="btn btn-danger-text sm" onclick="localStorage.removeItem('mindnote_gemini_api_key'); settingsApiStatus=null; renderCurrentView(); renderChatDrawer();">${t('clearKey')}</button>` : ''}
@@ -12193,10 +12438,10 @@
             </div>
 
             <label class="field-label">${esc(t('syncTokenLabel'))}</label>
-            <input type="text" id="githubTokenInput" name="mindnote_gh_sync_cred" value="${esc(ghToken)}" class="modal-input" placeholder="ghp_… / github_pat_…"
-                  readonly onpointerdown="this.removeAttribute('readonly')" onfocus="this.removeAttribute('readonly')" onblur="this.setAttribute('readonly', 'readonly')"
-                  autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other"
-                  style="-webkit-text-security: disc; margin-bottom:8px;">
+            <input type="text" id="mnCfgFieldB" name="mn_cfg_b" value="${esc(ghToken)}" class="modal-input" placeholder="ghp_… / github_pat_…"
+                  autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false"
+                  data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other"
+                  style="margin-bottom:8px;">
 
             <a class="sync-link-chip" href="https://github.com/settings/tokens/new?scopes=gist&description=MindNote_Sync" target="_blank" rel="noopener noreferrer">
               <span>↗</span><span>${esc(t('syncTokenLink'))}</span>
@@ -12247,7 +12492,7 @@
       }
 
       function saveGeminiApiKey() {
-        const val = sanitizeApiKey($('geminiApiKeyInput').value);
+        const val = sanitizeApiKey($('mnCfgFieldA').value);
         const liteModel = getStoredLiteModel();
         const chatModel = getStoredChatModel();
         const liveModel = getStoredLiveModel();
@@ -12349,13 +12594,13 @@
               ${steps.map(s => `
                 <div class="step-row ${s.completed ? 'done' : ''}">
                   <label class="round-check"><input type="checkbox" ${s.completed ? 'checked' : ''} onchange="toggleStepItem('${esc(note.id)}','${esc(s.id)}')"><span></span></label>
-                  <input class="step-edit-input" value="${esc(s.text)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other" onchange="updateStepText('${esc(note.id)}','${esc(s.id)}',this.value)">
+                  <input class="step-edit-input" value="${esc(s.text)}" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" onchange="updateStepText('${esc(note.id)}','${esc(s.id)}',this.value)">
                   <button class="icon-btn sm" title="AI 拆小" onclick="openAiStepCopilot('${esc(note.id)}','${esc(s.id)}')">${ICON.wand}</button>
                   <button class="icon-btn sm" onclick="deleteStepItem('${esc(note.id)}','${esc(s.id)}')">✕</button>
                 </div>`).join('')}
             </div>
             <input class="modal-input" style="margin:0; height:38px; font-size:13px;" placeholder="${t('addStepPh')}"
-                  autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other"
+                  autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other"
                   onkeydown="if(event.key==='Enter' && !event.isComposing && this.value.trim()){ addManualStep('${esc(note.id)}', this.value.trim()); this.value=''; }">
           </div>`;
 
@@ -12812,13 +13057,22 @@
           closeChatDrawer(false);
           return;
         }
-        spawnChatFabBloomWave();
-        applyDesktopChatSize();
+        const isMobile = window.innerWidth <= 768;
+        if (!isMobile) {
+          spawnChatFabBloomWave();
+          applyDesktopChatSize();
+        }
         chatOpen = true;
         $('chatDrawer').classList.add('open');
         $('chatFabBtn').classList.add('open');
         pushOverlayHistory('chat');
-        renderChatDrawer();
+        if (isMobile) {
+          requestAnimationFrame(() => {
+            if (chatOpen) renderChatDrawer();
+          });
+        } else {
+          renderChatDrawer();
+        }
       }
       function closeChatDrawer(fromPopstate = false) {
         if (liveSession.active) stopLiveVoiceSession(true);
@@ -13054,12 +13308,12 @@
               </div>` : ''}
             ${m.role === 'model' ? `
               <div class="chat-model-caption">
-                <button type="button" class="chat-save-btn" onclick="saveChatReplyAsNote('${esc(m.id)}')">${esc(t('chatSaveAsNote'))}</button>
+                <button type="button" class="chat-save-btn" onclick="saveChatReplyAsNote('${esc(m.id)}', this)">${esc(t('chatSaveAsNote'))}</button>
               </div>` : ''}
           </div>`;
         }).join('') + (isChatLoading ? `
           <div class="chat-msg-wrap model">
-            <div class="chat-bubble row gap8">${ICON.spinner}<span>${esc(t('thinking'))}…</span></div>
+            <div class="chat-bubble row gap8"><span class="globe-3d-wrap is-spinning" aria-hidden="true"><span class="globe-3d-sphere"><span class="globe-3d-ring r1"></span><span class="globe-3d-ring r2"></span><span class="globe-3d-ring r3"></span><span class="globe-3d-ring r4"></span></span></span><span>${esc(t('thinking'))}…</span></div>
           </div>` : '');
         body.scrollTop = body.scrollHeight;
       }
@@ -13295,7 +13549,12 @@
           `[工具呼叫規則 — 嚴格遵守]:`,
           `1. 涉及用戶個人筆記、課表、課程進度與待辦事項，優先查閱系統上下文快照並使用 App 工具（create_notes、update_note、delete_note、navigate_view）。`,
           `2. 你隨時具備 web_search 聯網能力。當用戶詢問股價、價格、天氣、新聞或任何外部資訊時，請直接呼叫 web_search 工具查詢後再回覆，切勿回覆未開啟聯網。`,
-          `3. 日常寒暄、閒聊或簡單討論請勿呼叫 web_search，保持最低語音延遲；回覆 web_search 結果時請濃縮為自然簡潔的口語摘要，不要朗讀網址。`
+          `3. 日常寒暄、閒聊或簡單討論請勿呼叫 web_search，保持最低語音延遲；回覆 web_search 結果時請濃縮為自然簡潔的口語摘要，不要朗讀網址。`,
+          ``,
+          `[聽辨確認與多語自然口音規則]:`,
+          `1. 你正在進行即時語音對話，請仔細辨識用戶當前這一句的實際發音與語意，切勿把前幾輪提過的關鍵字套到新句子裡臆測。`,
+          `2. 若因環境雜音或語音片段不完整導致某個詞句聽不清楚，請自然簡短地請用戶再說一次或確認，絕對不要自行腦補不相關的主題。`,
+          `3. 維持原生多語自然口音與低延遲回覆節奏（中文自然流暢、英文道地自然）。`
         ].join('\n');
         return [buildChatSystemInstruction(), routingRules, paceInstruction].filter(Boolean).join('\n\n');
       }
@@ -13698,6 +13957,11 @@
         processor: null,
         silentGain: null,
         playCtx: null,
+        micAnalyser: null,
+        playAnalyser: null,
+        waveRafId: 0,
+        wavePhase: 0,
+        waveAmp: 0,
         nextPlayTime: 0,
         activeAudioSources: [],
         modelName: '',
@@ -14003,13 +14267,33 @@
         wrap.style.setProperty('--live-rms', liveSession.smoothedRms.toFixed(3));
       }
 
+      function applySoftVoiceGain(float32Array) {
+        if (!float32Array || !float32Array.length) return float32Array;
+        let sumSq = 0;
+        for (let i = 0; i < float32Array.length; i++) {
+          const v = float32Array[i];
+          sumSq += v * v;
+        }
+        const rms = Math.sqrt(sumSq / float32Array.length);
+        // Only gently lift quiet speech above noise floor (0.006..0.09) up to max 1.8x without amplifying silence or clipping
+        if (rms <= 0.006 || rms >= 0.09) return float32Array;
+        const gain = Math.min(1.8, 0.09 / rms);
+        const boosted = new Float32Array(float32Array.length);
+        for (let i = 0; i < float32Array.length; i++) {
+          const s = float32Array[i] * gain;
+          boosted[i] = Math.max(-1, Math.min(1, s));
+        }
+        return boosted;
+      }
+
       function sendLiveMicFloat32Chunk(float32Array, inputSampleRate) {
         if (!liveSession.active || !float32Array || !float32Array.length) return;
         if (liveSession.muted) {
           updateLiveMicGlow(null);
           return;
         }
-        const pcm16 = downsampleTo16kInt16(float32Array, inputSampleRate, 16000);
+        const leveled = applySoftVoiceGain(float32Array);
+        const pcm16 = downsampleTo16kInt16(leveled, inputSampleRate, 16000);
         if (!pcm16.length) return;
         updateLiveMicGlow(pcm16);
         if (!liveSession.wsReady || !liveSession.ws || liveSession.ws.readyState !== 1) return;
@@ -14024,6 +14308,146 @@
             }
           }));
         } catch (err) {}
+      }
+
+      function ensureLivePlayAnalyser() {
+        if (!liveSession.playCtx || liveSession.playCtx.state === 'closed') return null;
+        if (!liveSession.playAnalyser) {
+          try {
+            const analyser = liveSession.playCtx.createAnalyser();
+            analyser.fftSize = 256;
+            analyser.smoothingTimeConstant = 0.78;
+            analyser.connect(liveSession.playCtx.destination);
+            liveSession.playAnalyser = analyser;
+          } catch (e) {
+            liveSession.playAnalyser = null;
+          }
+        }
+        return liveSession.playAnalyser;
+      }
+
+      function stopLiveWaveVisualizer() {
+        if (liveSession.waveRafId) {
+          cancelAnimationFrame(liveSession.waveRafId);
+          liveSession.waveRafId = 0;
+        }
+        liveSession.waveAmp = 0;
+        const canvas = $('liveWaveCanvas');
+        if (canvas) {
+          const ctx = canvas.getContext('2d');
+          if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      function startLiveWaveVisualizer() {
+        stopLiveWaveVisualizer();
+        const canvas = $('liveWaveCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        const timeBuf = new Uint8Array(256);
+
+        const drawFrame = () => {
+          if (!liveSession.active) {
+            stopLiveWaveVisualizer();
+            return;
+          }
+          const rect = canvas.getBoundingClientRect();
+          const cssW = Math.max(120, Math.round(rect.width || 240));
+          const cssH = Math.max(36, Math.round(rect.height || 44));
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          if (canvas.width !== Math.round(cssW * dpr) || canvas.height !== Math.round(cssH * dpr)) {
+            canvas.width = Math.round(cssW * dpr);
+            canvas.height = Math.round(cssH * dpr);
+          }
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, cssW, cssH);
+
+          const isAiSpeaking = liveSession.phase === 'speaking' && liveSession.activeAudioSources.length > 0;
+          const activeAnalyser = isAiSpeaking
+            ? liveSession.playAnalyser
+            : (!liveSession.muted ? liveSession.micAnalyser : null);
+
+          let rawEnergy = 0;
+          let hasSamples = false;
+          if (activeAnalyser && activeAnalyser.fftSize) {
+            const len = Math.min(timeBuf.length, activeAnalyser.fftSize);
+            const slice = timeBuf.subarray(0, len);
+            activeAnalyser.getByteTimeDomainData(slice);
+            let sumSq = 0;
+            for (let i = 0; i < len; i++) {
+              const v = (slice[i] - 128) / 128;
+              sumSq += v * v;
+            }
+            rawEnergy = Math.sqrt(sumSq / len);
+            hasSamples = true;
+          }
+
+          const targetAmp = liveSession.muted
+            ? 0.08
+            : Math.min(1, Math.max(0.14, rawEnergy * (isAiSpeaking ? 5.2 : 6.4)));
+          liveSession.waveAmp += (targetAmp - liveSession.waveAmp) * (targetAmp > liveSession.waveAmp ? 0.32 : 0.14);
+          liveSession.wavePhase += liveSession.muted ? 0.03 : (0.075 + liveSession.waveAmp * 0.09);
+
+          const midY = cssH / 2;
+          const maxH = cssH * 0.42;
+          const grad = ctx.createLinearGradient(0, 0, cssW, 0);
+          if (liveSession.muted) {
+            grad.addColorStop(0, 'rgba(148, 163, 184, 0.20)');
+            grad.addColorStop(0.5, 'rgba(148, 163, 184, 0.72)');
+            grad.addColorStop(1, 'rgba(148, 163, 184, 0.20)');
+          } else if (isAiSpeaking) {
+            grad.addColorStop(0, 'rgba(16, 185, 129, 0.15)');
+            grad.addColorStop(0.3, 'rgba(14, 165, 233, 0.92)');
+            grad.addColorStop(0.7, 'rgba(16, 185, 129, 0.92)');
+            grad.addColorStop(1, 'rgba(14, 165, 233, 0.15)');
+          } else {
+            grad.addColorStop(0, 'rgba(66, 133, 244, 0.14)');
+            grad.addColorStop(0.28, 'rgba(66, 133, 244, 0.92)');
+            grad.addColorStop(0.55, 'rgba(139, 92, 246, 0.92)');
+            grad.addColorStop(0.82, 'rgba(56, 189, 248, 0.88)');
+            grad.addColorStop(1, 'rgba(66, 133, 244, 0.14)');
+          }
+
+          const layers = [
+            { scale: 1.0, freq: 2.6, phaseMul: 1.0, width: 2.2, alpha: 0.95 },
+            { scale: 0.65, freq: 3.8, phaseMul: -1.35, width: 1.5, alpha: 0.52 },
+            { scale: 0.42, freq: 5.2, phaseMul: 1.85, width: 1.15, alpha: 0.30 }
+          ];
+
+          const points = 64;
+          for (const layer of layers) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.strokeStyle = grad;
+            ctx.globalAlpha = layer.alpha;
+            ctx.lineWidth = layer.width;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            for (let i = 0; i <= points; i++) {
+              const tNorm = i / points;
+              const x = tNorm * cssW;
+              // Smooth Hanning envelope so wave tapers cleanly to center at edges
+              const env = Math.sin(tNorm * Math.PI);
+              const envPow = env * env;
+              let sampleOffset = 0;
+              if (hasSamples && !liveSession.muted) {
+                const sIdx = Math.min(255, Math.floor(tNorm * 128));
+                sampleOffset = ((timeBuf[sIdx] - 128) / 128) * maxH * 0.95 * layer.scale;
+              }
+              const sine = Math.sin(tNorm * Math.PI * 2 * layer.freq + liveSession.wavePhase * layer.phaseMul);
+              const y = midY + (sine * maxH * liveSession.waveAmp * layer.scale + sampleOffset * 0.45) * envPow;
+              if (i === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          liveSession.waveRafId = requestAnimationFrame(drawFrame);
+        };
+
+        liveSession.waveRafId = requestAnimationFrame(drawFrame);
       }
 
       function clearLiveAudioQueue() {
@@ -14059,7 +14483,8 @@
           buf.getChannelData(0).set(float32);
           const src = liveSession.playCtx.createBufferSource();
           src.buffer = buf;
-          src.connect(liveSession.playCtx.destination);
+          const analyser = ensureLivePlayAnalyser();
+          src.connect(analyser || liveSession.playCtx.destination);
           const startAt = Math.max(liveSession.playCtx.currentTime, liveSession.nextPlayTime);
           src.start(startAt);
           liveSession.nextPlayTime = startAt + buf.duration;
@@ -14149,6 +14574,16 @@
         const srcNode = audioCtx.createMediaStreamSource(stream);
         liveSession.sourceNode = srcNode;
 
+        try {
+          const micAnalyser = audioCtx.createAnalyser();
+          micAnalyser.fftSize = 256;
+          micAnalyser.smoothingTimeConstant = 0.78;
+          srcNode.connect(micAnalyser);
+          liveSession.micAnalyser = micAnalyser;
+        } catch (e) {
+          liveSession.micAnalyser = null;
+        }
+
         const silentGain = audioCtx.createGain();
         silentGain.gain.value = 0;
         silentGain.connect(audioCtx.destination);
@@ -14231,8 +14666,10 @@
           if (!A) return null;
           if (!liveSession.playCtx || liveSession.playCtx.state === 'closed') {
             liveSession.playCtx = new A({ sampleRate: 24000 });
+            liveSession.playAnalyser = null;
             liveSession.nextPlayTime = liveSession.playCtx.currentTime;
           }
+          ensureLivePlayAnalyser();
           if (liveSession.playCtx.state === 'suspended') {
             return liveSession.playCtx.resume().catch(() => {});
           }
@@ -14493,6 +14930,7 @@
         chatHistory.push({ id: uid('div'), role: 'divider', text: 'live對話' });
         saveChatHistorySession();
         renderChatDrawer();
+        startLiveWaveVisualizer();
 
         // 1. Ensure 24kHz playback AudioContext is created & resumed inside user gesture
         try {
@@ -14685,6 +15123,7 @@
         liveSession.smoothedRms = 0;
 
         clearLiveWaitTimer();
+        stopLiveWaveVisualizer();
         stopLiveScreenShare();
         updateLiveMicGlow(null);
         clearLiveAudioQueue();
@@ -14705,6 +15144,14 @@
         if (liveSession.processor) {
           try { liveSession.processor.onaudioprocess = null; liveSession.processor.disconnect(); } catch (e) {}
           liveSession.processor = null;
+        }
+        if (liveSession.micAnalyser) {
+          try { liveSession.micAnalyser.disconnect(); } catch (e) {}
+          liveSession.micAnalyser = null;
+        }
+        if (liveSession.playAnalyser) {
+          try { liveSession.playAnalyser.disconnect(); } catch (e) {}
+          liveSession.playAnalyser = null;
         }
         if (liveSession.sourceNode) {
           try { liveSession.sourceNode.disconnect(); } catch (e) {}
@@ -14744,29 +15191,90 @@
         startLiveVoiceSession(playCtxResumePromise);
       }
 
-      function saveChatReplyAsNote(msgId) {
+      async function saveChatReplyAsNote(msgId, btnEl = null) {
         const msg = chatHistory.find(m => m.id === msgId);
         if (!msg || !msg.text) return;
-        const lines = msg.text.split('\n').map(l => l.replace(/^[\s•*\-\d.]+/, '').trim()).filter(Boolean);
-        const rawTitle = (lines[0] || msg.text).replace(/\*\*/g, '').trim();
-        const title = rawTitle.length > 34 ? rawTitle.slice(0, 33) + '…' : rawTitle;
-        const bulletSteps = msg.text.split('\n')
+        if (btnEl && btnEl.dataset.saving === '1') return;
+
+        const origLabel = btnEl ? btnEl.textContent : t('chatSaveAsNote');
+        if (btnEl) {
+          btnEl.dataset.saving = '1';
+          btnEl.disabled = true;
+          btnEl.textContent = t('chatRefiningSave');
+        }
+
+        const rawReply = String(msg.text || '').trim();
+        const fallbackLines = rawReply.split('\n').map(l => l.replace(/^[\s•*\-\d.]+/, '').trim()).filter(Boolean);
+        const fallbackRawTitle = (fallbackLines[0] || rawReply).replace(/\*\*/g, '').trim();
+        let finalTitle = fallbackRawTitle.length > 34 ? fallbackRawTitle.slice(0, 33) + '…' : fallbackRawTitle;
+        let finalContent = rawReply.replace(/\*\*/g, '').trim();
+        let finalType = /期中|期末|考|作業|作业|論文|论文|報告|报告|講義|讲义|讀書|读书|科目|研究|exam|study|paper/i.test(rawReply) ? 'academic' : 'memo';
+        let finalDueDate = '';
+
+        try {
+          if (getStoredGeminiKey()) {
+            const langHint = currentLang === 'en' ? 'English' : currentLang === 'zh-CN' ? 'Simplified Chinese' : 'Traditional Chinese';
+            const refinePrompt = [
+              `You are a precision note distiller. Today is ${todayStr()}.`,
+              `Extract ONLY the substantive core facts, decisions, or actionable takeaways from the AI reply below.`,
+              `Strictly strip all conversational filler, greetings, confirmations, and disclaimers (e.g., "我明白了", "好的，以下為您整理", "Sure, here is...", "希望對你有幫助").`,
+              `Write title and content in ${langHint} (matching the reply language).`,
+              `Return ONLY valid JSON with this exact schema:`,
+              `{"title": "精簡標題 (<=24 chars)", "content": "條列或精煉後的重點筆記（保留關鍵細節與數據，去除廢話）", "type": "Academic 或 Memo", "dueDate": "YYYY-MM-DD 或空字串"}`,
+              `Rules:`,
+              `- Use "Academic" for exams, study, courses, homework, papers, lectures; otherwise "Memo".`,
+              `- Only set dueDate if a specific date/deadline is explicitly mentioned; otherwise "".`,
+              `- Even if the reply is brief, distill its essence cleanly.`,
+              ``,
+              `AI Reply:`,
+              rawReply.slice(0, 4000)
+            ].join('\n');
+
+            const { data } = await callGeminiJsonWithMeta(refinePrompt, 700, 0.15, [], 'lite');
+            if (data && typeof data === 'object') {
+              const aiTitle = String(data.title || '').replace(/\*\*/g, '').trim();
+              const aiContent = String(data.content || '').replace(/\*\*/g, '').trim();
+              if (aiTitle) finalTitle = aiTitle.length > 48 ? aiTitle.slice(0, 47) + '…' : aiTitle;
+              if (aiContent) finalContent = aiContent;
+              const rawType = String(data.type || '').trim().toLowerCase();
+              if (rawType === 'academic' || rawType.includes('學') || rawType.includes('学')) {
+                finalType = 'academic';
+              } else if (rawType === 'memo' || rawType.includes('生活') || rawType.includes('備忘') || rawType.includes('备忘')) {
+                finalType = 'memo';
+              }
+              const rawDue = String(data.dueDate || '').trim();
+              if (rawDue) {
+                finalDueDate = normalizeAiDueDate(rawDue, '');
+              }
+            }
+          }
+        } catch (err) {
+          console.warn('[saveChatReplyAsNote] Lite refine fallback:', err);
+        } finally {
+          if (btnEl) {
+            delete btnEl.dataset.saving;
+            btnEl.disabled = false;
+            btnEl.textContent = origLabel;
+          }
+        }
+
+        const bulletSteps = finalContent.split('\n')
           .filter(l => /^\s*(?:[-*•]|\d+[.)、])\s+/.test(l))
           .map(l => l.replace(/^\s*(?:[-*•]|\d+[.)、])\s+/, '').replace(/\*\*/g, '').trim())
           .filter(Boolean)
           .slice(0, 6)
           .map(text => ({ id: uid('s'), text, completed: false }));
-        const isAcad = /期中|期末|考|作業|作业|論文|论文|報告|报告|講義|讲义|讀書|读书|科目|研究|exam|study|paper/i.test(msg.text);
+
         const nowIso = new Date().toISOString();
         notes.unshift({
           id: uid('note'),
-          type: isAcad ? 'academic' : 'memo',
-          title,
-          content: msg.text.replace(/\*\*/g, '').trim(),
+          type: finalType,
+          title: finalTitle || 'Gemini Note',
+          content: finalContent,
           reason: '',
           createdAt: nowIso,
           updatedAt: nowIso,
-          dueDate: todayStr(),
+          dueDate: finalDueDate,
           dueTime: '',
           starred: false,
           completed: false,
@@ -15115,6 +15623,7 @@
 
       // Boot & Liquid-Mercury Nav Indicator Sync
       function boot() {
+        applyFontScale();
         try { localStorage.removeItem('mindnote_live_web_search'); } catch (e) {}
         initSingleFilePwa();
         initExitBackGuard();
