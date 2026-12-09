@@ -565,16 +565,29 @@
       }
       .prompt-bar::after, .prompt-bar-inner::before { display: none !important; animation: none !important; }
 
+      .prompt-composer-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 0 4px 6px;
+      }
+      .prompt-composer-meta:not(:has(.voice-status-badge.recording, .voice-status-badge.transcribing, .attachment-strip:not(:empty))) {
+        display: none;
+      }
+
       .prompt-bar-inner,
       .quick-capture-bar,
       .top-input-capsule {
         position: relative; z-index: 1;
         width: 100%; max-width: 100%;
         overflow: hidden; box-sizing: border-box;
-        display: flex; flex-direction: row; align-items: center; gap: 8px;
-        min-height: 52px;
-        padding: 6px 8px 6px 10px;
-        border-radius: 28px !important;
+        display: grid !important;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: center !important;
+        column-gap: 12px;
+        min-height: 58px !important;
+        padding: 8px 18px !important;
+        border-radius: 30px !important;
         background: #FFFFFF !important;
         border: none !important;
         outline: none !important;
@@ -597,9 +610,12 @@
           0 10px 28px rgba(15, 23, 42, 0.095) !important;
       }
       .prompt-bar.is-expanded .prompt-bar-inner {
-        flex-direction: column; align-items: stretch; gap: 8px;
-        padding: 12px 14px 10px;
-        border-radius: 24px !important;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        grid-template-rows: auto auto;
+        row-gap: 10px;
+        column-gap: 12px;
+        padding: 14px 18px 12px !important;
+        border-radius: 26px !important;
         border: none !important;
         outline: none !important;
         background: #FFFFFF !important;
@@ -608,43 +624,60 @@
           0 10px 28px rgba(15, 23, 42, 0.095) !important;
       }
 
+      .composer-left-slot,
+      .composer-right-slot {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
       .prompt-main-row {
-        display: flex; align-items: flex-start; gap: 8px; width: 100%;
+        grid-column: 2;
+        grid-row: 1;
+        display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0;
+      }
+      .prompt-bar.is-expanded .prompt-main-row {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        align-items: flex-start;
       }
 
       .floating-input,
       .prompt-bar-inner textarea,
       .quick-capture-bar input,
-      .top-input-capsule input {
+      .quick-capture-bar textarea,
+      .top-input-capsule input,
+      .top-input-capsule textarea {
         flex: 1; width: 100%; min-width: 0;
         min-height: 50px; max-height: 140px;
         border: none !important; outline: none !important; box-shadow: none !important;
         resize: none; overflow-y: auto;
-        font-size: 15px; line-height: 1.5; padding: 2px 4px;
-        background: transparent !important; color: #1F2937;
+        font-size: calc(16px * var(--font-scale, 1)) !important;
+        line-height: 1.5 !important;
+        padding: 6px 4px !important;
+        background: transparent !important;
+        color: #0F172A;
         transition: min-height .28s cubic-bezier(0.22, 1, 0.36, 1), height .28s cubic-bezier(0.22, 1, 0.36, 1);
       }
-      .floating-input::placeholder { color: var(--muted); }
+      .floating-input::placeholder,
+      .prompt-bar-inner textarea::placeholder,
+      .quick-capture-bar input::placeholder,
+      .quick-capture-bar textarea::placeholder,
+      .top-input-capsule input::placeholder,
+      .top-input-capsule textarea::placeholder {
+        font-size: calc(15.5px * var(--font-scale, 1)) !important;
+        color: #94A3B8;
+      }
       .prompt-bar:not(.is-expanded) .floating-input {
         flex: 1; min-width: 0; height: 36px; min-height: 36px; max-height: 36px;
-        padding: 6px 4px; line-height: 24px; white-space: nowrap; overflow: hidden;
+        white-space: nowrap; overflow: hidden;
       }
       .prompt-bar:not(.is-expanded) .prompt-cats,
       .prompt-bar:not(.is-expanded) #aiPlanBtn,
       .prompt-bar:not(.is-expanded) #detailBtn,
-      .prompt-bar:not(.is-expanded) .kbd,
-      .prompt-bar:not(.is-expanded) .attachment-strip:empty {
+      .prompt-bar:not(.is-expanded) .kbd {
         display: none !important;
       }
-      .prompt-bar:not(.is-expanded) .prompt-main-row,
-      .prompt-bar:not(.is-expanded) .prompt-toolbar,
-      .prompt-bar:not(.is-expanded) .prompt-tools-left,
-      .prompt-bar:not(.is-expanded) .prompt-tools-right,
-      .prompt-bar:not(.is-expanded) .attach-wrap { display: contents; }
-      .prompt-bar:not(.is-expanded) #attachBtn { order: 1; }
-      .prompt-bar:not(.is-expanded) .floating-input { order: 2; }
-      .prompt-bar:not(.is-expanded) #voiceBtn { order: 3; }
-      .prompt-bar:not(.is-expanded) .btn-send-up { order: 4; }
 
       .kbd {
         font-size: 11px; color: var(--muted); border: 1px solid rgba(15, 23, 42, .12);
@@ -654,19 +687,34 @@
       }
 
       .prompt-toolbar {
-        display: flex; align-items: center; justify-content: space-between; gap: 6px;
-        width: 100%; min-width: 0;
-        padding-top: 2px;
+        display: contents !important;
       }
       .prompt-tools-left {
-        display: flex; align-items: center; gap: 5px;
-        flex: 1; min-width: 0;
+        grid-column: 1;
+        grid-row: 1;
+        justify-self: start;
+        display: flex; align-items: center; gap: 8px;
+        min-width: 0;
         overflow-x: auto; scrollbar-width: none;
       }
       .prompt-tools-left::-webkit-scrollbar { display: none; }
+      .prompt-bar.is-expanded .prompt-tools-left {
+        grid-column: 1 / 3;
+        grid-row: 2;
+        justify-self: start;
+        max-width: 100%;
+      }
       .prompt-tools-right {
-        display: flex; align-items: center; gap: 5px;
+        grid-column: 3;
+        grid-row: 1;
+        justify-self: end;
+        display: flex; align-items: center; gap: 8px;
         flex-shrink: 0;
+      }
+      .prompt-bar.is-expanded .prompt-tools-right {
+        grid-column: 3;
+        grid-row: 2;
+        justify-self: end;
       }
       #quickTypeSelector { display: flex; gap: 5px; flex-shrink: 0; }
       #quickTypeSelector .fchip { height: 30px; padding: 0 11px; font-size: 12px; flex-shrink: 0; white-space: nowrap; }
@@ -798,7 +846,7 @@
           content: "";
           position: fixed;
           top: 0; left: 0; right: 0;
-          height: 84px; /* 預設單行極簡膠囊高度 + 下緣窄漸變區 */
+          height: 92px; /* 預設單行舒展膠囊高度 + 下緣窄漸變區 */
           background: linear-gradient(to bottom, var(--surface) 0%, var(--surface) 76%, rgba(248, 250, 253, 0) 100%);
           backdrop-filter: blur(8px);
           -webkit-backdrop-filter: blur(8px);
@@ -809,7 +857,7 @@
           z-index: 14; /* 位於側邊欄 (20) 與輸入框 (25) 之下，捲動內容之上 */
         }
         body.prompt-expanded #main-container::before {
-          height: 148px;
+          height: 158px;
         }
       }
 
@@ -2647,14 +2695,14 @@
       }
       .chat-composer,
       .chat-composer-capsule {
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        gap: 8px;
+        display: grid !important;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: center !important;
+        column-gap: 12px;
         margin: 0;
-        padding: 6px 8px 6px 10px;
-        min-height: 52px;
-        border-radius: 28px !important;
+        padding: 12px 18px !important;
+        min-height: 64px !important;
+        border-radius: 32px !important;
         border: none !important;
         outline: none !important;
         background: #FFFFFF !important;
@@ -2666,7 +2714,25 @@
       }
       .chat-composer-capsule.is-multiline:not(.is-live-active) {
         border-radius: 26px !important;
-        align-items: flex-end;
+        align-items: flex-end !important;
+      }
+      .chat-composer-capsule > .composer-left-slot {
+        grid-column: 1;
+        grid-row: 1;
+      }
+      .chat-composer-capsule > textarea,
+      .chat-composer-capsule > .chat-input {
+        grid-column: 2;
+        grid-row: 1;
+      }
+      .chat-composer-capsule > .live-inline-wave-wrap {
+        grid-column: 2;
+        grid-row: 1;
+      }
+      .chat-composer-capsule > .composer-right-slot {
+        grid-column: 3;
+        grid-row: 1;
+        justify-self: end;
       }
       .chat-drawer:not(.is-live-active) .chat-composer-capsule,
       .chat-drawer:not(.is-live-active) .chat-input-wrap {
@@ -2690,21 +2756,20 @@
       }
       .chat-input,
       .chat-composer-capsule textarea {
-        flex: 1;
-        width: auto;
+        width: 100%;
         min-width: 0;
         min-height: 24px;
         max-height: 120px;
-        padding: 6px 4px;
+        padding: 6px 4px !important;
         border: none !important;
         outline: none !important;
         box-shadow: none !important;
         resize: none;
         overflow-y: auto;
         background: transparent !important;
-        font-size: 14px;
-        line-height: 1.45;
-        color: #1F2937;
+        font-size: calc(16px * var(--font-scale, 1)) !important;
+        line-height: 1.5 !important;
+        color: #0F172A;
         align-self: center;
       }
       .chat-composer-capsule textarea:focus,
@@ -2714,10 +2779,14 @@
         box-shadow: none !important;
         border: none !important;
       }
-      .chat-input::placeholder { color: var(--muted); }
+      .chat-input::placeholder,
+      .chat-composer-capsule textarea::placeholder {
+        font-size: calc(15.5px * var(--font-scale, 1)) !important;
+        color: #94A3B8;
+      }
       /* Live 啟動時，中間直接變成音頻波浪容器，左右邊界漸隱 */
       .live-inline-wave-wrap {
-        flex: 1;
+        width: 100%;
         min-width: 0;
         height: 36px;
         display: none;
@@ -3141,7 +3210,7 @@
           content: "";
           position: fixed;
           left: 0; right: 0; bottom: 0;
-          height: calc(176px + env(safe-area-inset-bottom));
+          height: calc(208px + env(safe-area-inset-bottom));
           background: linear-gradient(
             to top,
             var(--surface) 0%,
@@ -3158,10 +3227,10 @@
           z-index: 19;
         }
         body.prompt-expanded #main-container::after {
-          height: calc(228px + env(safe-area-inset-bottom));
+          height: calc(236px + env(safe-area-inset-bottom));
         }
         .fab { display: none !important; }
-        #main-container { padding: 14px 14px calc(184px + env(safe-area-inset-bottom)); }
+        #main-container { padding: 14px 14px calc(218px + env(safe-area-inset-bottom)); }
 
         /* Clean Settings View on Mobile (OPPO ColorOS Grouped Card Mode) */
         body[data-tab="settings"] .prompt-bar,
@@ -3192,12 +3261,12 @@
           transition: opacity .24s ease;
         }
 
-        /* Mobile Prompt Bar (Idle Single-Row Capsule -> Expanded 2-Row Box) */
+        /* Mobile Prompt Bar (Spacious 2-Row Gemini Floating Capsule) */
         .prompt-bar {
           position: fixed;
           top: auto;
           bottom: calc(82px + env(safe-area-inset-bottom));
-          left: 10px; right: 10px;
+          left: 12px; right: 12px;
           margin: 0; z-index: 25;
           transition: bottom .32s cubic-bezier(0.22, 1, 0.36, 1), transform .32s cubic-bezier(0.22, 1, 0.36, 1);
           will-change: bottom, transform;
@@ -3206,10 +3275,18 @@
         body.keyboard-open .prompt-bar {
           bottom: calc(10px + env(safe-area-inset-bottom)) !important;
         }
-        .prompt-bar-inner {
-          padding: 6px 8px;
-          border-radius: 28px !important;
-          gap: 6px;
+        .prompt-bar-inner,
+        .quick-capture-bar,
+        .top-input-capsule {
+          display: grid !important;
+          grid-template-columns: auto minmax(0, 1fr) auto !important;
+          grid-template-rows: auto auto !important;
+          row-gap: 10px !important;
+          column-gap: 10px !important;
+          min-height: 104px !important;
+          padding: 14px 18px 12px 18px !important;
+          border-radius: 26px !important;
+          align-items: center !important;
           background: #FFFFFF !important;
           border: none !important;
           outline: none !important;
@@ -3219,9 +3296,9 @@
           transition: padding .30s cubic-bezier(0.22, 1, 0.36, 1), border-radius .30s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
         }
         .prompt-bar.is-expanded .prompt-bar-inner {
-          padding: 10px 10px 8px !important;
-          border-radius: 24px !important;
-          gap: 6px;
+          min-height: 112px !important;
+          padding: 14px 18px 12px 18px !important;
+          border-radius: 26px !important;
           border: none !important;
           outline: none !important;
           background: #FFFFFF !important;
@@ -3229,30 +3306,68 @@
             0 2px 6px rgba(15, 23, 42, 0.05),
             0 10px 28px rgba(15, 23, 42, 0.095) !important;
         }
+        .prompt-bar-inner .prompt-main-row,
+        .quick-capture-bar input,
+        .top-input-capsule input {
+          grid-column: 1 / -1 !important;
+          grid-row: 1 !important;
+          width: 100% !important;
+          min-height: 36px !important;
+        }
         .prompt-bar .kbd { display: none; }
         .floating-input {
           transition: min-height .28s cubic-bezier(0.22, 1, 0.36, 1), height .28s cubic-bezier(0.22, 1, 0.36, 1);
+          min-height: 36px !important;
+          padding: 4px 2px !important;
         }
-        .prompt-bar.is-expanded .floating-input { min-height: 50px; max-height: 140px; font-size: 14.5px; }
-        .prompt-bar:not(.is-expanded) .floating-input { font-size: 14.5px; }
+        .prompt-bar:not(.is-expanded) .floating-input {
+          height: auto !important;
+          min-height: 36px !important;
+          max-height: 72px !important;
+          white-space: normal !important;
+          overflow-y: auto !important;
+        }
+        .prompt-bar.is-expanded .floating-input {
+          min-height: 44px !important;
+          max-height: 140px !important;
+        }
+        .prompt-bar-inner .composer-left-slot,
+        .quick-capture-bar .composer-left-slot,
+        .top-input-capsule .composer-left-slot {
+          grid-column: 1 !important;
+          grid-row: 2 !important;
+          align-self: center !important;
+        }
+        .prompt-bar.is-expanded .prompt-bar-inner .composer-left-slot {
+          grid-column: 1 / 3 !important;
+          justify-self: start !important;
+          max-width: 100%;
+        }
+        .prompt-bar-inner .composer-right-slot,
+        .quick-capture-bar .composer-right-slot,
+        .top-input-capsule .composer-right-slot {
+          grid-column: 3 !important;
+          grid-row: 2 !important;
+          justify-self: end !important;
+          align-self: center !important;
+        }
         .prompt-bar > #promptAttachMenu { left: 10px; top: auto; bottom: calc(100% + 8px); }
-        .prompt-toolbar { gap: 4px; }
-        .prompt-tools-left, .prompt-tools-right { gap: 4px; }
-        #quickTypeSelector { gap: 4px; }
+        .prompt-tools-left, .prompt-tools-right { gap: 6px; }
+        #quickTypeSelector { gap: 5px; }
         .prompt-toolbar #attachBtn,
         .prompt-toolbar #voiceBtn {
-          width: 32px !important; height: 32px !important; padding: 0 !important; flex-shrink: 0;
+          width: 36px !important; height: 36px !important; padding: 0 !important; flex-shrink: 0;
         }
         .prompt-toolbar .fchip {
-          height: 28px !important; padding: 0 9px !important; font-size: 11.5px !important;
+          height: 30px !important; padding: 0 10px !important; font-size: 12px !important;
           flex-shrink: 0; white-space: nowrap;
         }
         .prompt-toolbar .btn-ai-mobius {
-          width: 32px !important; height: 32px !important; border-radius: 10px !important; padding: 0 !important; flex-shrink: 0;
+          width: 36px !important; height: 36px !important; border-radius: 12px !important; padding: 0 !important; flex-shrink: 0;
         }
         .prompt-toolbar .btn-ai-mobius svg { width: 22px; height: 22px; }
         .prompt-toolbar .btn-send-up {
-          width: 34px !important; height: 34px !important; padding: 0 !important; flex-shrink: 0;
+          width: 38px !important; height: 38px !important; padding: 0 !important; flex-shrink: 0;
         }
         #detailBtn { display: none; }
 
@@ -3418,9 +3533,9 @@
           display: none;
         }
 
-        /* 懸浮 Gemini 聊天按鈕在手機版放大並上移避開底部輸入框，輸入框啟用或鍵盤開啟時平滑隱藏 */
+        /* 懸浮 Gemini 聊天按鈕在手機版放大並上移避開兩行大膠囊輸入框，輸入框啟用或鍵盤開啟時平滑隱藏 */
         .chat-fab, #chatFabBtn {
-          right: 16px; bottom: calc(146px + env(safe-area-inset-bottom)) !important;
+          right: 16px; bottom: calc(200px + env(safe-area-inset-bottom)) !important;
           width: 58px; height: 58px; z-index: 35;
           background: #FFFFFF;
           backdrop-filter: none; -webkit-backdrop-filter: none;
@@ -3432,7 +3547,7 @@
         }
         body.prompt-expanded .chat-fab,
         body.prompt-expanded #chatFabBtn {
-          bottom: calc(204px + env(safe-area-inset-bottom)) !important;
+          bottom: calc(224px + env(safe-area-inset-bottom)) !important;
         }
         body.prompt-active .chat-fab,
         body.prompt-active #chatFabBtn,
@@ -3484,7 +3599,7 @@
         .chat-foot,
         .chat-composer-wrap,
         .chat-input-area {
-          padding: 6px 12px 14px 12px !important;
+          padding: 8px 12px 14px 12px !important;
         }
         .chat-composer-meta {
           padding: 0 2px 6px;
@@ -3492,19 +3607,62 @@
         .chat-composer,
         .chat-composer-capsule {
           margin: 0;
-          padding: 5px 6px 5px 8px;
-          gap: 6px;
-          min-height: 52px;
-          border-radius: 28px !important;
+          display: grid !important;
+          grid-template-columns: auto minmax(0, 1fr) auto !important;
+          grid-template-rows: auto auto !important;
+          row-gap: 10px !important;
+          column-gap: 10px !important;
+          min-height: 104px !important;
+          padding: 14px 18px 12px 18px !important;
+          border-radius: 26px !important;
+          align-items: center !important;
         }
+        .chat-composer-capsule textarea,
         .chat-input {
-          font-size: 16px !important;
-          min-height: 24px;
-          padding: 6px 2px;
-          line-height: 1.38;
+          grid-column: 1 / -1 !important;
+          grid-row: 1 !important;
+          width: 100% !important;
+          min-height: 36px !important;
+          padding: 4px 2px !important;
+          font-size: calc(16px * var(--font-scale, 1)) !important;
+          line-height: 1.5 !important;
+        }
+        .chat-composer-capsule .composer-left-slot {
+          grid-column: 1 !important;
+          grid-row: 2 !important;
+          align-self: center !important;
+        }
+        .chat-composer-capsule .composer-right-slot {
+          grid-column: 3 !important;
+          grid-row: 2 !important;
+          justify-self: end !important;
+          align-self: center !important;
+        }
+        .chat-composer-capsule.is-live-active {
+          grid-template-rows: auto !important;
+          row-gap: 0 !important;
+          min-height: 68px !important;
+          padding: 12px 18px !important;
+          border-radius: 34px !important;
+          align-items: center !important;
+        }
+        .chat-composer-capsule.is-live-active .composer-left-slot {
+          grid-row: 1 !important;
+          grid-column: 1 !important;
+        }
+        .chat-composer-capsule.is-live-active .live-inline-wave-wrap {
+          grid-row: 1 !important;
+          grid-column: 2 !important;
+          width: auto !important;
+          align-self: center !important;
+          margin: 0 8px !important;
+        }
+        .chat-composer-capsule.is-live-active .composer-right-slot {
+          grid-row: 1 !important;
+          grid-column: 3 !important;
         }
         .chat-toolbar-right {
-          gap: 4px;
+          gap: 6px;
         }
         #chatAttachBtn,
         #chatVoiceBtn,
@@ -3522,7 +3680,7 @@
           width: 19px !important;
           height: 19px !important;
         }
-        #appToast { bottom: calc(150px + env(safe-area-inset-bottom)); }
+        #appToast { bottom: calc(200px + env(safe-area-inset-bottom)); }
       }
 
       /* ==========================================
@@ -4219,13 +4377,14 @@
       .tt-course-sub { font-size: calc(11px * var(--font-scale, 1)); }
       .tt-day-head { font-size: calc(13px * var(--font-scale, 1)); }
       .tt-slot-time { font-size: calc(10.5px * var(--font-scale, 1)); }
-      .floating-input { font-size: calc(15px * var(--font-scale, 1)); }
+      .floating-input { font-size: calc(16px * var(--font-scale, 1)) !important; }
       .modal-input { font-size: calc(14px * var(--font-scale, 1)); }
-      .chat-input { font-size: calc(14px * var(--font-scale, 1)); }
+      .chat-input { font-size: calc(16px * var(--font-scale, 1)) !important; }
       @media (max-width: 768px) {
         .card-title { font-size: calc(15px * var(--font-scale, 1)); }
         .card-desc { font-size: calc(12.5px * var(--font-scale, 1)); }
-        .chat-input { font-size: max(16px, calc(16px * var(--font-scale, 1))) !important; }
+        .floating-input,
+        .chat-input { font-size: calc(16px * var(--font-scale, 1)) !important; }
       }
       #mobileSubpageSheet:not(.open) {
         visibility: hidden;
@@ -4415,13 +4574,13 @@
     <!-- ================= Main ================= -->
     <main id="main-container">
       <div class="prompt-bar" id="promptBar">
-        <div class="prompt-bar-inner">
-          <input type="file" id="promptImageInput" accept="image/*" multiple style="display:none" onchange="handleAttachmentFiles('prompt', this.files); this.value='';">
-          <input type="file" id="promptFileInput" accept=".pdf,.txt,.md,.csv,.json,image/*" multiple style="display:none" onchange="handleAttachmentFiles('prompt', this.files); this.value='';">
-
+        <input type="file" id="promptImageInput" accept="image/*" multiple style="display:none" onchange="handleAttachmentFiles('prompt', this.files); this.value='';">
+        <input type="file" id="promptFileInput" accept=".pdf,.txt,.md,.csv,.json,image/*" multiple style="display:none" onchange="handleAttachmentFiles('prompt', this.files); this.value='';">
+        <div class="prompt-composer-meta">
           <span id="voiceStatusBadge" class="voice-status-badge" aria-live="polite"></span>
           <div id="promptAttachmentStrip" class="attachment-strip"></div>
-
+        </div>
+        <div class="prompt-bar-inner quick-capture-bar top-input-capsule">
           <div class="prompt-main-row">
             <textarea id="quickPromptInput" class="floating-input" rows="1" name="mn_capture_field"
                       autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false"
@@ -4432,7 +4591,7 @@
           </div>
 
           <div class="prompt-toolbar">
-            <div class="prompt-tools-left">
+            <div class="prompt-tools-left composer-left-slot">
               <div class="attach-wrap">
                 <button type="button" id="attachBtn" tabindex="-1" class="icon-btn attach-btn" onpointerdown="event.preventDefault();" title="附加檔案" aria-label="Attach files">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
@@ -4444,7 +4603,7 @@
               </div>
             </div>
 
-            <div class="prompt-tools-right">
+            <div class="prompt-tools-right composer-right-slot">
               <button type="button" id="voiceBtn" class="icon-btn voice-btn" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" onclick="toggleUnifiedVoice('quickPromptInput', 'voiceBtn')" title="Gemini 語音輸入" aria-label="Gemini Voice Input">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg>
               </button>
@@ -4849,7 +5008,7 @@
           <div id="chatAttachmentStrip" class="attachment-strip"></div>
         </div>
         <div class="chat-composer chat-input-wrap chat-composer-capsule">
-          <div class="attach-wrap">
+          <div class="attach-wrap composer-left-slot">
             <button type="button" id="chatAttachBtn" tabindex="-1" class="icon-btn attach-btn has-context" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" onclick="toggleAttachMenu('chat', event)" title="附加檔案與選項" aria-label="Attach files and context">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
             </button>
@@ -4880,7 +5039,7 @@
           <div id="liveWaveWrap" class="live-inline-wave-wrap" aria-hidden="true">
             <canvas id="liveWaveCanvas"></canvas>
           </div>
-          <div class="chat-toolbar-right">
+          <div class="chat-toolbar-right composer-right-slot">
             <button type="button" id="chatScreenShareBtn" class="chat-screenshare-btn" onmousedown="event.preventDefault()" onclick="toggleLiveScreenShare()" title="共享畫面給 Gemini Live" aria-label="Share screen with Gemini Live">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="2" y="3" width="20" height="14" rx="2.5"/>
@@ -6893,9 +7052,9 @@
             return;
           }
           el.style.height = 'auto';
-          const singleLineH = 34;
+          const singleLineH = 36;
           const nextH = Math.min(el.scrollHeight, maxH);
-          const isMulti = nextH > 44 || el.value.includes('\n');
+          const isMulti = nextH > 50 || el.value.includes('\n');
           el.style.height = isMulti ? `${Math.max(nextH, singleLineH)}px` : '';
           if (capsule) capsule.classList.toggle('is-multiline', isMulti);
           return;
