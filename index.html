@@ -1712,6 +1712,343 @@
       }
       .step-edit-input:focus { background: var(--surface-card); box-shadow: 0 0 0 2px var(--primary-container); }
 
+      /* RemNote-Style Borderless Hierarchical Workflow Outliner (Lightbox Action Steps) */
+      .wf-outline-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .wf-outline-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--on-surface);
+      }
+      .wf-outline-count {
+        font-size: 12px;
+        font-weight: 600;
+        color: #64748B;
+        font-variant-numeric: tabular-nums;
+      }
+      .wf-outline-canvas {
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+        padding: 2px 0 4px;
+        border: none;
+        background: transparent;
+      }
+      .wf-node-row {
+        position: relative;
+        display: flex;
+        align-items: flex-start;
+        gap: 2px;
+        min-height: 30px;
+        padding: 2px 4px 2px calc(var(--indent, 0) * 24px);
+        border-radius: 8px;
+        transition: background-color .14s ease;
+      }
+      .wf-node-row:hover,
+      .wf-node-row:focus-within {
+        background: rgba(241, 245, 249, 0.72);
+      }
+      .wf-guide-line {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 1px;
+        background: #E2E8F0;
+        pointer-events: none;
+      }
+      .wf-collapse-slot {
+        width: 16px;
+        height: 26px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        position: relative;
+        z-index: 1;
+      }
+      .wf-collapse-btn {
+        width: 16px;
+        height: 20px;
+        border: none;
+        background: transparent;
+        padding: 0;
+        border-radius: 4px;
+        color: #94A3B8;
+        font-size: 11px;
+        line-height: 1;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: color .14s ease, background-color .14s ease, transform .16s ease;
+      }
+      .wf-collapse-btn:hover {
+        color: #334155;
+        background: rgba(148, 163, 184, 0.16);
+      }
+      .wf-marker-slot {
+        width: 22px;
+        height: 26px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        position: relative;
+        z-index: 1;
+      }
+      .wf-bullet-btn {
+        width: 20px;
+        height: 20px;
+        border: none;
+        background: transparent;
+        padding: 0;
+        border-radius: 50%;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .wf-bullet-dot {
+        width: 5.5px;
+        height: 5.5px;
+        border-radius: 50%;
+        background: #64748B;
+        transition: transform .16s ease, background-color .16s ease, box-shadow .16s ease;
+      }
+      .wf-node-row[data-indent="0"] .wf-bullet-dot {
+        width: 6px;
+        height: 6px;
+        background: #334155;
+      }
+      .wf-node-row.is-collapsed .wf-bullet-dot {
+        background: #2563EB;
+        box-shadow: 0 0 0 3.5px rgba(37, 99, 235, 0.15);
+      }
+      .wf-node-row.is-stage-done .wf-bullet-dot {
+        background: #94A3B8;
+      }
+      .wf-checkbox-btn {
+        width: 17px;
+        height: 17px;
+        border-radius: 50%;
+        border: 1.75px solid #94A3B8;
+        background: transparent;
+        padding: 0;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #FFFFFF;
+        transition: border-color .18s ease, background-color .18s ease, transform .2s var(--spring);
+      }
+      .wf-checkbox-btn:hover {
+        border-color: #2563EB;
+        background: rgba(37, 99, 235, 0.06);
+      }
+      .wf-checkbox-btn:active {
+        transform: scale(0.88);
+      }
+      .wf-checkbox-btn.is-checked {
+        border-color: #2563EB;
+        background: #2563EB;
+      }
+      .wf-checkbox-btn svg {
+        width: 11px;
+        height: 11px;
+        opacity: 0;
+        transform: scale(0.6);
+        transition: opacity .16s ease, transform .2s var(--spring);
+      }
+      .wf-checkbox-btn.is-checked svg {
+        opacity: 1;
+        transform: scale(1);
+      }
+      .wf-none-spacer {
+        width: 6px;
+        height: 6px;
+        display: inline-block;
+      }
+      .wf-node-main {
+        flex: 1 1 auto;
+        min-width: 0;
+        display: flex;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      .wf-node-input {
+        flex: 1 1 auto;
+        min-width: 0;
+        width: 100%;
+        border: none !important;
+        outline: none !important;
+        box-shadow: none !important;
+        background: transparent !important;
+        resize: none;
+        overflow: hidden;
+        font-family: inherit;
+        font-size: calc(14px * var(--font-scale, 1));
+        line-height: 1.55;
+        color: #1E293B;
+        padding: 2px 4px;
+        margin: 0;
+        min-height: 26px;
+        transition: color .18s ease;
+      }
+      .wf-node-input::placeholder {
+        color: #94A3B8;
+        opacity: 0.72;
+      }
+      .wf-node-row[data-indent="0"][data-style="bullet"] .wf-node-input {
+        font-weight: 600;
+        color: #0F172A;
+      }
+      .wf-node-row[data-style="none"] .wf-node-input {
+        color: #64748B;
+        font-size: calc(13.2px * var(--font-scale, 1));
+      }
+      .wf-node-row.is-done .wf-node-input {
+        text-decoration: line-through;
+        text-decoration-color: rgba(148, 163, 184, 0.75);
+        color: #94A3B8;
+      }
+      .wf-node-row.is-stage-done .wf-node-input {
+        color: #94A3B8;
+      }
+      .wf-collapsed-badge {
+        flex-shrink: 0;
+        align-self: center;
+        border: none;
+        background: #F1F5F9;
+        color: #64748B;
+        font-size: 11px;
+        font-weight: 600;
+        line-height: 1;
+        padding: 3px 6px;
+        border-radius: 999px;
+        cursor: pointer;
+        font-variant-numeric: tabular-nums;
+        transition: background-color .14s ease, color .14s ease;
+      }
+      .wf-collapsed-badge:hover {
+        background: #E2E8F0;
+        color: #0F172A;
+      }
+      .wf-row-actions {
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+        flex-shrink: 0;
+        height: 26px;
+        opacity: 0;
+        transition: opacity .14s ease;
+      }
+      .wf-node-row:hover .wf-row-actions,
+      .wf-node-row:focus-within .wf-row-actions {
+        opacity: 1;
+      }
+      .wf-action-btn {
+        height: 22px;
+        min-width: 22px;
+        padding: 0 5px;
+        border: none;
+        background: transparent;
+        border-radius: 6px;
+        color: #94A3B8;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color .14s ease, color .14s ease;
+      }
+      .wf-action-btn:hover {
+        background: #E2E8F0;
+        color: #1E293B;
+      }
+      .wf-action-btn.del:hover {
+        background: rgba(239, 68, 68, 0.12);
+        color: #DC2626;
+      }
+      .wf-ai-loading-bar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 10px;
+        border-radius: 10px;
+        background: #F8FAFC;
+        color: #0B57D0;
+        font-size: 12.5px;
+        font-weight: 500;
+        margin-bottom: 4px;
+      }
+      .wf-mobile-toolbar {
+        display: none;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 8px;
+        margin-top: 6px;
+        border-radius: 14px;
+        background: #F8FAFC;
+        border: 1px solid #E2E8F0;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .wf-mobile-toolbar::-webkit-scrollbar { display: none; }
+      .wf-mtb-btn {
+        flex-shrink: 0;
+        height: 32px;
+        padding: 0 10px;
+        border: none;
+        border-radius: 10px;
+        background: #FFFFFF;
+        color: #334155;
+        font-size: 12.5px;
+        font-weight: 600;
+        font-family: inherit;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+        transition: background-color .14s ease, color .14s ease, transform .14s ease;
+      }
+      .wf-mtb-btn:active {
+        transform: scale(0.94);
+      }
+      .wf-mtb-btn.active {
+        background: #EFF6FF;
+        color: #1D4ED8;
+        box-shadow: inset 0 0 0 1px #BFDBFE;
+      }
+      .wf-mtb-btn.danger {
+        color: #DC2626;
+        margin-left: auto;
+        padding: 0 9px;
+      }
+      @media (max-width: 768px), (pointer: coarse) {
+        .wf-outline-wrap.is-editing .wf-mobile-toolbar {
+          display: flex;
+        }
+        .wf-row-actions {
+          display: none;
+        }
+        .wf-node-input {
+          font-size: calc(15px * var(--font-scale, 1));
+        }
+        .wf-node-row[data-style="none"] .wf-node-input {
+          font-size: calc(14px * var(--font-scale, 1));
+        }
+      }
+
       /* Timer rings */
       .ring-wrap { position: relative; width: 220px; height: 220px; margin: 8px auto 18px; }
       .ring { width: 100%; height: 100%; transform: rotate(-90deg); }
@@ -5167,6 +5504,11 @@
           edit: '編輯', del: '刪除', cancel: '取消', save: '儲存筆記', ok: '確定',
           dueOver: d => `逾期 ${d}D`, dueToday: '今天', dueTmr: '明天', dueLater: d => `${d}D`,
           stepProgress: '執行步驟', addStepPh: '手動新增一步，按 Enter…',
+          wfEmptyPh: '輸入步驟或章節，按 Tab 縮排建立子集、Ctrl+Enter 轉為可打勾任務…',
+          wfItemCount: n => `${n} 項目`,
+          wfAiPlanning: 'AI 正在規劃多層級 Workflow…',
+          wfMtbOutdent: '⇤ 退縮', wfMtbIndent: '⇥ 縮排', wfMtbCheck: '○ 任務', wfMtbBullet: '• 圓點', wfMtbNone: '無點',
+          wfStyleTitle: '切換樣式（圓點 / 任務 / 無點）', wfDelTitle: '刪除此行',
           copilotTitle: 'Gemini 步驟草稿（可直接點字修改）', copilotPh: '不滿意？告訴 AI 怎麼改（例：再拆細一點、只有 30 分鐘）',
           copilotRefine: '請 AI 重寫', copilotAdopt: '採納寫入',
           formNew: '新增筆記', formEdit: '編輯筆記',
@@ -5397,6 +5739,11 @@
           edit: '编辑', del: '删除', cancel: '取消', save: '保存笔记', ok: '确定',
           dueOver: d => `逾期 ${d}D`, dueToday: '今天', dueTmr: '明天', dueLater: d => `${d}D`,
           stepProgress: '执行步骤', addStepPh: '手动新增一步，按 Enter…',
+          wfEmptyPh: '输入步骤或章节，按 Tab 缩进建立子集、Ctrl+Enter 转为可勾选任务…',
+          wfItemCount: n => `${n} 项`,
+          wfAiPlanning: 'AI 正在规划多层级 Workflow…',
+          wfMtbOutdent: '⇤ 退缩', wfMtbIndent: '⇥ 缩进', wfMtbCheck: '○ 任务', wfMtbBullet: '• 圆点', wfMtbNone: '无点',
+          wfStyleTitle: '切换样式（圆点 / 任务 / 无点）', wfDelTitle: '删除此行',
           copilotTitle: 'Gemini 步骤草稿（可直接点字修改）', copilotPh: '不满意？告诉 AI 怎么改（例：再拆细一点、只有 30 分钟）',
           copilotRefine: '请 AI 重写', copilotAdopt: '采纳写入',
           formNew: '新增笔记', formEdit: '编辑笔记',
@@ -5627,6 +5974,11 @@
           edit: 'Edit', del: 'Delete', cancel: 'Cancel', save: 'Save Note', ok: 'Confirm',
           dueOver: d => `-${d}D`, dueToday: 'Today', dueTmr: '1D', dueLater: d => `${d}D`,
           stepProgress: 'Action Steps', addStepPh: 'Add a step manually, press Enter…',
+          wfEmptyPh: 'Type a step or section — Tab to indent, Ctrl+Enter for checkbox…',
+          wfItemCount: n => `${n} ${n === 1 ? 'item' : 'items'}`,
+          wfAiPlanning: 'AI is drafting a multi-level workflow…',
+          wfMtbOutdent: '⇤ Outdent', wfMtbIndent: '⇥ Indent', wfMtbCheck: '○ Task', wfMtbBullet: '• Bullet', wfMtbNone: 'Plain',
+          wfStyleTitle: 'Cycle style (Bullet / Task / Plain)', wfDelTitle: 'Delete line',
           copilotTitle: 'Gemini Draft Steps (click text to edit)', copilotPh: 'Ask AI to adjust (e.g., break smaller, I only have 30 mins)',
           copilotRefine: 'Refine', copilotAdopt: 'Adopt Steps',
           formNew: 'New Note', formEdit: 'Edit Note',
@@ -6141,6 +6493,49 @@
         };
       }
 
+      function normalizeStepNode(s, fallbackStyle = 'checkbox') {
+        if (typeof s === 'string') {
+          return {
+            id: uid('step'),
+            text: s,
+            indent: 0,
+            style: fallbackStyle,
+            done: false,
+            completed: false,
+            collapsed: false
+          };
+        }
+        const safeId = String(s?.id || uid('step')).replace(/[^a-zA-Z0-9_-]/g, '') || uid('step');
+        const indentNum = Number(s?.indent);
+        const indent = Number.isFinite(indentNum) ? Math.max(0, Math.min(3, Math.round(indentNum))) : 0;
+        const rawStyle = String(s?.style || '').trim().toLowerCase();
+        const style = (rawStyle === 'bullet' || rawStyle === 'checkbox' || rawStyle === 'none') ? rawStyle : fallbackStyle;
+        const isDone = Boolean(s?.done !== undefined ? s.done : s?.completed);
+        return {
+          id: safeId,
+          text: String(s?.text ?? ''),
+          indent,
+          style,
+          done: isDone,
+          completed: isDone,
+          collapsed: Boolean(s?.collapsed)
+        };
+      }
+
+      function getStepProgressStats(steps) {
+        const list = Array.isArray(steps) ? steps.filter(s => String(s?.text || '').trim().length > 0) : [];
+        const checkboxes = list.filter(s => (s.style || 'checkbox') === 'checkbox');
+        const done = checkboxes.filter(s => Boolean(s.done !== undefined ? s.done : s.completed)).length;
+        const checkboxTotal = checkboxes.length;
+        const allCount = list.length;
+        const hasCheckboxes = checkboxTotal > 0;
+        const pct = hasCheckboxes ? Math.round((done / checkboxTotal) * 100) : 0;
+        const label = hasCheckboxes
+          ? `${done}/${checkboxTotal}`
+          : (allCount > 0 ? t('wfItemCount')(allCount) : '');
+        return { hasCheckboxes, done, total: checkboxTotal, allCount, pct, label };
+      }
+
       function normalizeNote(n) {
         const safeId = String(n?.id || uid('note')).replace(/[^a-zA-Z0-9_-]/g, '') || uid('note');
         // Migrate legacy 'flow' notes smoothly into 'memo'
@@ -6161,11 +6556,7 @@
           courseId: String(n?.courseId || '').trim(),
           workTag: String(n?.workTag || '').trim(),
           tags: Array.isArray(n?.tags) ? n.tags.map(String) : [],
-          steps: Array.isArray(n?.steps) ? n.steps.map(s => ({
-            id: String(s?.id || uid('s')).replace(/[^a-zA-Z0-9_-]/g, '') || uid('s'),
-            text: String(s?.text || ''),
-            completed: Boolean(s?.completed)
-          })) : []
+          steps: Array.isArray(n?.steps) ? n.steps.map(s => normalizeStepNode(s, 'checkbox')) : []
         };
       }
 
@@ -7972,13 +8363,25 @@
 
       function parseFaultTolerantJson(rawText) {
         const cleaned = String(rawText || '').replace(/```json|```/gi, '').trim();
-        const firstBrace = cleaned.indexOf('{');
-        const lastBrace = cleaned.lastIndexOf('}');
-        if (firstBrace === -1 || lastBrace === -1 || lastBrace < firstBrace) {
-          throw new Error('No JSON object found in model output');
+        try {
+          return JSON.parse(cleaned);
+        } catch (_) {}
+        const firstArr = cleaned.indexOf('[');
+        const lastArr = cleaned.lastIndexOf(']');
+        const firstObj = cleaned.indexOf('{');
+        const lastObj = cleaned.lastIndexOf('}');
+        const hasArr = firstArr !== -1 && lastArr !== -1 && lastArr > firstArr;
+        const hasObj = firstObj !== -1 && lastObj !== -1 && lastObj > firstObj;
+        if (hasArr && (!hasObj || firstArr < firstObj)) {
+          try { return JSON.parse(cleaned.slice(firstArr, lastArr + 1)); } catch (_) {}
         }
-        const slice = cleaned.slice(firstBrace, lastBrace + 1);
-        return JSON.parse(slice);
+        if (hasObj) {
+          return JSON.parse(cleaned.slice(firstObj, lastObj + 1));
+        }
+        if (hasArr) {
+          return JSON.parse(cleaned.slice(firstArr, lastArr + 1));
+        }
+        throw new Error('No JSON object or array found in model output');
       }
 
       async function callGeminiJsonWithMeta(promptText, maxTokens = 1200, temperature = 0.2, extraParts = [], role = 'lite', options = {}) {
@@ -8252,13 +8655,34 @@
         return extractLocalDueTime(String(raw || ''));
       }
 
-      function normalizeAiStepsArray(rawSteps) {
+      function normalizeAiStepsArray(rawSteps, defaultStyle = 'checkbox') {
         if (!Array.isArray(rawSteps)) return [];
-        return rawSteps
-          .map(s => (typeof s === 'string' ? s.trim() : String(s?.text || '').trim()))
-          .filter(Boolean)
-          .slice(0, 12)
-          .map(text => ({ id: uid('s'), text, completed: false }));
+        const normalized = [];
+        for (const item of rawSteps) {
+          const text = typeof item === 'string' ? item.trim() : String(item?.text || '').trim();
+          if (!text) continue;
+          const prevIndent = normalized.length ? normalized[normalized.length - 1].indent : -1;
+          const rawIndent = Number(typeof item === 'object' && item !== null ? item.indent : 0);
+          const wantedIndent = Number.isFinite(rawIndent) ? Math.max(0, Math.min(3, Math.round(rawIndent))) : 0;
+          const safeIndent = normalized.length ? Math.min(wantedIndent, Math.min(3, prevIndent + 1)) : 0;
+          const rawStyle = typeof item === 'object' && item !== null ? String(item.style || '').trim().toLowerCase() : '';
+          const style = (rawStyle === 'bullet' || rawStyle === 'checkbox' || rawStyle === 'none')
+            ? rawStyle
+            : (typeof item === 'object' && item !== null && Number.isFinite(rawIndent)
+                ? (safeIndent === 0 ? 'bullet' : safeIndent === 1 ? 'checkbox' : 'none')
+                : defaultStyle);
+          normalized.push({
+            id: uid('step'),
+            text,
+            indent: safeIndent,
+            style,
+            done: false,
+            completed: false,
+            collapsed: false
+          });
+          if (normalized.length >= 24) break;
+        }
+        return normalized;
       }
 
       function getCurrentDateTimeMeta() {
@@ -8489,7 +8913,10 @@
         renderCurrentView();
 
         const nowTime = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
-        const summary = pending.slice(0, 12).map(n => ({ id: n.id, title: n.title, cat: n.type, due: n.dueDate || 'none', dueTime: formatTime12h(n.dueTime), starred: n.starred, stepsLeft: (n.steps || []).filter(s => !s.completed).length }));
+        const summary = pending.slice(0, 12).map(n => {
+          const st = getStepProgressStats(n.steps);
+          return { id: n.id, title: n.title, cat: n.type, due: n.dueDate || 'none', dueTime: formatTime12h(n.dueTime), starred: n.starred, stepsLeft: st.hasCheckboxes ? (st.total - st.done) : st.allCount };
+        });
         const prompt = `Current local time: ${nowTime}, Date: ${todayStr()}. ${t('aiLangInstruction')} User has ADHD and doesn't know what to start right now. Pick the SINGLE best task from this list: ${JSON.stringify(summary)}. Return JSON ONLY: {"id":"chosen_id","reason":"1 short warm practical sentence explaining why do this right now"}.`;
 
         const res = await callGeminiJsonWithMeta(prompt, 512, 0.3, [], 'chat');
@@ -8503,98 +8930,133 @@
       }
 
       // ==========================================
-      // 5. Interactive AI Step Co-pilot inside Lightbox (Uses Fast Lite Tool Model)
+      // 5. Multi-Level AI Workflow Generator inside Lightbox (Uses Fast Utility Model)
       // ==========================================
-      let copilotState = null; // { noteId, targetStepId|null, drafts: string[], loading: boolean }
+      let copilotState = null; // Kept for closeLightboxModal compatibility
+      let wfAiGeneratingNoteId = null;
 
-      async function openAiStepCopilot(noteId, targetStepId = null, feedback = '') {
+      function buildRelevantSyllabusContext(note, course) {
+        if (!course || !Array.isArray(course.syllabus) || !course.syllabus.length) return '';
+        const populated = course.syllabus
+          .map(w => {
+            const topic = String(w.topic || '').trim();
+            const bullets = (Array.isArray(w.outline) ? w.outline : [])
+              .map(b => String(b?.text || '').trim())
+              .filter(Boolean)
+              .slice(0, 6);
+            return { week: w.week, topic, bullets };
+          })
+          .filter(w => w.topic || w.bullets.length > 0);
+        if (!populated.length) return '';
+
+        const haystack = `${note.title || ''} ${note.content || ''} ${note.reason || ''}`.toLowerCase();
+        const curWeek = typeof getCurrentSemesterWeek === 'function' ? getCurrentSemesterWeek() : null;
+        const scored = populated.map(w => {
+          let score = 0;
+          if (haystack.includes(`week ${w.week}`) || haystack.includes(`w${w.week}`) || haystack.includes(`第${w.week}週`) || haystack.includes(`第${w.week}周`)) score += 5;
+          const tokens = (w.topic + ' ' + w.bullets.join(' ')).toLowerCase().match(/[a-z0-9]{2,}|[\u4e00-\u9fff]{2,}/g) || [];
+          for (const tk of tokens.slice(0, 24)) {
+            if (haystack.includes(tk)) score += 2;
+          }
+          if (curWeek && Math.abs(w.week - curWeek) <= 2) score += 1;
+          return { ...w, score };
+        });
+        scored.sort((a, b) => (b.score - a.score) || (a.week - b.week));
+        const chosen = scored.slice(0, 8).sort((a, b) => a.week - b.week);
+        return chosen.map(w => {
+          const detail = w.bullets.length ? ` | Notes: ${w.bullets.join('; ')}` : '';
+          return `Week ${w.week}: ${w.topic || '(Untitled)'}${detail}`;
+        }).join('\n');
+      }
+
+      async function generateAiWorkflowSteps(noteId) {
         const note = notes.find(n => n.id === noteId);
         if (!note) return;
         if (!getStoredGeminiKey()) { showToast(t('formAiStepsNeedKey'), 'api'); return; }
-        const targetStep = targetStepId ? (note.steps || []).find(s => s.id === targetStepId) : null;
-        copilotState = { noteId, targetStepId, drafts: copilotState?.drafts || [], loading: true };
-        renderLightboxCopilot();
+        if (wfAiGeneratingNoteId) return;
 
-        const baseContext = targetStep
-          ? `Break down this single step "${targetStep.text}" (from task "${note.title}") into 2-4 tiny concrete sub-steps.`
-          : `Generate 3-5 concrete, actionable checklist steps for task "${note.title}" (${note.content || ''}).`;
-        const refineNote = feedback ? ` User feedback on previous draft (${JSON.stringify(copilotState.drafts)}): "${feedback}". Adjust accordingly.` : '';
-        const prompt = `Match the language of the task "${note.title}". ${baseContext}${refineNote} Return JSON ONLY: {"steps":["step1","step2","step3"]}.`;
-
-        const res = await callGeminiJsonWithMeta(prompt, 1200, 0.3, [], 'lite');
-        if (res?.data && Array.isArray(res.data.steps) && res.data.steps.length) {
-          copilotState.drafts = res.data.steps.map(String);
-          copilotState.loading = false;
-          if (res.model) showToast(t('generatedByModel')(res.model), 'api');
-        } else {
-          copilotState = null;
+        wfAiGeneratingNoteId = noteId;
+        const btn = $('lightboxAiStepBtn');
+        if (btn) {
+          btn.disabled = true;
+          btn.innerHTML = `${ICON.spinner}<span>${esc(t('formAiStepsLoading'))}</span>`;
         }
-        renderLightboxCopilot();
+        renderLightboxStepsOutliner(noteId);
+
+        try {
+          const course = note.courseId ? getCourseById(note.courseId) : null;
+          const dLeft = daysUntil(note.dueDate);
+          let dueSummary = 'No due date set';
+          if (note.dueDate) {
+            if (dLeft === 0) dueSummary = `${note.dueDate} (due today, 0 days left)`;
+            else if (dLeft > 0) dueSummary = `${note.dueDate} (${dLeft} days remaining)`;
+            else if (dLeft < 0) dueSummary = `${note.dueDate} (overdue by ${Math.abs(dLeft)} days)`;
+            else dueSummary = note.dueDate;
+          }
+          const syllabusText = buildRelevantSyllabusContext(note, course);
+
+          const prompt = [
+            `Today is ${todayStr()}. You are an expert study & task workflow architect.`,
+            `Design a structured 2 to 3 level hierarchical RemNote-style Action Steps workflow for the following card:`,
+            course ? `Course: ${course.name}` : '',
+            note.workTag ? `Type: ${note.workTag}` : '',
+            `Title: ${note.title}`,
+            note.content && note.content !== note.title ? `Notes/Details: ${note.content}` : '',
+            note.reason ? `Why/Goal: ${note.reason}` : '',
+            `Deadline: ${dueSummary}`,
+            syllabusText ? `Relevant Course Syllabus Weeks:\n${syllabusText}` : '',
+            ``,
+            `STRICT HIERARCHY & FORMAT RULES:`,
+            `1. Match the exact language of the Title/Notes (Traditional Chinese, Simplified Chinese, mixed Chinese-English, or English).`,
+            `2. Level 0 (indent: 0, style: "bullet"): 2 to 4 major phases or chapter milestones.`,
+            `3. Level 1 (indent: 1, style: "checkbox"): 2 to 4 concrete, actionable execution tasks under each Level 0 phase.`,
+            `4. Level 2 (indent: 2, style: "none", optional): brief key reminders, formulas, or common pitfalls under selected Level 1 tasks.`,
+            `5. Keep total nodes between 8 and 18. Be specific to the subject/syllabus, never generic filler.`,
+            `6. Output STRICT JSON ARRAY ONLY (no markdown, no explanation, no extra wrapper):`,
+            `[{"text":"階段一：核心概念與反應機制統整","indent":0,"style":"bullet"},{"text":"整理 Ch.10-12 反應路徑對照表","indent":1,"style":"checkbox"},{"text":"特別留意立體化學與溶劑極性差異","indent":2,"style":"none"}]`
+          ].filter(Boolean).join('\n');
+
+          const res = await callGeminiJsonWithMeta(prompt, 1600, 0.35, [], 'lite');
+          const rawList = Array.isArray(res?.data)
+            ? res.data
+            : (Array.isArray(res?.data?.steps) ? res.data.steps : []);
+          const generated = normalizeAiStepsArray(rawList, 'bullet');
+
+          if (generated.length) {
+            const nowIso = new Date().toISOString();
+            notes = notes.map(n => {
+              if (n.id !== noteId) return n;
+              const existingReal = (n.steps || []).filter(s => String(s?.text || '').trim().length > 0);
+              const nextSteps = existingReal.length ? [...existingReal, ...generated] : generated;
+              return { ...n, steps: nextSteps, updatedAt: nowIso };
+            });
+            commitLocalChange();
+            playSuccessChime();
+            if (res.model) showToast(t('generatedByModel')(res.model), 'api');
+          } else {
+            showToast(t('chatSendFailed'), 'api');
+          }
+        } catch (err) {
+          showToast(t('chatSendFailed'), 'api');
+        } finally {
+          wfAiGeneratingNoteId = null;
+          const liveBtn = $('lightboxAiStepBtn');
+          if (liveBtn) {
+            liveBtn.disabled = false;
+            liveBtn.innerHTML = `${ICON.spark}<span>${t('aiStepsBtn')}</span>`;
+          }
+          if ($('lightboxModal')?.classList.contains('open') && activeLightboxNoteId === noteId) {
+            renderLightboxStepsOutliner(noteId);
+          }
+        }
       }
 
+      function openAiStepCopilot(noteId) {
+        return generateAiWorkflowSteps(noteId);
+      }
       function renderLightboxCopilot() {
         const box = $('lightboxCopilotArea');
-        if (!box) return;
-        if (!copilotState) { box.innerHTML = ''; return; }
-        if (copilotState.loading) {
-          box.innerHTML = `<div class="ai-copilot-box row gap8">${ICON.spinner}<span>${t('thinking')}…</span></div>`;
-          return;
-        }
-        box.innerHTML = `
-          <div class="ai-copilot-box">
-            <div class="row" style="justify-content:space-between; margin-bottom:10px;">
-              <span class="row gap6" style="font-size:13px; font-weight:700; color:#0B57D0;">${ICON.spark}<span>${t('copilotTitle')}</span></span>
-              <button class="icon-btn sm" onclick="copilotState=null; renderLightboxCopilot();">✕</button>
-            </div>
-            <div class="list" style="margin-bottom:10px;">
-              ${copilotState.drafts.map((d, idx) => `
-                <div class="ai-draft-item">
-                  <span style="color:var(--primary); font-weight:700; font-size:12px; font-variant-numeric:tabular-nums;">${idx + 1}.</span>
-                  <input value="${esc(d)}" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" oninput="copilotState.drafts[${idx}]=this.value">
-                  <button class="icon-btn sm" onclick="copilotState.drafts.splice(${idx},1); renderLightboxCopilot();">✕</button>
-                </div>`).join('')}
-            </div>
-            <div class="row gap6" style="margin-bottom:10px;">
-              <input id="copilotFeedbackInput" class="modal-input" style="margin:0; height:36px; font-size:13px;" placeholder="${t('copilotPh')}"
-                    autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other"
-                    onkeydown="if(event.key==='Enter' && !event.isComposing) refineCopilotDrafts()">
-              <button class="btn btn-outlined sm" onclick="refineCopilotDrafts()">${t('copilotRefine')}</button>
-            </div>
-            <div class="row gap8" style="justify-content:flex-end;">
-              <button class="btn btn-text sm" onclick="copilotState=null; renderLightboxCopilot();">${t('cancel')}</button>
-              <button class="btn btn-filled sm" onclick="adoptCopilotDrafts()">${ICON.check}<span>${t('copilotAdopt')}</span></button>
-            </div>
-          </div>`;
-      }
-
-      function refineCopilotDrafts() {
-        const fb = $('copilotFeedbackInput')?.value.trim();
-        if (!copilotState) return;
-        openAiStepCopilot(copilotState.noteId, copilotState.targetStepId, fb || 'Make it clearer and easier to start');
-      }
-
-      function adoptCopilotDrafts() {
-        if (!copilotState) return;
-        const { noteId, targetStepId, drafts } = copilotState;
-        const clean = drafts.map(s => s.trim()).filter(Boolean).map(text => ({ id: uid('s'), text, completed: false }));
-        if (!clean.length) return;
-        const nowIso = new Date().toISOString();
-        notes = notes.map(n => {
-          if (n.id !== noteId) return n;
-          const old = n.steps || [];
-          if (targetStepId) {
-            const idx = old.findIndex(s => s.id === targetStepId);
-            if (idx !== -1) {
-              const next = [...old];
-              next.splice(idx, 1, ...clean);
-              return { ...n, steps: next, updatedAt: nowIso };
-            }
-          }
-          return { ...n, steps: [...old, ...clean], updatedAt: nowIso };
-        });
-        copilotState = null;
-        commitLocalChange(); playSuccessChime();
-        openLightboxModal(noteId);
+        if (box) box.innerHTML = '';
       }
 
       // ==========================================
@@ -8922,10 +9384,13 @@
       }
 
       function stepProgressHtml(n) {
-        if (!n.steps?.length) return '';
-        const done = n.steps.filter(s => s.completed).length;
-        return `<div class="card-progress-wrap"><div class="progress-label"><span>${t('stepProgress')}</span><span>${done}/${n.steps.length}</span></div>
-                <div class="progress"><i style="width:${Math.round(done / n.steps.length * 100)}%"></i></div></div>`;
+        const st = getStepProgressStats(n.steps);
+        if (!st.allCount) return '';
+        if (!st.hasCheckboxes) {
+          return `<div class="card-progress-wrap"><div class="progress-label"><span>${t('stepProgress')}</span><span>${esc(st.label)}</span></div></div>`;
+        }
+        return `<div class="card-progress-wrap"><div class="progress-label"><span>${t('stepProgress')}</span><span>${esc(st.label)}</span></div>
+                <div class="progress"><i style="width:${st.pct}%"></i></div></div>`;
       }
 
       function batchToolbarHtml() {
@@ -9131,8 +9596,7 @@
         const sel = selectedNoteIds.has(n.id);
         const picked = aiPickResult?.id === n.id;
         const hasContent = n.content && n.content.trim() !== n.title.trim();
-        const stepTotal = n.steps?.length || 0;
-        const stepDone = stepTotal ? n.steps.filter(s => s.completed).length : 0;
+        const stepStats = getStepProgressStats(n.steps);
         const isPastCoursework = !extraClass && currentTab === 'academic' && isPastCourseworkNote(n);
         return `
           <article class="card note-card cat-${n.type} ${sel ? 'batch-selected' : ''} ${n.completed ? 'is-done' : ''} ${isPastCoursework ? 'is-past-coursework' : ''} ${picked ? 'ai-picked' : ''} ${extraClass}" data-note-id="${esc(n.id)}" style="--i:${i}" onclick="handleCardClick('${esc(n.id)}', event)">
@@ -9153,7 +9617,7 @@
             <div class="card-foot">
               <div class="card-foot-meta">
                 <div class="card-tags">${(n.tags || []).map(x => `<span class="tag">${esc(x)}</span>`).join('')}</div>
-                ${stepTotal ? `<span class="mobile-step-count">${stepDone}/${stepTotal}</span>` : ''}
+                ${stepStats.label ? `<span class="mobile-step-count">${esc(stepStats.label)}</span>` : ''}
               </div>
               <div class="card-actions note-card-actions">
                 ${n.completed ? '' : `<button class="btn btn-text xs" onclick="event.stopPropagation(); openSprintModal('${esc(n.id)}')">${ICON.timer}<span>${t('sprint')}</span></button>`}
@@ -9276,9 +9740,7 @@
             </div>`;
         }
         const sel = selectedNoteIds.has(n.id);
-        const stepTotal = n.steps?.length || 0;
-        const stepDone = stepTotal ? n.steps.filter(s => s.completed).length : 0;
-        const stepPct = stepTotal ? Math.round(stepDone / stepTotal * 100) : 0;
+        const stepStats = getStepProgressStats(n.steps);
         const course = n.type === 'academic' ? getCourseById(n.courseId) : null;
         const workTag = n.type === 'academic' ? String(n.workTag || '').trim() : '';
 
@@ -9296,7 +9758,7 @@
                   <span class="task-cat-pill cat-${n.type}">${catLabel(n.type)}</span>
                   ${course ? `<span class="task-course-chip"><span class="card-course-dot" style="background:${esc(course.color)}"></span><span>${esc(course.name)}</span></span>` : ''}
                   ${workTag ? `<span class="task-work-tag">${esc(workTag)}</span>` : ''}
-                  ${stepTotal ? `<span class="task-step-wrap"><span>${stepDone}/${stepTotal}</span><span class="task-mini-progress"><i style="width:${stepPct}%"></i></span></span>` : ''}
+                  ${stepStats.label ? `<span class="task-step-wrap"><span>${esc(stepStats.label)}</span>${stepStats.hasCheckboxes ? `<span class="task-mini-progress"><i style="width:${stepStats.pct}%"></i></span>` : ''}</span>` : ''}
                 </div>
               </div>
             </div>
@@ -12971,10 +13433,609 @@
         if (wasOpen && !fromPopstate) popOverlayHistoryIfNeeded();
       }
 
+      // ==========================================
+      // RemNote-Style Action Steps Workflow Outliner (Lightbox Modal)
+      // ==========================================
+      let activeLightboxNoteId = null;
+      let wfActiveStepId = null;
+      let wfBlurTimer = null;
+      let wfSaveTimer = null;
+      let wfPendingSaveNoteId = null;
+
+      const WF_CHECK_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`;
+
+      function computeWorkflowMeta(steps) {
+        const list = Array.isArray(steps) ? steps : [];
+        const meta = list.map((s, i) => {
+          const myIndent = Number(s.indent) || 0;
+          const descendants = [];
+          for (let j = i + 1; j < list.length; j++) {
+            if ((Number(list[j].indent) || 0) > myIndent) {
+              descendants.push(j);
+            } else {
+              break;
+            }
+          }
+          const cbDesc = descendants.map(idx => list[idx]).filter(d => (d.style || 'checkbox') === 'checkbox');
+          const allChildCheckboxesDone = cbDesc.length > 0 && cbDesc.every(d => Boolean(d.done ?? d.completed));
+          return {
+            index: i,
+            hasChildren: descendants.length > 0,
+            descendantCount: descendants.length,
+            allChildCheckboxesDone,
+            visible: true
+          };
+        });
+        let collapsedIndent = null;
+        for (let i = 0; i < list.length; i++) {
+          const ind = Number(list[i].indent) || 0;
+          if (collapsedIndent !== null) {
+            if (ind > collapsedIndent) {
+              meta[i].visible = false;
+              continue;
+            }
+            collapsedIndent = null;
+          }
+          if (meta[i].hasChildren && list[i].collapsed) {
+            collapsedIndent = ind;
+          }
+        }
+        return meta;
+      }
+
+      function scheduleWfSave(noteId) {
+        wfPendingSaveNoteId = noteId;
+        if (wfSaveTimer) clearTimeout(wfSaveTimer);
+        wfSaveTimer = setTimeout(() => {
+          wfSaveTimer = null;
+          const targetId = wfPendingSaveNoteId;
+          wfPendingSaveNoteId = null;
+          if (targetId) commitLocalChange({ noteId: targetId });
+        }, 420);
+      }
+
+      function flushWfSave() {
+        if (wfSaveTimer) {
+          clearTimeout(wfSaveTimer);
+          wfSaveTimer = null;
+        }
+        if (wfPendingSaveNoteId) {
+          const targetId = wfPendingSaveNoteId;
+          wfPendingSaveNoteId = null;
+          commitLocalChange({ noteId: targetId });
+        }
+      }
+
+      function wfAutoResize(el) {
+        if (!el) return;
+        el.style.height = 'auto';
+        el.style.height = `${Math.max(26, el.scrollHeight)}px`;
+      }
+
+      function wfResizeAllInputs() {
+        const box = $('lightboxStepsBox');
+        if (!box) return;
+        box.querySelectorAll('.wf-node-input').forEach(wfAutoResize);
+      }
+
+      function updateLightboxStepsHeader(noteId) {
+        const note = notes.find(n => n.id === noteId);
+        if (!note) return;
+        const st = getStepProgressStats(note.steps);
+        const countEl = $('wfHeaderCount');
+        if (countEl) countEl.textContent = st.label;
+        const barWrap = $('wfProgressBarWrap');
+        const barFill = $('wfProgressBarFill');
+        if (barWrap && barFill) {
+          barWrap.style.display = st.hasCheckboxes ? '' : 'none';
+          barFill.style.width = `${st.pct}%`;
+        }
+      }
+
+      function updateWfMobileToolbarState(noteId) {
+        const bar = $('wfMobileToolbar');
+        if (!bar) return;
+        const note = notes.find(n => n.id === noteId);
+        const activeStep = (note?.steps || []).find(s => s.id === wfActiveStepId);
+        const curStyle = activeStep ? (activeStep.style || 'checkbox') : 'bullet';
+        bar.querySelectorAll('[data-mtb-style]').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.mtbStyle === curStyle);
+        });
+      }
+
+      function renderLightboxStepsOutliner(noteId, focusTarget = null) {
+        const box = $('lightboxStepsBox');
+        const note = notes.find(n => n.id === noteId);
+        if (!box || !note) return;
+
+        const steps = Array.isArray(note.steps) ? note.steps : [];
+        const stats = getStepProgressStats(steps);
+        const isDraftOnly = steps.length === 0;
+        const renderList = isDraftOnly
+          ? [{ id: '__draft__', text: '', indent: 0, style: 'bullet', done: false, completed: false, collapsed: false }]
+          : steps;
+        const meta = computeWorkflowMeta(renderList);
+        const isAiBusy = wfAiGeneratingNoteId === noteId;
+        const isEditing = Boolean(wfActiveStepId && (focusTarget || box.querySelector('.wf-outline-wrap.is-editing')));
+
+        const rowsHtml = renderList.map((s, idx) => {
+          const m = meta[idx];
+          if (!m.visible) return '';
+          const indent = Math.max(0, Math.min(3, Number(s.indent) || 0));
+          const style = s.style || 'checkbox';
+          const isDone = style === 'checkbox' && Boolean(s.done ?? s.completed);
+          const isStageDone = !isDone && m.allChildCheckboxesDone;
+
+          let guidesHtml = '';
+          for (let lvl = 0; lvl < indent; lvl++) {
+            guidesHtml += `<span class="wf-guide-line" style="left:calc(${lvl} * 24px + 28px);" aria-hidden="true"></span>`;
+          }
+
+          const collapseHtml = m.hasChildren
+            ? `<button type="button" class="wf-collapse-btn" onpointerdown="event.preventDefault()" onclick="wfToggleCollapse('${esc(noteId)}','${esc(s.id)}')" title="${s.collapsed ? 'Expand' : 'Collapse'}" aria-label="Toggle collapse">${s.collapsed ? '▸' : '▾'}</button>`
+            : '';
+
+          let markerHtml = '';
+          if (style === 'checkbox') {
+            markerHtml = `<button type="button" class="wf-checkbox-btn ${isDone ? 'is-checked' : ''}" onpointerdown="event.preventDefault()" onclick="wfToggleCheckbox('${esc(noteId)}','${esc(s.id)}')" aria-label="Toggle task" aria-pressed="${isDone}">${WF_CHECK_SVG}</button>`;
+          } else if (style === 'bullet') {
+            markerHtml = `<button type="button" class="wf-bullet-btn" onpointerdown="event.preventDefault()" onclick="${m.hasChildren ? `wfToggleCollapse('${esc(noteId)}','${esc(s.id)}')` : `wfFocusRow('${esc(s.id)}')`}" aria-label="Bullet"><span class="wf-bullet-dot"></span></button>`;
+          } else {
+            markerHtml = `<span class="wf-none-spacer" aria-hidden="true"></span>`;
+          }
+
+          const styleIcon = style === 'checkbox' ? '○' : (style === 'bullet' ? '•' : 'T');
+          const placeholder = (isDraftOnly || (idx === 0 && !s.text && steps.length === 1)) ? t('wfEmptyPh') : '';
+
+          return `
+            <div class="wf-node-row ${isDone ? 'is-done' : ''} ${isStageDone ? 'is-stage-done' : ''} ${s.collapsed && m.hasChildren ? 'is-collapsed' : ''}"
+                 style="--indent:${indent};" data-indent="${indent}" data-style="${style}" data-step-row-id="${esc(s.id)}">
+              ${guidesHtml}
+              <span class="wf-collapse-slot">${collapseHtml}</span>
+              <span class="wf-marker-slot">${markerHtml}</span>
+              <div class="wf-node-main">
+                <textarea class="wf-node-input" rows="1" data-step-id="${esc(s.id)}"
+                  placeholder="${esc(placeholder)}"
+                  autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false"
+                  data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other"
+                  onfocus="wfHandleFocus('${esc(noteId)}', this)"
+                  onblur="wfHandleBlur()"
+                  oninput="wfHandleInput(event, '${esc(noteId)}', this)"
+                  onkeydown="wfHandleKeydown(event, '${esc(noteId)}', this)">${esc(s.text)}</textarea>
+                ${m.hasChildren && s.collapsed ? `<button type="button" class="wf-collapsed-badge" onpointerdown="event.preventDefault()" onclick="wfToggleCollapse('${esc(noteId)}','${esc(s.id)}')">+${m.descendantCount}</button>` : ''}
+              </div>
+              <div class="wf-row-actions">
+                <button type="button" class="wf-action-btn" onpointerdown="event.preventDefault()" onclick="wfCycleStyle('${esc(noteId)}','${esc(s.id)}')" title="${esc(t('wfStyleTitle'))}" aria-label="${esc(t('wfStyleTitle'))}">${styleIcon}</button>
+                <button type="button" class="wf-action-btn del" onpointerdown="event.preventDefault()" onclick="wfDeleteNode('${esc(noteId)}','${esc(s.id)}')" title="${esc(t('wfDelTitle'))}" aria-label="${esc(t('wfDelTitle'))}">✕</button>
+              </div>
+            </div>`;
+        }).join('');
+
+        box.innerHTML = `
+          <div class="wf-outline-wrap cat-${note.type} ${isEditing ? 'is-editing' : ''}" id="wfOutlineWrap">
+            <div class="wf-outline-head">
+              <span>${t('stepProgress')}</span>
+              <span id="wfHeaderCount" class="wf-outline-count">${esc(stats.label)}</span>
+            </div>
+            <div id="wfProgressBarWrap" class="progress" style="margin-bottom:4px; ${stats.hasCheckboxes ? '' : 'display:none;'}">
+              <i id="wfProgressBarFill" style="width:${stats.pct}%"></i>
+            </div>
+            ${isAiBusy ? `<div class="wf-ai-loading-bar">${ICON.spinner}<span>${esc(t('wfAiPlanning'))}</span></div>` : ''}
+            <div class="wf-outline-canvas" id="wfOutlineCanvas">
+              ${rowsHtml}
+            </div>
+            <div class="wf-mobile-toolbar" id="wfMobileToolbar" role="toolbar" aria-label="Workflow controls">
+              <button type="button" class="wf-mtb-btn" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" onclick="wfMobileAction('outdent')">${esc(t('wfMtbOutdent'))}</button>
+              <button type="button" class="wf-mtb-btn" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" onclick="wfMobileAction('indent')">${esc(t('wfMtbIndent'))}</button>
+              <button type="button" class="wf-mtb-btn" data-mtb-style="checkbox" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" onclick="wfMobileAction('style','checkbox')">${esc(t('wfMtbCheck'))}</button>
+              <button type="button" class="wf-mtb-btn" data-mtb-style="bullet" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" onclick="wfMobileAction('style','bullet')">${esc(t('wfMtbBullet'))}</button>
+              <button type="button" class="wf-mtb-btn" data-mtb-style="none" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" onclick="wfMobileAction('style','none')">${esc(t('wfMtbNone'))}</button>
+              <button type="button" class="wf-mtb-btn danger" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" onclick="wfMobileAction('delete')" aria-label="${esc(t('wfDelTitle'))}">✕</button>
+            </div>
+          </div>`;
+
+        wfResizeAllInputs();
+        updateWfMobileToolbarState(noteId);
+
+        if (focusTarget && focusTarget.stepId) {
+          const targetEl = box.querySelector(`.wf-node-input[data-step-id="${CSS.escape(focusTarget.stepId)}"]`);
+          if (targetEl) {
+            targetEl.focus();
+            const len = targetEl.value.length;
+            const pos = focusTarget.caret === 'end' ? len : Math.max(0, Math.min(len, Number(focusTarget.caret) || 0));
+            try { targetEl.setSelectionRange(pos, pos); } catch (_) {}
+          }
+        }
+      }
+
+      function wfEnsureStep(noteId, stepId, initialOverrides = {}) {
+        const note = notes.find(n => n.id === noteId);
+        if (!note) return null;
+        if (!Array.isArray(note.steps)) note.steps = [];
+        if (stepId === '__draft__') {
+          if (note.steps.length === 0) {
+            const fresh = {
+              id: uid('step'),
+              text: '',
+              indent: 0,
+              style: 'bullet',
+              done: false,
+              completed: false,
+              collapsed: false,
+              ...initialOverrides
+            };
+            note.steps.push(fresh);
+            wfActiveStepId = fresh.id;
+            return { note, steps: note.steps, index: 0, step: fresh, created: true };
+          }
+          return { note, steps: note.steps, index: 0, step: note.steps[0], created: false };
+        }
+        const index = note.steps.findIndex(s => s.id === stepId);
+        if (index === -1) return null;
+        return { note, steps: note.steps, index, step: note.steps[index], created: false };
+      }
+
+      function wfFocusRow(stepId) {
+        const box = $('lightboxStepsBox');
+        if (!box) return;
+        const el = box.querySelector(`.wf-node-input[data-step-id="${CSS.escape(stepId)}"]`);
+        if (el) el.focus();
+      }
+
+      function wfHandleFocus(noteId, el) {
+        if (wfBlurTimer) { clearTimeout(wfBlurTimer); wfBlurTimer = null; }
+        activeLightboxNoteId = noteId;
+        wfActiveStepId = el?.dataset?.stepId || null;
+        const wrap = $('wfOutlineWrap');
+        if (wrap) wrap.classList.add('is-editing');
+        updateWfMobileToolbarState(noteId);
+      }
+
+      function wfHandleBlur() {
+        if (wfBlurTimer) clearTimeout(wfBlurTimer);
+        wfBlurTimer = setTimeout(() => {
+          wfBlurTimer = null;
+          const wrap = $('wfOutlineWrap');
+          if (!wrap) return;
+          if (wrap.contains(document.activeElement)) return;
+          wrap.classList.remove('is-editing');
+          flushWfSave();
+        }, 120);
+      }
+
+      function wfHandleInput(e, noteId, el) {
+        const stepId = el.dataset.stepId;
+        const val = el.value;
+        wfAutoResize(el);
+
+        if (stepId === '__draft__' && !val) return;
+        const ctx = wfEnsureStep(noteId, stepId);
+        if (!ctx) return;
+
+        if (ctx.created) {
+          el.dataset.stepId = ctx.step.id;
+          const row = el.closest('.wf-node-row');
+          if (row) row.dataset.stepRowId = ctx.step.id;
+          wfActiveStepId = ctx.step.id;
+        }
+
+        // Line-start quick trigger: "[] " or "o " -> checkbox
+        if (!e.isComposing && ctx.step.style !== 'checkbox' && /^(?:\[\]|o) /.test(val)) {
+          const match = val.match(/^(?:\[\]|o) /);
+          const prefixLen = match ? match[0].length : 0;
+          const rest = val.slice(prefixLen);
+          const nextCaret = Math.max(0, (el.selectionStart || 0) - prefixLen);
+          ctx.step.style = 'checkbox';
+          ctx.step.done = false;
+          ctx.step.completed = false;
+          ctx.step.text = rest;
+          ctx.note.updatedAt = new Date().toISOString();
+          commitLocalChange();
+          playTickChime();
+          renderLightboxStepsOutliner(noteId, { stepId: ctx.step.id, caret: nextCaret });
+          return;
+        }
+
+        ctx.step.text = val;
+        ctx.note.updatedAt = new Date().toISOString();
+        updateLightboxStepsHeader(noteId);
+        scheduleWfSave(noteId);
+      }
+
+      function wfHandleKeydown(e, noteId, el) {
+        if (e.isComposing || e.keyCode === 229) return;
+        const stepId = el.dataset.stepId;
+
+        // Ctrl+Enter / Cmd+Enter -> convert to checkbox or toggle done
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+          e.preventDefault();
+          const caret = el.selectionStart || 0;
+          const ctx = wfEnsureStep(noteId, stepId);
+          if (!ctx) return;
+          ctx.step.text = el.value;
+          let celebrate = false;
+          if ((ctx.step.style || 'checkbox') !== 'checkbox') {
+            ctx.step.style = 'checkbox';
+            ctx.step.done = false;
+            ctx.step.completed = false;
+            haptic(6); playTickChime();
+          } else {
+            const nextDone = !(ctx.step.done ?? ctx.step.completed);
+            ctx.step.done = nextDone;
+            ctx.step.completed = nextDone;
+            haptic(8); playTickChime();
+            const st = getStepProgressStats(ctx.steps);
+            celebrate = nextDone && st.hasCheckboxes && st.done === st.total && !ctx.note.completed;
+          }
+          ctx.note.updatedAt = new Date().toISOString();
+          commitLocalChange();
+          renderLightboxStepsOutliner(noteId, { stepId: ctx.step.id, caret });
+          if (celebrate) { burst(); playSuccessChime(); }
+          return;
+        }
+
+        // Enter -> insert new bullet node below with same indent (splitting text at cursor)
+        if (e.key === 'Enter' && !e.shiftKey && !e.altKey) {
+          e.preventDefault();
+          const ctx = wfEnsureStep(noteId, stepId);
+          if (!ctx) return;
+          const start = el.selectionStart ?? el.value.length;
+          const end = el.selectionEnd ?? el.value.length;
+          const before = el.value.slice(0, start);
+          const after = el.value.slice(end);
+          ctx.step.text = before;
+
+          const meta = computeWorkflowMeta(ctx.steps);
+          const curMeta = meta[ctx.index];
+          let insertIdx = ctx.index + 1;
+          if (ctx.step.collapsed && curMeta?.hasChildren && after === '') {
+            insertIdx = ctx.index + 1 + curMeta.descendantCount;
+          }
+          const newStep = {
+            id: uid('step'),
+            text: after,
+            indent: ctx.step.indent,
+            style: 'bullet',
+            done: false,
+            completed: false,
+            collapsed: false
+          };
+          ctx.steps.splice(insertIdx, 0, newStep);
+          ctx.note.updatedAt = new Date().toISOString();
+          wfActiveStepId = newStep.id;
+          commitLocalChange();
+          renderLightboxStepsOutliner(noteId, { stepId: newStep.id, caret: 0 });
+          return;
+        }
+
+        // Tab / Shift+Tab -> Indent / Outdent
+        if (e.key === 'Tab') {
+          e.preventDefault();
+          const caret = el.selectionStart || 0;
+          const ctx = wfEnsureStep(noteId, stepId);
+          if (!ctx) return;
+          ctx.step.text = el.value;
+          if (e.shiftKey) {
+            if (ctx.step.indent > 0) {
+              ctx.step.indent -= 1;
+              ctx.note.updatedAt = new Date().toISOString();
+              commitLocalChange();
+              renderLightboxStepsOutliner(noteId, { stepId: ctx.step.id, caret });
+            }
+          } else {
+            const maxIndent = ctx.index > 0 ? Math.min(3, (ctx.steps[ctx.index - 1].indent || 0) + 1) : 0;
+            if (ctx.step.indent < maxIndent) {
+              ctx.step.indent += 1;
+              if (ctx.index > 0 && ctx.steps[ctx.index - 1].collapsed) {
+                ctx.steps[ctx.index - 1].collapsed = false;
+              }
+              ctx.note.updatedAt = new Date().toISOString();
+              commitLocalChange();
+              renderLightboxStepsOutliner(noteId, { stepId: ctx.step.id, caret });
+            }
+          }
+          return;
+        }
+
+        // Backspace at line start -> checkbox -> bullet -> none -> outdent -> delete empty line
+        if (e.key === 'Backspace' && el.selectionStart === 0 && el.selectionEnd === 0) {
+          const ctx = wfEnsureStep(noteId, stepId);
+          if (!ctx) return;
+          ctx.step.text = el.value;
+          const style = ctx.step.style || 'checkbox';
+          if (style === 'checkbox') {
+            e.preventDefault();
+            ctx.step.style = 'bullet';
+            ctx.step.done = false;
+            ctx.step.completed = false;
+            ctx.note.updatedAt = new Date().toISOString();
+            commitLocalChange();
+            renderLightboxStepsOutliner(noteId, { stepId: ctx.step.id, caret: 0 });
+            return;
+          }
+          if (style === 'bullet') {
+            e.preventDefault();
+            ctx.step.style = 'none';
+            ctx.note.updatedAt = new Date().toISOString();
+            commitLocalChange();
+            renderLightboxStepsOutliner(noteId, { stepId: ctx.step.id, caret: 0 });
+            return;
+          }
+          if (style === 'none' && ctx.step.indent > 0) {
+            e.preventDefault();
+            ctx.step.indent -= 1;
+            ctx.note.updatedAt = new Date().toISOString();
+            commitLocalChange();
+            renderLightboxStepsOutliner(noteId, { stepId: ctx.step.id, caret: 0 });
+            return;
+          }
+          if (style === 'none' && ctx.step.indent === 0 && ctx.step.text.length === 0) {
+            e.preventDefault();
+            const meta = computeWorkflowMeta(ctx.steps);
+            const visibleIndices = meta.filter(m => m.visible).map(m => m.index);
+            const visPos = visibleIndices.indexOf(ctx.index);
+            const prevStepId = visPos > 0 ? ctx.steps[visibleIndices[visPos - 1]].id : null;
+            ctx.steps.splice(ctx.index, 1);
+            ctx.note.updatedAt = new Date().toISOString();
+            commitLocalChange();
+            if (prevStepId) {
+              wfActiveStepId = prevStepId;
+              renderLightboxStepsOutliner(noteId, { stepId: prevStepId, caret: 'end' });
+            } else {
+              const nextFocus = ctx.steps[0] ? ctx.steps[0].id : '__draft__';
+              wfActiveStepId = nextFocus;
+              renderLightboxStepsOutliner(noteId, { stepId: nextFocus, caret: 0 });
+            }
+            return;
+          }
+        }
+
+        // ArrowUp / ArrowDown smooth navigation between visible rows
+        if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+          const val = el.value;
+          const pos = el.selectionStart ?? 0;
+          if (e.key === 'ArrowUp' && val.lastIndexOf('\n', Math.max(0, pos - 1)) === -1) {
+            const inputs = Array.from($('lightboxStepsBox')?.querySelectorAll('.wf-node-input') || []);
+            const i = inputs.indexOf(el);
+            if (i > 0) {
+              e.preventDefault();
+              const prev = inputs[i - 1];
+              prev.focus();
+              const targetPos = Math.min(prev.value.length, pos);
+              try { prev.setSelectionRange(targetPos, targetPos); } catch (_) {}
+            }
+          } else if (e.key === 'ArrowDown' && val.indexOf('\n', pos) === -1) {
+            const inputs = Array.from($('lightboxStepsBox')?.querySelectorAll('.wf-node-input') || []);
+            const i = inputs.indexOf(el);
+            if (i !== -1 && i < inputs.length - 1) {
+              e.preventDefault();
+              const next = inputs[i + 1];
+              next.focus();
+              const targetPos = Math.min(next.value.length, pos);
+              try { next.setSelectionRange(targetPos, targetPos); } catch (_) {}
+            }
+          }
+        }
+      }
+
+      function wfToggleCollapse(noteId, stepId) {
+        const note = notes.find(n => n.id === noteId);
+        if (!note || !Array.isArray(note.steps)) return;
+        const step = note.steps.find(s => s.id === stepId);
+        if (!step) return;
+        step.collapsed = !step.collapsed;
+        note.updatedAt = new Date().toISOString();
+        haptic(4);
+        commitLocalChange();
+        renderLightboxStepsOutliner(noteId);
+      }
+
+      function wfToggleCheckbox(noteId, stepId) {
+        const note = notes.find(n => n.id === noteId);
+        if (!note || !Array.isArray(note.steps)) return;
+        const step = note.steps.find(s => s.id === stepId);
+        if (!step) return;
+        const nextDone = !(step.done ?? step.completed);
+        step.done = nextDone;
+        step.completed = nextDone;
+        note.updatedAt = new Date().toISOString();
+        const st = getStepProgressStats(note.steps);
+        const allDone = nextDone && st.hasCheckboxes && st.done === st.total && !note.completed;
+        haptic(8); playTickChime(); commitLocalChange();
+        renderLightboxStepsOutliner(noteId);
+        if (allDone) { burst(); playSuccessChime(); }
+      }
+
+      function wfCycleStyle(noteId, stepId) {
+        const ctx = wfEnsureStep(noteId, stepId);
+        if (!ctx) return;
+        const order = ['bullet', 'checkbox', 'none'];
+        const cur = ctx.step.style || 'checkbox';
+        const next = order[(order.indexOf(cur) + 1) % order.length];
+        ctx.step.style = next;
+        if (next !== 'checkbox') {
+          ctx.step.done = false;
+          ctx.step.completed = false;
+        }
+        ctx.note.updatedAt = new Date().toISOString();
+        haptic(6);
+        commitLocalChange();
+        renderLightboxStepsOutliner(noteId, { stepId: ctx.step.id, caret: 'end' });
+      }
+
+      function wfDeleteNode(noteId, stepId) {
+        if (stepId === '__draft__') return;
+        const note = notes.find(n => n.id === noteId);
+        if (!note || !Array.isArray(note.steps)) return;
+        const idx = note.steps.findIndex(s => s.id === stepId);
+        if (idx === -1) return;
+        note.steps.splice(idx, 1);
+        note.updatedAt = new Date().toISOString();
+        commitLocalChange();
+        const fallbackStep = note.steps[Math.max(0, idx - 1)];
+        renderLightboxStepsOutliner(noteId, fallbackStep ? { stepId: fallbackStep.id, caret: 'end' } : null);
+      }
+
+      function wfMobileAction(action, value = '') {
+        const noteId = activeLightboxNoteId;
+        if (!noteId) return;
+        const activeEl = $('lightboxStepsBox')?.querySelector(`.wf-node-input[data-step-id="${CSS.escape(wfActiveStepId || '')}"]`)
+          || $('lightboxStepsBox')?.querySelector('.wf-node-input');
+        if (!activeEl) return;
+        const stepId = activeEl.dataset.stepId;
+        const caret = activeEl.selectionStart ?? activeEl.value.length;
+
+        if (action === 'delete') {
+          if (stepId === '__draft__') {
+            activeEl.value = '';
+            return;
+          }
+          const note = notes.find(n => n.id === noteId);
+          if (!note) return;
+          const idx = (note.steps || []).findIndex(s => s.id === stepId);
+          if (idx === -1) return;
+          note.steps.splice(idx, 1);
+          note.updatedAt = new Date().toISOString();
+          commitLocalChange();
+          const nextId = note.steps[Math.max(0, idx - 1)]?.id || '__draft__';
+          wfActiveStepId = nextId;
+          renderLightboxStepsOutliner(noteId, { stepId: nextId, caret: 'end' });
+          return;
+        }
+
+        const ctx = wfEnsureStep(noteId, stepId);
+        if (!ctx) return;
+        ctx.step.text = activeEl.value;
+
+        if (action === 'indent') {
+          const maxIndent = ctx.index > 0 ? Math.min(3, (ctx.steps[ctx.index - 1].indent || 0) + 1) : 0;
+          if (ctx.step.indent < maxIndent) {
+            ctx.step.indent += 1;
+            if (ctx.index > 0 && ctx.steps[ctx.index - 1].collapsed) ctx.steps[ctx.index - 1].collapsed = false;
+          }
+        } else if (action === 'outdent') {
+          if (ctx.step.indent > 0) ctx.step.indent -= 1;
+        } else if (action === 'style' && (value === 'checkbox' || value === 'bullet' || value === 'none')) {
+          ctx.step.style = value;
+          if (value !== 'checkbox') {
+            ctx.step.done = false;
+            ctx.step.completed = false;
+          }
+        }
+
+        ctx.note.updatedAt = new Date().toISOString();
+        haptic(6);
+        commitLocalChange();
+        wfActiveStepId = ctx.step.id;
+        renderLightboxStepsOutliner(noteId, { stepId: ctx.step.id, caret });
+      }
+
       function openLightboxModal(id) {
         const note = notes.find(n => n.id === id);
         if (!note || note.isOptimistic) return;
         if (copilotState?.noteId !== id) copilotState = null;
+        activeLightboxNoteId = id;
+        wfActiveStepId = null;
 
         $('lightboxTitle').textContent = note.title;
         const lbDue = getDueBadgeHtml(note.dueDate, note.dueTime);
@@ -12984,66 +14045,49 @@
         $('lightboxReasonBox').innerHTML = note.reason ? `<div class="callout purple"><div class="callout-title">${ICON.bulb}<span>${t('formReasonLbl')}</span></div><div>${esc(note.reason)}</div></div>` : '';
 
         renderLightboxCopilot();
-        const steps = note.steps || [];
-        const done = steps.filter(s => s.completed).length;
-        $('lightboxStepsBox').innerHTML = `
-          <div class="cat-${note.type}">
-            <div class="progress-label" style="font-size:13px; color:var(--on-surface); font-weight:700;">
-              <span>${t('stepProgress')}</span><span>${done}/${steps.length}</span>
-            </div>
-            ${steps.length ? `<div class="progress" style="margin-bottom:10px;"><i style="width:${Math.round(done / steps.length * 100)}%"></i></div>` : ''}
-            <div class="list" style="margin-bottom:10px;">
-              ${steps.map(s => `
-                <div class="step-row ${s.completed ? 'done' : ''}">
-                  <label class="round-check"><input type="checkbox" ${s.completed ? 'checked' : ''} onchange="toggleStepItem('${esc(note.id)}','${esc(s.id)}')"><span></span></label>
-                  <input class="step-edit-input" value="${esc(s.text)}" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" onchange="updateStepText('${esc(note.id)}','${esc(s.id)}',this.value)">
-                  <button class="icon-btn sm" title="AI 拆小" onclick="openAiStepCopilot('${esc(note.id)}','${esc(s.id)}')">${ICON.wand}</button>
-                  <button class="icon-btn sm" onclick="deleteStepItem('${esc(note.id)}','${esc(s.id)}')">✕</button>
-                </div>`).join('')}
-            </div>
-            <input class="modal-input" style="margin:0; height:38px; font-size:13px;" placeholder="${t('addStepPh')}"
-                  autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other"
-                  onkeydown="if(event.key==='Enter' && !event.isComposing && this.value.trim()){ addManualStep('${esc(note.id)}', this.value.trim()); this.value=''; }">
-          </div>`;
+        renderLightboxStepsOutliner(note.id);
 
         $('lightboxSprintBtn').innerHTML = `${ICON.timer}<span>${t('sprint15')}</span>`;
         $('lightboxSprintBtn').onclick = () => { closeLightboxModal(true); openSprintModal(note.id, true); };
-        $('lightboxAiStepBtn').innerHTML = `${ICON.spark}<span>${t('aiStepsBtn')}</span>`;
-        $('lightboxAiStepBtn').onclick = () => openAiStepCopilot(note.id, null);
+        $('lightboxAiStepBtn').disabled = wfAiGeneratingNoteId === note.id;
+        $('lightboxAiStepBtn').innerHTML = wfAiGeneratingNoteId === note.id
+          ? `${ICON.spinner}<span>${esc(t('formAiStepsLoading'))}</span>`
+          : `${ICON.spark}<span>${t('aiStepsBtn')}</span>`;
+        $('lightboxAiStepBtn').onclick = () => generateAiWorkflowSteps(note.id);
         $('lightboxEditBtn').textContent = t('edit');
         $('lightboxEditBtn').onclick = () => { closeLightboxModal(true); openEditModal(note.id, true); };
         $('lightboxDeleteBtn').textContent = t('del');
         $('lightboxDeleteBtn').onclick = () => deleteNote(note.id);
         openModal('lightboxModal');
+        requestAnimationFrame(() => wfResizeAllInputs());
       }
-      function closeLightboxModal(fromPopstate = false) { copilotState = null; closeModal('lightboxModal', fromPopstate); }
+      function closeLightboxModal(fromPopstate = false) {
+        flushWfSave();
+        if (activeLightboxNoteId) {
+          const note = notes.find(n => n.id === activeLightboxNoteId);
+          if (note && Array.isArray(note.steps) && note.steps.length && note.steps.every(s => !String(s?.text || '').trim())) {
+            note.steps = [];
+            commitLocalChange({ noteId: note.id });
+          }
+        }
+        copilotState = null;
+        activeLightboxNoteId = null;
+        wfActiveStepId = null;
+        closeModal('lightboxModal', fromPopstate);
+      }
 
-      function toggleStepItem(noteId, stepId) {
-        let allDone = false;
-        const nowIso = new Date().toISOString();
-        notes = notes.map(n => {
-          if (n.id !== noteId) return n;
-          const steps = n.steps.map(s => s.id === stepId ? { ...s, completed: !s.completed } : s);
-          allDone = steps.length > 0 && steps.every(s => s.completed) && !n.completed;
-          return { ...n, steps, updatedAt: nowIso };
-        });
-        haptic(8); playTickChime(); commitLocalChange(); openLightboxModal(noteId);
-        if (allDone) { burst(); playSuccessChime(); }
-      }
+      // Legacy step helpers kept compatible with any external references
+      function toggleStepItem(noteId, stepId) { wfToggleCheckbox(noteId, stepId); }
       function updateStepText(noteId, stepId, text) {
         const nowIso = new Date().toISOString();
         notes = notes.map(n => n.id !== noteId ? n : { ...n, steps: n.steps.map(s => s.id === stepId ? { ...s, text: text.trim() || s.text } : s), updatedAt: nowIso });
         commitLocalChange();
       }
-      function deleteStepItem(noteId, stepId) {
-        const nowIso = new Date().toISOString();
-        notes = notes.map(n => n.id !== noteId ? n : { ...n, steps: n.steps.filter(s => s.id !== stepId), updatedAt: nowIso });
-        commitLocalChange(); openLightboxModal(noteId);
-      }
+      function deleteStepItem(noteId, stepId) { wfDeleteNode(noteId, stepId); }
       function addManualStep(noteId, text) {
         const nowIso = new Date().toISOString();
-        notes = notes.map(n => n.id !== noteId ? n : { ...n, steps: [...(n.steps || []), { id: uid('s'), text, completed: false }], updatedAt: nowIso });
-        commitLocalChange(); openLightboxModal(noteId);
+        notes = notes.map(n => n.id !== noteId ? n : { ...n, steps: [...(n.steps || []), normalizeStepNode({ text, style: 'bullet', indent: 0 }, 'bullet')], updatedAt: nowIso });
+        commitLocalChange(); renderLightboxStepsOutliner(noteId);
       }
 
       // Create / Edit Modal (Clean Manual Full Form + Custom 12h AM/PM Picker + Ask AI Workflow)
@@ -13257,11 +14301,11 @@
           notes = notes.map(n => {
             if (n.id !== editingNoteId) return n;
             const old = n.steps || [];
-            const steps = stepLines.map(text => old.find(s => s.text === text) || { id: uid('s'), text, completed: false });
+            const steps = stepLines.map(text => old.find(s => s.text === text) || normalizeStepNode({ text, indent: 0, style: 'checkbox', done: false }, 'checkbox'));
             return { ...n, type: modalCategory, title, content, reason, dueDate, dueTime, courseId, workTag, tags, steps, updatedAt: nowIso };
           });
         } else {
-          notes.unshift({ id: uid('note'), type: modalCategory, title, content, reason, createdAt: nowIso, updatedAt: nowIso, dueDate, dueTime, courseId, workTag, starred: false, completed: false, tags, steps: stepLines.map(text => ({ id: uid('s'), text, completed: false })) });
+          notes.unshift({ id: uid('note'), type: modalCategory, title, content, reason, createdAt: nowIso, updatedAt: nowIso, dueDate, dueTime, courseId, workTag, starred: false, completed: false, tags, steps: stepLines.map(text => normalizeStepNode({ text, indent: 0, style: 'checkbox', done: false }, 'checkbox')) });
         }
         commitLocalChange(); closeNewModal(); playTickChime();
       }
@@ -13855,9 +14899,8 @@
           const due = n.dueDate ? `${n.dueDate}${timePart}` : '無日期';
           const tag = n.workTag || (n.type === 'academic' ? '學術' : '備忘');
           const noteText = n.content ? ` | 備註:${n.content.replace(/\s+/g, ' ').slice(0, 80)}` : '';
-          const stepsDone = Array.isArray(n.steps) ? n.steps.filter(s => s.completed).length : 0;
-          const stepsTotal = Array.isArray(n.steps) ? n.steps.length : 0;
-          const stepsPart = stepsTotal ? ` | 步驟:${stepsDone}/${stepsTotal}` : '';
+          const st = getStepProgressStats(n.steps);
+          const stepsPart = st.label ? ` | 步驟:${st.label}` : '';
           return `${idx + 1}. [id:${n.id}] [${courseName}] [${tag}] ${n.title} | 截止:${due}${n.starred ? ' | 星號' : ''}${stepsPart}${noteText}`;
         };
 
