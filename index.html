@@ -22,6 +22,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;700&family=Courier+Prime:wght@400;700&family=EB+Garamond:wght@400;700&family=Inter:wght@400;600;700&family=Merriweather:wght@400;700&family=Playfair+Display:wght@400;700&display=swap">
 
     <style>
       /* =========================================================
@@ -1714,12 +1715,12 @@
 
       /* RemNote-Style Borderless Hierarchical Workflow Outliner (Full-Page Document View) */
       .wf-outline-wrap {
-        --indent-step: 30px;
+        --indent-step: 32px;
         display: flex;
         flex-direction: column;
-        gap: 6px;
+        gap: 4px;
       }
-      /* Unified Sticky Outliner Header Bar: Left = ACTION STEPS + count, Right = Compact Word-Style Toolbar */
+      /* Unified Sticky Outliner Header Bar: Left = ACTION STEPS + mini ring count, Right = Soft Floating Toolbar */
       .wf-outline-head-bar {
         position: sticky;
         top: 54px;
@@ -1727,13 +1728,13 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 12px;
-        padding: 8px 0;
-        margin-bottom: 4px;
+        gap: 10px;
+        padding: 6px 0 8px;
+        margin-bottom: 2px;
         background: rgba(255, 255, 255, 0.94);
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
-        border-bottom: 1px solid #F1F5F9;
+        border-bottom: none;
       }
       .wf-outline-head {
         display: inline-flex;
@@ -1748,15 +1749,30 @@
         flex-shrink: 0;
       }
       .wf-outline-count {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
         font-size: 11.5px;
         font-weight: 600;
         color: #64748B;
         background: #F1F5F9;
-        padding: 2px 7px;
+        padding: 2.5px 8px;
         border-radius: 999px;
         letter-spacing: 0;
         text-transform: none;
         font-variant-numeric: tabular-nums;
+        transition: background-color .2s ease, color .2s ease;
+      }
+      .wf-outline-count.is-all-done {
+        background: #ECFDF5;
+        color: #047857;
+      }
+      .wf-mini-ring-svg {
+        flex-shrink: 0;
+        display: block;
+      }
+      .wf-mini-ring-arc {
+        transition: stroke-dashoffset .28s ease, stroke .24s ease;
       }
       .wf-multi-sel-badge {
         display: none;
@@ -1777,21 +1793,25 @@
         display: inline-flex;
       }
 
-      /* Compact Right-Aligned MS Word-Style Formatting Toolbar */
+      /* Unified Soft Floating Formatting Toolbar */
       .doc-format-toolbar {
         display: inline-flex;
         align-items: center;
         justify-content: flex-end;
-        gap: 4px;
+        gap: 2px;
         flex-shrink: 0;
         margin-left: auto;
+        background: #F8FAFC;
+        border: 1px solid #EEF2F6;
+        border-radius: 10px;
+        padding: 3px 5px;
       }
       .doc-fmt-btn {
-        height: 30px;
-        min-width: 30px;
+        height: 28px;
+        min-width: 28px;
         padding: 0 7px;
-        border: 1px solid transparent;
-        border-radius: 8px;
+        border: none;
+        border-radius: 7px;
         background: transparent;
         color: #334155;
         font-family: inherit;
@@ -1804,30 +1824,32 @@
         align-items: center;
         justify-content: center;
         gap: 4px;
-        transition: background-color .14s ease, color .14s ease, border-color .14s ease, box-shadow .14s ease;
+        transition: background-color .14s ease, color .14s ease, box-shadow .14s ease;
       }
       .doc-fmt-btn:hover {
-        background: #F1F5F9;
-        color: #111827;
+        background: #FFFFFF;
+        color: #0F172A;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
       }
       .doc-fmt-btn.is-active,
       .doc-fmt-dropdown.is-open > .doc-fmt-btn {
-        background: #EFF6FF;
-        border-color: #BFDBFE;
+        background: #FFFFFF;
         color: #1D4ED8;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
       }
       .doc-fmt-bold-btn {
-        width: 30px;
+        width: 28px;
         padding: 0;
         font-weight: 800;
-        font-size: 14px;
+        font-size: 13.5px;
       }
       .doc-fmt-caret {
         font-size: 9px;
         color: #94A3B8;
         line-height: 1;
         margin-left: 1px;
-        transition: transform .15s ease;
+        flex-shrink: 0;
+        transition: transform .15s ease, color .15s ease;
       }
       .doc-fmt-dropdown.is-open .doc-fmt-caret {
         transform: rotate(180deg);
@@ -1838,6 +1860,22 @@
         display: inline-flex;
         align-items: center;
         flex-shrink: 0;
+      }
+      .doc-font-trigger {
+        width: 128px;
+        justify-content: space-between;
+        padding: 0 8px;
+        font-weight: 500;
+      }
+      .doc-font-label {
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        text-align: left;
+        font-size: 12.5px;
+        font-weight: 500;
       }
       .doc-color-trigger {
         padding: 0 7px;
@@ -1865,25 +1903,13 @@
         box-shadow: 0 0 0 0.5px rgba(15, 23, 42, 0.14);
       }
       .doc-size-trigger {
-        min-width: 48px;
-        padding: 0 8px;
-        border-color: #E2E8F0;
-        background: #FFFFFF;
+        min-width: 44px;
+        padding: 0 7px;
         font-variant-numeric: tabular-nums;
       }
-      .doc-size-trigger:hover {
-        border-color: #CBD5E1;
-        background: #F8FAFC;
-      }
       .doc-style-trigger {
-        min-width: 42px;
-        padding: 0 8px;
-        border-color: #E2E8F0;
-        background: #FFFFFF;
-      }
-      .doc-style-trigger:hover {
-        border-color: #CBD5E1;
-        background: #F8FAFC;
+        min-width: 38px;
+        padding: 0 7px;
       }
       .doc-style-glyph {
         font-size: 14px;
@@ -2029,7 +2055,55 @@
         color: #111827;
       }
 
-      /* Font Size & Marker Dropdown Menus */
+      /* Font Family, Size & Marker Dropdown Menus */
+      .font-family-menu {
+        width: 175px;
+        max-height: 252px; /* 7 items * 36px visible; remaining 3 scroll smoothly */
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+        padding: 4px;
+        left: 0;
+        right: auto;
+      }
+      .font-family-option {
+        width: 100%;
+        height: 36px;
+        padding: 0 10px;
+        border: none;
+        border-radius: 6px;
+        background: transparent;
+        color: #1E293B;
+        font-size: 14px;
+        font-weight: 400;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        text-align: left;
+        white-space: nowrap;
+        transition: background-color .12s ease, color .12s ease;
+      }
+      .font-family-option:hover {
+        background: #F1F5F9;
+        color: #0F172A;
+      }
+      .font-family-option.is-active {
+        background: #EFF6FF;
+        color: #1D4ED8;
+      }
+      .font-family-option-name {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .font-family-option .doc-menu-check {
+        flex-shrink: 0;
+      }
+      .font-family-option.is-active .doc-menu-check {
+        opacity: 1;
+      }
       .doc-menu-list {
         padding: 5px;
         display: flex;
@@ -2108,15 +2182,15 @@
         flex-shrink: 0;
       }
       .doc-shortcut-btn {
-        height: 30px;
-        min-width: 30px;
-        padding: 0 7px;
-        border-radius: 8px;
-        border: 1px solid transparent;
+        height: 28px;
+        min-width: 28px;
+        padding: 0 6px;
+        border-radius: 7px;
+        border: none;
         background: transparent;
         color: #475569;
         font-family: inherit;
-        font-size: 13.5px;
+        font-size: 13px;
         font-weight: 600;
         cursor: pointer;
         display: inline-flex;
@@ -2124,13 +2198,13 @@
         justify-content: center;
         gap: 4px;
         white-space: nowrap;
-        transition: background-color .14s ease, border-color .14s ease, color .14s ease;
+        transition: background-color .14s ease, color .14s ease, box-shadow .14s ease;
       }
       .doc-shortcut-btn:hover,
       .doc-shortcut-wrap.is-pinned .doc-shortcut-btn {
-        background: #F1F5F9;
-        border-color: #E2E8F0;
-        color: #111827;
+        background: #FFFFFF;
+        color: #0F172A;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
       }
       .shortcuts-popover,
       .doc-shortcut-popover {
@@ -2238,11 +2312,17 @@
         line-height: 1;
       }
 
+      body.is-wf-reordering,
+      body.is-wf-reordering * {
+        cursor: grabbing !important;
+        user-select: none !important;
+        -webkit-user-select: none !important;
+      }
       .wf-outline-canvas {
         display: flex;
         flex-direction: column;
         gap: 0;
-        padding: 4px 0 6px;
+        padding: 2px 0 6px;
         border: none;
         background: transparent;
       }
@@ -2251,32 +2331,64 @@
         -webkit-user-select: none;
       }
       /* Exact Non-Overlapping Outliner Geometry:
-         Row indent = k * 30px
-         [collapse 18px] + [gap 2px] + [marker 16px] + [gap 8px] + [text]
-         => Level k marker center = k * 30 + 28px
-         => Level k+1 starts at (k + 1) * 30px (collapse arrow at +30..+48px, cleanly right of +28px guide line) */
+         Row indent = k * 32px
+         [collapse 20px] + [marker 22px] + [editor flex:1]
+         => Level k marker center = k * 32 + 31px
+         => Level k+1 starts at (k + 1) * 32px (collapse arrow at +32..+52px, cleanly right of +31px guide line) */
       .wf-node-row {
         --node-fs: 17px;
         position: relative;
         display: flex;
         align-items: flex-start;
         gap: 0;
-        min-height: 38px;
-        padding: 5px 4px 5px calc(var(--indent, 0) * var(--indent-step, 30px));
-        border-radius: 6px;
+        width: 100%;
+        box-sizing: border-box;
+        margin: 0;
+        padding: 4px 6px 4px calc(var(--indent, 0) * var(--indent-step, 32px));
+        border-radius: 0;
         background: transparent !important;
-        transition: background-color .12s ease;
+        transition: background-color .12s ease, opacity .15s ease, box-shadow .15s ease;
       }
       .wf-node-row:hover,
       .wf-node-row:focus-within {
         background: transparent !important;
       }
+      /* Smooth Continuous Multi-Select Highlight Block */
       .wf-node-row.is-multi-selected,
       .wf-node-row.is-multi-selected:hover,
       .wf-node-row.is-multi-selected:focus-within {
-        background: rgba(59, 130, 246, 0.12) !important;
-        border-radius: 6px;
+        background: rgba(59, 130, 246, 0.11) !important;
       }
+      .wf-node-row.is-sel-single { border-radius: 8px; }
+      .wf-node-row.is-sel-first { border-radius: 8px 8px 0 0; }
+      .wf-node-row.is-sel-middle { border-radius: 0; }
+      .wf-node-row.is-sel-last { border-radius: 0 0 8px 8px; }
+
+      /* Long-Press Prefix Drag-and-Drop Reorder Visual States */
+      .wf-node-row.is-dragging {
+        opacity: 0.85;
+        background: #FFFFFF !important;
+        border-radius: 8px;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12), 0 1px 4px rgba(15, 23, 42, 0.06);
+        z-index: 15;
+        cursor: grabbing !important;
+      }
+      .wf-node-row.is-drop-before::before,
+      .wf-node-row.is-drop-after::after {
+        content: "";
+        position: absolute;
+        left: 20px;
+        right: 6px;
+        height: 2px;
+        background: #3B82F6;
+        border-radius: 2px;
+        pointer-events: none;
+        z-index: 20;
+        box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.18);
+      }
+      .wf-node-row.is-drop-before::before { top: -1px; }
+      .wf-node-row.is-drop-after::after { bottom: -1px; }
+
       .wf-guide-line {
         position: absolute;
         top: 0;
@@ -2286,9 +2398,10 @@
         pointer-events: none;
       }
       .wf-collapse-slot {
-        width: 18px;
-        margin-right: 2px;
-        height: calc(var(--node-fs, 17px) * 1.65 * var(--font-scale, 1));
+        width: 20px;
+        margin-right: 0;
+        font-size: calc(var(--node-fs, 17px) * var(--font-scale, 1));
+        height: 1.65em;
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -2302,7 +2415,7 @@
       }
       .wf-collapse-btn {
         width: 18px;
-        height: 20px;
+        height: 18px;
         border: none;
         background: transparent;
         padding: 0;
@@ -2321,46 +2434,49 @@
         background: rgba(148, 163, 184, 0.16);
       }
       .wf-marker-slot {
-        width: 16px;
-        margin-right: 8px;
-        height: calc(var(--node-fs, 17px) * 1.65 * var(--font-scale, 1));
+        width: 22px;
+        margin-right: 0;
+        font-size: calc(var(--node-fs, 17px) * var(--font-scale, 1));
+        height: 1.65em;
         display: inline-flex;
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
         position: relative;
         z-index: 1;
+        cursor: grab;
+        touch-action: none;
+      }
+      .wf-marker-slot:active {
+        cursor: grabbing;
       }
       .wf-bullet-btn {
-        width: 16px;
-        height: 16px;
+        width: 18px;
+        height: 18px;
         border: none;
         background: transparent;
         padding: 0;
         border-radius: 50%;
-        cursor: pointer;
+        color: #111827;
+        cursor: grab;
         display: inline-flex;
         align-items: center;
         justify-content: center;
+        transition: color .16s ease, background-color .16s ease, transform .16s ease;
       }
-      .wf-bullet-dot {
-        width: 6.5px;
-        height: 6.5px;
-        border-radius: 50%;
-        background: #111827;
-        transition: transform .16s ease, background-color .16s ease, box-shadow .16s ease;
+      .wf-bullet-btn:active {
+        cursor: grabbing;
       }
-      .wf-node-row[data-indent="0"] .wf-bullet-dot {
-        width: 6.5px;
-        height: 6.5px;
-        background: #111827;
+      .outliner-dot-svg {
+        flex-shrink: 0;
+        display: block;
       }
-      .wf-node-row.is-collapsed .wf-bullet-dot {
-        background: #2563EB;
-        box-shadow: 0 0 0 3.5px rgba(37, 99, 235, 0.16);
+      .wf-node-row.is-collapsed .wf-bullet-btn {
+        color: #2563EB;
+        background: rgba(37, 99, 235, 0.14);
       }
-      .wf-node-row.is-stage-done .wf-bullet-dot {
-        background: #94A3B8;
+      .wf-node-row.is-stage-done .wf-bullet-btn {
+        color: #94A3B8;
       }
       .wf-checkbox-btn {
         width: 16px;
@@ -2374,6 +2490,7 @@
         align-items: center;
         justify-content: center;
         color: #FFFFFF;
+        flex-shrink: 0;
         transition: border-color .18s ease, background-color .18s ease, transform .2s var(--spring);
       }
       .wf-checkbox-btn:hover {
@@ -2399,9 +2516,12 @@
         transform: scale(1);
       }
       .wf-none-spacer {
-        width: 6px;
-        height: 6px;
-        display: inline-block;
+        width: 18px;
+        height: 18px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: grab;
       }
       .wf-node-main {
         flex: 1 1 auto;
@@ -2418,13 +2538,14 @@
         outline: none !important;
         box-shadow: none !important;
         background: transparent !important;
-        font-family: inherit;
+        font-family: var(--node-ff, inherit);
         font-size: calc(var(--node-fs, 17px) * var(--font-scale, 1));
+        font-weight: 400;
         line-height: 1.65;
         color: #111827;
-        padding: 0 4px;
+        padding: 0;
         margin: 0;
-        min-height: calc(var(--node-fs, 17px) * 1.65 * var(--font-scale, 1));
+        min-height: 1.65em;
         white-space: pre-wrap;
         word-break: break-word;
         overflow-wrap: break-word;
@@ -2436,23 +2557,6 @@
         color: #94A3B8;
         opacity: 0.74;
         pointer-events: none;
-      }
-      .wf-node-row[data-indent="0"][data-style="bullet"] .wf-node-input {
-        font-weight: 600;
-        color: #111827;
-      }
-      .wf-node-row[data-style="none"] .wf-node-input {
-        color: #111827;
-      }
-      .wf-node-row[data-size-heading="true"] .wf-node-input {
-        line-height: 1.46;
-        font-weight: 700;
-        letter-spacing: -0.015em;
-      }
-      .wf-node-row[data-size-heading="true"] .wf-collapse-slot,
-      .wf-node-row[data-size-heading="true"] .wf-marker-slot,
-      .wf-node-row[data-size-heading="true"] .wf-row-actions {
-        height: calc(var(--node-fs, 24px) * 1.46 * var(--font-scale, 1));
       }
       .wf-node-row.is-bold .wf-node-input {
         font-weight: 700;
@@ -2492,7 +2596,8 @@
         align-items: center;
         gap: 2px;
         flex-shrink: 0;
-        height: calc(var(--node-fs, 17px) * 1.65 * var(--font-scale, 1));
+        font-size: calc(var(--node-fs, 17px) * var(--font-scale, 1));
+        height: 1.65em;
         opacity: 0;
         transition: opacity .15s ease;
       }
@@ -2973,7 +3078,7 @@
       .doc-divider {
         height: 1px;
         background: #F1F5F9;
-        margin: 20px 0 18px;
+        margin: 18px 0 12px;
         flex-shrink: 0;
       }
       .doc-outliner-host {
@@ -4554,6 +4659,9 @@
           top: 46px;
           flex-wrap: wrap;
           row-gap: 6px;
+        }
+        .doc-font-trigger {
+          width: 108px;
         }
         .doc-color-popover {
           right: -40px;
@@ -6484,7 +6592,7 @@
           wfMtbOutdent: '⇤ 退縮', wfMtbIndent: '⇥ 縮排', wfMtbCheck: '○ 任務', wfMtbBullet: '• 圓點', wfMtbNone: '無點',
           wfStyleTitle: '切換樣式（圓點 / 任務 / 無點）', wfDelTitle: '刪除此行',
           docCardInfo: '卡片資訊', docBack: '返回', docTitlePh: '無標題卡片…', docNotesLbl: '詳細備註', docNotesPh: '補充說明、參考連結或考試範圍…', docClearTime: '清除', docCatLbl: '分類',
-          docFmtBold: '粗體 (Ctrl+B)', docFmtColor: '文字顏色', docFmtSize: '字體大小', docFmtStyle: '清單項目符號',
+          docFmtFont: '字體', docFmtBold: '粗體 (Ctrl+B)', docFmtColor: '文字顏色', docFmtSize: '字體大小', docFmtStyle: '清單項目符號',
           docQuickColors: '常用／近期顏色', docMoreColors: '更多色彩', docCustomColor: '自訂顏色', docResetColor: '重設預設黑',
           docDefaultTag: '預設',
           docFmtBullet: '圓點', docFmtCheck: '勾選框', docFmtNone: '純文字',
@@ -6492,7 +6600,7 @@
           scToggleCheck: '轉為 ○ 任務 / 勾選', scCycleStyle: '切換 • / ○ / 純文字',
           scTriggerStart: '行首自動轉 ○ / •', scIndent: '縮排 / 退回上層',
           scMultiSelect: '跨行選取多行', scBold: '粗體文字或整行', scHelp: '快捷鍵速查表',
-          wfSelectedCount: n => `已選 ${n} 行`, wfCopiedLines: n => `已複製 ${n} 行大綱`,
+          wfSelectedCount: n => `已選 ${n} 項`, wfCopiedLines: n => `已複製 ${n} 行大綱`,
           copilotTitle: 'Gemini 步驟草稿（可直接點字修改）', copilotPh: '不滿意？告訴 AI 怎麼改（例：再拆細一點、只有 30 分鐘）',
           copilotRefine: '請 AI 重寫', copilotAdopt: '採納寫入',
           formNew: '新增筆記', formEdit: '編輯筆記',
@@ -6729,7 +6837,7 @@
           wfMtbOutdent: '⇤ 退缩', wfMtbIndent: '⇥ 缩进', wfMtbCheck: '○ 任务', wfMtbBullet: '• 圆点', wfMtbNone: '无点',
           wfStyleTitle: '切换样式（圆点 / 任务 / 无点）', wfDelTitle: '删除此行',
           docCardInfo: '卡片信息', docBack: '返回', docTitlePh: '无标题卡片…', docNotesLbl: '详细备注', docNotesPh: '补充说明、参考链接或考试范围…', docClearTime: '清除', docCatLbl: '分类',
-          docFmtBold: '加粗 (Ctrl+B)', docFmtColor: '文字颜色', docFmtSize: '字体大小', docFmtStyle: '列表项目符号',
+          docFmtFont: '字体', docFmtBold: '加粗 (Ctrl+B)', docFmtColor: '文字颜色', docFmtSize: '字体大小', docFmtStyle: '列表项目符号',
           docQuickColors: '常用／近期颜色', docMoreColors: '更多色彩', docCustomColor: '自定义颜色', docResetColor: '重设默认黑',
           docDefaultTag: '默认',
           docFmtBullet: '圆点', docFmtCheck: '勾选框', docFmtNone: '纯文本',
@@ -6737,7 +6845,7 @@
           scToggleCheck: '转为 ○ 任务 / 勾选', scCycleStyle: '切换 • / ○ / 纯文本',
           scTriggerStart: '行首自动转 ○ / •', scIndent: '缩进 / 退回上层',
           scMultiSelect: '跨行选取多行', scBold: '加粗文字或整行', scHelp: '快捷键速查表',
-          wfSelectedCount: n => `已选 ${n} 行`, wfCopiedLines: n => `已复制 ${n} 行大纲`,
+          wfSelectedCount: n => `已选 ${n} 项`, wfCopiedLines: n => `已复制 ${n} 行大纲`,
           copilotTitle: 'Gemini 步骤草稿（可直接点字修改）', copilotPh: '不满意？告诉 AI 怎么改（例：再拆细一点、只有 30 分钟）',
           copilotRefine: '请 AI 重写', copilotAdopt: '采纳写入',
           formNew: '新增笔记', formEdit: '编辑笔记',
@@ -6974,7 +7082,7 @@
           wfMtbOutdent: '⇤ Outdent', wfMtbIndent: '⇥ Indent', wfMtbCheck: '○ Task', wfMtbBullet: '• Bullet', wfMtbNone: 'Plain',
           wfStyleTitle: 'Cycle style (Bullet / Task / Plain)', wfDelTitle: 'Delete line',
           docCardInfo: 'Card Info', docBack: 'Back', docTitlePh: 'Untitled card…', docNotesLbl: 'Notes', docNotesPh: 'Add details, references, or exam scope…', docClearTime: 'Clear', docCatLbl: 'Category',
-          docFmtBold: 'Bold (Ctrl+B)', docFmtColor: 'Text color', docFmtSize: 'Font size', docFmtStyle: 'List marker',
+          docFmtFont: 'Font', docFmtBold: 'Bold (Ctrl+B)', docFmtColor: 'Text color', docFmtSize: 'Font size', docFmtStyle: 'List marker',
           docQuickColors: 'Quick / Recent', docMoreColors: 'Color Palette', docCustomColor: 'Custom', docResetColor: 'Reset Black',
           docDefaultTag: 'Default',
           docFmtBullet: 'Bullet', docFmtCheck: 'Checkbox', docFmtNone: 'Plain',
@@ -7498,7 +7606,30 @@
         };
       }
 
-      const DOC_FONT_SIZES = [14, 15, 17, 19, 21, 24, 28];
+      const DOC_FONT_SIZES = [14, 15, 17, 19, 21, 24, 28, 30];
+      const DOC_FONT_FAMILIES = [
+        { key: '', label: 'Default', css: '' },
+        { key: 'times', label: 'Times New Roman', css: "'Times New Roman', Times, serif" },
+        { key: 'bodoni', label: 'Bodoni', css: "'Bodoni Moda', 'Bodoni MT', Didot, serif" },
+        { key: 'georgia', label: 'Georgia', css: "Georgia, serif" },
+        { key: 'garamond', label: 'Garamond', css: "'EB Garamond', Garamond, serif" },
+        { key: 'playfair', label: 'Playfair Display', css: "'Playfair Display', serif" },
+        { key: 'merriweather', label: 'Merriweather', css: "'Merriweather', serif" },
+        { key: 'inter', label: 'Inter', css: "'Inter', sans-serif" },
+        { key: 'arial', label: 'Arial', css: "Arial, Helvetica, sans-serif" },
+        { key: 'courier', label: 'Courier', css: "'Courier Prime', 'Courier New', monospace" }
+      ];
+      function wfNormalizeFontFamily(raw) {
+        const val = String(raw || '').trim();
+        if (!val) return '';
+        const low = val.toLowerCase();
+        const exact = DOC_FONT_FAMILIES.find(f => f.key === low || f.label.toLowerCase() === low || f.css.toLowerCase() === low);
+        return exact ? exact.key : '';
+      }
+      function wfGetFontFamilyMeta(raw) {
+        const key = wfNormalizeFontFamily(raw);
+        return DOC_FONT_FAMILIES.find(f => f.key === key) || DOC_FONT_FAMILIES[0];
+      }
       function wfNormalizeFontSize(raw) {
         if (typeof raw === 'number' && Number.isFinite(raw)) {
           const rounded = Math.round(raw);
@@ -7525,6 +7656,7 @@
             text: s,
             html: '',
             fontSize: 17,
+            fontFamily: '',
             color: '',
             bold: false,
             indent: 0,
@@ -7541,6 +7673,7 @@
         const style = (rawStyle === 'bullet' || rawStyle === 'checkbox' || rawStyle === 'none') ? rawStyle : fallbackStyle;
         const isDone = Boolean(s?.done !== undefined ? s.done : s?.completed);
         const fontSize = wfNormalizeFontSize(s?.fontSize);
+        const fontFamily = wfNormalizeFontFamily(s?.fontFamily);
         const rawColor = String(s?.color || '').trim();
         const color = /^#[0-9a-fA-F]{6}$/.test(rawColor) ? rawColor.toUpperCase() : '';
         return {
@@ -7548,6 +7681,7 @@
           text: String(s?.text ?? ''),
           html: typeof s?.html === 'string' ? s.html : '',
           fontSize,
+          fontFamily,
           color,
           bold: Boolean(s?.bold),
           indent,
@@ -9716,6 +9850,7 @@
             text,
             html: '',
             fontSize: 17,
+            fontFamily: '',
             color: '',
             bold: false,
             indent: safeIndent,
@@ -14512,7 +14647,7 @@
       let wfSavedStepId = null;
       let wfComposingEl = null;
       let docShortcutPopoverPinned = false;
-      let activeDocToolbarMenu = null; // null | 'color' | 'size' | 'style'
+      let activeDocToolbarMenu = null; // null | 'font' | 'size' | 'color' | 'style'
 
       // Multi-Node Selection State (RemNote / Notion style)
       const selectedStepIds = new Set();
@@ -14521,7 +14656,23 @@
       let wfDragSelect = { active: false, startStepId: null, isMulti: false };
       let wfJustFinishedMultiDrag = false;
 
+      // Long-Press Prefix Drag-and-Drop Reorder State
+      let wfReorderDrag = {
+        timer: null,
+        active: false,
+        pointerId: null,
+        noteId: null,
+        stepId: null,
+        startX: 0,
+        startY: 0,
+        dragBlockIds: [],
+        targetStepId: null,
+        position: null
+      };
+      let wfSuppressMarkerClickUntil = 0;
+
       const WF_CHECK_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`;
+      const WF_BULLET_SVG = `<svg class="outliner-dot-svg" viewBox="0 0 10 10" width="6" height="6" aria-hidden="true" style="flex-shrink:0; display:block;"><circle cx="5" cy="5" r="3.6" fill="currentColor" /></svg>`;
       const DOC_QUICK_COLORS_STORAGE_KEY = 'vibe_doc_quick_colors_v1';
       const DOC_QUICK_COLORS_DEFAULT = ['#111827', '#DC2626', '#EA580C', '#059669', '#2563EB', '#7C3AED', '#64748B'];
       const DOC_EXTENDED_COLORS = [
@@ -14896,17 +15047,32 @@
         box.querySelectorAll('textarea.wf-node-input').forEach(wfAutoResize);
       }
 
+      function renderWfCountCapsuleInner(stats) {
+        if (!stats || !stats.hasCheckboxes) {
+          return `<span>${esc(stats?.label || '')}</span>`;
+        }
+        const circumference = 34.558; // 2 * Math.PI * 5.5
+        const pct = Math.max(0, Math.min(100, Number(stats.pct) || 0));
+        const offset = (circumference * (1 - pct / 100)).toFixed(2);
+        const isAllDone = stats.total > 0 && stats.done === stats.total;
+        const strokeColor = isAllDone ? '#10B981' : '#2563EB';
+        return `
+          <svg class="wf-mini-ring-svg" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true">
+            <circle cx="7" cy="7" r="5.5" fill="none" stroke="#CBD5E1" stroke-width="1.8" />
+            <circle class="wf-mini-ring-arc" cx="7" cy="7" r="5.5" fill="none" stroke="${strokeColor}" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="${circumference}" stroke-dashoffset="${offset}" transform="rotate(-90 7 7)" />
+          </svg>
+          <span>${esc(stats.label)}</span>
+        `;
+      }
+
       function updateLightboxStepsHeader(noteId) {
         const note = notes.find(n => n.id === noteId);
         if (!note) return;
         const st = getStepProgressStats(note.steps);
         const countEl = $('wfHeaderCount');
-        if (countEl) countEl.textContent = st.label;
-        const barWrap = $('wfProgressBarWrap');
-        const barFill = $('wfProgressBarFill');
-        if (barWrap && barFill) {
-          barWrap.style.display = st.hasCheckboxes ? '' : 'none';
-          barFill.style.width = `${st.pct}%`;
+        if (countEl) {
+          countEl.innerHTML = renderWfCountCapsuleInner(st);
+          countEl.classList.toggle('is-all-done', Boolean(st.hasCheckboxes && st.total > 0 && st.done === st.total));
         }
       }
 
@@ -14956,16 +15122,24 @@
       function wfSyncMultiSelectDom(noteId) {
         const box = $('lightboxStepsBox');
         if (box) {
-          box.querySelectorAll('.wf-node-row').forEach(row => {
-            const sid = row.dataset.stepRowId;
-            row.classList.toggle('is-multi-selected', Boolean(sid && selectedStepIds.has(sid)));
+          const rows = Array.from(box.querySelectorAll('.wf-node-row'));
+          const selFlags = rows.map(r => Boolean(r.dataset.stepRowId && selectedStepIds.has(r.dataset.stepRowId)));
+          rows.forEach((row, idx) => {
+            const isSel = selFlags[idx];
+            const prevSel = idx > 0 && selFlags[idx - 1];
+            const nextSel = idx < rows.length - 1 && selFlags[idx + 1];
+            row.classList.toggle('is-multi-selected', isSel);
+            row.classList.toggle('is-sel-single', isSel && !prevSel && !nextSel);
+            row.classList.toggle('is-sel-first', isSel && !prevSel && nextSel);
+            row.classList.toggle('is-sel-middle', isSel && prevSel && nextSel);
+            row.classList.toggle('is-sel-last', isSel && prevSel && !nextSel);
           });
         }
         const badge = $('wfMultiSelBadge');
         if (badge) {
           const count = selectedStepIds.size;
           badge.classList.toggle('is-visible', count > 0);
-          badge.textContent = count > 0 ? t('wfSelectedCount', count) : '';
+          badge.textContent = count > 0 ? t('wfSelectedCount')(count) : '';
         }
         if (noteId) updateDocFormatToolbarState(noteId);
       }
@@ -15026,6 +15200,16 @@
         const mod = isMac ? '⌘' : 'Ctrl';
         const alt = isMac ? '⌥' : 'Alt';
 
+        const fontItemsHtml = DOC_FONT_FAMILIES.map(f => `
+          <button type="button" class="font-family-option" data-fmt-font="${esc(f.key)}"
+            style="${f.css ? `font-family:${f.css};` : ''}"
+            onmousedown="event.preventDefault()" onpointerdown="event.preventDefault()"
+            onclick="docFormatFontFamily('${esc(f.key)}')">
+            <span class="font-family-option-name">${esc(f.label)}</span>
+            <span class="doc-menu-check" aria-hidden="true">✓</span>
+          </button>
+        `).join('');
+
         const quickSwatchesHtml = docQuickColors.map(c => `
           <button type="button" class="doc-color-swatch" data-fmt-color="${c}"
             style="--swatch-color:${c};"
@@ -15056,6 +15240,34 @@
 
         return `
           <div class="doc-format-toolbar" id="docFormatToolbar" role="toolbar" aria-label="Formatting toolbar">
+            <div class="doc-fmt-dropdown ${activeDocToolbarMenu === 'font' ? 'is-open' : ''}" id="docFmtFontDrop">
+              <button type="button" id="docFmtFontTrigger" class="doc-fmt-btn doc-font-trigger"
+                onmousedown="event.preventDefault()" onpointerdown="event.preventDefault()"
+                onclick="toggleDocToolbarMenu('font', event)"
+                aria-expanded="${activeDocToolbarMenu === 'font' ? 'true' : 'false'}"
+                title="${esc(t('docFmtFont'))}" aria-label="${esc(t('docFmtFont'))}">
+                <span id="docFmtFontVal" class="doc-font-label">Default</span>
+                <span class="doc-fmt-caret" aria-hidden="true">▾</span>
+              </button>
+              <div class="doc-fmt-popover font-family-menu" role="menu" aria-label="${esc(t('docFmtFont'))}">
+                ${fontItemsHtml}
+              </div>
+            </div>
+
+            <div class="doc-fmt-dropdown ${activeDocToolbarMenu === 'size' ? 'is-open' : ''}" id="docFmtSizeDrop">
+              <button type="button" id="docFmtSizeTrigger" class="doc-fmt-btn doc-size-trigger"
+                onmousedown="event.preventDefault()" onpointerdown="event.preventDefault()"
+                onclick="toggleDocToolbarMenu('size', event)"
+                aria-expanded="${activeDocToolbarMenu === 'size' ? 'true' : 'false'}"
+                title="${esc(t('docFmtSize'))}" aria-label="${esc(t('docFmtSize'))}">
+                <span id="docFmtSizeVal">17</span>
+                <span class="doc-fmt-caret" aria-hidden="true">▾</span>
+              </button>
+              <div class="doc-fmt-popover doc-size-popover doc-menu-list" role="menu" aria-label="${esc(t('docFmtSize'))}">
+                ${sizeItemsHtml}
+              </div>
+            </div>
+
             <button type="button" id="docFmtBoldBtn" class="doc-fmt-btn doc-fmt-bold-btn"
               onmousedown="event.preventDefault()" onpointerdown="event.preventDefault()"
               onclick="docFormatBold()"
@@ -15094,20 +15306,6 @@
                     onmousedown="event.preventDefault()" onpointerdown="event.preventDefault()"
                     onclick="docFormatColor('#111827', { closeMenu: true })">${esc(t('docResetColor'))}</button>
                 </div>
-              </div>
-            </div>
-
-            <div class="doc-fmt-dropdown ${activeDocToolbarMenu === 'size' ? 'is-open' : ''}" id="docFmtSizeDrop">
-              <button type="button" id="docFmtSizeTrigger" class="doc-fmt-btn doc-size-trigger"
-                onmousedown="event.preventDefault()" onpointerdown="event.preventDefault()"
-                onclick="toggleDocToolbarMenu('size', event)"
-                aria-expanded="${activeDocToolbarMenu === 'size' ? 'true' : 'false'}"
-                title="${esc(t('docFmtSize'))}" aria-label="${esc(t('docFmtSize'))}">
-                <span id="docFmtSizeVal">17</span>
-                <span class="doc-fmt-caret" aria-hidden="true">▾</span>
-              </button>
-              <div class="doc-fmt-popover doc-size-popover doc-menu-list" role="menu" aria-label="${esc(t('docFmtSize'))}">
-                ${sizeItemsHtml}
               </div>
             </div>
 
@@ -15195,8 +15393,9 @@
 
       function syncDocToolbarMenusDom() {
         const map = {
-          color: { drop: 'docFmtColorDrop', trig: 'docFmtColorTrigger' },
+          font: { drop: 'docFmtFontDrop', trig: 'docFmtFontTrigger' },
           size: { drop: 'docFmtSizeDrop', trig: 'docFmtSizeTrigger' },
+          color: { drop: 'docFmtColorDrop', trig: 'docFmtColorTrigger' },
           style: { drop: 'docFmtStyleDrop', trig: 'docFmtStyleTrigger' }
         };
         Object.entries(map).forEach(([key, ids]) => {
@@ -15266,6 +15465,7 @@
         const refStep = selPack ? selPack.steps[0] : (note?.steps || []).find(s => s.id === wfActiveStepId);
         const curStyle = refStep ? (refStep.style || 'checkbox') : 'bullet';
         const curSize = refStep ? wfNormalizeFontSize(refStep.fontSize) : 17;
+        const curFontMeta = wfGetFontFamilyMeta(refStep?.fontFamily);
         let curColor = refStep?.color || '#111827';
         let isBold = selPack ? selPack.steps.every(s => Boolean(s.bold)) : Boolean(refStep?.bold);
 
@@ -15284,6 +15484,15 @@
             }
           }
         }
+
+        const fontVal = $('docFmtFontVal');
+        if (fontVal) {
+          fontVal.textContent = curFontMeta.label;
+          fontVal.style.fontFamily = curFontMeta.css || '';
+        }
+        tb.querySelectorAll('[data-fmt-font]').forEach(btn => {
+          btn.classList.toggle('is-active', btn.dataset.fmtFont === curFontMeta.key);
+        });
 
         const boldBtn = $('docFmtBoldBtn');
         if (boldBtn) boldBtn.classList.toggle('is-active', isBold);
@@ -15491,12 +15700,65 @@
         scheduleWfSave(noteId);
       }
 
+      function docFormatFontFamily(fontKey) {
+        const noteId = activeNoteDocId || activeLightboxNoteId;
+        if (!noteId) return;
+        const meta = wfGetFontFamilyMeta(fontKey);
+
+        // Multi-node batch font family
+        const selPack = wfGetSelectedSteps(noteId);
+        if (selPack) {
+          const box = $('lightboxStepsBox');
+          selPack.steps.forEach(step => {
+            step.fontFamily = meta.key;
+            const row = box?.querySelector(`.wf-node-row[data-step-row-id="${CSS.escape(step.id)}"]`);
+            if (row) {
+              if (meta.css) row.style.setProperty('--node-ff', meta.css);
+              else row.style.removeProperty('--node-ff');
+            }
+          });
+          selPack.note.updatedAt = new Date().toISOString();
+          activeDocToolbarMenu = null;
+          syncDocToolbarMenusDom();
+          haptic(4);
+          updateDocFormatToolbarState(noteId);
+          scheduleWfSave(noteId);
+          return;
+        }
+
+        const resolved = wfResolveActiveEditor(noteId);
+        if (!resolved) return;
+        const { el } = resolved;
+        const ctx = wfEnsureStep(noteId, el.dataset.stepId);
+        if (!ctx) return;
+
+        if (ctx.created) {
+          el.dataset.stepId = ctx.step.id;
+          const row = el.closest('.wf-node-row');
+          if (row) row.dataset.stepRowId = ctx.step.id;
+          wfActiveStepId = ctx.step.id;
+        }
+
+        ctx.step.fontFamily = meta.key;
+        const row = el.closest('.wf-node-row');
+        if (row) {
+          if (meta.css) row.style.setProperty('--node-ff', meta.css);
+          else row.style.removeProperty('--node-ff');
+        }
+        ctx.note.updatedAt = new Date().toISOString();
+        activeDocToolbarMenu = null;
+        syncDocToolbarMenusDom();
+        haptic(4);
+        updateDocFormatToolbarState(noteId);
+        scheduleWfSave(noteId);
+      }
+
       function docFormatFontSize(sizePx) {
         const noteId = activeNoteDocId || activeLightboxNoteId;
         if (!noteId) return;
         const safeSize = wfNormalizeFontSize(sizePx);
 
-        // Multi-node batch font size
+        // Multi-node batch font size (100% independent of bold)
         const selPack = wfGetSelectedSteps(noteId);
         if (selPack) {
           const box = $('lightboxStepsBox');
@@ -15506,7 +15768,6 @@
             if (row) {
               row.style.setProperty('--node-fs', `${safeSize}px`);
               row.dataset.size = String(safeSize);
-              row.dataset.sizeHeading = safeSize >= 24 ? 'true' : 'false';
             }
           });
           selPack.note.updatedAt = new Date().toISOString();
@@ -15536,7 +15797,6 @@
         if (row) {
           row.style.setProperty('--node-fs', `${safeSize}px`);
           row.dataset.size = String(safeSize);
-          row.dataset.sizeHeading = safeSize >= 24 ? 'true' : 'false';
         }
         ctx.note.updatedAt = new Date().toISOString();
         activeDocToolbarMenu = null;
@@ -15688,7 +15948,7 @@
         } else if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).catch(() => {});
         }
-        showToast(t('wfCopiedLines', selPack.steps.length));
+        showToast(t('wfCopiedLines')(selPack.steps.length));
         return true;
       }
 
@@ -15728,7 +15988,7 @@
         const stats = getStepProgressStats(steps);
         const isDraftOnly = steps.length === 0;
         const renderList = isDraftOnly
-          ? [{ id: '__draft__', text: '', html: '', fontSize: 17, color: '', bold: false, indent: 0, style: 'bullet', done: false, completed: false, collapsed: false }]
+          ? [{ id: '__draft__', text: '', html: '', fontSize: 17, fontFamily: '', color: '', bold: false, indent: 0, style: 'bullet', done: false, completed: false, collapsed: false }]
           : steps;
         const meta = computeWorkflowMeta(renderList);
         const isAiBusy = wfAiGeneratingNoteId === noteId;
@@ -15742,7 +16002,7 @@
           const indent = Math.max(0, Math.min(3, Number(s.indent) || 0));
           const style = s.style || 'checkbox';
           const fontSizePx = wfNormalizeFontSize(s.fontSize);
-          const isHeading = fontSizePx >= 24;
+          const fontMeta = wfGetFontFamilyMeta(s.fontFamily);
           const isDone = style === 'checkbox' && Boolean(s.done ?? s.completed);
           const isStageDone = !isDone && m.allChildCheckboxesDone;
           const isBold = Boolean(s.bold);
@@ -15751,7 +16011,7 @@
 
           let guidesHtml = '';
           for (let lvl = 0; lvl < indent; lvl++) {
-            guidesHtml += `<span class="wf-guide-line" style="left:calc(${lvl} * 30px + 28px);" aria-hidden="true"></span>`;
+            guidesHtml += `<span class="wf-guide-line" style="left:calc(${lvl} * 32px + 31px);" aria-hidden="true"></span>`;
           }
 
           const collapseSlotHtml = m.hasChildren
@@ -15762,18 +16022,18 @@
           if (style === 'checkbox') {
             markerHtml = `<button type="button" class="wf-checkbox-btn ${isDone ? 'is-checked' : ''}" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" onclick="wfToggleCheckbox('${esc(noteId)}','${esc(s.id)}')" aria-label="Toggle task" aria-pressed="${isDone}">${WF_CHECK_SVG}</button>`;
           } else if (style === 'bullet') {
-            markerHtml = `<button type="button" class="wf-bullet-btn" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" onclick="${m.hasChildren ? `wfToggleCollapse('${esc(noteId)}','${esc(s.id)}')` : `wfFocusRow('${esc(s.id)}')`}" aria-label="Bullet"><span class="wf-bullet-dot"></span></button>`;
+            markerHtml = `<button type="button" class="wf-bullet-btn" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" onclick="${m.hasChildren ? `wfToggleCollapse('${esc(noteId)}','${esc(s.id)}')` : `wfFocusRow('${esc(s.id)}')`}" aria-label="Bullet">${WF_BULLET_SVG}</button>`;
           } else {
-            markerHtml = `<span class="wf-none-spacer" aria-hidden="true"></span>`;
+            markerHtml = `<span class="wf-none-spacer" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" aria-hidden="true"></span>`;
           }
 
-          const styleIcon = style === 'checkbox' ? '○' : (style === 'bullet' ? '•' : 'T');
           const placeholder = (isDraftOnly || (idx === 0 && !s.text && steps.length === 1)) ? t('wfEmptyPh') : '';
           const safeInnerHtml = s.html ? wfSanitizeInlineHtml(s.html) : esc(s.text || '');
+          const rowStyleAttr = `--indent:${indent}; --node-fs:${fontSizePx}px;${fontMeta.css ? ` --node-ff:${fontMeta.css};` : ''}`;
 
           return `
             <div class="wf-node-row ${isDone ? 'is-done' : ''} ${isStageDone ? 'is-stage-done' : ''} ${isBold ? 'is-bold' : ''} ${isMultiSelected ? 'is-multi-selected' : ''} ${s.collapsed && m.hasChildren ? 'is-collapsed' : ''}"
-                 style="--indent:${indent}; --node-fs:${fontSizePx}px;" data-indent="${indent}" data-style="${style}" data-size="${fontSizePx}" data-size-heading="${isHeading ? 'true' : 'false'}" data-step-row-id="${esc(s.id)}">
+                 style="${rowStyleAttr}" data-indent="${indent}" data-style="${style}" data-size="${fontSizePx}" data-step-row-id="${esc(s.id)}">
               ${guidesHtml}
               ${collapseSlotHtml}
               <span class="wf-marker-slot">${markerHtml}</span>
@@ -15793,11 +16053,12 @@
                 ${m.hasChildren && s.collapsed ? `<button type="button" class="wf-collapsed-badge" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" onclick="wfToggleCollapse('${esc(noteId)}','${esc(s.id)}')">+${m.descendantCount}</button>` : ''}
               </div>
               <div class="wf-row-actions">
-                <button type="button" class="wf-action-btn" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" onclick="wfCycleStyle('${esc(noteId)}','${esc(s.id)}')" title="${esc(t('wfStyleTitle'))}" aria-label="${esc(t('wfStyleTitle'))}">${styleIcon}</button>
                 <button type="button" class="wf-action-btn del" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" onclick="wfDeleteNode('${esc(noteId)}','${esc(s.id)}')" title="${esc(t('wfDelTitle'))}" aria-label="${esc(t('wfDelTitle'))}">✕</button>
               </div>
             </div>`;
         }).join('');
+
+        const isAllDone = Boolean(stats.hasCheckboxes && stats.total > 0 && stats.done === stats.total);
 
         if (canPatchInPlace) {
           existingWrap.className = `wf-outline-wrap cat-${note.type} ${isEditing ? 'is-editing' : ''}`;
@@ -15814,13 +16075,10 @@
               <div class="wf-outline-head-bar">
                 <div class="wf-outline-head">
                   <span>${t('stepProgress')}</span>
-                  <span id="wfHeaderCount" class="wf-outline-count">${esc(stats.label)}</span>
-                  <span id="wfMultiSelBadge" class="wf-multi-sel-badge ${selectedStepIds.size > 0 ? 'is-visible' : ''}">${selectedStepIds.size > 0 ? esc(t('wfSelectedCount', selectedStepIds.size)) : ''}</span>
+                  <span id="wfHeaderCount" class="wf-outline-count ${isAllDone ? 'is-all-done' : ''}">${renderWfCountCapsuleInner(stats)}</span>
+                  <span id="wfMultiSelBadge" class="wf-multi-sel-badge ${selectedStepIds.size > 0 ? 'is-visible' : ''}">${selectedStepIds.size > 0 ? esc(t('wfSelectedCount')(selectedStepIds.size)) : ''}</span>
                 </div>
                 ${renderDocFormatToolbarHtml()}
-              </div>
-              <div id="wfProgressBarWrap" class="progress" style="margin-bottom:2px; ${stats.hasCheckboxes ? '' : 'display:none;'}">
-                <i id="wfProgressBarFill" style="width:${stats.pct}%"></i>
               </div>
               <div id="wfAiLoadingSlot">${isAiBusy ? `<div class="wf-ai-loading-bar">${ICON.spinner}<span>${esc(t('wfAiPlanning'))}</span></div>` : ''}</div>
               <div class="wf-outline-canvas" id="wfOutlineCanvas">
@@ -15862,6 +16120,7 @@
               text: '',
               html: '',
               fontSize: 17,
+              fontFamily: '',
               color: '',
               bold: false,
               indent: 0,
@@ -15883,6 +16142,7 @@
       }
 
       function wfFocusRow(stepId) {
+        if (Date.now() < wfSuppressMarkerClickUntil) return;
         wfClearMultiSelection();
         const box = $('lightboxStepsBox');
         if (!box) return;
@@ -16063,7 +16323,7 @@
           return;
         }
 
-        // Enter -> split rich text cleanly at cursor into a new same-indent bullet node below
+        // Enter -> split rich text cleanly at cursor and inherit current node's prefix style & indent
         if (e.key === 'Enter' && !e.shiftKey && !e.altKey) {
           e.preventDefault();
           const ctx = wfEnsureStep(noteId, stepId);
@@ -16078,15 +16338,19 @@
           if (ctx.step.collapsed && curMeta?.hasChildren && afterText === '') {
             insertIdx = ctx.index + 1 + curMeta.descendantCount;
           }
+          const inheritedStyle = (ctx.step.style === 'bullet' || ctx.step.style === 'checkbox' || ctx.step.style === 'none')
+            ? ctx.step.style
+            : 'bullet';
           const newStep = {
             id: uid('step'),
             text: afterText,
             html: afterHtml,
-            fontSize: 17,
+            fontSize: wfNormalizeFontSize(ctx.step.fontSize),
+            fontFamily: wfNormalizeFontFamily(ctx.step.fontFamily),
             color: '',
             bold: false,
             indent: ctx.step.indent,
-            style: 'bullet',
+            style: inheritedStyle,
             done: false,
             completed: false,
             collapsed: false
@@ -16219,6 +16483,7 @@
       }
 
       function wfToggleCollapse(noteId, stepId) {
+        if (Date.now() < wfSuppressMarkerClickUntil) return;
         const note = notes.find(n => n.id === noteId);
         if (!note || !Array.isArray(note.steps)) return;
         const step = note.steps.find(s => s.id === stepId);
@@ -16231,6 +16496,7 @@
       }
 
       function wfToggleCheckbox(noteId, stepId) {
+        if (Date.now() < wfSuppressMarkerClickUntil) return;
         const note = notes.find(n => n.id === noteId);
         if (!note || !Array.isArray(note.steps)) return;
         const step = note.steps.find(s => s.id === stepId);
@@ -16356,12 +16622,206 @@
         }
       });
 
+      // Long-Press (~250ms) Prefix Drag-and-Drop Reorder
+      function wfClearReorderDropClasses() {
+        document.querySelectorAll('#wfOutlineCanvas .wf-node-row.is-drop-before, #wfOutlineCanvas .wf-node-row.is-drop-after').forEach(r => {
+          r.classList.remove('is-drop-before', 'is-drop-after');
+        });
+      }
+
+      function wfCancelReorderDrag() {
+        if (wfReorderDrag.timer) {
+          clearTimeout(wfReorderDrag.timer);
+          wfReorderDrag.timer = null;
+        }
+        document.querySelectorAll('#wfOutlineCanvas .wf-node-row.is-dragging').forEach(r => r.classList.remove('is-dragging'));
+        wfClearReorderDropClasses();
+        document.body.classList.remove('is-wf-reordering');
+        wfReorderDrag = {
+          timer: null,
+          active: false,
+          pointerId: null,
+          noteId: null,
+          stepId: null,
+          startX: 0,
+          startY: 0,
+          dragBlockIds: [],
+          targetStepId: null,
+          position: null
+        };
+      }
+
+      function wfActivateReorderDrag() {
+        wfReorderDrag.timer = null;
+        const note = notes.find(n => n.id === wfReorderDrag.noteId);
+        if (!note || !Array.isArray(note.steps)) {
+          wfCancelReorderDrag();
+          return;
+        }
+        const idx = note.steps.findIndex(s => s.id === wfReorderDrag.stepId);
+        if (idx === -1) {
+          wfCancelReorderDrag();
+          return;
+        }
+        const meta = computeWorkflowMeta(note.steps);
+        const step = note.steps[idx];
+        const blockIds = [step.id];
+        if (step.collapsed && meta[idx]?.hasChildren) {
+          for (let k = 1; k <= meta[idx].descendantCount; k++) {
+            if (note.steps[idx + k]) blockIds.push(note.steps[idx + k].id);
+          }
+        }
+        wfReorderDrag.active = true;
+        wfReorderDrag.dragBlockIds = blockIds;
+        wfClearMultiSelection(wfReorderDrag.noteId);
+        window.getSelection()?.removeAllRanges();
+        if (document.activeElement?.closest?.('.wf-node-input')) {
+          const curEl = document.activeElement;
+          const curCtx = wfEnsureStep(wfReorderDrag.noteId, curEl.dataset.stepId);
+          if (curCtx) wfSyncStepFromDom(curCtx.step, curEl);
+          curEl.blur();
+        }
+        document.body.classList.add('is-wf-reordering');
+        const row = $('lightboxStepsBox')?.querySelector(`.wf-node-row[data-step-row-id="${CSS.escape(step.id)}"]`);
+        if (row) row.classList.add('is-dragging');
+        haptic(12);
+      }
+
+      document.addEventListener('pointerdown', e => {
+        if (!activeNoteDocId) return;
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        const slot = e.target?.closest?.('#wfOutlineCanvas .wf-marker-slot');
+        if (!slot) return;
+        const row = slot.closest('.wf-node-row');
+        const stepId = row?.dataset?.stepRowId;
+        if (!stepId || stepId === '__draft__') return;
+        wfCancelReorderDrag();
+        wfReorderDrag = {
+          timer: setTimeout(wfActivateReorderDrag, 250),
+          active: false,
+          pointerId: e.pointerId,
+          noteId: activeNoteDocId,
+          stepId,
+          startX: e.clientX,
+          startY: e.clientY,
+          dragBlockIds: [],
+          targetStepId: null,
+          position: null
+        };
+      });
+
+      document.addEventListener('pointermove', e => {
+        if (wfReorderDrag.pointerId === null || e.pointerId !== wfReorderDrag.pointerId) return;
+        if (!wfReorderDrag.active) {
+          if (Math.hypot(e.clientX - wfReorderDrag.startX, e.clientY - wfReorderDrag.startY) > 6) {
+            wfCancelReorderDrag();
+          }
+          return;
+        }
+        e.preventDefault();
+        const blockSet = new Set(wfReorderDrag.dragBlockIds);
+        const candidates = Array.from(document.querySelectorAll('#wfOutlineCanvas .wf-node-row')).filter(r => {
+          const sid = r.dataset.stepRowId;
+          return sid && sid !== '__draft__' && !blockSet.has(sid);
+        });
+        if (!candidates.length) {
+          wfClearReorderDropClasses();
+          wfReorderDrag.targetStepId = null;
+          wfReorderDrag.position = null;
+          return;
+        }
+
+        let targetRow = null;
+        let position = 'after';
+        const firstRect = candidates[0].getBoundingClientRect();
+        const lastRect = candidates[candidates.length - 1].getBoundingClientRect();
+
+        if (e.clientY <= firstRect.top + firstRect.height / 2) {
+          targetRow = candidates[0];
+          position = 'before';
+        } else if (e.clientY >= lastRect.top + lastRect.height / 2) {
+          targetRow = candidates[candidates.length - 1];
+          position = 'after';
+        } else {
+          let bestDist = Infinity;
+          for (const r of candidates) {
+            const rect = r.getBoundingClientRect();
+            const mid = rect.top + rect.height / 2;
+            const dist = Math.abs(e.clientY - mid);
+            if (dist < bestDist) {
+              bestDist = dist;
+              targetRow = r;
+              position = e.clientY < mid ? 'before' : 'after';
+            }
+          }
+        }
+
+        const nextTargetId = targetRow?.dataset?.stepRowId || null;
+        if (nextTargetId !== wfReorderDrag.targetStepId || position !== wfReorderDrag.position) {
+          wfClearReorderDropClasses();
+          wfReorderDrag.targetStepId = nextTargetId;
+          wfReorderDrag.position = position;
+          if (targetRow) {
+            targetRow.classList.add(position === 'before' ? 'is-drop-before' : 'is-drop-after');
+          }
+        }
+      }, { passive: false });
+
+      function wfFinishReorderDrag(e, commit) {
+        if (wfReorderDrag.pointerId === null || e.pointerId !== wfReorderDrag.pointerId) return;
+        if (!wfReorderDrag.active) {
+          wfCancelReorderDrag();
+          return;
+        }
+        wfSuppressMarkerClickUntil = Date.now() + 280;
+        const { noteId, dragBlockIds, targetStepId, position } = wfReorderDrag;
+        if (commit && noteId && targetStepId && position && dragBlockIds.length > 0) {
+          const note = notes.find(n => n.id === noteId);
+          if (note && Array.isArray(note.steps)) {
+            const blockSet = new Set(dragBlockIds);
+            const movedItems = note.steps.filter(s => blockSet.has(s.id));
+            const remaining = note.steps.filter(s => !blockSet.has(s.id));
+            const targetIdx = remaining.findIndex(s => s.id === targetStepId);
+            if (movedItems.length > 0 && targetIdx !== -1) {
+              let insertIdx = targetIdx;
+              if (position === 'after') {
+                const remMeta = computeWorkflowMeta(remaining);
+                const tStep = remaining[targetIdx];
+                insertIdx = (tStep.collapsed && remMeta[targetIdx]?.hasChildren)
+                  ? targetIdx + 1 + remMeta[targetIdx].descendantCount
+                  : targetIdx + 1;
+              }
+              const maxAllowedIndent = insertIdx > 0
+                ? Math.min(3, (Number(remaining[insertIdx - 1].indent) || 0) + 1)
+                : 0;
+              const topIndent = Number(movedItems[0].indent) || 0;
+              if (topIndent > maxAllowedIndent) {
+                const delta = topIndent - maxAllowedIndent;
+                movedItems.forEach(item => {
+                  item.indent = Math.max(0, (Number(item.indent) || 0) - delta);
+                });
+              }
+              remaining.splice(insertIdx, 0, ...movedItems);
+              note.steps = remaining;
+              note.updatedAt = new Date().toISOString();
+              commitLocalChange({ noteId: note.id, skipRender: true });
+              haptic(8);
+            }
+          }
+        }
+        wfCancelReorderDrag();
+        if (noteId) renderLightboxStepsOutliner(noteId);
+      }
+
+      document.addEventListener('pointerup', e => wfFinishReorderDrag(e, true));
+      document.addEventListener('pointercancel', e => wfFinishReorderDrag(e, false));
+
       // Mouse Drag & Shift+Click Multi-Node Selection Listeners
       document.addEventListener('mousedown', e => {
         if (!activeNoteDocId || e.button !== 0) return;
         const row = e.target?.closest?.('#wfOutlineCanvas .wf-node-row');
         if (!row) return;
-        if (e.target.closest('button, input, select, a')) return;
+        if (e.target.closest('button, input, select, a, .wf-marker-slot')) return;
         const stepId = row.dataset.stepRowId;
         if (!stepId || stepId === '__draft__') return;
 
@@ -16524,6 +16984,7 @@
         selectionAnchorId = null;
         selectionFocusId = null;
         wfDragSelect = { active: false, startStepId: null, isMulti: false };
+        wfCancelReorderDrag();
         docMetaEditorOpen = false;
         forceDocShellRerender = false;
         document.body.classList.remove('is-note-doc-view');
@@ -16915,6 +17376,7 @@
           text: '',
           html: '',
           fontSize: 17,
+          fontFamily: '',
           color: '',
           bold: false,
           indent: 0,
