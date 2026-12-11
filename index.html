@@ -89,7 +89,7 @@
         -moz-osx-font-smoothing: grayscale;
         display: flex;
         min-height: 100vh;
-        overflow-x: hidden;
+        overflow-x: clip;
       }
       button, input, textarea, select { font-family: inherit; color: inherit; }
       button { cursor: pointer; }
@@ -1306,15 +1306,22 @@
         position: relative; overflow: hidden; isolation: isolate;
         background: var(--surface-card);
         border-radius: var(--r-lg);
-        padding: 17px 18px 14px;
+        padding: 15px 16px 13px;
         border: 1px solid rgba(15, 23, 42, .07);
         box-shadow: 0 2px 10px rgba(15, 23, 42, .04);
-        display: flex; flex-direction: column; gap: 10px;
+        display: flex; flex-direction: column; gap: 8px;
         cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
         transition:
           transform .48s cubic-bezier(0.34, 1.56, 0.64, 1),
           box-shadow .35s cubic-bezier(0.2, 0, 0, 1),
           border-color .25s ease;
+      }
+      .card.has-course-accent {
+        border-left: 4px solid var(--course-color, var(--academic));
+        padding-left: 14px;
+      }
+      .card.note-card.is-archived-card.has-course-accent {
+        border-left-color: #CBD5E1 !important;
       }
       .card::before {
         content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
@@ -1476,13 +1483,130 @@
         opacity: 0.96;
       }
 
-      .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+      .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-width: 0; }
+      .card-top-left { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1 1 auto; overflow: hidden; }
+      .card-top-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+      .card-course-hero-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        max-width: 100%;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 13.5px;
+        font-weight: 700;
+        line-height: 1.25;
+        letter-spacing: -0.005em;
+        color: var(--course-color, #E11D48);
+        background: color-mix(in srgb, var(--course-color, #E11D48) 13%, white);
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+      .card-course-hero-pill.is-compact {
+        font-size: 12px;
+        padding: 3px 8px;
+      }
+      .card-course-hero-pill.is-unassigned {
+        color: #64748B;
+        background: #F1F5F9;
+        font-weight: 600;
+      }
+      .card-course-hero-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        background: var(--course-color, #E11D48);
+      }
+      .card-course-hero-name {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .card.note-card.is-archived-card .card-course-hero-pill {
+        opacity: 0.72;
+        filter: saturate(0.45);
+      }
+      .card-due-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 3px 8px;
+        border-radius: 999px;
+        font-size: 11.5px;
+        font-weight: 650;
+        line-height: 1.25;
+        letter-spacing: 0.01em;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+      .card-due-pill.is-overdue {
+        background: #FEF2F2;
+        color: #DC2626;
+        border: 1px solid #FECACA;
+      }
+      .card-due-pill.is-soon {
+        background: #FFFBEB;
+        color: #B45309;
+        border: 1px solid #FDE68A;
+      }
+      .card-due-pill.is-calm {
+        background: #F1F5F9;
+        color: #334155;
+        border: 1px solid #E2E8F0;
+      }
+      .card.note-card.is-archived-card .card-due-pill {
+        background: #E2E8F0 !important;
+        color: #64748B !important;
+        border-color: transparent !important;
+      }
+      .card-body-zone {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        min-width: 0;
+      }
+      .card-title-row {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 6px 8px;
+        min-width: 0;
+      }
       .card-title {
-        font-size: 15.5px; font-weight: 700; line-height: 1.42; color: var(--on-surface);
+        font-size: 16px; font-weight: 700; line-height: 1.38; color: #0F172A;
         display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
       }
+      .card.is-academic-card .card-title {
+        font-size: 18px;
+        font-weight: 750;
+        color: #0F172A;
+        line-height: 1.35;
+        letter-spacing: -0.01em;
+      }
+      .card-worktag-pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: #F1F5F9;
+        border: 1px solid #E2E8F0;
+        color: #475569;
+        font-size: 11.5px;
+        font-weight: 600;
+        line-height: 1.3;
+        white-space: nowrap;
+        flex-shrink: 0;
+        align-self: center;
+      }
+      .card.note-card.is-archived-card .card-worktag-pill {
+        background: #E2E8F0;
+        border-color: transparent;
+        color: #64748B;
+      }
       .card-desc {
-        font-size: 13px; color: var(--on-surface-variant); line-height: 1.55;
+        font-size: 13px; color: #64748B; line-height: 1.5;
         display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
       }
 
@@ -1501,11 +1625,28 @@
 
       .card-foot {
         display: flex; justify-content: space-between; align-items: center; gap: 8px;
-        margin-top: auto; padding-top: 10px;
+        margin-top: auto; padding-top: 9px;
         border-top: 1px solid rgba(15, 23, 42, .06);
-        min-height: 40px;
+        min-height: 34px;
       }
       .card-foot-meta { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; overflow: hidden; }
+      .card-step-summary {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #64748B;
+        white-space: nowrap;
+        flex-shrink: 0;
+        font-variant-numeric: tabular-nums;
+      }
+      .card-step-summary.is-all-done {
+        color: #047857;
+      }
+      .card.note-card.is-archived-card .card-step-summary {
+        color: #94A3B8;
+      }
       .card-tags { display: flex; gap: 6px; overflow: hidden; min-width: 0; mask-image: linear-gradient(90deg, #000 85%, transparent); }
       .mobile-step-count { display: none; }
 
@@ -1793,29 +1934,38 @@
         display: inline-flex;
       }
 
-      /* Unified Soft Floating Formatting Toolbar */
+      /* Soft Dock Floating Formatting Toolbar */
+      .doc-toolbar-sticky-wrap {
+        display: inline-flex;
+        align-items: center;
+        justify-content: flex-end;
+        margin-left: auto;
+        flex-shrink: 0;
+      }
       .doc-format-toolbar {
         display: inline-flex;
         align-items: center;
         justify-content: flex-end;
-        gap: 2px;
+        gap: 6px;
         flex-shrink: 0;
-        margin-left: auto;
-        background: #F8FAFC;
-        border: 1px solid #EEF2F6;
-        border-radius: 10px;
-        padding: 3px 5px;
+        height: 46px;
+        min-height: 46px;
+        background: #F1F5F9;
+        border: none;
+        border-radius: 14px;
+        padding: 6px 10px;
+        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.8);
       }
       .doc-fmt-btn {
-        height: 28px;
-        min-width: 28px;
-        padding: 0 7px;
+        height: 34px;
+        min-width: 34px;
+        padding: 0 10px;
         border: none;
-        border-radius: 7px;
-        background: transparent;
+        border-radius: 9px;
+        background: #FFFFFF;
         color: #334155;
         font-family: inherit;
-        font-size: 13px;
+        font-size: 14px;
         font-weight: 600;
         line-height: 1;
         cursor: pointer;
@@ -1823,28 +1973,29 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 4px;
-        transition: background-color .14s ease, color .14s ease, box-shadow .14s ease;
+        gap: 5px;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+        transition: background-color .14s ease, color .14s ease, box-shadow .14s ease, transform .12s ease;
       }
       .doc-fmt-btn:hover {
         background: #FFFFFF;
         color: #0F172A;
-        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+        box-shadow: 0 2px 5px rgba(15, 23, 42, 0.10);
       }
       .doc-fmt-btn.is-active,
       .doc-fmt-dropdown.is-open > .doc-fmt-btn {
-        background: #FFFFFF;
+        background: #DBEAFE;
         color: #1D4ED8;
-        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+        box-shadow: inset 0 1px 2px rgba(29, 78, 216, 0.10);
       }
       .doc-fmt-bold-btn {
-        width: 28px;
+        width: 34px;
         padding: 0;
         font-weight: 800;
-        font-size: 13.5px;
+        font-size: 15px;
       }
       .doc-fmt-caret {
-        font-size: 9px;
+        font-size: 10px;
         color: #94A3B8;
         line-height: 1;
         margin-left: 1px;
@@ -1862,9 +2013,9 @@
         flex-shrink: 0;
       }
       .doc-font-trigger {
-        width: 128px;
+        width: 138px;
         justify-content: space-between;
-        padding: 0 8px;
+        padding: 0 10px;
         font-weight: 500;
       }
       .doc-font-label {
@@ -1874,12 +2025,13 @@
         text-overflow: ellipsis;
         white-space: nowrap;
         text-align: left;
-        font-size: 12.5px;
+        font-size: 14px;
         font-weight: 500;
       }
       .doc-color-trigger {
-        padding: 0 7px;
-        gap: 4px;
+        min-width: 46px;
+        padding: 0 9px;
+        gap: 5px;
       }
       .doc-color-a-wrap {
         display: inline-flex;
@@ -1887,35 +2039,39 @@
         align-items: center;
         justify-content: center;
         line-height: 1;
-        gap: 1.5px;
+        gap: 2px;
       }
       .doc-color-a-glyph {
-        font-size: 13.5px;
+        font-size: 15px;
         font-weight: 700;
         color: #111827;
         line-height: 1;
       }
+      .doc-fmt-dropdown.is-open > .doc-color-trigger .doc-color-a-glyph {
+        color: #1D4ED8;
+      }
       .doc-color-a-bar {
-        width: 13px;
+        width: 15px;
         height: 3px;
         border-radius: 2px;
         background: var(--active-color, #111827);
         box-shadow: 0 0 0 0.5px rgba(15, 23, 42, 0.14);
       }
       .doc-size-trigger {
-        min-width: 44px;
-        padding: 0 7px;
+        min-width: 52px;
+        padding: 0 9px;
+        font-size: 14.5px;
         font-variant-numeric: tabular-nums;
       }
       .doc-style-trigger {
-        min-width: 38px;
-        padding: 0 7px;
+        min-width: 44px;
+        padding: 0 9px;
       }
       .doc-style-glyph {
-        font-size: 14px;
+        font-size: 15.5px;
         font-weight: 700;
         line-height: 1;
-        min-width: 12px;
+        min-width: 14px;
         text-align: center;
       }
 
@@ -2182,15 +2338,16 @@
         flex-shrink: 0;
       }
       .doc-shortcut-btn {
-        height: 28px;
-        min-width: 28px;
-        padding: 0 6px;
-        border-radius: 7px;
+        height: 34px;
+        width: 34px;
+        min-width: 34px;
+        padding: 0;
+        border-radius: 9px;
         border: none;
-        background: transparent;
+        background: #FFFFFF;
         color: #475569;
         font-family: inherit;
-        font-size: 13px;
+        font-size: 15px;
         font-weight: 600;
         cursor: pointer;
         display: inline-flex;
@@ -2198,13 +2355,18 @@
         justify-content: center;
         gap: 4px;
         white-space: nowrap;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
         transition: background-color .14s ease, color .14s ease, box-shadow .14s ease;
       }
-      .doc-shortcut-btn:hover,
-      .doc-shortcut-wrap.is-pinned .doc-shortcut-btn {
+      .doc-shortcut-btn:hover {
         background: #FFFFFF;
         color: #0F172A;
-        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+        box-shadow: 0 2px 5px rgba(15, 23, 42, 0.10);
+      }
+      .doc-shortcut-wrap.is-pinned .doc-shortcut-btn {
+        background: #DBEAFE;
+        color: #1D4ED8;
+        box-shadow: inset 0 1px 2px rgba(29, 78, 216, 0.10);
       }
       .shortcuts-popover,
       .doc-shortcut-popover {
@@ -2898,14 +3060,50 @@
       }
 
       /* Centered Spacious Document Canvas */
-      .doc-canvas {
+      .doc-canvas,
+      .doc-page-canvas {
         width: 100%;
         max-width: 780px;
         margin: 0 auto;
-        padding: 32px 24px 160px;
+        padding: 28px 24px 160px;
         display: flex;
         flex-direction: column;
         flex: 1 1 auto;
+      }
+      /* Layer 1: Course Hero Capsule above Title */
+      .doc-course-hero {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+      .doc-course-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 12px;
+        border-radius: 999px;
+        border: none;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1.25;
+        letter-spacing: -0.005em;
+        color: var(--course-color, #E11D48);
+        background: color-mix(in srgb, var(--course-color, #E11D48) 13%, white);
+        cursor: pointer;
+        transition: filter .15s ease, transform .14s ease;
+      }
+      .doc-course-badge:hover {
+        filter: brightness(0.96);
+      }
+      .doc-course-badge-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        background: var(--course-color, #E11D48);
       }
       .doc-page-view .doc-title-input,
       .doc-title-input {
@@ -2921,9 +3119,9 @@
         font-weight: 800;
         line-height: 1.28;
         letter-spacing: -0.022em;
-        color: #111827;
+        color: #0F172A;
         padding: 0;
-        margin: 0 0 14px;
+        margin: 0 0 12px;
       }
       .doc-title-input::placeholder {
         color: #CBD5E1;
@@ -2931,12 +3129,69 @@
       .doc-page-root.is-note-done .doc-title-input {
         color: #64748B;
       }
+      /* Layer 3: Auxiliary Metadata Row (Work Tag + Clock Due Badge + Tags) */
       .doc-attr-row {
         display: flex;
         align-items: center;
         flex-wrap: wrap;
-        gap: 7px;
+        gap: 8px;
         margin-bottom: 6px;
+      }
+      .doc-attr-row:empty {
+        display: none;
+      }
+      .doc-worktag-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        height: 28px;
+        padding: 0 11px;
+        border-radius: 999px;
+        border: 1px solid #E2E8F0;
+        background: #F8FAFC;
+        color: #475569;
+        font-family: inherit;
+        font-size: 12.5px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color .14s ease, border-color .14s ease, color .14s ease;
+      }
+      .doc-worktag-pill:hover {
+        background: #F1F5F9;
+        border-color: #CBD5E1;
+        color: #0F172A;
+      }
+      .doc-due-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        height: 28px;
+        padding: 0 11px;
+        border-radius: 999px;
+        font-family: inherit;
+        font-size: 12.5px;
+        font-weight: 650;
+        font-variant-numeric: tabular-nums;
+        cursor: pointer;
+        transition: filter .14s ease;
+      }
+      .doc-due-badge:hover {
+        filter: brightness(0.96);
+      }
+      .doc-due-badge.is-overdue {
+        background: #FEF2F2;
+        color: #DC2626;
+        border: 1px solid #FECACA;
+      }
+      .doc-due-badge.is-soon {
+        background: #FFFBEB;
+        color: #B45309;
+        border: 1px solid #FDE68A;
+      }
+      .doc-due-badge.is-calm {
+        background: #F1F5F9;
+        color: #334155;
+        border: 1px solid #E2E8F0;
       }
       .doc-attr-pill {
         display: inline-flex;
@@ -4551,7 +4806,7 @@
       ::-webkit-scrollbar-track { background: transparent; }
 
       @media (max-width: 768px) {
-        html, body, #main-container { max-width: 100vw; overflow-x: hidden; overflow-x: clip; }
+        html, body, #main-container { max-width: 100vw; overflow-x: clip; }
         .panel, .stat-row, .modal-input, #viewArea, .card-grid, .card { max-width: 100%; min-width: 0; }
         body { flex-direction: column; padding-bottom: 80px; }
 
@@ -4625,6 +4880,7 @@
           background: #FFFFFF;
         }
         .doc-topbar {
+          position: static;
           padding: 8px 12px;
           gap: 6px;
         }
@@ -4648,23 +4904,73 @@
         .doc-act-btn .doc-act-lbl-hide-sm {
           display: none;
         }
-        .doc-canvas {
-          padding: 20px 16px 140px;
+        .doc-canvas,
+        .doc-page-canvas {
+          padding: 16px 12px 140px;
+          max-width: none;
         }
         .doc-page-view .doc-title-input,
         .doc-title-input {
           font-size: calc(26px * var(--font-scale, 1));
         }
+        /* Split header on mobile: ACTION STEPS scrolls away while Soft Dock sticks cleanly to top: 0 */
         .wf-outline-head-bar {
-          top: 46px;
-          flex-wrap: wrap;
-          row-gap: 6px;
+          display: contents;
+        }
+        .wf-outline-head {
+          margin-bottom: 6px;
+        }
+        .doc-toolbar-sticky-wrap {
+          position: -webkit-sticky;
+          position: sticky;
+          top: 0;
+          z-index: 60;
+          display: flex;
+          justify-content: center;
+          width: auto;
+          padding: 8px 12px;
+          margin: 0 -12px 12px -12px;
+          background: rgba(255, 255, 255, 0.92);
+          backdrop-filter: blur(10px);
+          -webkit-backdrop-filter: blur(10px);
+        }
+        .doc-format-toolbar {
+          width: 100%;
+          margin-left: 0;
+          justify-content: center;
+          flex-wrap: nowrap;
+          gap: 5px;
+          padding: 6px 8px;
         }
         .doc-font-trigger {
-          width: 108px;
+          flex: 0 1 118px;
+          width: auto;
+          min-width: 68px;
+          max-width: 124px;
+          padding: 0 8px;
+        }
+        .doc-size-trigger {
+          min-width: 46px;
+          padding: 0 7px;
+        }
+        .doc-color-trigger {
+          min-width: 42px;
+          padding: 0 7px;
+        }
+        .doc-style-trigger {
+          min-width: 40px;
+          padding: 0 7px;
+        }
+        .doc-size-popover {
+          left: 50%;
+          right: auto;
+          transform: translateX(-50%) translateY(-4px);
+        }
+        .doc-fmt-dropdown.is-open .doc-size-popover {
+          transform: translateX(-50%) translateY(0);
         }
         .doc-color-popover {
-          right: -40px;
+          right: -46px;
         }
         .shortcuts-popover,
         .doc-shortcut-popover {
@@ -4877,16 +5183,18 @@
 
         /* High-Density Compact Mobile Cards with Permanent Sprint & ✓ Done Footer */
         .card-grid, .card-grid[data-cols] { grid-template-columns: 1fr; gap: 10px; }
-        .card { padding: 12px 14px; gap: 6px; border-radius: 16px; }
+        .card { padding: 13px 14px 12px; gap: 7px; border-radius: 16px; }
+        .card.has-course-accent { padding-left: 12px; }
         .card .star-btn.sm { width: 24px; height: 24px; }
-        .card-title { font-size: 15px; line-height: 1.35; -webkit-line-clamp: 1; }
-        .card-desc { font-size: 12.5px; line-height: 1.4; -webkit-line-clamp: 1; }
+        .card-title { font-size: 15.5px; line-height: 1.35; -webkit-line-clamp: 2; }
+        .card.is-academic-card .card-title { font-size: 17px; line-height: 1.34; -webkit-line-clamp: 2; }
+        .card-desc { font-size: 12.5px; line-height: 1.42; -webkit-line-clamp: 2; }
         .card-foot {
           display: flex !important;
           align-items: center;
           justify-content: space-between;
           gap: 8px;
-          margin-top: 6px;
+          margin-top: 4px;
           padding-top: 8px;
           min-height: 0;
           border-top: 1px solid rgba(15, 23, 42, .05);
@@ -5871,6 +6179,7 @@
       }
 
       .card-title { font-size: calc(16px * var(--font-scale, 1)); }
+      .card.is-academic-card .card-title { font-size: calc(18px * var(--font-scale, 1)); }
       .card-desc { font-size: calc(13px * var(--font-scale, 1)); }
       .task-row-title { font-size: calc(14.5px * var(--font-scale, 1)); }
       .li-title { font-size: calc(14.5px * var(--font-scale, 1)); }
@@ -5892,7 +6201,8 @@
       .modal-input { font-size: calc(14px * var(--font-scale, 1)); }
       .chat-input { font-size: calc(16px * var(--font-scale, 1)) !important; }
       @media (max-width: 768px) {
-        .card-title { font-size: calc(15px * var(--font-scale, 1)); }
+        .card-title { font-size: calc(15.5px * var(--font-scale, 1)); }
+        .card.is-academic-card .card-title { font-size: calc(17px * var(--font-scale, 1)); }
         .card-desc { font-size: calc(12.5px * var(--font-scale, 1)); }
         .floating-input,
         .chat-input { font-size: calc(16px * var(--font-scale, 1)) !important; }
@@ -10553,6 +10863,8 @@
       const catLabel = (type, full = false) => type === 'academic' ? t(full ? 'catAcademic' : 'academicShort') : t(full ? 'catMemo' : 'memoShort');
       const catChip = (type, full = false) => `<span class="cat-badge cat-${type}"><span class="laser-dot"></span><span>${catLabel(type, full)}</span></span>`;
 
+      const MINI_CLOCK_SVG = `<svg width="12.5" height="12.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><polyline points="12 7 12 12 15.5 14"/></svg>`;
+
       function getDueBadgeHtml(dueDate, dueTime = '') {
         const tm = formatTime12h(dueTime);
         const d = daysUntil(dueDate);
@@ -10561,6 +10873,34 @@
         if (d === 0) return `<span class="chip due-today">${t('dueToday')}${tm ? ` · ${esc(tm)}` : ''}</span>`;
         if (d === 1) return `<span class="chip due-tmr">${t('dueTmr')}${tm ? ` · ${esc(tm)}` : ''}</span>`;
         return `<span class="chip due-later">${t('dueLater')(d)}${tm ? ` · ${esc(tm)}` : ''}</span>`;
+      }
+
+      function renderStyledDueBadgeHtml(dueDate, dueTime = '', variant = 'doc') {
+        const tm = formatTime12h(dueTime);
+        const d = daysUntil(dueDate);
+        let text = '';
+        let tone = 'is-calm';
+        if (d === null) {
+          if (!tm) return '';
+          text = tm;
+          tone = 'is-calm';
+        } else if (d < 0) {
+          text = `${t('dueOver')(-d)}${tm ? ` · ${tm}` : ''}`;
+          tone = 'is-overdue';
+        } else if (d === 0) {
+          text = `${t('dueToday')}${tm ? ` · ${tm}` : ''}`;
+          tone = 'is-soon';
+        } else if (d === 1) {
+          text = `${t('dueTmr')}${tm ? ` · ${tm}` : ''}`;
+          tone = 'is-soon';
+        } else {
+          text = `${t('dueLater')(d)}${tm ? ` · ${tm}` : ''}`;
+          tone = d <= 7 ? 'is-soon' : 'is-calm';
+        }
+        if (variant === 'card') {
+          return `<span class="card-due-pill ${tone}">${MINI_CLOCK_SVG}<span>${esc(text)}</span></span>`;
+        }
+        return `<button type="button" class="doc-due-badge ${tone}" onclick="toggleDocMetaPanel()">${MINI_CLOCK_SVG}<span>${esc(text)}</span></button>`;
       }
 
       function stepProgressHtml(n) {
@@ -10777,27 +11117,63 @@
         const picked = aiPickResult?.id === n.id;
         const hasContent = n.content && n.content.trim() !== n.title.trim();
         const stepStats = getStepProgressStats(n.steps);
-        const isPastCoursework = !extraClass && currentTab === 'academic' && isPastCourseworkNote(n);
+        const isAcademic = n.type === 'academic';
+        const isAcademicTab = currentTab === 'academic';
+        const course = isAcademic ? getCourseById(n.courseId) : null;
+        const courseColor = course?.color || '#E11D48';
+        const workTag = isAcademic ? String(n.workTag || '').trim() : '';
+        const isPastCoursework = !extraClass && isAcademicTab && isPastCourseworkNote(n);
+
+        // Layer 1 (Top Row Left): In Academic tab hide redundant • Academic chip & elevate Course Hero Capsule
+        let topLeftBadgeHtml = '';
+        if (isAcademicTab) {
+          if (course) {
+            topLeftBadgeHtml = `<span class="card-course-hero-pill" style="--course-color:${esc(courseColor)};background:${hexToRgba(courseColor, 0.13)};color:${esc(courseColor)};"><span class="card-course-hero-dot" style="background:${esc(courseColor)};"></span><span class="card-course-hero-name">${esc(course.name)}</span></span>`;
+          } else {
+            topLeftBadgeHtml = `<span class="card-course-hero-pill is-unassigned"><span class="card-course-hero-name">${esc(t('courseUnassigned'))}</span></span>`;
+          }
+        } else {
+          const compactCoursePill = course
+            ? `<span class="card-course-hero-pill is-compact" style="--course-color:${esc(courseColor)};background:${hexToRgba(courseColor, 0.13)};color:${esc(courseColor)};"><span class="card-course-hero-dot" style="background:${esc(courseColor)};"></span><span class="card-course-hero-name">${esc(course.name)}</span></span>`
+            : '';
+          topLeftBadgeHtml = `${catChip(n.type)}${compactCoursePill}`;
+        }
+
+        // Layer 3 (Bottom Row Progress Summary): Compact single-line summary inside card footer
+        let footProgressHtml = '';
+        if (stepStats.allCount > 0) {
+          if (stepStats.hasCheckboxes) {
+            const isAllStepsDone = stepStats.total > 0 && stepStats.done === stepStats.total;
+            footProgressHtml = `<span class="card-step-summary ${isAllStepsDone ? 'is-all-done' : ''}">${renderWfCountCapsuleInner(stepStats)}</span>`;
+          } else {
+            footProgressHtml = `<span class="card-step-summary">${esc(t('stepProgress'))} · ${esc(stepStats.label)}</span>`;
+          }
+        }
+
+        const cardStyle = `--i:${i};${course ? `--course-color:${esc(courseColor)};` : ''}`;
         return `
-          <article class="card note-card cat-${n.type} ${sel ? 'batch-selected' : ''} ${n.completed ? 'is-done' : ''} ${isPastCoursework ? 'is-past-coursework' : ''} ${picked ? 'ai-picked' : ''} ${extraClass}" data-note-id="${esc(n.id)}" style="--i:${i}" onclick="handleCardClick('${esc(n.id)}', event)">
+          <article class="card note-card cat-${n.type} ${isAcademic ? 'is-academic-card' : ''} ${course ? 'has-course-accent' : ''} ${sel ? 'batch-selected' : ''} ${n.completed ? 'is-done' : ''} ${isPastCoursework ? 'is-past-coursework' : ''} ${picked ? 'ai-picked' : ''} ${extraClass}" data-note-id="${esc(n.id)}" style="${cardStyle}" onclick="handleCardClick('${esc(n.id)}', event)">
             <div class="card-top">
-              <div class="row gap8">
+              <div class="card-top-left">
                 ${isBatchMode ? `<label class="round-check" style="--c:var(--primary)" onclick="event.stopPropagation()"><input type="checkbox" ${sel ? 'checked' : ''} onchange="toggleSelectNote('${esc(n.id)}', event)"><span></span></label>` : ''}
-                ${catChip(n.type)}
+                ${topLeftBadgeHtml}
               </div>
-              <div class="row gap6">
-                ${n.completed ? '' : getDueBadgeHtml(n.dueDate, n.dueTime)}
+              <div class="card-top-right">
+                ${n.completed ? '' : renderStyledDueBadgeHtml(n.dueDate, n.dueTime, 'card')}
                 <button class="icon-btn sm star-btn ${n.starred ? 'on' : ''}" onclick="event.stopPropagation(); toggleStar('${esc(n.id)}')" style="color:${n.starred ? '#F59E0B' : 'var(--muted)'}">${ICON.star}</button>
               </div>
             </div>
-            ${renderNoteCourseMetaHtml(n)}
-            <h3 class="card-title note-title">${esc(n.title)}</h3>
-            ${hasContent ? `<p class="card-desc note-excerpt">${esc(n.content)}</p>` : ''}
-            ${stepProgressHtml(n)}
+            <div class="card-body-zone">
+              <div class="card-title-row">
+                <h3 class="card-title note-title">${esc(n.title)}</h3>
+                ${workTag ? `<span class="card-worktag-pill">${esc(workTag)}</span>` : ''}
+              </div>
+              ${hasContent ? `<p class="card-desc note-excerpt">${esc(n.content)}</p>` : ''}
+            </div>
             <div class="card-foot">
               <div class="card-foot-meta">
-                <div class="card-tags">${(n.tags || []).map(x => `<span class="tag">${esc(x)}</span>`).join('')}</div>
-                ${stepStats.label ? `<span class="mobile-step-count">${esc(stepStats.label)}</span>` : ''}
+                ${footProgressHtml}
+                ${(n.tags && n.tags.length) ? `<div class="card-tags">${(n.tags || []).map(x => `<span class="tag">${esc(x)}</span>`).join('')}</div>` : ''}
               </div>
               <div class="card-actions note-card-actions">
                 ${n.completed ? '' : `<button class="btn btn-text xs" onclick="event.stopPropagation(); openSprintModal('${esc(n.id)}')">${ICON.timer}<span>${t('sprint')}</span></button>`}
@@ -16078,7 +16454,9 @@
                   <span id="wfHeaderCount" class="wf-outline-count ${isAllDone ? 'is-all-done' : ''}">${renderWfCountCapsuleInner(stats)}</span>
                   <span id="wfMultiSelBadge" class="wf-multi-sel-badge ${selectedStepIds.size > 0 ? 'is-visible' : ''}">${selectedStepIds.size > 0 ? esc(t('wfSelectedCount')(selectedStepIds.size)) : ''}</span>
                 </div>
-                ${renderDocFormatToolbarHtml()}
+                <div class="doc-toolbar-sticky-wrap">
+                  ${renderDocFormatToolbarHtml()}
+                </div>
               </div>
               <div id="wfAiLoadingSlot">${isAiBusy ? `<div class="wf-ai-loading-bar">${ICON.spinner}<span>${esc(t('wfAiPlanning'))}</span></div>` : ''}</div>
               <div class="wf-outline-canvas" id="wfOutlineCanvas">
@@ -17170,22 +17548,25 @@
         return `${backBtn}${memoBtn}<span class="doc-crumb-sep">/</span><span id="docBreadcrumbTitle" class="doc-crumb-current">${esc(note.title || t('docTitlePh'))}</span>`;
       }
 
-      function renderDocAttrRowHtml(note) {
-        const parts = [];
+      function renderDocCourseHeroHtml(note) {
         const course = note.type === 'academic' ? getCourseById(note.courseId) : null;
         if (course) {
-          parts.push(`<button type="button" class="doc-attr-pill" onclick="toggleDocMetaPanel()"><span class="doc-crumb-dot" style="background:${esc(course.color || '#E11D48')}"></span><span>${esc(course.name)}</span></button>`);
-        } else {
-          const catColor = note.type === 'academic' ? 'var(--academic)' : 'var(--memo)';
-          const catLabel = note.type === 'academic' ? t('catAcademic') : t('catMemo');
-          parts.push(`<button type="button" class="doc-attr-pill" onclick="toggleDocMetaPanel()"><span class="doc-crumb-dot" style="background:${catColor}"></span><span>${esc(catLabel)}</span></button>`);
+          const c = course.color || '#E11D48';
+          return `<button type="button" class="doc-course-badge" style="--course-color:${esc(c)};background:${hexToRgba(c, 0.13)};color:${esc(c)};" onclick="toggleDocMetaPanel()"><span class="doc-course-badge-dot" style="background:${esc(c)};"></span><span>${esc(course.name)}</span></button>`;
         }
+        const catColor = note.type === 'academic' ? '#E11D48' : '#0EA5E9';
+        const catLbl = note.type === 'academic' ? t('catAcademic') : t('catMemo');
+        return `<button type="button" class="doc-course-badge" style="--course-color:${catColor};background:${hexToRgba(catColor, 0.13)};color:${catColor};" onclick="toggleDocMetaPanel()"><span class="doc-course-badge-dot" style="background:${catColor};"></span><span>${esc(catLbl)}</span></button>`;
+      }
+
+      function renderDocAttrRowHtml(note) {
+        const parts = [];
         if (note.type === 'academic' && note.workTag) {
-          parts.push(`<button type="button" class="doc-attr-pill" onclick="toggleDocMetaPanel()">${esc(note.workTag)}</button>`);
+          parts.push(`<button type="button" class="doc-worktag-pill" onclick="toggleDocMetaPanel()">${esc(note.workTag)}</button>`);
         }
-        const dueHtml = getDueBadgeHtml(note.dueDate, note.dueTime);
+        const dueHtml = renderStyledDueBadgeHtml(note.dueDate, note.dueTime, 'doc');
         if (dueHtml) {
-          parts.push(`<span class="doc-attr-due-wrap" onclick="toggleDocMetaPanel()">${dueHtml}</span>`);
+          parts.push(dueHtml);
         }
         (note.tags || []).forEach(tag => {
           parts.push(`<button type="button" class="doc-attr-pill is-tag" onclick="toggleDocMetaPanel()">${esc(tag)}</button>`);
@@ -17272,6 +17653,8 @@
         if (root) root.classList.toggle('is-note-done', Boolean(note.completed));
         const crumbWrap = $('docBreadcrumb');
         if (crumbWrap) crumbWrap.innerHTML = renderDocBreadcrumbHtml(note);
+        const heroWrap = $('docCourseHero');
+        if (heroWrap) heroWrap.innerHTML = renderDocCourseHeroHtml(note);
         const attrRow = $('docAttrRow');
         if (attrRow) attrRow.innerHTML = renderDocAttrRowHtml(note);
         const preview = $('docPreviewMeta');
@@ -17317,7 +17700,11 @@
               </div>
             </header>
 
-            <article class="doc-canvas">
+            <article class="doc-canvas doc-page-canvas">
+              <div id="docCourseHero" class="doc-course-hero">
+                ${renderDocCourseHeroHtml(note)}
+              </div>
+
               <textarea id="docTitleInput" class="doc-title-input" rows="1"
                 placeholder="${esc(t('docTitlePh'))}"
                 autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false"
