@@ -1719,65 +1719,79 @@
         flex-direction: column;
         gap: 6px;
       }
-      .wf-outline-head {
+      /* Unified Sticky Outliner Header Bar: Left = ACTION STEPS + count, Right = Compact Word-Style Toolbar */
+      .wf-outline-head-bar {
+        position: sticky;
+        top: 54px;
+        z-index: 25;
         display: flex;
         align-items: center;
         justify-content: space-between;
+        gap: 12px;
+        padding: 8px 0;
+        margin-bottom: 4px;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid #F1F5F9;
+      }
+      .wf-outline-head {
+        display: inline-flex;
+        align-items: center;
         gap: 8px;
         font-size: 12px;
         font-weight: 600;
         letter-spacing: 0.04em;
         text-transform: uppercase;
         color: #94A3B8;
-        margin-bottom: 2px;
+        min-width: 0;
+        flex-shrink: 0;
       }
       .wf-outline-count {
-        font-size: 12px;
+        font-size: 11.5px;
         font-weight: 600;
         color: #64748B;
+        background: #F1F5F9;
+        padding: 2px 7px;
+        border-radius: 999px;
+        letter-spacing: 0;
+        text-transform: none;
         font-variant-numeric: tabular-nums;
       }
+      .wf-multi-sel-badge {
+        display: none;
+        align-items: center;
+        gap: 4px;
+        font-size: 11.5px;
+        font-weight: 600;
+        color: #1D4ED8;
+        background: #EFF6FF;
+        border: 1px solid #BFDBFE;
+        padding: 2px 8px;
+        border-radius: 999px;
+        letter-spacing: 0;
+        text-transform: none;
+        font-variant-numeric: tabular-nums;
+      }
+      .wf-multi-sel-badge.is-visible {
+        display: inline-flex;
+      }
 
-      /* Sticky Minimal Formatting Toolbar + Painless Shortcut Popover */
+      /* Compact Right-Aligned MS Word-Style Formatting Toolbar */
       .doc-format-toolbar {
-        position: sticky;
-        top: 54px;
-        z-index: 20;
-        display: flex;
+        display: inline-flex;
         align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        padding: 7px 0;
-        margin-bottom: 6px;
-        background: rgba(255, 255, 255, 0.94);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        border-bottom: 1px solid #F1F5F9;
-      }
-      .doc-fmt-left {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        min-width: 0;
-        overflow-x: auto;
-        scrollbar-width: none;
-        -webkit-overflow-scrolling: touch;
-        padding: 2px 0;
-      }
-      .doc-fmt-left::-webkit-scrollbar { display: none; }
-      .doc-fmt-sep {
-        width: 1px;
-        height: 16px;
-        background: #E2E8F0;
+        justify-content: flex-end;
+        gap: 4px;
         flex-shrink: 0;
-        margin: 0 2px;
+        margin-left: auto;
       }
       .doc-fmt-btn {
-        height: 28px;
-        min-width: 28px;
+        height: 30px;
+        min-width: 30px;
         padding: 0 7px;
         border: 1px solid transparent;
-        border-radius: 7px;
+        border-radius: 8px;
         background: transparent;
         color: #334155;
         font-family: inherit;
@@ -1789,118 +1803,355 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        transition: background-color .14s ease, color .14s ease, border-color .14s ease;
+        gap: 4px;
+        transition: background-color .14s ease, color .14s ease, border-color .14s ease, box-shadow .14s ease;
       }
       .doc-fmt-btn:hover {
         background: #F1F5F9;
         color: #111827;
       }
-      .doc-fmt-btn.is-active {
+      .doc-fmt-btn.is-active,
+      .doc-fmt-dropdown.is-open > .doc-fmt-btn {
         background: #EFF6FF;
         border-color: #BFDBFE;
         color: #1D4ED8;
       }
       .doc-fmt-bold-btn {
-        font-weight: 800;
-        font-size: 13.5px;
-      }
-      .doc-fmt-colors {
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-        padding: 0 2px;
-        flex-shrink: 0;
-      }
-      .doc-fmt-color-dot {
-        width: 17px;
-        height: 17px;
+        width: 30px;
         padding: 0;
-        border-radius: 50%;
-        border: 2px solid transparent;
-        background: var(--dot-color, #111827);
-        cursor: pointer;
-        flex-shrink: 0;
-        box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.12);
-        transition: transform .14s ease, box-shadow .14s ease;
+        font-weight: 800;
+        font-size: 14px;
       }
-      .doc-fmt-color-dot:hover {
-        transform: scale(1.16);
+      .doc-fmt-caret {
+        font-size: 9px;
+        color: #94A3B8;
+        line-height: 1;
+        margin-left: 1px;
+        transition: transform .15s ease;
       }
-      .doc-fmt-color-dot.is-active {
-        box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 3.5px var(--dot-color, #111827);
-        transform: scale(1.06);
+      .doc-fmt-dropdown.is-open .doc-fmt-caret {
+        transform: rotate(180deg);
+        color: #1D4ED8;
       }
-      .doc-fmt-seg {
+      .doc-fmt-dropdown {
+        position: relative;
         display: inline-flex;
         align-items: center;
-        gap: 2px;
-        padding: 2px;
-        border-radius: 8px;
-        background: #F8FAFC;
-        border: 1px solid #F1F5F9;
         flex-shrink: 0;
       }
-      .doc-fmt-seg .doc-fmt-btn {
-        height: 24px;
-        min-width: 24px;
-        padding: 0 6px;
-        font-size: 12px;
-        border-radius: 6px;
+      .doc-color-trigger {
+        padding: 0 7px;
+        gap: 4px;
       }
-      .doc-fmt-seg .doc-fmt-btn.is-active {
-        background: #FFFFFF;
-        border-color: #E2E8F0;
+      .doc-color-a-wrap {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+        gap: 1.5px;
+      }
+      .doc-color-a-glyph {
+        font-size: 13.5px;
+        font-weight: 700;
         color: #111827;
-        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+        line-height: 1;
+      }
+      .doc-color-a-bar {
+        width: 13px;
+        height: 3px;
+        border-radius: 2px;
+        background: var(--active-color, #111827);
+        box-shadow: 0 0 0 0.5px rgba(15, 23, 42, 0.14);
+      }
+      .doc-size-trigger {
+        min-width: 48px;
+        padding: 0 8px;
+        border-color: #E2E8F0;
+        background: #FFFFFF;
+        font-variant-numeric: tabular-nums;
+      }
+      .doc-size-trigger:hover {
+        border-color: #CBD5E1;
+        background: #F8FAFC;
+      }
+      .doc-style-trigger {
+        min-width: 42px;
+        padding: 0 8px;
+        border-color: #E2E8F0;
+        background: #FFFFFF;
+      }
+      .doc-style-trigger:hover {
+        border-color: #CBD5E1;
+        background: #F8FAFC;
+      }
+      .doc-style-glyph {
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1;
+        min-width: 12px;
+        text-align: center;
       }
 
-      /* Right-Side Painless Shortcut Preview Popover */
+      /* Floating Word-Style Dropdown Popovers */
+      .doc-fmt-popover {
+        position: absolute;
+        top: calc(100% + 7px);
+        right: 0;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid #E2E8F0;
+        box-shadow: 0 14px 36px rgba(15, 23, 42, 0.13), 0 2px 8px rgba(15, 23, 42, 0.05);
+        z-index: 45;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-4px);
+        transition: opacity .15s ease, transform .15s ease, visibility .15s ease;
+      }
+      .doc-fmt-dropdown.is-open .doc-fmt-popover {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+
+      /* Color Picker Popover: 7 Quick/Recent Colors + 28 Extended Palette + Custom/Reset Footer */
+      .doc-color-popover {
+        width: 248px;
+        max-width: calc(100vw - 24px);
+        padding: 12px;
+      }
+      .doc-color-sec-label {
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: #94A3B8;
+        margin-bottom: 7px;
+      }
+      .doc-color-quick-strip {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 6px;
+        margin-bottom: 11px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #F1F5F9;
+      }
+      .doc-color-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 6px;
+        margin-bottom: 11px;
+      }
+      .doc-color-swatch {
+        width: 24px;
+        height: 24px;
+        margin: 0 auto;
+        padding: 0;
+        border-radius: 7px;
+        border: 1px solid rgba(15, 23, 42, 0.12);
+        background: var(--swatch-color, #111827);
+        cursor: pointer;
+        transition: transform .13s ease, box-shadow .13s ease;
+      }
+      .doc-color-quick-strip .doc-color-swatch {
+        border-radius: 50%;
+      }
+      .doc-color-swatch:hover {
+        transform: scale(1.16);
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
+      }
+      .doc-color-swatch.is-active {
+        box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 3.5px var(--swatch-color, #111827);
+        transform: scale(1.06);
+      }
+      .doc-color-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        padding-top: 9px;
+        border-top: 1px solid #F1F5F9;
+      }
+      .doc-color-custom-lbl {
+        position: relative;
+        flex: 1;
+        height: 28px;
+        padding: 0 8px;
+        border-radius: 8px;
+        border: 1px solid #E2E8F0;
+        background: #F8FAFC;
+        color: #334155;
+        font-size: 11.5px;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        transition: background-color .14s ease, border-color .14s ease;
+        overflow: hidden;
+      }
+      .doc-color-custom-lbl:hover {
+        background: #F1F5F9;
+        border-color: #CBD5E1;
+        color: #111827;
+      }
+      .doc-color-native-input {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: pointer;
+        border: none;
+        padding: 0;
+      }
+      .doc-color-reset-btn {
+        height: 28px;
+        padding: 0 9px;
+        border-radius: 8px;
+        border: 1px solid #E2E8F0;
+        background: #FFFFFF;
+        color: #475569;
+        font-family: inherit;
+        font-size: 11.5px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color .14s ease, color .14s ease;
+      }
+      .doc-color-reset-btn:hover {
+        background: #F1F5F9;
+        color: #111827;
+      }
+
+      /* Font Size & Marker Dropdown Menus */
+      .doc-menu-list {
+        padding: 5px;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .doc-size-popover {
+        min-width: 132px;
+      }
+      .doc-style-popover {
+        min-width: 158px;
+      }
+      .doc-menu-item {
+        width: 100%;
+        padding: 6px 10px;
+        border: none;
+        border-radius: 8px;
+        background: transparent;
+        color: #334155;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        text-align: left;
+        white-space: nowrap;
+        transition: background-color .12s ease, color .12s ease;
+      }
+      .doc-menu-item:hover {
+        background: #F1F5F9;
+        color: #111827;
+      }
+      .doc-menu-item.is-active {
+        background: #EFF6FF;
+        color: #1D4ED8;
+        font-weight: 600;
+      }
+      .doc-menu-item-left {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .doc-menu-item-icon {
+        width: 16px;
+        text-align: center;
+        font-weight: 700;
+        font-size: 14px;
+        color: #111827;
+      }
+      .doc-menu-item.is-active .doc-menu-item-icon {
+        color: #1D4ED8;
+      }
+      .doc-menu-default-tag {
+        font-size: 10.5px;
+        font-weight: 600;
+        color: #94A3B8;
+      }
+      .doc-menu-item.is-active .doc-menu-default-tag {
+        color: #60A5FA;
+      }
+      .doc-menu-check {
+        font-size: 12px;
+        opacity: 0;
+        color: #2563EB;
+      }
+      .doc-menu-item.is-active .doc-menu-check {
+        opacity: 1;
+      }
+
+      /* Right-Side Aligned Two-Column Shortcut Preview Popover */
       .doc-shortcut-wrap {
         position: relative;
         flex-shrink: 0;
       }
       .doc-shortcut-btn {
-        height: 28px;
-        padding: 0 9px;
-        border-radius: 999px;
-        border: 1px solid #E2E8F0;
-        background: #FFFFFF;
+        height: 30px;
+        min-width: 30px;
+        padding: 0 7px;
+        border-radius: 8px;
+        border: 1px solid transparent;
+        background: transparent;
         color: #475569;
         font-family: inherit;
-        font-size: 12px;
+        font-size: 13.5px;
         font-weight: 600;
         cursor: pointer;
         display: inline-flex;
         align-items: center;
-        gap: 5px;
+        justify-content: center;
+        gap: 4px;
         white-space: nowrap;
         transition: background-color .14s ease, border-color .14s ease, color .14s ease;
       }
       .doc-shortcut-btn:hover,
       .doc-shortcut-wrap.is-pinned .doc-shortcut-btn {
-        background: #F8FAFC;
-        border-color: #CBD5E1;
+        background: #F1F5F9;
+        border-color: #E2E8F0;
         color: #111827;
       }
+      .shortcuts-popover,
       .doc-shortcut-popover {
         position: absolute;
-        top: calc(100% + 8px);
+        top: calc(100% + 7px);
         right: 0;
-        width: 306px;
-        max-width: calc(100vw - 28px);
-        padding: 12px 14px;
+        min-width: 288px;
+        max-width: calc(100vw - 24px);
+        padding: 13px 16px 11px;
         border-radius: 14px;
-        background: rgba(255, 255, 255, 0.96);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
         border: 1px solid #E2E8F0;
-        box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12), 0 2px 8px rgba(15, 23, 42, 0.05);
-        z-index: 40;
+        box-shadow: 0 14px 36px rgba(15, 23, 42, 0.13), 0 2px 8px rgba(15, 23, 42, 0.05);
+        z-index: 46;
         opacity: 0;
         visibility: hidden;
         pointer-events: none;
         transform: translateY(-4px);
-        transition: opacity .16s ease, transform .16s ease, visibility .16s ease;
+        transition: opacity .15s ease, transform .15s ease, visibility .15s ease;
       }
       .doc-shortcut-popover::before {
         content: "";
@@ -1925,37 +2176,57 @@
         }
       }
       .doc-sc-title {
-        font-size: 11.5px;
+        font-size: 11px;
         font-weight: 700;
-        letter-spacing: 0.03em;
+        letter-spacing: 0.05em;
         text-transform: uppercase;
         color: #64748B;
         margin-bottom: 8px;
+        padding-bottom: 7px;
+        border-bottom: 1px solid #F1F5F9;
         display: flex;
         align-items: center;
         justify-content: space-between;
+        gap: 12px;
       }
       .doc-sc-list {
         display: flex;
         flex-direction: column;
-        gap: 6px;
       }
-      .doc-sc-row {
-        display: flex;
+      .shortcuts-row {
+        display: grid;
+        grid-template-columns: 1fr auto;
         align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        font-size: 12px;
-        line-height: 1.4;
-        color: #334155;
+        gap: 14px;
+        padding: 6px 0;
+        border-bottom: 1px solid #F8FAFC;
       }
-      .doc-sc-keys {
+      .shortcuts-row:last-child {
+        border-bottom: none;
+        padding-bottom: 2px;
+      }
+      .shortcuts-desc {
+        font-size: 12.5px;
+        color: #334155;
+        text-align: left;
+        white-space: nowrap;
+      }
+      .shortcuts-keys {
         display: inline-flex;
         align-items: center;
-        gap: 3px;
-        flex-shrink: 0;
+        justify-content: flex-end;
+        gap: 4px;
+        white-space: nowrap;
+        font-size: 11px;
+        color: #94A3B8;
       }
-      .doc-sc-keys kbd {
+      .shortcuts-keys kbd {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 22px;
+        height: 22px;
+        padding: 0 6px;
         font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
         font-size: 11px;
         font-weight: 600;
@@ -1963,14 +2234,8 @@
         background: #F1F5F9;
         border: 1px solid #E2E8F0;
         border-bottom-width: 2px;
-        border-radius: 5px;
-        padding: 1px 5px;
-        line-height: 1.35;
-      }
-      .doc-sc-desc {
-        color: #475569;
-        text-align: right;
-        font-size: 12px;
+        border-radius: 6px;
+        line-height: 1;
       }
 
       .wf-outline-canvas {
@@ -1981,24 +2246,36 @@
         border: none;
         background: transparent;
       }
+      .wf-outline-canvas.is-multi-selecting {
+        user-select: none;
+        -webkit-user-select: none;
+      }
       /* Exact Non-Overlapping Outliner Geometry:
          Row indent = k * 30px
          [collapse 18px] + [gap 2px] + [marker 16px] + [gap 8px] + [text]
          => Level k marker center = k * 30 + 28px
          => Level k+1 starts at (k + 1) * 30px (collapse arrow at +30..+48px, cleanly right of +28px guide line) */
       .wf-node-row {
+        --node-fs: 17px;
         position: relative;
         display: flex;
         align-items: flex-start;
         gap: 0;
         min-height: 38px;
-        padding: 5px 0 5px calc(var(--indent, 0) * var(--indent-step, 30px));
+        padding: 5px 4px 5px calc(var(--indent, 0) * var(--indent-step, 30px));
         border-radius: 6px;
         background: transparent !important;
+        transition: background-color .12s ease;
       }
       .wf-node-row:hover,
       .wf-node-row:focus-within {
         background: transparent !important;
+      }
+      .wf-node-row.is-multi-selected,
+      .wf-node-row.is-multi-selected:hover,
+      .wf-node-row.is-multi-selected:focus-within {
+        background: rgba(59, 130, 246, 0.12) !important;
+        border-radius: 6px;
       }
       .wf-guide-line {
         position: absolute;
@@ -2011,7 +2288,7 @@
       .wf-collapse-slot {
         width: 18px;
         margin-right: 2px;
-        height: 29px;
+        height: calc(var(--node-fs, 17px) * 1.65 * var(--font-scale, 1));
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -2046,7 +2323,7 @@
       .wf-marker-slot {
         width: 16px;
         margin-right: 8px;
-        height: 29px;
+        height: calc(var(--node-fs, 17px) * 1.65 * var(--font-scale, 1));
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -2142,12 +2419,12 @@
         box-shadow: none !important;
         background: transparent !important;
         font-family: inherit;
-        font-size: calc(17px * var(--font-scale, 1));
-        line-height: 1.7;
+        font-size: calc(var(--node-fs, 17px) * var(--font-scale, 1));
+        line-height: 1.65;
         color: #111827;
         padding: 0 4px;
         margin: 0;
-        min-height: 29px;
+        min-height: calc(var(--node-fs, 17px) * 1.65 * var(--font-scale, 1));
         white-space: pre-wrap;
         word-break: break-word;
         overflow-wrap: break-word;
@@ -2167,39 +2444,15 @@
       .wf-node-row[data-style="none"] .wf-node-input {
         color: #111827;
       }
-      /* Font Size Presets (S / M / L / H) scaled with --font-scale */
-      .wf-node-row[data-size="sm"] .wf-node-input {
-        font-size: calc(15px * var(--font-scale, 1));
-        line-height: 1.65;
-      }
-      .wf-node-row[data-size="sm"] .wf-collapse-slot,
-      .wf-node-row[data-size="sm"] .wf-marker-slot,
-      .wf-node-row[data-size="sm"] .wf-row-actions {
-        height: 25px;
-      }
-      .wf-node-row[data-size="md"] .wf-node-input {
-        font-size: calc(17px * var(--font-scale, 1));
-        line-height: 1.7;
-      }
-      .wf-node-row[data-size="lg"] .wf-node-input {
-        font-size: calc(20px * var(--font-scale, 1));
-        line-height: 1.6;
-      }
-      .wf-node-row[data-size="lg"] .wf-collapse-slot,
-      .wf-node-row[data-size="lg"] .wf-marker-slot,
-      .wf-node-row[data-size="lg"] .wf-row-actions {
-        height: 32px;
-      }
-      .wf-node-row[data-size="h"] .wf-node-input {
-        font-size: calc(23px * var(--font-scale, 1));
-        line-height: 1.48;
+      .wf-node-row[data-size-heading="true"] .wf-node-input {
+        line-height: 1.46;
         font-weight: 700;
         letter-spacing: -0.015em;
       }
-      .wf-node-row[data-size="h"] .wf-collapse-slot,
-      .wf-node-row[data-size="h"] .wf-marker-slot,
-      .wf-node-row[data-size="h"] .wf-row-actions {
-        height: 34px;
+      .wf-node-row[data-size-heading="true"] .wf-collapse-slot,
+      .wf-node-row[data-size-heading="true"] .wf-marker-slot,
+      .wf-node-row[data-size-heading="true"] .wf-row-actions {
+        height: calc(var(--node-fs, 24px) * 1.46 * var(--font-scale, 1));
       }
       .wf-node-row.is-bold .wf-node-input {
         font-weight: 700;
@@ -2239,7 +2492,7 @@
         align-items: center;
         gap: 2px;
         flex-shrink: 0;
-        height: 29px;
+        height: calc(var(--node-fs, 17px) * 1.65 * var(--font-scale, 1));
         opacity: 0;
         transition: opacity .15s ease;
       }
@@ -4297,8 +4550,17 @@
         .doc-title-input {
           font-size: calc(26px * var(--font-scale, 1));
         }
-        .doc-format-toolbar {
+        .wf-outline-head-bar {
           top: 46px;
+          flex-wrap: wrap;
+          row-gap: 6px;
+        }
+        .doc-color-popover {
+          right: -40px;
+        }
+        .shortcuts-popover,
+        .doc-shortcut-popover {
+          min-width: 266px;
         }
         .doc-meta-grid {
           grid-template-columns: 1fr;
@@ -6222,12 +6484,15 @@
           wfMtbOutdent: '⇤ 退縮', wfMtbIndent: '⇥ 縮排', wfMtbCheck: '○ 任務', wfMtbBullet: '• 圓點', wfMtbNone: '無點',
           wfStyleTitle: '切換樣式（圓點 / 任務 / 無點）', wfDelTitle: '刪除此行',
           docCardInfo: '卡片資訊', docBack: '返回', docTitlePh: '無標題卡片…', docNotesLbl: '詳細備註', docNotesPh: '補充說明、參考連結或考試範圍…', docClearTime: '清除', docCatLbl: '分類',
-          docFmtBold: '粗體 (Ctrl+B)', docFmtColor: '文字顏色', docFmtSizeSm: '小字', docFmtSizeMd: '預設字體', docFmtSizeLg: '大字', docFmtSizeH: '小標題',
-          docFmtBullet: '圓點 (•)', docFmtCheck: '可勾選任務 (○)', docFmtNone: '純文字 (T)',
-          docShortcutsBtn: '快捷鍵', docShortcutsTitle: '大綱快捷鍵速查',
-          scToggleCheck: '轉為 ○ 任務 / 切換打勾', scCycleStyle: '循環切換 • / ○ / 純文字',
-          scTriggerCheck: '行首自動轉 ○ 任務', scTriggerBullet: '行首自動轉 • 圓點',
-          scIndent: '縮排子集 / 退回上層', scBold: '粗體強調', scHelp: '開啟 / 關閉快捷鍵表',
+          docFmtBold: '粗體 (Ctrl+B)', docFmtColor: '文字顏色', docFmtSize: '字體大小', docFmtStyle: '清單項目符號',
+          docQuickColors: '常用／近期顏色', docMoreColors: '更多色彩', docCustomColor: '自訂顏色', docResetColor: '重設預設黑',
+          docDefaultTag: '預設',
+          docFmtBullet: '圓點', docFmtCheck: '勾選框', docFmtNone: '純文字',
+          docShortcutsBtn: '快捷鍵', docShortcutsTitle: '大綱快捷鍵',
+          scToggleCheck: '轉為 ○ 任務 / 勾選', scCycleStyle: '切換 • / ○ / 純文字',
+          scTriggerStart: '行首自動轉 ○ / •', scIndent: '縮排 / 退回上層',
+          scMultiSelect: '跨行選取多行', scBold: '粗體文字或整行', scHelp: '快捷鍵速查表',
+          wfSelectedCount: n => `已選 ${n} 行`, wfCopiedLines: n => `已複製 ${n} 行大綱`,
           copilotTitle: 'Gemini 步驟草稿（可直接點字修改）', copilotPh: '不滿意？告訴 AI 怎麼改（例：再拆細一點、只有 30 分鐘）',
           copilotRefine: '請 AI 重寫', copilotAdopt: '採納寫入',
           formNew: '新增筆記', formEdit: '編輯筆記',
@@ -6464,12 +6729,15 @@
           wfMtbOutdent: '⇤ 退缩', wfMtbIndent: '⇥ 缩进', wfMtbCheck: '○ 任务', wfMtbBullet: '• 圆点', wfMtbNone: '无点',
           wfStyleTitle: '切换样式（圆点 / 任务 / 无点）', wfDelTitle: '删除此行',
           docCardInfo: '卡片信息', docBack: '返回', docTitlePh: '无标题卡片…', docNotesLbl: '详细备注', docNotesPh: '补充说明、参考链接或考试范围…', docClearTime: '清除', docCatLbl: '分类',
-          docFmtBold: '加粗 (Ctrl+B)', docFmtColor: '文字颜色', docFmtSizeSm: '小字', docFmtSizeMd: '默认字体', docFmtSizeLg: '大字', docFmtSizeH: '小标题',
-          docFmtBullet: '圆点 (•)', docFmtCheck: '可勾选任务 (○)', docFmtNone: '纯文本 (T)',
-          docShortcutsBtn: '快捷键', docShortcutsTitle: '大纲快捷键速查',
-          scToggleCheck: '转为 ○ 任务 / 切换勾选', scCycleStyle: '循环切换 • / ○ / 纯文本',
-          scTriggerCheck: '行首自动转 ○ 任务', scTriggerBullet: '行首自动转 • 圆点',
-          scIndent: '缩进子项 / 退回上层', scBold: '加粗强调', scHelp: '打开 / 关闭快捷键表',
+          docFmtBold: '加粗 (Ctrl+B)', docFmtColor: '文字颜色', docFmtSize: '字体大小', docFmtStyle: '列表项目符号',
+          docQuickColors: '常用／近期颜色', docMoreColors: '更多色彩', docCustomColor: '自定义颜色', docResetColor: '重设默认黑',
+          docDefaultTag: '默认',
+          docFmtBullet: '圆点', docFmtCheck: '勾选框', docFmtNone: '纯文本',
+          docShortcutsBtn: '快捷键', docShortcutsTitle: '大纲快捷键',
+          scToggleCheck: '转为 ○ 任务 / 勾选', scCycleStyle: '切换 • / ○ / 纯文本',
+          scTriggerStart: '行首自动转 ○ / •', scIndent: '缩进 / 退回上层',
+          scMultiSelect: '跨行选取多行', scBold: '加粗文字或整行', scHelp: '快捷键速查表',
+          wfSelectedCount: n => `已选 ${n} 行`, wfCopiedLines: n => `已复制 ${n} 行大纲`,
           copilotTitle: 'Gemini 步骤草稿（可直接点字修改）', copilotPh: '不满意？告诉 AI 怎么改（例：再拆细一点、只有 30 分钟）',
           copilotRefine: '请 AI 重写', copilotAdopt: '采纳写入',
           formNew: '新增笔记', formEdit: '编辑笔记',
@@ -6706,12 +6974,15 @@
           wfMtbOutdent: '⇤ Outdent', wfMtbIndent: '⇥ Indent', wfMtbCheck: '○ Task', wfMtbBullet: '• Bullet', wfMtbNone: 'Plain',
           wfStyleTitle: 'Cycle style (Bullet / Task / Plain)', wfDelTitle: 'Delete line',
           docCardInfo: 'Card Info', docBack: 'Back', docTitlePh: 'Untitled card…', docNotesLbl: 'Notes', docNotesPh: 'Add details, references, or exam scope…', docClearTime: 'Clear', docCatLbl: 'Category',
-          docFmtBold: 'Bold (Ctrl+B)', docFmtColor: 'Text color', docFmtSizeSm: 'Small', docFmtSizeMd: 'Medium', docFmtSizeLg: 'Large', docFmtSizeH: 'Heading',
-          docFmtBullet: 'Bullet (•)', docFmtCheck: 'Checkbox (○)', docFmtNone: 'Plain text (T)',
+          docFmtBold: 'Bold (Ctrl+B)', docFmtColor: 'Text color', docFmtSize: 'Font size', docFmtStyle: 'List marker',
+          docQuickColors: 'Quick / Recent', docMoreColors: 'Color Palette', docCustomColor: 'Custom', docResetColor: 'Reset Black',
+          docDefaultTag: 'Default',
+          docFmtBullet: 'Bullet', docFmtCheck: 'Checkbox', docFmtNone: 'Plain',
           docShortcutsBtn: 'Shortcuts', docShortcutsTitle: 'Outliner Shortcuts',
-          scToggleCheck: 'Toggle ○ checkbox / done', scCycleStyle: 'Cycle • / ○ / Plain',
-          scTriggerCheck: 'Line-start ➔ ○ checkbox', scTriggerBullet: 'Line-start ➔ • bullet',
-          scIndent: 'Indent / Outdent', scBold: 'Bold text or line', scHelp: 'Toggle shortcut preview',
+          scToggleCheck: 'Toggle checkbox / done', scCycleStyle: 'Cycle • / ○ / Plain',
+          scTriggerStart: 'Start line as ○ / •', scIndent: 'Indent / Outdent',
+          scMultiSelect: 'Multi-line select', scBold: 'Bold text or lines', scHelp: 'Shortcut preview',
+          wfSelectedCount: n => `${n} selected`, wfCopiedLines: n => `Copied ${n} outline ${n === 1 ? 'line' : 'lines'}`,
           copilotTitle: 'Gemini Draft Steps (click text to edit)', copilotPh: 'Ask AI to adjust (e.g., break smaller, I only have 30 mins)',
           copilotRefine: 'Refine', copilotAdopt: 'Adopt Steps',
           formNew: 'New Note', formEdit: 'Edit Note',
@@ -7227,13 +7498,33 @@
         };
       }
 
+      const DOC_FONT_SIZES = [14, 15, 17, 19, 21, 24, 28];
+      function wfNormalizeFontSize(raw) {
+        if (typeof raw === 'number' && Number.isFinite(raw)) {
+          const rounded = Math.round(raw);
+          if (DOC_FONT_SIZES.includes(rounded)) return rounded;
+          return Math.max(12, Math.min(36, rounded));
+        }
+        const s = String(raw || '').trim().toLowerCase();
+        if (s === 'sm') return 15;
+        if (s === 'md') return 17;
+        if (s === 'lg') return 21;
+        if (s === 'h') return 24;
+        const n = Number(s);
+        if (Number.isFinite(n) && n > 0) {
+          const rounded = Math.round(n);
+          return DOC_FONT_SIZES.includes(rounded) ? rounded : Math.max(12, Math.min(36, rounded));
+        }
+        return 17;
+      }
+
       function normalizeStepNode(s, fallbackStyle = 'checkbox') {
         if (typeof s === 'string') {
           return {
             id: uid('step'),
             text: s,
             html: '',
-            fontSize: 'md',
+            fontSize: 17,
             color: '',
             bold: false,
             indent: 0,
@@ -7249,8 +7540,7 @@
         const rawStyle = String(s?.style || '').trim().toLowerCase();
         const style = (rawStyle === 'bullet' || rawStyle === 'checkbox' || rawStyle === 'none') ? rawStyle : fallbackStyle;
         const isDone = Boolean(s?.done !== undefined ? s.done : s?.completed);
-        const rawSize = String(s?.fontSize || '').trim().toLowerCase();
-        const fontSize = (rawSize === 'sm' || rawSize === 'md' || rawSize === 'lg' || rawSize === 'h') ? rawSize : 'md';
+        const fontSize = wfNormalizeFontSize(s?.fontSize);
         const rawColor = String(s?.color || '').trim();
         const color = /^#[0-9a-fA-F]{6}$/.test(rawColor) ? rawColor.toUpperCase() : '';
         return {
@@ -9425,7 +9715,7 @@
             id: uid('step'),
             text,
             html: '',
-            fontSize: 'md',
+            fontSize: 17,
             color: '',
             bold: false,
             indent: safeIndent,
@@ -14222,23 +14512,52 @@
       let wfSavedStepId = null;
       let wfComposingEl = null;
       let docShortcutPopoverPinned = false;
+      let activeDocToolbarMenu = null; // null | 'color' | 'size' | 'style'
+
+      // Multi-Node Selection State (RemNote / Notion style)
+      const selectedStepIds = new Set();
+      let selectionAnchorId = null;
+      let selectionFocusId = null;
+      let wfDragSelect = { active: false, startStepId: null, isMulti: false };
+      let wfJustFinishedMultiDrag = false;
 
       const WF_CHECK_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`;
-      const DOC_FMT_COLORS = [
-        { hex: '#111827', label: 'Black' },
-        { hex: '#DC2626', label: 'Red' },
-        { hex: '#D97706', label: 'Orange' },
-        { hex: '#059669', label: 'Green' },
-        { hex: '#2563EB', label: 'Blue' },
-        { hex: '#7C3AED', label: 'Purple' },
-        { hex: '#64748B', label: 'Gray' }
+      const DOC_QUICK_COLORS_STORAGE_KEY = 'vibe_doc_quick_colors_v1';
+      const DOC_QUICK_COLORS_DEFAULT = ['#111827', '#DC2626', '#EA580C', '#059669', '#2563EB', '#7C3AED', '#64748B'];
+      const DOC_EXTENDED_COLORS = [
+        '#111827', '#991B1B', '#9A3412', '#065F46', '#1E40AF', '#5B21B6', '#831843',
+        '#374151', '#DC2626', '#EA580C', '#059669', '#2563EB', '#7C3AED', '#DB2777',
+        '#64748B', '#EF4444', '#F59E0B', '#10B981', '#0284C7', '#8B5CF6', '#EC4899',
+        '#94A3B8', '#E11D48', '#CA8A04', '#0D9488', '#0891B2', '#6366F1', '#92400E'
       ];
-      const DOC_FMT_SIZES = [
-        { key: 'sm', label: 'S', i18n: 'docFmtSizeSm' },
-        { key: 'md', label: 'M', i18n: 'docFmtSizeMd' },
-        { key: 'lg', label: 'L', i18n: 'docFmtSizeLg' },
-        { key: 'h', label: 'H', i18n: 'docFmtSizeH' }
-      ];
+      let docQuickColors = (() => {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(DOC_QUICK_COLORS_STORAGE_KEY) || 'null');
+          if (Array.isArray(parsed) && parsed.length === 7 && parsed.every(c => /^#[0-9A-F]{6}$/i.test(String(c)))) {
+            return parsed.map(c => String(c).toUpperCase());
+          }
+        } catch (_) {}
+        return [...DOC_QUICK_COLORS_DEFAULT];
+      })();
+
+      function recordDocRecentColor(hex) {
+        const clean = wfNormalizeColorHex(hex);
+        if (!clean || clean === '#111827') return;
+        const idx = docQuickColors.findIndex(c => c.toUpperCase() === clean);
+        if (idx !== -1) return;
+        docQuickColors = ['#111827', clean, ...docQuickColors.slice(1, 6)];
+        try { localStorage.setItem(DOC_QUICK_COLORS_STORAGE_KEY, JSON.stringify(docQuickColors)); } catch (_) {}
+        const strip = $('docColorQuickStrip');
+        if (strip) {
+          strip.innerHTML = docQuickColors.map(c => `
+            <button type="button" class="doc-color-swatch" data-fmt-color="${c}"
+              style="--swatch-color:${c};"
+              onmousedown="event.preventDefault()" onpointerdown="event.preventDefault()"
+              onclick="docFormatColor('${c}', { closeMenu: true })"
+              title="${c}" aria-label="${esc(t('docFmtColor'))}: ${c}"></button>
+          `).join('');
+        }
+      }
 
       function wfNormalizeColorHex(rawColor) {
         const s = String(rawColor || '').trim();
@@ -14591,98 +14910,281 @@
         }
       }
 
+      function wfStripInlineColorTags(rawHtml) {
+        if (!rawHtml) return '';
+        const host = document.createElement('div');
+        host.innerHTML = rawHtml;
+        host.querySelectorAll('span, font').forEach(node => {
+          if (node.tagName === 'FONT') node.removeAttribute('color');
+          if (node.style) node.style.color = '';
+          if (!node.getAttribute('style') || !node.getAttribute('style').trim()) {
+            const frag = document.createDocumentFragment();
+            while (node.firstChild) frag.appendChild(node.firstChild);
+            node.replaceWith(frag);
+          }
+        });
+        return wfSanitizeInlineHtml(host.innerHTML);
+      }
+
+      function wfStripInlineBoldTags(rawHtml) {
+        if (!rawHtml) return '';
+        const host = document.createElement('div');
+        host.innerHTML = rawHtml;
+        host.querySelectorAll('b, strong').forEach(node => {
+          const frag = document.createDocumentFragment();
+          while (node.firstChild) frag.appendChild(node.firstChild);
+          node.replaceWith(frag);
+        });
+        return wfSanitizeInlineHtml(host.innerHTML);
+      }
+
+      function wfGetVisibleStepIds(noteId) {
+        const note = notes.find(n => n.id === noteId);
+        if (!note || !Array.isArray(note.steps) || note.steps.length === 0) return [];
+        const meta = computeWorkflowMeta(note.steps);
+        return note.steps.filter((_, idx) => meta[idx]?.visible).map(s => s.id);
+      }
+
+      function wfGetSelectedSteps(noteId) {
+        const note = notes.find(n => n.id === noteId);
+        if (!note || !Array.isArray(note.steps) || selectedStepIds.size === 0) return null;
+        const matched = note.steps.filter(s => selectedStepIds.has(s.id));
+        if (matched.length === 0) return null;
+        return { note, steps: matched };
+      }
+
+      function wfSyncMultiSelectDom(noteId) {
+        const box = $('lightboxStepsBox');
+        if (box) {
+          box.querySelectorAll('.wf-node-row').forEach(row => {
+            const sid = row.dataset.stepRowId;
+            row.classList.toggle('is-multi-selected', Boolean(sid && selectedStepIds.has(sid)));
+          });
+        }
+        const badge = $('wfMultiSelBadge');
+        if (badge) {
+          const count = selectedStepIds.size;
+          badge.classList.toggle('is-visible', count > 0);
+          badge.textContent = count > 0 ? t('wfSelectedCount', count) : '';
+        }
+        if (noteId) updateDocFormatToolbarState(noteId);
+      }
+
+      function wfClearMultiSelection(noteId = activeNoteDocId || activeLightboxNoteId) {
+        const hadAny = selectedStepIds.size > 0;
+        selectedStepIds.clear();
+        selectionAnchorId = null;
+        selectionFocusId = null;
+        const canvas = $('wfOutlineCanvas');
+        if (canvas) canvas.classList.remove('is-multi-selecting');
+        if (hadAny) wfSyncMultiSelectDom(noteId);
+      }
+
+      function wfSelectStepRange(noteId, anchorId, targetId) {
+        const vis = wfGetVisibleStepIds(noteId);
+        if (!vis.length) return;
+        const i1 = vis.indexOf(anchorId);
+        const i2 = vis.indexOf(targetId);
+        if (i1 === -1 || i2 === -1) return;
+        const start = Math.min(i1, i2);
+        const end = Math.max(i1, i2);
+        selectedStepIds.clear();
+        for (let i = start; i <= end; i++) selectedStepIds.add(vis[i]);
+        selectionAnchorId = anchorId;
+        selectionFocusId = targetId;
+        wfActiveStepId = targetId;
+        wfSyncMultiSelectDom(noteId);
+      }
+
+      function wfStepMultiSelectionByArrow(noteId, direction, fallbackStepId = null) {
+        const vis = wfGetVisibleStepIds(noteId);
+        if (!vis.length) return false;
+        let anchor = selectionAnchorId;
+        let focus = selectionFocusId;
+        if (selectedStepIds.size === 0) {
+          const base = (fallbackStepId && vis.includes(fallbackStepId))
+            ? fallbackStepId
+            : (wfActiveStepId && vis.includes(wfActiveStepId) ? wfActiveStepId : vis[0]);
+          anchor = base;
+          focus = base;
+        }
+        const curIdx = vis.indexOf(focus);
+        const nextIdx = Math.max(0, Math.min(vis.length - 1, (curIdx === -1 ? 0 : curIdx) + direction));
+        const nextFocusId = vis[nextIdx];
+        window.getSelection()?.removeAllRanges();
+        if (document.activeElement?.closest?.('.wf-node-input')) {
+          document.activeElement.blur();
+        }
+        wfSelectStepRange(noteId, anchor, nextFocusId);
+        const row = $('lightboxStepsBox')?.querySelector(`.wf-node-row[data-step-row-id="${CSS.escape(nextFocusId)}"]`);
+        if (row) row.scrollIntoView({ block: 'nearest' });
+        return true;
+      }
+
       function renderDocFormatToolbarHtml() {
         const isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || '');
         const mod = isMac ? '⌘' : 'Ctrl';
         const alt = isMac ? '⌥' : 'Alt';
 
-        const colorDotsHtml = DOC_FMT_COLORS.map(c => `
-          <button type="button" class="doc-fmt-color-dot" data-fmt-color="${c.hex}"
-            style="--dot-color:${c.hex};"
+        const quickSwatchesHtml = docQuickColors.map(c => `
+          <button type="button" class="doc-color-swatch" data-fmt-color="${c}"
+            style="--swatch-color:${c};"
             onmousedown="event.preventDefault()" onpointerdown="event.preventDefault()"
-            onclick="docFormatColor('${c.hex}')"
-            aria-label="${esc(t('docFmtColor'))}: ${c.label}"></button>
+            onclick="docFormatColor('${c}', { closeMenu: true })"
+            title="${c}" aria-label="${esc(t('docFmtColor'))}: ${c}"></button>
         `).join('');
 
-        const sizeBtnsHtml = DOC_FMT_SIZES.map(sz => `
-          <button type="button" class="doc-fmt-btn" data-fmt-size="${sz.key}"
+        const extendedSwatchesHtml = DOC_EXTENDED_COLORS.map(c => `
+          <button type="button" class="doc-color-swatch" data-fmt-color="${c}"
+            style="--swatch-color:${c};"
             onmousedown="event.preventDefault()" onpointerdown="event.preventDefault()"
-            onclick="docFormatFontSize('${sz.key}')"
-            title="${esc(t(sz.i18n))}" aria-label="${esc(t(sz.i18n))}">${sz.label}</button>
+            onclick="docFormatColor('${c}', { fromExtended: true, closeMenu: true })"
+            title="${c}" aria-label="${esc(t('docFmtColor'))}: ${c}"></button>
+        `).join('');
+
+        const sizeItemsHtml = DOC_FONT_SIZES.map(px => `
+          <button type="button" class="doc-menu-item" data-fmt-size="${px}"
+            onmousedown="event.preventDefault()" onpointerdown="event.preventDefault()"
+            onclick="docFormatFontSize(${px})">
+            <span class="doc-menu-item-left">
+              <span style="font-variant-numeric:tabular-nums;font-weight:600;">${px}</span>
+              ${px === 17 ? `<span class="doc-menu-default-tag">(${esc(t('docDefaultTag'))})</span>` : ''}
+            </span>
+            <span class="doc-menu-check" aria-hidden="true">✓</span>
+          </button>
         `).join('');
 
         return `
           <div class="doc-format-toolbar" id="docFormatToolbar" role="toolbar" aria-label="Formatting toolbar">
-            <div class="doc-fmt-left">
-              <button type="button" id="docFmtBoldBtn" class="doc-fmt-btn doc-fmt-bold-btn"
+            <button type="button" id="docFmtBoldBtn" class="doc-fmt-btn doc-fmt-bold-btn"
+              onmousedown="event.preventDefault()" onpointerdown="event.preventDefault()"
+              onclick="docFormatBold()"
+              title="${esc(t('docFmtBold'))}" aria-label="${esc(t('docFmtBold'))}">B</button>
+
+            <div class="doc-fmt-dropdown ${activeDocToolbarMenu === 'color' ? 'is-open' : ''}" id="docFmtColorDrop">
+              <button type="button" id="docFmtColorTrigger" class="doc-fmt-btn doc-color-trigger"
                 onmousedown="event.preventDefault()" onpointerdown="event.preventDefault()"
-                onclick="docFormatBold()"
-                title="${esc(t('docFmtBold'))}" aria-label="${esc(t('docFmtBold'))}">B</button>
-              <span class="doc-fmt-sep" aria-hidden="true"></span>
-              <div class="doc-fmt-colors" role="group" aria-label="${esc(t('docFmtColor'))}">
-                ${colorDotsHtml}
-              </div>
-              <span class="doc-fmt-sep" aria-hidden="true"></span>
-              <div class="doc-fmt-seg" role="group" aria-label="Font size">
-                ${sizeBtnsHtml}
-              </div>
-              <span class="doc-fmt-sep" aria-hidden="true"></span>
-              <div class="doc-fmt-seg" role="group" aria-label="Node style">
-                <button type="button" class="doc-fmt-btn" data-fmt-style="bullet"
-                  onmousedown="event.preventDefault()" onpointerdown="event.preventDefault()"
-                  onclick="docFormatNodeStyle('bullet')"
-                  title="${esc(t('docFmtBullet'))}" aria-label="${esc(t('docFmtBullet'))}">•</button>
-                <button type="button" class="doc-fmt-btn" data-fmt-style="checkbox"
-                  onmousedown="event.preventDefault()" onpointerdown="event.preventDefault()"
-                  onclick="docFormatNodeStyle('checkbox')"
-                  title="${esc(t('docFmtCheck'))}" aria-label="${esc(t('docFmtCheck'))}">○</button>
-                <button type="button" class="doc-fmt-btn" data-fmt-style="none"
-                  onmousedown="event.preventDefault()" onpointerdown="event.preventDefault()"
-                  onclick="docFormatNodeStyle('none')"
-                  title="${esc(t('docFmtNone'))}" aria-label="${esc(t('docFmtNone'))}">T</button>
+                onclick="toggleDocToolbarMenu('color', event)"
+                aria-expanded="${activeDocToolbarMenu === 'color' ? 'true' : 'false'}"
+                title="${esc(t('docFmtColor'))}" aria-label="${esc(t('docFmtColor'))}">
+                <span class="doc-color-a-wrap">
+                  <span class="doc-color-a-glyph">A</span>
+                  <span id="docFmtColorBar" class="doc-color-a-bar" style="--active-color:#111827;"></span>
+                </span>
+                <span class="doc-fmt-caret" aria-hidden="true">▾</span>
+              </button>
+              <div class="doc-fmt-popover doc-color-popover" role="dialog" aria-label="${esc(t('docFmtColor'))}">
+                <div class="doc-color-sec-label">${esc(t('docQuickColors'))}</div>
+                <div class="doc-color-quick-strip" id="docColorQuickStrip">
+                  ${quickSwatchesHtml}
+                </div>
+                <div class="doc-color-sec-label">${esc(t('docMoreColors'))}</div>
+                <div class="doc-color-grid">
+                  ${extendedSwatchesHtml}
+                </div>
+                <div class="doc-color-footer">
+                  <label class="doc-color-custom-lbl" onmousedown="wfSaveActiveSelection()">
+                    <span aria-hidden="true">🎨</span>
+                    <span>${esc(t('docCustomColor'))}</span>
+                    <input type="color" id="docCustomColorInput" class="doc-color-native-input" value="#2563EB"
+                      oninput="docFormatColor(this.value, { fromExtended: true, closeMenu: false })"
+                      onchange="docFormatColor(this.value, { fromExtended: true, closeMenu: true })">
+                  </label>
+                  <button type="button" class="doc-color-reset-btn"
+                    onmousedown="event.preventDefault()" onpointerdown="event.preventDefault()"
+                    onclick="docFormatColor('#111827', { closeMenu: true })">${esc(t('docResetColor'))}</button>
+                </div>
               </div>
             </div>
+
+            <div class="doc-fmt-dropdown ${activeDocToolbarMenu === 'size' ? 'is-open' : ''}" id="docFmtSizeDrop">
+              <button type="button" id="docFmtSizeTrigger" class="doc-fmt-btn doc-size-trigger"
+                onmousedown="event.preventDefault()" onpointerdown="event.preventDefault()"
+                onclick="toggleDocToolbarMenu('size', event)"
+                aria-expanded="${activeDocToolbarMenu === 'size' ? 'true' : 'false'}"
+                title="${esc(t('docFmtSize'))}" aria-label="${esc(t('docFmtSize'))}">
+                <span id="docFmtSizeVal">17</span>
+                <span class="doc-fmt-caret" aria-hidden="true">▾</span>
+              </button>
+              <div class="doc-fmt-popover doc-size-popover doc-menu-list" role="menu" aria-label="${esc(t('docFmtSize'))}">
+                ${sizeItemsHtml}
+              </div>
+            </div>
+
+            <div class="doc-fmt-dropdown ${activeDocToolbarMenu === 'style' ? 'is-open' : ''}" id="docFmtStyleDrop">
+              <button type="button" id="docFmtStyleTrigger" class="doc-fmt-btn doc-style-trigger"
+                onmousedown="event.preventDefault()" onpointerdown="event.preventDefault()"
+                onclick="toggleDocToolbarMenu('style', event)"
+                aria-expanded="${activeDocToolbarMenu === 'style' ? 'true' : 'false'}"
+                title="${esc(t('docFmtStyle'))}" aria-label="${esc(t('docFmtStyle'))}">
+                <span id="docFmtStyleGlyph" class="doc-style-glyph">•</span>
+                <span class="doc-fmt-caret" aria-hidden="true">▾</span>
+              </button>
+              <div class="doc-fmt-popover doc-style-popover doc-menu-list" role="menu" aria-label="${esc(t('docFmtStyle'))}">
+                <button type="button" class="doc-menu-item" data-fmt-style="bullet"
+                  onmousedown="event.preventDefault()" onpointerdown="event.preventDefault()"
+                  onclick="docFormatNodeStyle('bullet')">
+                  <span class="doc-menu-item-left"><span class="doc-menu-item-icon">•</span><span>${esc(t('docFmtBullet'))}</span></span>
+                  <span class="doc-menu-check" aria-hidden="true">✓</span>
+                </button>
+                <button type="button" class="doc-menu-item" data-fmt-style="checkbox"
+                  onmousedown="event.preventDefault()" onpointerdown="event.preventDefault()"
+                  onclick="docFormatNodeStyle('checkbox')">
+                  <span class="doc-menu-item-left"><span class="doc-menu-item-icon">○</span><span>${esc(t('docFmtCheck'))}</span></span>
+                  <span class="doc-menu-check" aria-hidden="true">✓</span>
+                </button>
+                <button type="button" class="doc-menu-item" data-fmt-style="none"
+                  onmousedown="event.preventDefault()" onpointerdown="event.preventDefault()"
+                  onclick="docFormatNodeStyle('none')">
+                  <span class="doc-menu-item-left"><span class="doc-menu-item-icon">T</span><span>${esc(t('docFmtNone'))}</span></span>
+                  <span class="doc-menu-check" aria-hidden="true">✓</span>
+                </button>
+              </div>
+            </div>
+
             <div class="doc-shortcut-wrap ${docShortcutPopoverPinned ? 'is-pinned' : ''}" id="docShortcutWrap">
               <button type="button" id="docShortcutBtn" class="doc-shortcut-btn"
                 onmousedown="event.preventDefault()" onpointerdown="event.preventDefault()"
                 onclick="toggleDocShortcutPopover(event)"
+                title="${esc(t('docShortcutsTitle'))}"
+                aria-label="${esc(t('docShortcutsTitle'))}"
                 aria-expanded="${docShortcutPopoverPinned ? 'true' : 'false'}"
                 aria-controls="docShortcutPopover">
-                <span aria-hidden="true">⌨️</span><span class="doc-shortcut-lbl">${esc(t('docShortcutsBtn'))}</span>
+                <span aria-hidden="true">⌨️</span>
               </button>
-              <div id="docShortcutPopover" class="doc-shortcut-popover" role="dialog" aria-label="${esc(t('docShortcutsTitle'))}" onmousedown="event.preventDefault()">
+              <div id="docShortcutPopover" class="shortcuts-popover doc-shortcut-popover" role="dialog" aria-label="${esc(t('docShortcutsTitle'))}" onmousedown="event.preventDefault()">
                 <div class="doc-sc-title">
                   <span>${esc(t('docShortcutsTitle'))}</span>
-                  <kbd style="font-size:10px;padding:1px 5px;border-radius:4px;background:#F1F5F9;color:#64748B;border:1px solid #E2E8F0;">${mod}+/</kbd>
+                  <span class="shortcuts-keys"><kbd>${mod}</kbd><span>+</span><kbd>/</kbd></span>
                 </div>
                 <div class="doc-sc-list">
-                  <div class="doc-sc-row">
-                    <span class="doc-sc-keys"><kbd>${mod}</kbd>+<kbd>Enter</kbd></span>
-                    <span class="doc-sc-desc">${esc(t('scToggleCheck'))}</span>
+                  <div class="shortcuts-row">
+                    <span class="shortcuts-desc">${esc(t('scToggleCheck'))}</span>
+                    <span class="shortcuts-keys"><kbd>${mod}</kbd><span>+</span><kbd>Enter</kbd></span>
                   </div>
-                  <div class="doc-sc-row">
-                    <span class="doc-sc-keys"><kbd>${alt}</kbd>+<kbd>O</kbd> / <kbd>${mod}</kbd>+<kbd>.</kbd></span>
-                    <span class="doc-sc-desc">${esc(t('scCycleStyle'))}</span>
+                  <div class="shortcuts-row">
+                    <span class="shortcuts-desc">${esc(t('scCycleStyle'))}</span>
+                    <span class="shortcuts-keys"><kbd>${alt}</kbd><span>+</span><kbd>O</kbd></span>
                   </div>
-                  <div class="doc-sc-row">
-                    <span class="doc-sc-keys"><kbd>[] </kbd> / <kbd>o </kbd></span>
-                    <span class="doc-sc-desc">${esc(t('scTriggerCheck'))}</span>
+                  <div class="shortcuts-row">
+                    <span class="shortcuts-desc">${esc(t('scTriggerStart'))}</span>
+                    <span class="shortcuts-keys"><kbd>[]</kbd><span>/</span><kbd>-</kbd></span>
                   </div>
-                  <div class="doc-sc-row">
-                    <span class="doc-sc-keys"><kbd>- </kbd> / <kbd>* </kbd></span>
-                    <span class="doc-sc-desc">${esc(t('scTriggerBullet'))}</span>
+                  <div class="shortcuts-row">
+                    <span class="shortcuts-desc">${esc(t('scIndent'))}</span>
+                    <span class="shortcuts-keys"><kbd>Tab</kbd><span>/</span><kbd>⇧Tab</kbd></span>
                   </div>
-                  <div class="doc-sc-row">
-                    <span class="doc-sc-keys"><kbd>Tab</kbd> / <kbd>⇧Tab</kbd></span>
-                    <span class="doc-sc-desc">${esc(t('scIndent'))}</span>
+                  <div class="shortcuts-row">
+                    <span class="shortcuts-desc">${esc(t('scMultiSelect'))}</span>
+                    <span class="shortcuts-keys"><kbd>Shift</kbd><span>+</span><kbd>↑↓</kbd></span>
                   </div>
-                  <div class="doc-sc-row">
-                    <span class="doc-sc-keys"><kbd>${mod}</kbd>+<kbd>B</kbd></span>
-                    <span class="doc-sc-desc">${esc(t('scBold'))}</span>
+                  <div class="shortcuts-row">
+                    <span class="shortcuts-desc">${esc(t('scBold'))}</span>
+                    <span class="shortcuts-keys"><kbd>${mod}</kbd><span>+</span><kbd>B</kbd></span>
                   </div>
-                  <div class="doc-sc-row">
-                    <span class="doc-sc-keys"><kbd>${mod}</kbd>+<kbd>/</kbd></span>
-                    <span class="doc-sc-desc">${esc(t('scHelp'))}</span>
+                  <div class="shortcuts-row">
+                    <span class="shortcuts-desc">${esc(t('scHelp'))}</span>
+                    <span class="shortcuts-keys"><kbd>${mod}</kbd><span>+</span><kbd>/</kbd></span>
                   </div>
                 </div>
               </div>
@@ -14691,8 +15193,43 @@
         `;
       }
 
+      function syncDocToolbarMenusDom() {
+        const map = {
+          color: { drop: 'docFmtColorDrop', trig: 'docFmtColorTrigger' },
+          size: { drop: 'docFmtSizeDrop', trig: 'docFmtSizeTrigger' },
+          style: { drop: 'docFmtStyleDrop', trig: 'docFmtStyleTrigger' }
+        };
+        Object.entries(map).forEach(([key, ids]) => {
+          const open = activeDocToolbarMenu === key;
+          const drop = $(ids.drop);
+          const trig = $(ids.trig);
+          if (drop) drop.classList.toggle('is-open', open);
+          if (trig) trig.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+      }
+
+      function toggleDocToolbarMenu(menu, e) {
+        if (e) { e.preventDefault(); e.stopPropagation(); }
+        closeDocShortcutPopover();
+        wfSaveActiveSelection();
+        activeDocToolbarMenu = activeDocToolbarMenu === menu ? null : menu;
+        syncDocToolbarMenusDom();
+      }
+
+      function closeAllDocToolbarMenus() {
+        if (activeDocToolbarMenu) {
+          activeDocToolbarMenu = null;
+          syncDocToolbarMenusDom();
+        }
+        closeDocShortcutPopover();
+      }
+
       function toggleDocShortcutPopover(e) {
         if (e) { e.preventDefault(); e.stopPropagation(); }
+        if (activeDocToolbarMenu) {
+          activeDocToolbarMenu = null;
+          syncDocToolbarMenusDom();
+        }
         docShortcutPopoverPinned = !docShortcutPopoverPinned;
         const wrap = $('docShortcutWrap');
         const btn = $('docShortcutBtn');
@@ -14713,8 +15250,9 @@
         const bar = $('wfMobileToolbar');
         if (!bar) return;
         const note = notes.find(n => n.id === noteId);
-        const activeStep = (note?.steps || []).find(s => s.id === wfActiveStepId);
-        const curStyle = activeStep ? (activeStep.style || 'checkbox') : 'bullet';
+        const selPack = wfGetSelectedSteps(noteId);
+        const refStep = selPack ? selPack.steps[0] : (note?.steps || []).find(s => s.id === wfActiveStepId);
+        const curStyle = refStep ? (refStep.style || 'checkbox') : 'bullet';
         bar.querySelectorAll('[data-mtb-style]').forEach(btn => {
           btn.classList.toggle('active', btn.dataset.mtbStyle === curStyle);
         });
@@ -14724,34 +15262,52 @@
         const tb = $('docFormatToolbar');
         if (!tb) return;
         const note = notes.find(n => n.id === noteId);
-        const activeStep = (note?.steps || []).find(s => s.id === wfActiveStepId);
-        const curStyle = activeStep ? (activeStep.style || 'checkbox') : 'bullet';
-        const curSize = activeStep ? (activeStep.fontSize || 'md') : 'md';
-        let curColor = activeStep?.color || '#111827';
-        let isBold = Boolean(activeStep?.bold);
+        const selPack = wfGetSelectedSteps(noteId);
+        const refStep = selPack ? selPack.steps[0] : (note?.steps || []).find(s => s.id === wfActiveStepId);
+        const curStyle = refStep ? (refStep.style || 'checkbox') : 'bullet';
+        const curSize = refStep ? wfNormalizeFontSize(refStep.fontSize) : 17;
+        let curColor = refStep?.color || '#111827';
+        let isBold = selPack ? selPack.steps.every(s => Boolean(s.bold)) : Boolean(refStep?.bold);
 
-        const sel = window.getSelection();
-        if (sel && sel.rangeCount > 0) {
-          const anchorEl = sel.anchorNode?.nodeType === Node.ELEMENT_NODE
-            ? sel.anchorNode
-            : sel.anchorNode?.parentElement;
-          if (anchorEl?.closest?.('.wf-node-input')) {
-            try {
-              if (document.queryCommandState('bold')) isBold = true;
-              const cmdColor = wfNormalizeColorHex(document.queryCommandValue('foreColor'));
-              if (cmdColor) curColor = cmdColor;
-            } catch (_) {}
+        if (!selPack) {
+          const sel = window.getSelection();
+          if (sel && sel.rangeCount > 0) {
+            const anchorEl = sel.anchorNode?.nodeType === Node.ELEMENT_NODE
+              ? sel.anchorNode
+              : sel.anchorNode?.parentElement;
+            if (anchorEl?.closest?.('.wf-node-input')) {
+              try {
+                if (document.queryCommandState('bold')) isBold = true;
+                const cmdColor = wfNormalizeColorHex(document.queryCommandValue('foreColor'));
+                if (cmdColor) curColor = cmdColor;
+              } catch (_) {}
+            }
           }
         }
 
         const boldBtn = $('docFmtBoldBtn');
         if (boldBtn) boldBtn.classList.toggle('is-active', isBold);
-        tb.querySelectorAll('[data-fmt-color]').forEach(dot => {
-          dot.classList.toggle('is-active', dot.dataset.fmtColor.toUpperCase() === curColor.toUpperCase());
+
+        const colorBar = $('docFmtColorBar');
+        if (colorBar) colorBar.style.setProperty('--active-color', curColor);
+        const customInput = $('docCustomColorInput');
+        if (customInput && /^#[0-9A-F]{6}$/i.test(curColor)) {
+          customInput.value = curColor.toLowerCase();
+        }
+        tb.querySelectorAll('[data-fmt-color]').forEach(sw => {
+          sw.classList.toggle('is-active', sw.dataset.fmtColor.toUpperCase() === curColor.toUpperCase());
         });
+
+        const sizeVal = $('docFmtSizeVal');
+        if (sizeVal) sizeVal.textContent = String(curSize);
         tb.querySelectorAll('[data-fmt-size]').forEach(btn => {
-          btn.classList.toggle('is-active', btn.dataset.fmtSize === curSize);
+          btn.classList.toggle('is-active', Number(btn.dataset.fmtSize) === curSize);
         });
+
+        const styleGlyph = $('docFmtStyleGlyph');
+        if (styleGlyph) {
+          styleGlyph.textContent = curStyle === 'checkbox' ? '○' : (curStyle === 'none' ? 'T' : '•');
+        }
         tb.querySelectorAll('[data-fmt-style]').forEach(btn => {
           btn.classList.toggle('is-active', btn.dataset.fmtStyle === curStyle);
         });
@@ -14762,6 +15318,9 @@
         const box = $('lightboxStepsBox');
         if (!box) return null;
         let el = document.activeElement?.closest?.('.wf-node-input');
+        if (!el && wfSavedStepId) {
+          el = box.querySelector(`.wf-node-input[data-step-id="${CSS.escape(wfSavedStepId)}"]`);
+        }
         if (!el && wfActiveStepId) {
           el = box.querySelector(`.wf-node-input[data-step-id="${CSS.escape(wfActiveStepId)}"]`);
         }
@@ -14794,6 +15353,34 @@
       function docFormatBold() {
         const noteId = activeNoteDocId || activeLightboxNoteId;
         if (!noteId) return;
+
+        // Multi-node batch bold toggle
+        const selPack = wfGetSelectedSteps(noteId);
+        if (selPack) {
+          const nextBold = !selPack.steps.every(s => Boolean(s.bold));
+          const box = $('lightboxStepsBox');
+          selPack.steps.forEach(step => {
+            step.bold = nextBold;
+            if (!nextBold && step.html) {
+              const stripped = wfStripInlineBoldTags(step.html);
+              step.html = (stripped && stripped !== esc(step.text || '')) ? stripped : '';
+            }
+            const row = box?.querySelector(`.wf-node-row[data-step-row-id="${CSS.escape(step.id)}"]`);
+            if (row) {
+              row.classList.toggle('is-bold', nextBold);
+              if (!nextBold) {
+                const ed = row.querySelector('.wf-node-input');
+                if (ed) ed.innerHTML = step.html ? wfSanitizeInlineHtml(step.html) : esc(step.text || '');
+              }
+            }
+          });
+          selPack.note.updatedAt = new Date().toISOString();
+          haptic(4);
+          updateDocFormatToolbarState(noteId);
+          scheduleWfSave(noteId);
+          return;
+        }
+
         const resolved = wfResolveActiveEditor(noteId);
         if (!resolved) return;
         const { el, hasRangeSelection } = resolved;
@@ -14814,7 +15401,14 @@
           ctx.step.bold = !ctx.step.bold;
           const row = el.closest('.wf-node-row');
           if (row) row.classList.toggle('is-bold', ctx.step.bold);
-          wfSyncStepFromDom(ctx.step, el);
+          if (!ctx.step.bold && ctx.step.html) {
+            const stripped = wfStripInlineBoldTags(ctx.step.html);
+            ctx.step.html = (stripped && stripped !== esc(ctx.step.text || '')) ? stripped : '';
+            el.innerHTML = ctx.step.html ? wfSanitizeInlineHtml(ctx.step.html) : esc(ctx.step.text || '');
+            wfSetCaretCharOffset(el, 'end');
+          } else {
+            wfSyncStepFromDom(ctx.step, el);
+          }
         }
         ctx.note.updatedAt = new Date().toISOString();
         wfSaveActiveSelection();
@@ -14822,10 +15416,40 @@
         scheduleWfSave(noteId);
       }
 
-      function docFormatColor(hex) {
+      function docFormatColor(hex, opts = {}) {
         const noteId = activeNoteDocId || activeLightboxNoteId;
         if (!noteId) return;
         const cleanHex = wfNormalizeColorHex(hex) || '#111827';
+        if (opts.fromExtended) recordDocRecentColor(cleanHex);
+
+        // Multi-node batch color
+        const selPack = wfGetSelectedSteps(noteId);
+        if (selPack) {
+          const storedColor = cleanHex === '#111827' ? '' : cleanHex;
+          const box = $('lightboxStepsBox');
+          selPack.steps.forEach(step => {
+            step.color = storedColor;
+            if (step.html) {
+              const stripped = wfStripInlineColorTags(step.html);
+              step.html = (stripped && stripped !== esc(step.text || '')) ? stripped : '';
+            }
+            const ed = box?.querySelector(`.wf-node-input[data-step-id="${CSS.escape(step.id)}"]`);
+            if (ed) {
+              ed.style.color = storedColor || '';
+              ed.innerHTML = step.html ? wfSanitizeInlineHtml(step.html) : esc(step.text || '');
+            }
+          });
+          selPack.note.updatedAt = new Date().toISOString();
+          haptic(4);
+          if (opts.closeMenu) {
+            activeDocToolbarMenu = null;
+            syncDocToolbarMenusDom();
+          }
+          updateDocFormatToolbarState(noteId);
+          scheduleWfSave(noteId);
+          return;
+        }
+
         const resolved = wfResolveActiveEditor(noteId);
         if (!resolved) return;
         const { el, hasRangeSelection } = resolved;
@@ -14848,18 +15472,52 @@
         } else {
           ctx.step.color = cleanHex === '#111827' ? '' : cleanHex;
           el.style.color = ctx.step.color || '';
-          wfSyncStepFromDom(ctx.step, el);
+          if (ctx.step.html) {
+            const stripped = wfStripInlineColorTags(ctx.step.html);
+            ctx.step.html = (stripped && stripped !== esc(ctx.step.text || '')) ? stripped : '';
+            el.innerHTML = ctx.step.html ? wfSanitizeInlineHtml(ctx.step.html) : esc(ctx.step.text || '');
+            wfSetCaretCharOffset(el, 'end');
+          } else {
+            wfSyncStepFromDom(ctx.step, el);
+          }
         }
         ctx.note.updatedAt = new Date().toISOString();
         wfSaveActiveSelection();
+        if (opts.closeMenu) {
+          activeDocToolbarMenu = null;
+          syncDocToolbarMenusDom();
+        }
         updateDocFormatToolbarState(noteId);
         scheduleWfSave(noteId);
       }
 
-      function docFormatFontSize(sizeKey) {
+      function docFormatFontSize(sizePx) {
         const noteId = activeNoteDocId || activeLightboxNoteId;
         if (!noteId) return;
-        const safeSize = (sizeKey === 'sm' || sizeKey === 'md' || sizeKey === 'lg' || sizeKey === 'h') ? sizeKey : 'md';
+        const safeSize = wfNormalizeFontSize(sizePx);
+
+        // Multi-node batch font size
+        const selPack = wfGetSelectedSteps(noteId);
+        if (selPack) {
+          const box = $('lightboxStepsBox');
+          selPack.steps.forEach(step => {
+            step.fontSize = safeSize;
+            const row = box?.querySelector(`.wf-node-row[data-step-row-id="${CSS.escape(step.id)}"]`);
+            if (row) {
+              row.style.setProperty('--node-fs', `${safeSize}px`);
+              row.dataset.size = String(safeSize);
+              row.dataset.sizeHeading = safeSize >= 24 ? 'true' : 'false';
+            }
+          });
+          selPack.note.updatedAt = new Date().toISOString();
+          activeDocToolbarMenu = null;
+          syncDocToolbarMenusDom();
+          haptic(4);
+          updateDocFormatToolbarState(noteId);
+          scheduleWfSave(noteId);
+          return;
+        }
+
         const resolved = wfResolveActiveEditor(noteId);
         if (!resolved) return;
         const { el } = resolved;
@@ -14875,8 +15533,14 @@
 
         ctx.step.fontSize = safeSize;
         const row = el.closest('.wf-node-row');
-        if (row) row.dataset.size = safeSize;
+        if (row) {
+          row.style.setProperty('--node-fs', `${safeSize}px`);
+          row.dataset.size = String(safeSize);
+          row.dataset.sizeHeading = safeSize >= 24 ? 'true' : 'false';
+        }
         ctx.note.updatedAt = new Date().toISOString();
+        activeDocToolbarMenu = null;
+        syncDocToolbarMenusDom();
         haptic(4);
         updateDocFormatToolbarState(noteId);
         scheduleWfSave(noteId);
@@ -14886,6 +15550,26 @@
         const noteId = activeNoteDocId || activeLightboxNoteId;
         if (!noteId) return;
         if (style !== 'bullet' && style !== 'checkbox' && style !== 'none') return;
+
+        // Multi-node batch list marker switch
+        const selPack = wfGetSelectedSteps(noteId);
+        if (selPack) {
+          selPack.steps.forEach(step => {
+            step.style = style;
+            if (style !== 'checkbox') {
+              step.done = false;
+              step.completed = false;
+            }
+          });
+          selPack.note.updatedAt = new Date().toISOString();
+          activeDocToolbarMenu = null;
+          syncDocToolbarMenusDom();
+          haptic(5);
+          commitLocalChange({ noteId, skipRender: true });
+          renderLightboxStepsOutliner(noteId);
+          return;
+        }
+
         const resolved = wfResolveActiveEditor(noteId);
         if (!resolved) return;
         const { el } = resolved;
@@ -14901,9 +15585,130 @@
         }
         ctx.note.updatedAt = new Date().toISOString();
         wfActiveStepId = ctx.step.id;
+        activeDocToolbarMenu = null;
+        syncDocToolbarMenusDom();
         haptic(5);
         commitLocalChange({ noteId, skipRender: true });
         renderLightboxStepsOutliner(noteId, { stepId: ctx.step.id, caret });
+      }
+
+      // Batch Multi-Selection Operations (Tab / Shift+Tab / Ctrl+Enter / Alt+O / Copy / Delete)
+      function wfBatchIndent(noteId, delta) {
+        const selPack = wfGetSelectedSteps(noteId);
+        if (!selPack) return false;
+        const { note, steps } = selPack;
+        let changed = false;
+        if (delta < 0) {
+          steps.forEach(step => {
+            if ((Number(step.indent) || 0) > 0) {
+              step.indent = Math.max(0, (Number(step.indent) || 0) - 1);
+              changed = true;
+            }
+          });
+        } else {
+          steps.forEach(step => {
+            const idx = note.steps.indexOf(step);
+            const maxIndent = idx > 0 ? Math.min(3, (Number(note.steps[idx - 1].indent) || 0) + 1) : 0;
+            if ((Number(step.indent) || 0) < maxIndent) {
+              step.indent = (Number(step.indent) || 0) + 1;
+              if (idx > 0 && note.steps[idx - 1].collapsed) note.steps[idx - 1].collapsed = false;
+              changed = true;
+            }
+          });
+        }
+        if (changed) {
+          note.updatedAt = new Date().toISOString();
+          haptic(4);
+          commitLocalChange({ noteId, skipRender: true });
+          renderLightboxStepsOutliner(noteId);
+        }
+        return true;
+      }
+
+      function wfBatchToggleCheckbox(noteId) {
+        const selPack = wfGetSelectedSteps(noteId);
+        if (!selPack) return false;
+        const { note, steps } = selPack;
+        let celebrate = false;
+        const hasNonCheckbox = steps.some(s => (s.style || 'checkbox') !== 'checkbox');
+        if (hasNonCheckbox) {
+          steps.forEach(s => {
+            s.style = 'checkbox';
+            s.done = false;
+            s.completed = false;
+          });
+          haptic(6); playTickChime();
+        } else {
+          const allDoneNow = steps.every(s => Boolean(s.done ?? s.completed));
+          const nextDone = !allDoneNow;
+          steps.forEach(s => {
+            s.done = nextDone;
+            s.completed = nextDone;
+          });
+          haptic(8); playTickChime();
+          const st = getStepProgressStats(note.steps);
+          celebrate = nextDone && st.hasCheckboxes && st.done === st.total && !note.completed;
+        }
+        note.updatedAt = new Date().toISOString();
+        commitLocalChange({ noteId, skipRender: true });
+        renderLightboxStepsOutliner(noteId);
+        if (celebrate) { burst(); playSuccessChime(); }
+        return true;
+      }
+
+      function wfBatchCycleStyle(noteId) {
+        const selPack = wfGetSelectedSteps(noteId);
+        if (!selPack) return false;
+        const order = ['bullet', 'checkbox', 'none'];
+        const cur = selPack.steps[0].style || 'checkbox';
+        const next = order[(order.indexOf(cur) + 1) % order.length];
+        docFormatNodeStyle(next);
+        playTickChime();
+        return true;
+      }
+
+      function wfFormatStepsForClipboard(steps) {
+        return steps.map(s => {
+          const pad = '  '.repeat(Math.max(0, Number(s.indent) || 0));
+          const st = s.style || 'checkbox';
+          const prefix = st === 'bullet'
+            ? '• '
+            : (st === 'checkbox' ? ((s.done ?? s.completed) ? '- [x] ' : '- [ ] ') : '');
+          return `${pad}${prefix}${s.text || ''}`;
+        }).join('\n');
+      }
+
+      function wfBatchCopySelected(noteId, clipboardEvent = null) {
+        const selPack = wfGetSelectedSteps(noteId);
+        if (!selPack) return false;
+        const text = wfFormatStepsForClipboard(selPack.steps);
+        if (clipboardEvent && clipboardEvent.clipboardData) {
+          clipboardEvent.preventDefault();
+          clipboardEvent.clipboardData.setData('text/plain', text);
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => {});
+        }
+        showToast(t('wfCopiedLines', selPack.steps.length));
+        return true;
+      }
+
+      function wfBatchDeleteSelected(noteId) {
+        const selPack = wfGetSelectedSteps(noteId);
+        if (!selPack) return false;
+        const { note } = selPack;
+        const firstIdx = note.steps.findIndex(s => selectedStepIds.has(s.id));
+        note.steps = note.steps.filter(s => !selectedStepIds.has(s.id));
+        selectedStepIds.clear();
+        selectionAnchorId = null;
+        selectionFocusId = null;
+        note.updatedAt = new Date().toISOString();
+        haptic(6);
+        commitLocalChange({ noteId, skipRender: true });
+        const fallbackStep = note.steps[Math.max(0, firstIdx - 1)] || note.steps[0];
+        const nextFocusId = fallbackStep ? fallbackStep.id : '__draft__';
+        wfActiveStepId = nextFocusId;
+        renderLightboxStepsOutliner(noteId, { stepId: nextFocusId, caret: fallbackStep ? 'end' : 0 });
+        return true;
       }
 
       function renderLightboxStepsOutliner(noteId, focusTarget = null) {
@@ -14912,10 +15717,18 @@
         if (!box || !note) return;
 
         const steps = Array.isArray(note.steps) ? note.steps : [];
+        // Prune any stale IDs in selectedStepIds that no longer exist
+        if (selectedStepIds.size > 0) {
+          const validIds = new Set(steps.map(s => s.id));
+          Array.from(selectedStepIds).forEach(sid => {
+            if (!validIds.has(sid)) selectedStepIds.delete(sid);
+          });
+        }
+
         const stats = getStepProgressStats(steps);
         const isDraftOnly = steps.length === 0;
         const renderList = isDraftOnly
-          ? [{ id: '__draft__', text: '', html: '', fontSize: 'md', color: '', bold: false, indent: 0, style: 'bullet', done: false, completed: false, collapsed: false }]
+          ? [{ id: '__draft__', text: '', html: '', fontSize: 17, color: '', bold: false, indent: 0, style: 'bullet', done: false, completed: false, collapsed: false }]
           : steps;
         const meta = computeWorkflowMeta(renderList);
         const isAiBusy = wfAiGeneratingNoteId === noteId;
@@ -14928,10 +15741,12 @@
           if (!m.visible) return '';
           const indent = Math.max(0, Math.min(3, Number(s.indent) || 0));
           const style = s.style || 'checkbox';
-          const fontSize = (s.fontSize === 'sm' || s.fontSize === 'md' || s.fontSize === 'lg' || s.fontSize === 'h') ? s.fontSize : 'md';
+          const fontSizePx = wfNormalizeFontSize(s.fontSize);
+          const isHeading = fontSizePx >= 24;
           const isDone = style === 'checkbox' && Boolean(s.done ?? s.completed);
           const isStageDone = !isDone && m.allChildCheckboxesDone;
           const isBold = Boolean(s.bold);
+          const isMultiSelected = selectedStepIds.has(s.id);
           const nodeColor = /^#[0-9a-fA-F]{6}$/.test(String(s.color || '')) ? String(s.color).toUpperCase() : '';
 
           let guidesHtml = '';
@@ -14957,8 +15772,8 @@
           const safeInnerHtml = s.html ? wfSanitizeInlineHtml(s.html) : esc(s.text || '');
 
           return `
-            <div class="wf-node-row ${isDone ? 'is-done' : ''} ${isStageDone ? 'is-stage-done' : ''} ${isBold ? 'is-bold' : ''} ${s.collapsed && m.hasChildren ? 'is-collapsed' : ''}"
-                 style="--indent:${indent};" data-indent="${indent}" data-style="${style}" data-size="${fontSize}" data-step-row-id="${esc(s.id)}">
+            <div class="wf-node-row ${isDone ? 'is-done' : ''} ${isStageDone ? 'is-stage-done' : ''} ${isBold ? 'is-bold' : ''} ${isMultiSelected ? 'is-multi-selected' : ''} ${s.collapsed && m.hasChildren ? 'is-collapsed' : ''}"
+                 style="--indent:${indent}; --node-fs:${fontSizePx}px;" data-indent="${indent}" data-style="${style}" data-size="${fontSizePx}" data-size-heading="${isHeading ? 'true' : 'false'}" data-step-row-id="${esc(s.id)}">
               ${guidesHtml}
               ${collapseSlotHtml}
               <span class="wf-marker-slot">${markerHtml}</span>
@@ -14996,14 +15811,17 @@
         } else {
           box.innerHTML = `
             <div class="wf-outline-wrap cat-${note.type} ${isEditing ? 'is-editing' : ''}" id="wfOutlineWrap" data-note-id="${esc(noteId)}">
-              <div class="wf-outline-head">
-                <span>${t('stepProgress')}</span>
-                <span id="wfHeaderCount" class="wf-outline-count">${esc(stats.label)}</span>
+              <div class="wf-outline-head-bar">
+                <div class="wf-outline-head">
+                  <span>${t('stepProgress')}</span>
+                  <span id="wfHeaderCount" class="wf-outline-count">${esc(stats.label)}</span>
+                  <span id="wfMultiSelBadge" class="wf-multi-sel-badge ${selectedStepIds.size > 0 ? 'is-visible' : ''}">${selectedStepIds.size > 0 ? esc(t('wfSelectedCount', selectedStepIds.size)) : ''}</span>
+                </div>
+                ${renderDocFormatToolbarHtml()}
               </div>
               <div id="wfProgressBarWrap" class="progress" style="margin-bottom:2px; ${stats.hasCheckboxes ? '' : 'display:none;'}">
                 <i id="wfProgressBarFill" style="width:${stats.pct}%"></i>
               </div>
-              ${renderDocFormatToolbarHtml()}
               <div id="wfAiLoadingSlot">${isAiBusy ? `<div class="wf-ai-loading-bar">${ICON.spinner}<span>${esc(t('wfAiPlanning'))}</span></div>` : ''}</div>
               <div class="wf-outline-canvas" id="wfOutlineCanvas">
                 ${rowsHtml}
@@ -15020,7 +15838,7 @@
         }
 
         wfResizeAllInputs();
-        updateDocFormatToolbarState(noteId);
+        wfSyncMultiSelectDom(noteId);
 
         if (focusTarget && focusTarget.stepId) {
           const targetEl = box.querySelector(`.wf-node-input[data-step-id="${CSS.escape(focusTarget.stepId)}"]`);
@@ -15043,7 +15861,7 @@
               id: uid('step'),
               text: '',
               html: '',
-              fontSize: 'md',
+              fontSize: 17,
               color: '',
               bold: false,
               indent: 0,
@@ -15065,6 +15883,7 @@
       }
 
       function wfFocusRow(stepId) {
+        wfClearMultiSelection();
         const box = $('lightboxStepsBox');
         if (!box) return;
         const el = box.querySelector(`.wf-node-input[data-step-id="${CSS.escape(stepId)}"]`);
@@ -15078,6 +15897,9 @@
         if (wfBlurTimer) { clearTimeout(wfBlurTimer); wfBlurTimer = null; }
         activeLightboxNoteId = noteId;
         wfActiveStepId = el?.dataset?.stepId || null;
+        if (selectedStepIds.size > 0 && !wfDragSelect.isMulti) {
+          wfClearMultiSelection(noteId);
+        }
         const wrap = $('wfOutlineWrap');
         if (wrap) wrap.classList.add('is-editing');
         wfSaveActiveSelection();
@@ -15162,6 +15984,17 @@
       function wfHandleKeydown(e, noteId, el) {
         if (e.isComposing || e.keyCode === 229 || wfComposingEl === el) return;
         const stepId = el.dataset.stepId;
+
+        // Shift + ArrowUp / ArrowDown -> multi-node range selection
+        if (e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
+          if (stepId && stepId !== '__draft__') {
+            e.preventDefault();
+            const ctx = wfEnsureStep(noteId, stepId);
+            if (ctx) wfSyncStepFromDom(ctx.step, el);
+            wfStepMultiSelectionByArrow(noteId, e.key === 'ArrowUp' ? -1 : 1, stepId);
+            return;
+          }
+        }
 
         // Ctrl+/ or Cmd+/ -> toggle painless shortcut preview card without losing focus
         if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === '/' || e.code === 'Slash')) {
@@ -15249,7 +16082,7 @@
             id: uid('step'),
             text: afterText,
             html: afterHtml,
-            fontSize: 'md',
+            fontSize: 17,
             color: '',
             bold: false,
             indent: ctx.step.indent,
@@ -15437,6 +16270,7 @@
         const idx = note.steps.findIndex(s => s.id === stepId);
         if (idx === -1) return;
         note.steps.splice(idx, 1);
+        selectedStepIds.delete(stepId);
         note.updatedAt = new Date().toISOString();
         commitLocalChange({ noteId, skipRender: true });
         const fallbackStep = note.steps[Math.max(0, idx - 1)];
@@ -15446,6 +16280,18 @@
       function wfMobileAction(action, value = '') {
         const noteId = activeNoteDocId || activeLightboxNoteId;
         if (!noteId) return;
+
+        // Multi-node batch support on mobile micro-toolbar
+        if (selectedStepIds.size > 0) {
+          if (action === 'indent') { wfBatchIndent(noteId, 1); return; }
+          if (action === 'outdent') { wfBatchIndent(noteId, -1); return; }
+          if (action === 'style' && (value === 'checkbox' || value === 'bullet' || value === 'none')) {
+            docFormatNodeStyle(value);
+            return;
+          }
+          if (action === 'delete') { wfBatchDeleteSelected(noteId); return; }
+        }
+
         const activeEl = $('lightboxStepsBox')?.querySelector(`.wf-node-input[data-step-id="${CSS.escape(wfActiveStepId || '')}"]`)
           || $('lightboxStepsBox')?.querySelector('.wf-node-input');
         if (!activeEl) return;
@@ -15498,7 +16344,7 @@
       }
 
       document.addEventListener('selectionchange', () => {
-        if (!activeNoteDocId) return;
+        if (!activeNoteDocId || wfDragSelect.isMulti || selectedStepIds.size > 0) return;
         const sel = window.getSelection();
         if (!sel || sel.rangeCount === 0) return;
         const anchorEl = sel.anchorNode?.nodeType === Node.ELEMENT_NODE
@@ -15510,9 +16356,104 @@
         }
       });
 
+      // Mouse Drag & Shift+Click Multi-Node Selection Listeners
+      document.addEventListener('mousedown', e => {
+        if (!activeNoteDocId || e.button !== 0) return;
+        const row = e.target?.closest?.('#wfOutlineCanvas .wf-node-row');
+        if (!row) return;
+        if (e.target.closest('button, input, select, a')) return;
+        const stepId = row.dataset.stepRowId;
+        if (!stepId || stepId === '__draft__') return;
+
+        if (e.shiftKey) {
+          e.preventDefault();
+          const anchor = selectionAnchorId || (wfActiveStepId && wfActiveStepId !== '__draft__' ? wfActiveStepId : stepId);
+          window.getSelection()?.removeAllRanges();
+          if (document.activeElement?.closest?.('.wf-node-input')) {
+            document.activeElement.blur();
+          }
+          wfSelectStepRange(activeNoteDocId, anchor, stepId);
+          wfJustFinishedMultiDrag = true;
+          setTimeout(() => { wfJustFinishedMultiDrag = false; }, 80);
+          return;
+        }
+
+        if (selectedStepIds.size > 0) {
+          wfClearMultiSelection(activeNoteDocId);
+        }
+        wfDragSelect = { active: true, startStepId: stepId, isMulti: false };
+      });
+
+      document.addEventListener('mousemove', e => {
+        if (!wfDragSelect.active || !activeNoteDocId) return;
+        let hoveredRow = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('#wfOutlineCanvas .wf-node-row');
+        if (!hoveredRow) {
+          const rows = Array.from(document.querySelectorAll('#wfOutlineCanvas .wf-node-row'));
+          if (rows.length) {
+            for (const r of rows) {
+              const rect = r.getBoundingClientRect();
+              if (e.clientY >= rect.top && e.clientY <= rect.bottom) {
+                hoveredRow = r;
+                break;
+              }
+            }
+            if (!hoveredRow) {
+              const firstRect = rows[0].getBoundingClientRect();
+              const lastRect = rows[rows.length - 1].getBoundingClientRect();
+              if (e.clientY < firstRect.top) hoveredRow = rows[0];
+              else if (e.clientY > lastRect.bottom) hoveredRow = rows[rows.length - 1];
+            }
+          }
+        }
+        const hoveredId = hoveredRow?.dataset?.stepRowId;
+        if (!hoveredId || hoveredId === '__draft__') return;
+
+        if (wfDragSelect.isMulti || hoveredId !== wfDragSelect.startStepId) {
+          if (!wfDragSelect.isMulti) {
+            wfDragSelect.isMulti = true;
+            const canvas = $('wfOutlineCanvas');
+            if (canvas) canvas.classList.add('is-multi-selecting');
+            if (document.activeElement?.closest?.('.wf-node-input')) {
+              const curEl = document.activeElement;
+              const curCtx = wfEnsureStep(activeNoteDocId, curEl.dataset.stepId);
+              if (curCtx) wfSyncStepFromDom(curCtx.step, curEl);
+              curEl.blur();
+            }
+          }
+          window.getSelection()?.removeAllRanges();
+          wfSelectStepRange(activeNoteDocId, wfDragSelect.startStepId, hoveredId);
+        }
+      });
+
+      document.addEventListener('mouseup', () => {
+        if (!wfDragSelect.active) return;
+        const wasMulti = wfDragSelect.isMulti;
+        wfDragSelect = { active: false, startStepId: null, isMulti: false };
+        const canvas = $('wfOutlineCanvas');
+        if (canvas) canvas.classList.remove('is-multi-selecting');
+        if (wasMulti) {
+          wfJustFinishedMultiDrag = true;
+          setTimeout(() => { wfJustFinishedMultiDrag = false; }, 100);
+        }
+      });
+
+      document.addEventListener('copy', e => {
+        if (!activeNoteDocId || selectedStepIds.size === 0) return;
+        wfBatchCopySelected(activeNoteDocId, e);
+      });
+
       document.addEventListener('click', e => {
+        if (activeDocToolbarMenu && !e.target?.closest?.('.doc-fmt-dropdown')) {
+          activeDocToolbarMenu = null;
+          syncDocToolbarMenusDom();
+        }
         if (docShortcutPopoverPinned && !e.target?.closest?.('#docShortcutWrap')) {
           closeDocShortcutPopover();
+        }
+        if (!wfJustFinishedMultiDrag && activeNoteDocId && selectedStepIds.size > 0) {
+          if (!e.target?.closest?.('#docFormatToolbar, #wfMobileToolbar, #wfOutlineCanvas .wf-node-row')) {
+            wfClearMultiSelection(activeNoteDocId);
+          }
         }
       });
 
@@ -15578,6 +16519,11 @@
         wfSavedStepId = null;
         wfComposingEl = null;
         docShortcutPopoverPinned = false;
+        activeDocToolbarMenu = null;
+        selectedStepIds.clear();
+        selectionAnchorId = null;
+        selectionFocusId = null;
+        wfDragSelect = { active: false, startStepId: null, isMulti: false };
         docMetaEditorOpen = false;
         forceDocShellRerender = false;
         document.body.classList.remove('is-note-doc-view');
@@ -15611,6 +16557,11 @@
         wfSavedStepId = null;
         wfComposingEl = null;
         docShortcutPopoverPinned = false;
+        activeDocToolbarMenu = null;
+        selectedStepIds.clear();
+        selectionAnchorId = null;
+        selectionFocusId = null;
+        wfDragSelect = { active: false, startStepId: null, isMulti: false };
         docMetaEditorOpen = false;
         forceDocShellRerender = true;
         document.body.classList.add('is-note-doc-view');
@@ -15748,13 +16699,13 @@
         const course = note.type === 'academic' ? getCourseById(note.courseId) : null;
         const backBtn = `<button type="button" class="doc-back-btn" onclick="closeNoteDocumentView()" title="${esc(t('docBack'))}" aria-label="${esc(t('docBack'))}">${DOC_BACK_SVG}</button>`;
         if (note.type === 'academic') {
-          const acadBtn = `<button type="button" class="doc-crumb-btn" onclick="docNavigateToTab('academic')">${esc(t('navAcademic'))}</button>`;
+          const acadBtn = `<button type="button" class="doc-crumb-btn" onclick="docNavigateToTab('academic')">${esc(t('catAcademic'))}</button>`;
           const courseSeg = course
             ? `<span class="doc-crumb-sep">/</span><button type="button" class="doc-crumb-btn" onclick="docNavigateToCourse('${esc(course.id)}')"><span class="doc-crumb-dot" style="background:${esc(course.color || '#E11D48')}"></span><span>${esc(course.name)}</span></button>`
             : '';
           return `${backBtn}${acadBtn}${courseSeg}<span class="doc-crumb-sep">/</span><span id="docBreadcrumbTitle" class="doc-crumb-current">${esc(note.title || t('docTitlePh'))}</span>`;
         }
-        const memoBtn = `<button type="button" class="doc-crumb-btn" onclick="docNavigateToTab('memo')">${esc(t('navMemo'))}</button>`;
+        const memoBtn = `<button type="button" class="doc-crumb-btn" onclick="docNavigateToTab('memo')">${esc(t('catMemo'))}</button>`;
         return `${backBtn}${memoBtn}<span class="doc-crumb-sep">/</span><span id="docBreadcrumbTitle" class="doc-crumb-current">${esc(note.title || t('docTitlePh'))}</span>`;
       }
 
@@ -15944,6 +16895,11 @@
 
       function handleDocBlankAreaClick(noteId, e) {
         if (e && e.target.closest('button, input, textarea, select, a, [contenteditable="true"]')) return;
+        if (wfJustFinishedMultiDrag) return;
+        if (selectedStepIds.size > 0) {
+          wfClearMultiSelection(noteId);
+          return;
+        }
         const note = notes.find(n => n.id === noteId);
         if (!note) return;
         const inputs = Array.from($('lightboxStepsBox')?.querySelectorAll('.wf-node-input') || []);
@@ -15958,7 +16914,7 @@
           id: uid('step'),
           text: '',
           html: '',
-          fontSize: 'md',
+          fontSize: 17,
           color: '',
           bold: false,
           indent: 0,
@@ -18684,8 +19640,68 @@
           toggleDocShortcutPopover();
           return;
         }
+
+        // Batch Keyboard Operations when Multi-Node Selection is active
+        if (activeNoteDocId && selectedStepIds.size > 0 && !document.querySelector('.modal-overlay.open')) {
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            if (activeDocToolbarMenu || docShortcutPopoverPinned) {
+              closeAllDocToolbarMenus();
+            } else {
+              wfClearMultiSelection(activeNoteDocId);
+            }
+            return;
+          }
+          if (e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
+            e.preventDefault();
+            wfStepMultiSelectionByArrow(activeNoteDocId, e.key === 'ArrowUp' ? -1 : 1);
+            return;
+          }
+          if (!e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
+            e.preventDefault();
+            const vis = wfGetVisibleStepIds(activeNoteDocId);
+            const cur = selectionFocusId && vis.includes(selectionFocusId) ? selectionFocusId : vis[0];
+            const idx = vis.indexOf(cur);
+            const nextId = vis[Math.max(0, Math.min(vis.length - 1, idx + (e.key === 'ArrowUp' ? -1 : 1)))];
+            wfClearMultiSelection(activeNoteDocId);
+            if (nextId) wfFocusRow(nextId);
+            return;
+          }
+          if (e.key === 'Tab') {
+            e.preventDefault();
+            wfBatchIndent(activeNoteDocId, e.shiftKey ? -1 : 1);
+            return;
+          }
+          if (e.key === 'Backspace' || e.key === 'Delete') {
+            e.preventDefault();
+            wfBatchDeleteSelected(activeNoteDocId);
+            return;
+          }
+          if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key.toLowerCase() === 'b' || e.code === 'KeyB')) {
+            e.preventDefault();
+            docFormatBold();
+            return;
+          }
+          if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key.toLowerCase() === 'c' || e.code === 'KeyC')) {
+            e.preventDefault();
+            wfBatchCopySelected(activeNoteDocId);
+            return;
+          }
+          if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+            e.preventDefault();
+            wfBatchToggleCheckbox(activeNoteDocId);
+            return;
+          }
+          if ((e.altKey && !e.ctrlKey && !e.metaKey && (e.code === 'KeyO' || e.key.toLowerCase() === 'o'))
+            || ((e.ctrlKey || e.metaKey) && !e.altKey && (e.code === 'Period' || e.key === '.'))) {
+            e.preventDefault();
+            wfBatchCycleStyle(activeNoteDocId);
+            return;
+          }
+        }
+
         if (e.key === 'Escape') {
-          if (docShortcutPopoverPinned) { closeDocShortcutPopover(); return; }
+          if (activeDocToolbarMenu || docShortcutPopoverPinned) { closeAllDocToolbarMenus(); return; }
           if (liveSession.active) { stopLiveVoiceSession(); return; }
           if (document.querySelector('.custom-select.open')) { closeAllCustomSelects(); return; }
           if (document.querySelector('.attach-menu.open')) { closeAllAttachMenus(); return; }
