@@ -1712,7 +1712,7 @@
       }
       .step-edit-input:focus { background: var(--surface-card); box-shadow: 0 0 0 2px var(--primary-container); }
 
-      /* RemNote-Style Borderless Hierarchical Workflow Outliner (Lightbox Action Steps) */
+      /* RemNote-Style Borderless Hierarchical Workflow Outliner (Full-Page Document View) */
       .wf-outline-wrap {
         display: flex;
         flex-direction: column;
@@ -1723,9 +1723,12 @@
         align-items: center;
         justify-content: space-between;
         gap: 8px;
-        font-size: 13px;
-        font-weight: 700;
-        color: var(--on-surface);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        color: #94A3B8;
+        margin-bottom: 2px;
       }
       .wf-outline-count {
         font-size: 12px;
@@ -1736,7 +1739,7 @@
       .wf-outline-canvas {
         display: flex;
         flex-direction: column;
-        gap: 1px;
+        gap: 0;
         padding: 2px 0 4px;
         border: none;
         background: transparent;
@@ -1746,14 +1749,14 @@
         display: flex;
         align-items: flex-start;
         gap: 2px;
-        min-height: 30px;
-        padding: 2px 4px 2px calc(var(--indent, 0) * 24px);
-        border-radius: 8px;
-        transition: background-color .14s ease;
+        min-height: 36px;
+        padding: 6px 0 6px calc(var(--indent, 0) * 24px);
+        border-radius: 6px;
+        background: transparent !important;
       }
       .wf-node-row:hover,
       .wf-node-row:focus-within {
-        background: rgba(241, 245, 249, 0.72);
+        background: transparent !important;
       }
       .wf-guide-line {
         position: absolute;
@@ -1765,7 +1768,7 @@
       }
       .wf-collapse-slot {
         width: 16px;
-        height: 26px;
+        height: 27px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -1791,11 +1794,11 @@
       }
       .wf-collapse-btn:hover {
         color: #334155;
-        background: rgba(148, 163, 184, 0.16);
+        background: rgba(148, 163, 184, 0.14);
       }
       .wf-marker-slot {
         width: 22px;
-        height: 26px;
+        height: 27px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -1816,15 +1819,15 @@
         justify-content: center;
       }
       .wf-bullet-dot {
-        width: 5.5px;
-        height: 5.5px;
+        width: 6px;
+        height: 6px;
         border-radius: 50%;
         background: #64748B;
         transition: transform .16s ease, background-color .16s ease, box-shadow .16s ease;
       }
       .wf-node-row[data-indent="0"] .wf-bullet-dot {
-        width: 6px;
-        height: 6px;
+        width: 6.5px;
+        height: 6.5px;
         background: #334155;
       }
       .wf-node-row.is-collapsed .wf-bullet-dot {
@@ -1893,12 +1896,12 @@
         resize: none;
         overflow: hidden;
         font-family: inherit;
-        font-size: calc(14px * var(--font-scale, 1));
-        line-height: 1.55;
+        font-size: calc(15px * var(--font-scale, 1));
+        line-height: 1.65;
         color: #1E293B;
-        padding: 2px 4px;
+        padding: 1px 4px;
         margin: 0;
-        min-height: 26px;
+        min-height: 27px;
         transition: color .18s ease;
       }
       .wf-node-input::placeholder {
@@ -1911,7 +1914,7 @@
       }
       .wf-node-row[data-style="none"] .wf-node-input {
         color: #64748B;
-        font-size: calc(13.2px * var(--font-scale, 1));
+        font-size: calc(14px * var(--font-scale, 1));
       }
       .wf-node-row.is-done .wf-node-input {
         text-decoration: line-through;
@@ -1945,12 +1948,14 @@
         align-items: center;
         gap: 2px;
         flex-shrink: 0;
-        height: 26px;
+        height: 27px;
         opacity: 0;
-        transition: opacity .14s ease;
+        transition: opacity .15s ease;
       }
-      .wf-node-row:hover .wf-row-actions,
-      .wf-node-row:focus-within .wf-row-actions {
+      .wf-node-row:hover .wf-row-actions {
+        opacity: 0.72;
+      }
+      .wf-node-row:hover .wf-row-actions:hover {
         opacity: 1;
       }
       .wf-action-btn {
@@ -2042,11 +2047,398 @@
           display: none;
         }
         .wf-node-input {
-          font-size: calc(15px * var(--font-scale, 1));
+          font-size: calc(15.5px * var(--font-scale, 1));
         }
         .wf-node-row[data-style="none"] .wf-node-input {
-          font-size: calc(14px * var(--font-scale, 1));
+          font-size: calc(14.5px * var(--font-scale, 1));
         }
+      }
+
+      /* =========================================================
+         RemNote-Style Full-Page Note Document View
+         ========================================================= */
+      body.is-note-doc-view {
+        background: #FFFFFF;
+      }
+      body.is-note-doc-view #promptBar,
+      body.is-note-doc-view #main-container::before,
+      body.is-note-doc-view #main-container::after,
+      body.is-note-doc-view .fab {
+        display: none !important;
+      }
+      body.is-note-doc-view #main-container {
+        padding: 0;
+        max-width: none;
+        background: #FFFFFF;
+        min-height: 100vh;
+      }
+      .doc-page-root {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        background: #FFFFFF;
+      }
+      .doc-topbar {
+        position: sticky;
+        top: 0;
+        z-index: 24;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-height: 54px;
+        padding: 8px 24px;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid #F1F5F9;
+      }
+      .doc-breadcrumb {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        min-width: 0;
+        flex: 1 1 auto;
+        overflow: hidden;
+        font-size: 13px;
+        color: #64748B;
+      }
+      .doc-back-btn {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        border: none;
+        background: transparent;
+        color: #475569;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        flex-shrink: 0;
+        margin-right: 2px;
+        transition: background-color .15s ease, color .15s ease;
+      }
+      .doc-back-btn:hover {
+        background: #F1F5F9;
+        color: #0F172A;
+      }
+      .doc-crumb-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        border: none;
+        background: transparent;
+        color: #64748B;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 500;
+        padding: 4px 7px;
+        border-radius: 7px;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        max-width: 180px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        transition: background-color .15s ease, color .15s ease;
+      }
+      .doc-crumb-btn:hover {
+        background: #F1F5F9;
+        color: #0F172A;
+      }
+      .doc-crumb-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+      .doc-crumb-sep {
+        color: #CBD5E1;
+        font-size: 12px;
+        user-select: none;
+        flex-shrink: 0;
+      }
+      .doc-crumb-current {
+        color: #0F172A;
+        font-weight: 600;
+        padding: 4px 6px;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .doc-actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+      .doc-act-btn {
+        height: 32px;
+        padding: 0 11px;
+        border-radius: 999px;
+        border: 1px solid #E2E8F0;
+        background: #FFFFFF;
+        color: #334155;
+        font-family: inherit;
+        font-size: 12.5px;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        white-space: nowrap;
+        transition: background-color .16s ease, border-color .16s ease, color .16s ease, transform .14s ease;
+      }
+      .doc-act-btn:hover:not(:disabled) {
+        background: #F8FAFC;
+        border-color: #CBD5E1;
+        color: #0F172A;
+      }
+      .doc-act-btn:disabled {
+        opacity: 0.65;
+        cursor: wait;
+      }
+      .doc-act-btn.sprint {
+        background: #0F172A;
+        border-color: #0F172A;
+        color: #FFFFFF;
+      }
+      .doc-act-btn.sprint:hover {
+        background: #1E293B;
+        border-color: #1E293B;
+        color: #FFFFFF;
+      }
+      .doc-act-btn.ai {
+        border-color: #DBEAFE;
+        background: #F8FAFF;
+        color: #1D4ED8;
+      }
+      .doc-act-btn.ai:hover:not(:disabled) {
+        background: #EFF6FF;
+        border-color: #BFDBFE;
+        color: #1E40AF;
+      }
+      .doc-act-btn.done.is-done {
+        background: #ECFDF5;
+        border-color: #A7F3D0;
+        color: #047857;
+      }
+      .doc-act-btn.info.is-active {
+        background: #F1F5F9;
+        border-color: #CBD5E1;
+        color: #0F172A;
+      }
+      .doc-act-icon-btn {
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        background: transparent;
+        color: #94A3B8;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color .15s ease, color .15s ease;
+      }
+      .doc-act-icon-btn:hover {
+        background: #FEF2F2;
+        color: #DC2626;
+      }
+
+      /* Centered Spacious Document Canvas */
+      .doc-canvas {
+        width: 100%;
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 32px 24px 160px;
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+      }
+      .doc-title-input {
+        width: 100%;
+        border: none !important;
+        outline: none !important;
+        box-shadow: none !important;
+        background: transparent !important;
+        resize: none;
+        overflow: hidden;
+        font-family: "Google Sans Flex", "Noto Sans TC", "Roboto", sans-serif;
+        font-size: calc(28px * var(--font-scale, 1));
+        font-weight: 700;
+        line-height: 1.3;
+        letter-spacing: -0.02em;
+        color: #0F172A;
+        padding: 0;
+        margin: 0 0 12px;
+      }
+      .doc-title-input::placeholder {
+        color: #CBD5E1;
+      }
+      .doc-page-root.is-note-done .doc-title-input {
+        color: #64748B;
+      }
+      .doc-attr-row {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin-bottom: 6px;
+      }
+      .doc-attr-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        height: 26px;
+        padding: 0 10px;
+        border-radius: 999px;
+        border: 1px solid #F1F5F9;
+        background: #F8FAFC;
+        color: #475569;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background-color .14s ease, border-color .14s ease, color .14s ease;
+      }
+      .doc-attr-pill:hover {
+        background: #F1F5F9;
+        border-color: #E2E8F0;
+        color: #0F172A;
+      }
+      .doc-attr-pill.is-tag {
+        color: #64748B;
+        background: transparent;
+        border-color: #E2E8F0;
+      }
+      .doc-attr-due-wrap {
+        display: inline-flex;
+        align-items: center;
+        cursor: pointer;
+      }
+      .doc-attr-note-preview {
+        margin-top: 10px;
+        padding: 0;
+        font-size: calc(14px * var(--font-scale, 1));
+        line-height: 1.6;
+        color: #64748B;
+        white-space: pre-wrap;
+        cursor: pointer;
+      }
+      .doc-attr-reason-preview {
+        margin-top: 8px;
+        padding: 8px 12px;
+        border-radius: 10px;
+        background: #FAF5FF;
+        color: #6B21A8;
+        font-size: calc(13px * var(--font-scale, 1));
+        line-height: 1.5;
+        display: flex;
+        align-items: flex-start;
+        gap: 7px;
+        cursor: pointer;
+      }
+
+      /* Collapsible Card Info Settings Panel */
+      .doc-meta-panel {
+        display: none;
+        margin-top: 14px;
+        padding: 16px 18px;
+        border-radius: 16px;
+        background: #F8FAFC;
+        border: 1px solid #E2E8F0;
+        animation: rise .18s var(--ease-out);
+      }
+      .doc-meta-panel.is-open {
+        display: block;
+      }
+      .doc-meta-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .doc-meta-field {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .doc-meta-field.full {
+        grid-column: 1 / -1;
+      }
+      .doc-meta-label {
+        font-size: 11.5px;
+        font-weight: 600;
+        color: #64748B;
+        letter-spacing: 0.02em;
+      }
+      .doc-meta-input,
+      .doc-meta-select,
+      .doc-meta-textarea {
+        width: 100%;
+        border: 1px solid #E2E8F0;
+        border-radius: 10px;
+        background: #FFFFFF;
+        color: #0F172A;
+        font-family: inherit;
+        font-size: 13.5px;
+        padding: 8px 10px;
+        outline: none;
+        transition: border-color .15s ease;
+      }
+      .doc-meta-input:focus,
+      .doc-meta-select:focus,
+      .doc-meta-textarea:focus {
+        border-color: #94A3B8;
+      }
+      .doc-meta-textarea {
+        resize: vertical;
+        min-height: 64px;
+        line-height: 1.55;
+      }
+      .doc-meta-cat-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .doc-meta-time-row {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .doc-meta-clear-btn {
+        height: 34px;
+        padding: 0 9px;
+        border-radius: 9px;
+        border: 1px solid #E2E8F0;
+        background: #FFFFFF;
+        color: #64748B;
+        font-size: 12px;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+      .doc-meta-clear-btn:hover {
+        color: #0F172A;
+        background: #F1F5F9;
+      }
+
+      .doc-divider {
+        height: 1px;
+        background: #F1F5F9;
+        margin: 20px 0 18px;
+        flex-shrink: 0;
+      }
+      .doc-outliner-host {
+        display: flex;
+        flex-direction: column;
+      }
+      .doc-blank-clickzone {
+        flex: 1 1 180px;
+        min-height: 180px;
+        cursor: text;
       }
 
       /* Timer rings */
@@ -3567,12 +3959,62 @@
         .fab { display: none !important; }
         #main-container { padding: 14px 14px calc(192px + env(safe-area-inset-bottom)); }
 
-        /* Clean Settings View on Mobile (OPPO ColorOS Grouped Card Mode) */
+        /* Clean Settings & Full-Page Note Document Views on Mobile */
         body[data-tab="settings"] .prompt-bar,
         body[data-tab="settings"] #main-container::before,
         body[data-tab="settings"] #main-container::after,
-        body[data-tab="settings"] .fab {
+        body[data-tab="settings"] .fab,
+        body.is-note-doc-view .prompt-bar,
+        body.is-note-doc-view #main-container::before,
+        body.is-note-doc-view #main-container::after,
+        body.is-note-doc-view .fab {
           display: none !important;
+        }
+        body.is-note-doc-view #main-container {
+          padding: 0 0 calc(72px + env(safe-area-inset-bottom)) !important;
+          background: #FFFFFF;
+        }
+        .doc-topbar {
+          padding: 8px 12px;
+          gap: 6px;
+        }
+        .doc-crumb-btn {
+          padding: 4px 5px;
+          max-width: 112px;
+          font-size: 12.5px;
+        }
+        .doc-crumb-current {
+          max-width: 118px;
+          font-size: 12.5px;
+        }
+        .doc-actions {
+          gap: 4px;
+        }
+        .doc-act-btn {
+          height: 30px;
+          padding: 0 8px;
+          font-size: 12px;
+        }
+        .doc-act-btn .doc-act-lbl-hide-sm {
+          display: none;
+        }
+        .doc-canvas {
+          padding: 20px 16px 140px;
+        }
+        .doc-title-input {
+          font-size: calc(24px * var(--font-scale, 1));
+        }
+        .doc-meta-grid {
+          grid-template-columns: 1fr;
+        }
+        .doc-blank-clickzone {
+          min-height: 120px;
+        }
+        .wf-mobile-toolbar {
+          position: sticky;
+          bottom: calc(68px + env(safe-area-inset-bottom));
+          z-index: 22;
+          box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
         }
         .desktop-api-settings { display: none !important; }
         .mobile-settings-group { display: block; margin-bottom: 14px; }
@@ -5039,33 +5481,7 @@
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
     </button>
 
-    <!-- ================= Lightbox + AI Step Co-pilot ================= -->
-    <div id="lightboxModal" class="modal-overlay" onclick="if(event.target===this) closeLightboxModal()">
-      <div class="modal-box" onclick="event.stopPropagation()">
-        <div class="sheet-handle"></div>
-        <div class="modal-head">
-          <div id="lightboxBadge"></div>
-          <button class="icon-btn sm" onclick="closeLightboxModal()">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-          </button>
-        </div>
-        <h2 id="lightboxTitle" class="modal-title" style="margin-bottom:12px;"></h2>
-        <div id="lightboxContentBox"></div>
-        <div id="lightboxReasonBox"></div>
-        <div id="lightboxCopilotArea"></div>
-        <div id="lightboxStepsBox" style="margin-bottom:18px;"></div>
-        <div class="modal-actions">
-          <div class="row gap8 wrap">
-            <button id="lightboxSprintBtn" class="btn btn-filled sm"></button>
-            <button id="lightboxAiStepBtn" class="btn btn-ask-gemini sm"></button>
-          </div>
-          <div class="row gap4">
-            <button id="lightboxDeleteBtn" class="btn btn-danger-text sm"></button>
-            <button id="lightboxEditBtn" class="btn btn-outlined sm"></button>
-          </div>
-        </div>
-      </div>
-    </div>
+    <!-- Note Detail renders in Full-Page Document View inside #viewArea -->
 
     <!-- ================= Create / Edit Modal ================= -->
     <div id="createModal" class="modal-overlay" onclick="if(event.target===this) closeNewModal()">
@@ -5509,6 +5925,7 @@
           wfAiPlanning: 'AI 正在規劃多層級 Workflow…',
           wfMtbOutdent: '⇤ 退縮', wfMtbIndent: '⇥ 縮排', wfMtbCheck: '○ 任務', wfMtbBullet: '• 圓點', wfMtbNone: '無點',
           wfStyleTitle: '切換樣式（圓點 / 任務 / 無點）', wfDelTitle: '刪除此行',
+          docCardInfo: '卡片資訊', docBack: '返回', docTitlePh: '無標題卡片…', docNotesLbl: '詳細備註', docNotesPh: '補充說明、參考連結或考試範圍…', docClearTime: '清除', docCatLbl: '分類',
           copilotTitle: 'Gemini 步驟草稿（可直接點字修改）', copilotPh: '不滿意？告訴 AI 怎麼改（例：再拆細一點、只有 30 分鐘）',
           copilotRefine: '請 AI 重寫', copilotAdopt: '採納寫入',
           formNew: '新增筆記', formEdit: '編輯筆記',
@@ -5744,6 +6161,7 @@
           wfAiPlanning: 'AI 正在规划多层级 Workflow…',
           wfMtbOutdent: '⇤ 退缩', wfMtbIndent: '⇥ 缩进', wfMtbCheck: '○ 任务', wfMtbBullet: '• 圆点', wfMtbNone: '无点',
           wfStyleTitle: '切换样式（圆点 / 任务 / 无点）', wfDelTitle: '删除此行',
+          docCardInfo: '卡片信息', docBack: '返回', docTitlePh: '无标题卡片…', docNotesLbl: '详细备注', docNotesPh: '补充说明、参考链接或考试范围…', docClearTime: '清除', docCatLbl: '分类',
           copilotTitle: 'Gemini 步骤草稿（可直接点字修改）', copilotPh: '不满意？告诉 AI 怎么改（例：再拆细一点、只有 30 分钟）',
           copilotRefine: '请 AI 重写', copilotAdopt: '采纳写入',
           formNew: '新增笔记', formEdit: '编辑笔记',
@@ -5979,6 +6397,7 @@
           wfAiPlanning: 'AI is drafting a multi-level workflow…',
           wfMtbOutdent: '⇤ Outdent', wfMtbIndent: '⇥ Indent', wfMtbCheck: '○ Task', wfMtbBullet: '• Bullet', wfMtbNone: 'Plain',
           wfStyleTitle: 'Cycle style (Bullet / Task / Plain)', wfDelTitle: 'Delete line',
+          docCardInfo: 'Card Info', docBack: 'Back', docTitlePh: 'Untitled card…', docNotesLbl: 'Notes', docNotesPh: 'Add details, references, or exam scope…', docClearTime: 'Clear', docCatLbl: 'Category',
           copilotTitle: 'Gemini Draft Steps (click text to edit)', copilotPh: 'Ask AI to adjust (e.g., break smaller, I only have 30 mins)',
           copilotRefine: 'Refine', copilotAdopt: 'Adopt Steps',
           formNew: 'New Note', formEdit: 'Edit Note',
@@ -6205,6 +6624,7 @@
         localStorage.setItem('mindnote_lang', lang);
         document.documentElement.lang = (lang === 'zh-TW' ? 'zh-Hant' : lang);
         applyStaticI18n();
+        if (typeof activeNoteDocId !== 'undefined' && activeNoteDocId) forceDocShellRerender = true;
         renderCurrentView();
         renderChatDrawer();
         requestAnimationFrame(() => updateNavIndicator(true));
@@ -7438,6 +7858,10 @@
       }
 
       function switchNavTab(tab) {
+        if (typeof activeNoteDocId !== 'undefined' && activeNoteDocId) {
+          previousViewState = null;
+          exitNoteDocumentViewState(false);
+        }
         const prevTab = currentTab;
         if (prevTab === 'settings' && tab !== 'settings') {
           if (typeof stopVoicePreview === 'function') stopVoicePreview();
@@ -8979,7 +9403,7 @@
         const btn = $('lightboxAiStepBtn');
         if (btn) {
           btn.disabled = true;
-          btn.innerHTML = `${ICON.spinner}<span>${esc(t('formAiStepsLoading'))}</span>`;
+          btn.innerHTML = `${ICON.spinner}<span class="doc-act-lbl-hide-sm">${esc(t('formAiStepsLoading'))}</span>`;
         }
         renderLightboxStepsOutliner(noteId);
 
@@ -9043,10 +9467,11 @@
           const liveBtn = $('lightboxAiStepBtn');
           if (liveBtn) {
             liveBtn.disabled = false;
-            liveBtn.innerHTML = `${ICON.spark}<span>${t('aiStepsBtn')}</span>`;
+            liveBtn.innerHTML = `${ICON.spark}<span class="doc-act-lbl-hide-sm">${t('aiStepsBtn')}</span>`;
           }
-          if ($('lightboxModal')?.classList.contains('open') && activeLightboxNoteId === noteId) {
+          if (activeNoteDocId === noteId) {
             renderLightboxStepsOutliner(noteId);
+            updateDocLiveHeaderMeta(noteId);
           }
         }
       }
@@ -9688,6 +10113,28 @@
       // ==========================================
       function renderCurrentView() {
         const c = $('viewArea'); if (!c) return;
+        if (typeof activeNoteDocId !== 'undefined' && activeNoteDocId) {
+          const noteExists = notes.some(n => n.id === activeNoteDocId && !n.isOptimistic);
+          if (!noteExists) {
+            activeNoteDocId = null;
+            activeLightboxNoteId = null;
+            document.body.classList.remove('is-note-doc-view');
+          } else {
+            const existingRoot = c.querySelector('#noteDocRoot');
+            if (existingRoot && existingRoot.dataset.noteId === activeNoteDocId && !forceDocShellRerender) {
+              updateDocLiveHeaderMeta(activeNoteDocId);
+              updateLightboxStepsHeader(activeNoteDocId);
+              updateNavCounts();
+              return;
+            }
+            forceDocShellRerender = false;
+            c.classList.remove('animate-in');
+            animateNext = false;
+            renderNoteDocumentView(c, activeNoteDocId);
+            updateNavCounts();
+            return;
+          }
+        }
         c.classList.toggle('animate-in', animateNext); animateNext = false;
         const views = {
           home: () => renderHomeView(c),
@@ -14030,50 +14477,459 @@
         renderLightboxStepsOutliner(noteId, { stepId: ctx.step.id, caret });
       }
 
-      function openLightboxModal(id) {
+      // ==========================================
+      // 9.2 RemNote-Style Full-Page Document View
+      // ==========================================
+      let activeNoteDocId = null;
+      let previousViewState = null;
+      let docMetaEditorOpen = false;
+      let docFieldSaveTimer = null;
+      let docFieldPendingNoteId = null;
+      let forceDocShellRerender = false;
+
+      const DOC_BACK_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>';
+      const DOC_GEAR_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>';
+      const DOC_TRASH_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>';
+
+      function flushDocFieldSave() {
+        if (docFieldSaveTimer) {
+          clearTimeout(docFieldSaveTimer);
+          docFieldSaveTimer = null;
+        }
+        if (docFieldPendingNoteId) {
+          const id = docFieldPendingNoteId;
+          docFieldPendingNoteId = null;
+          commitLocalChange({ noteId: id, skipRender: true });
+          updateNavCounts();
+        }
+      }
+
+      function scheduleDocFieldSave(noteId) {
+        docFieldPendingNoteId = noteId;
+        if (docFieldSaveTimer) clearTimeout(docFieldSaveTimer);
+        docFieldSaveTimer = setTimeout(() => {
+          docFieldSaveTimer = null;
+          const id = docFieldPendingNoteId;
+          docFieldPendingNoteId = null;
+          if (id) {
+            commitLocalChange({ noteId: id, skipRender: true });
+            updateNavCounts();
+          }
+        }, 380);
+      }
+
+      function cleanupEmptyDocSteps(noteId) {
+        if (!noteId) return;
+        const note = notes.find(n => n.id === noteId);
+        if (note && Array.isArray(note.steps) && note.steps.length && note.steps.every(s => !String(s?.text || '').trim())) {
+          note.steps = [];
+          commitLocalChange({ noteId: note.id, skipRender: true });
+        }
+      }
+
+      function exitNoteDocumentViewState(fromPopstate = false) {
+        flushWfSave();
+        flushDocFieldSave();
+        cleanupEmptyDocSteps(activeNoteDocId);
+        copilotState = null;
+        activeNoteDocId = null;
+        activeLightboxNoteId = null;
+        wfActiveStepId = null;
+        docMetaEditorOpen = false;
+        forceDocShellRerender = false;
+        document.body.classList.remove('is-note-doc-view');
+        if (!fromPopstate) popOverlayHistoryIfNeeded();
+      }
+
+      function openNoteDocumentView(id) {
         const note = notes.find(n => n.id === id);
         if (!note || note.isOptimistic) return;
         if (copilotState?.noteId !== id) copilotState = null;
+
+        if (activeNoteDocId && activeNoteDocId !== id) {
+          flushWfSave();
+          flushDocFieldSave();
+          cleanupEmptyDocSteps(activeNoteDocId);
+        } else if (!activeNoteDocId) {
+          previousViewState = {
+            tab: currentTab,
+            selectedAcademicCourseId,
+            academicSubTab,
+            academicWorkTagFilter,
+            scrollY: window.scrollY || window.pageYOffset || 0
+          };
+          pushOverlayHistory('note-doc');
+        }
+
+        activeNoteDocId = id;
         activeLightboxNoteId = id;
         wfActiveStepId = null;
-
-        $('lightboxTitle').textContent = note.title;
-        const lbDue = getDueBadgeHtml(note.dueDate, note.dueTime);
-        const lbCourseMeta = renderNoteCourseMetaHtml(note);
-        $('lightboxBadge').innerHTML = `<div class="row gap8 wrap">${catChip(note.type, true)}${lbCourseMeta ? '<span class="meta-sep">·</span>' + lbCourseMeta : ''}${lbDue ? '<span class="meta-sep">·</span>' + lbDue : ''}</div>`;
-        $('lightboxContentBox').innerHTML = (note.content && note.content !== note.title) ? `<div class="callout neutral">${esc(note.content)}</div>` : '';
-        $('lightboxReasonBox').innerHTML = note.reason ? `<div class="callout purple"><div class="callout-title">${ICON.bulb}<span>${t('formReasonLbl')}</span></div><div>${esc(note.reason)}</div></div>` : '';
-
-        renderLightboxCopilot();
-        renderLightboxStepsOutliner(note.id);
-
-        $('lightboxSprintBtn').innerHTML = `${ICON.timer}<span>${t('sprint15')}</span>`;
-        $('lightboxSprintBtn').onclick = () => { closeLightboxModal(true); openSprintModal(note.id, true); };
-        $('lightboxAiStepBtn').disabled = wfAiGeneratingNoteId === note.id;
-        $('lightboxAiStepBtn').innerHTML = wfAiGeneratingNoteId === note.id
-          ? `${ICON.spinner}<span>${esc(t('formAiStepsLoading'))}</span>`
-          : `${ICON.spark}<span>${t('aiStepsBtn')}</span>`;
-        $('lightboxAiStepBtn').onclick = () => generateAiWorkflowSteps(note.id);
-        $('lightboxEditBtn').textContent = t('edit');
-        $('lightboxEditBtn').onclick = () => { closeLightboxModal(true); openEditModal(note.id, true); };
-        $('lightboxDeleteBtn').textContent = t('del');
-        $('lightboxDeleteBtn').onclick = () => deleteNote(note.id);
-        openModal('lightboxModal');
-        requestAnimationFrame(() => wfResizeAllInputs());
+        docMetaEditorOpen = false;
+        forceDocShellRerender = true;
+        document.body.classList.add('is-note-doc-view');
+        renderCurrentView();
+        window.scrollTo({ top: 0, behavior: 'instant' });
       }
-      function closeLightboxModal(fromPopstate = false) {
-        flushWfSave();
-        if (activeLightboxNoteId) {
-          const note = notes.find(n => n.id === activeLightboxNoteId);
-          if (note && Array.isArray(note.steps) && note.steps.length && note.steps.every(s => !String(s?.text || '').trim())) {
-            note.steps = [];
-            commitLocalChange({ noteId: note.id });
+
+      function closeNoteDocumentView(fromPopstate = false) {
+        if (!activeNoteDocId) return;
+        const prev = previousViewState;
+        previousViewState = null;
+        exitNoteDocumentViewState(fromPopstate);
+
+        if (prev) {
+          if (prev.tab) currentTab = prev.tab;
+          if (prev.selectedAcademicCourseId !== undefined) selectedAcademicCourseId = prev.selectedAcademicCourseId;
+          if (prev.academicSubTab) academicSubTab = prev.academicSubTab;
+          if (prev.academicWorkTagFilter) academicWorkTagFilter = prev.academicWorkTagFilter;
+        }
+        document.body.dataset.tab = currentTab;
+        document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.tab === currentTab));
+        updateNavIndicator(true);
+        renderCurrentView();
+        const targetScroll = prev?.scrollY || 0;
+        requestAnimationFrame(() => window.scrollTo({ top: targetScroll, behavior: 'instant' }));
+      }
+
+      function docNavigateToTab(tab) {
+        previousViewState = null;
+        if (tab === 'academic') {
+          selectedAcademicCourseId = 'all';
+          academicSubTab = 'coursework';
+          academicWorkTagFilter = 'all';
+        }
+        exitNoteDocumentViewState(false);
+        switchNavTab(tab);
+      }
+
+      function docNavigateToCourse(courseId) {
+        previousViewState = null;
+        exitNoteDocumentViewState(false);
+        openCourseInAcademic(courseId);
+      }
+
+      function docAutoResizeTitle(el) {
+        if (!el) return;
+        el.style.height = 'auto';
+        el.style.height = `${Math.max(36, el.scrollHeight)}px`;
+      }
+
+      function onDocTitleInput(noteId, el) {
+        docAutoResizeTitle(el);
+        const note = notes.find(n => n.id === noteId);
+        if (!note) return;
+        note.title = el.value;
+        note.updatedAt = new Date().toISOString();
+        const crumb = $('docBreadcrumbTitle');
+        if (crumb) crumb.textContent = el.value.trim() || t('docTitlePh');
+        scheduleDocFieldSave(noteId);
+      }
+
+      function onDocTitleKeydown(e, noteId) {
+        if (e.isComposing || e.keyCode === 229) return;
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const firstRow = $('lightboxStepsBox')?.querySelector('.wf-node-input');
+          if (firstRow) {
+            firstRow.focus();
+            try { firstRow.setSelectionRange(0, 0); } catch (_) {}
           }
         }
-        copilotState = null;
-        activeLightboxNoteId = null;
-        wfActiveStepId = null;
-        closeModal('lightboxModal', fromPopstate);
+      }
+
+      function toggleDocMetaPanel() {
+        docMetaEditorOpen = !docMetaEditorOpen;
+        const panel = $('docMetaPanel');
+        const btn = $('docMetaToggleBtn');
+        const preview = $('docPreviewMeta');
+        if (panel) panel.classList.toggle('is-open', docMetaEditorOpen);
+        if (btn) btn.classList.toggle('is-active', docMetaEditorOpen);
+        if (preview) preview.style.display = docMetaEditorOpen ? 'none' : '';
+        haptic(4);
+      }
+
+      function onDocMetaChange(noteId, field, value, immediate = true) {
+        const note = notes.find(n => n.id === noteId);
+        if (!note) return;
+
+        if (field === 'type') {
+          const nextType = value === 'memo' ? 'memo' : 'academic';
+          note.type = nextType;
+          if (nextType !== 'academic') {
+            note.courseId = '';
+            note.workTag = '';
+          }
+          const acadRow = $('docMetaAcademicFields');
+          if (acadRow) acadRow.style.display = nextType === 'academic' ? 'contents' : 'none';
+          document.querySelectorAll('#docMetaCatRow .fchip').forEach(b => b.classList.toggle('selected', b.dataset.docType === nextType));
+        } else if (field === 'courseId') {
+          note.courseId = String(value || '').trim();
+        } else if (field === 'workTag') {
+          note.workTag = String(value || '').trim();
+        } else if (field === 'dueDate') {
+          note.dueDate = String(value || '').trim();
+        } else if (field === 'dueTime') {
+          note.dueTime = normalizeDueTime(value);
+          const clearBtn = $('docMetaClearTimeBtn');
+          if (clearBtn) clearBtn.style.display = note.dueTime ? '' : 'none';
+        } else if (field === 'tags') {
+          note.tags = String(value || '').trim().split(/[\s,，]+/).filter(Boolean).map(x => x.startsWith('#') ? x : '#' + x);
+        } else if (field === 'content') {
+          note.content = String(value || '');
+        } else if (field === 'reason') {
+          note.reason = String(value || '');
+        }
+
+        note.updatedAt = new Date().toISOString();
+        updateDocLiveHeaderMeta(noteId);
+
+        if (immediate) {
+          commitLocalChange({ noteId, skipRender: true });
+          updateNavCounts();
+        } else {
+          scheduleDocFieldSave(noteId);
+        }
+      }
+
+      function clearDocDueTime(noteId) {
+        const input = $('docMetaDueTime');
+        if (input) input.value = '';
+        onDocMetaChange(noteId, 'dueTime', '', true);
+      }
+
+      function renderDocBreadcrumbHtml(note) {
+        const course = note.type === 'academic' ? getCourseById(note.courseId) : null;
+        const backBtn = `<button type="button" class="doc-back-btn" onclick="closeNoteDocumentView()" title="${esc(t('docBack'))}" aria-label="${esc(t('docBack'))}">${DOC_BACK_SVG}</button>`;
+        if (note.type === 'academic') {
+          const acadBtn = `<button type="button" class="doc-crumb-btn" onclick="docNavigateToTab('academic')">${esc(t('navAcademic'))}</button>`;
+          const courseSeg = course
+            ? `<span class="doc-crumb-sep">/</span><button type="button" class="doc-crumb-btn" onclick="docNavigateToCourse('${esc(course.id)}')"><span class="doc-crumb-dot" style="background:${esc(course.color || '#E11D48')}"></span><span>${esc(course.name)}</span></button>`
+            : '';
+          return `${backBtn}${acadBtn}${courseSeg}<span class="doc-crumb-sep">/</span><span id="docBreadcrumbTitle" class="doc-crumb-current">${esc(note.title || t('docTitlePh'))}</span>`;
+        }
+        const memoBtn = `<button type="button" class="doc-crumb-btn" onclick="docNavigateToTab('memo')">${esc(t('navMemo'))}</button>`;
+        return `${backBtn}${memoBtn}<span class="doc-crumb-sep">/</span><span id="docBreadcrumbTitle" class="doc-crumb-current">${esc(note.title || t('docTitlePh'))}</span>`;
+      }
+
+      function renderDocAttrRowHtml(note) {
+        const parts = [];
+        const course = note.type === 'academic' ? getCourseById(note.courseId) : null;
+        if (course) {
+          parts.push(`<button type="button" class="doc-attr-pill" onclick="toggleDocMetaPanel()"><span class="doc-crumb-dot" style="background:${esc(course.color || '#E11D48')}"></span><span>${esc(course.name)}</span></button>`);
+        } else {
+          const catColor = note.type === 'academic' ? 'var(--academic)' : 'var(--memo)';
+          const catLabel = note.type === 'academic' ? t('catAcademic') : t('catMemo');
+          parts.push(`<button type="button" class="doc-attr-pill" onclick="toggleDocMetaPanel()"><span class="doc-crumb-dot" style="background:${catColor}"></span><span>${esc(catLabel)}</span></button>`);
+        }
+        if (note.type === 'academic' && note.workTag) {
+          parts.push(`<button type="button" class="doc-attr-pill" onclick="toggleDocMetaPanel()">${esc(note.workTag)}</button>`);
+        }
+        const dueHtml = getDueBadgeHtml(note.dueDate, note.dueTime);
+        if (dueHtml) {
+          parts.push(`<span class="doc-attr-due-wrap" onclick="toggleDocMetaPanel()">${dueHtml}</span>`);
+        }
+        (note.tags || []).forEach(tag => {
+          parts.push(`<button type="button" class="doc-attr-pill is-tag" onclick="toggleDocMetaPanel()">${esc(tag)}</button>`);
+        });
+        return parts.join('');
+      }
+
+      function renderDocPreviewMetaHtml(note) {
+        const hasContent = note.content && note.content.trim() && note.content.trim() !== (note.title || '').trim();
+        const hasReason = note.reason && note.reason.trim();
+        if (!hasContent && !hasReason) return '';
+        return `
+          ${hasContent ? `<div class="doc-attr-note-preview" onclick="toggleDocMetaPanel()">${esc(note.content)}</div>` : ''}
+          ${hasReason ? `<div class="doc-attr-reason-preview" onclick="toggleDocMetaPanel()">${ICON.bulb}<span>${esc(note.reason)}</span></div>` : ''}
+        `;
+      }
+
+      function renderDocMetaPanelHtml(note) {
+        const activeCourses = getActiveCourses();
+        const courseOptions = `<option value="">${esc(t('courseUnassigned'))}</option>` +
+          activeCourses.map(c => `<option value="${esc(c.id)}" ${note.courseId === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('');
+        const workTagOptions = `<option value="">${esc(t('workTagNone'))}</option>` +
+          WORK_TAGS.map(wt => `<option value="${esc(wt)}" ${note.workTag === wt ? 'selected' : ''}>${esc(wt)}</option>`).join('');
+        const nid = esc(note.id);
+        return `
+          <div class="doc-meta-grid">
+            <div class="doc-meta-field full">
+              <span class="doc-meta-label">${esc(t('docCatLbl'))}</span>
+              <div id="docMetaCatRow" class="doc-meta-cat-row">
+                <button type="button" class="fchip cat-academic ${note.type === 'academic' ? 'selected' : ''}" data-doc-type="academic" onclick="onDocMetaChange('${nid}','type','academic',true)"><span class="dot"></span>${esc(t('catAcademic'))}</button>
+                <button type="button" class="fchip cat-memo ${note.type === 'memo' ? 'selected' : ''}" data-doc-type="memo" onclick="onDocMetaChange('${nid}','type','memo',true)"><span class="dot"></span>${esc(t('catMemo'))}</button>
+              </div>
+            </div>
+            <div id="docMetaAcademicFields" style="display:${note.type === 'academic' ? 'contents' : 'none'};">
+              <div class="doc-meta-field">
+                <label class="doc-meta-label" for="docMetaCourse">${esc(t('formCourseLbl'))}</label>
+                <select id="docMetaCourse" class="doc-meta-select" onchange="onDocMetaChange('${nid}','courseId',this.value,true)">${courseOptions}</select>
+              </div>
+              <div class="doc-meta-field">
+                <label class="doc-meta-label" for="docMetaWorkTag">${esc(t('formWorkTagLbl'))}</label>
+                <select id="docMetaWorkTag" class="doc-meta-select" onchange="onDocMetaChange('${nid}','workTag',this.value,true)">${workTagOptions}</select>
+              </div>
+            </div>
+            <div class="doc-meta-field">
+              <label class="doc-meta-label" for="docMetaDueDate">${esc(t('formDueLbl'))}</label>
+              <input id="docMetaDueDate" type="date" class="doc-meta-input" value="${esc(note.dueDate || '')}" onchange="onDocMetaChange('${nid}','dueDate',this.value,true)">
+            </div>
+            <div class="doc-meta-field">
+              <label class="doc-meta-label" for="docMetaDueTime">${esc(t('formDueTimeLbl'))}</label>
+              <div class="doc-meta-time-row">
+                <input id="docMetaDueTime" type="time" class="doc-meta-input" value="${esc(normalizeDueTime(note.dueTime) || '')}" onchange="onDocMetaChange('${nid}','dueTime',this.value,true)">
+                <button id="docMetaClearTimeBtn" type="button" class="doc-meta-clear-btn" style="${normalizeDueTime(note.dueTime) ? '' : 'display:none;'}" onclick="clearDocDueTime('${nid}')">${esc(t('docClearTime'))}</button>
+              </div>
+            </div>
+            <div class="doc-meta-field full">
+              <label class="doc-meta-label" for="docMetaTags">${esc(t('formTagsLbl'))}</label>
+              <input id="docMetaTags" type="text" class="doc-meta-input" value="${esc((note.tags || []).join(' '))}" placeholder="#exam #chapter10"
+                autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false"
+                data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other"
+                oninput="onDocMetaChange('${nid}','tags',this.value,false)" onblur="flushDocFieldSave()">
+            </div>
+            <div class="doc-meta-field full">
+              <label class="doc-meta-label" for="docMetaContent">${esc(t('docNotesLbl'))}</label>
+              <textarea id="docMetaContent" class="doc-meta-textarea" placeholder="${esc(t('docNotesPh'))}"
+                autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false"
+                data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other"
+                oninput="onDocMetaChange('${nid}','content',this.value,false)" onblur="flushDocFieldSave()">${esc(note.content || '')}</textarea>
+            </div>
+            <div class="doc-meta-field full">
+              <label class="doc-meta-label" for="docMetaReason">${esc(t('formReasonLbl'))}</label>
+              <input id="docMetaReason" type="text" class="doc-meta-input" value="${esc(note.reason || '')}" placeholder="${esc(t('formReasonPh'))}"
+                autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false"
+                data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other"
+                oninput="onDocMetaChange('${nid}','reason',this.value,false)" onblur="flushDocFieldSave()">
+            </div>
+          </div>
+        `;
+      }
+
+      function updateDocLiveHeaderMeta(noteId) {
+        const note = notes.find(n => n.id === noteId);
+        if (!note) return;
+        const root = $('noteDocRoot');
+        if (root) root.classList.toggle('is-note-done', Boolean(note.completed));
+        const crumbWrap = $('docBreadcrumb');
+        if (crumbWrap) crumbWrap.innerHTML = renderDocBreadcrumbHtml(note);
+        const attrRow = $('docAttrRow');
+        if (attrRow) attrRow.innerHTML = renderDocAttrRowHtml(note);
+        const preview = $('docPreviewMeta');
+        if (preview) {
+          preview.innerHTML = renderDocPreviewMetaHtml(note);
+          preview.style.display = docMetaEditorOpen ? 'none' : '';
+        }
+        const doneBtn = $('docCompleteBtn');
+        if (doneBtn) {
+          doneBtn.classList.toggle('is-done', Boolean(note.completed));
+          doneBtn.innerHTML = `${ICON.check}<span class="doc-act-lbl-hide-sm">${esc(note.completed ? t('completed') : t('done'))}</span>`;
+        }
+      }
+
+      function renderNoteDocumentView(container, noteId) {
+        const note = notes.find(n => n.id === noteId);
+        if (!container || !note) return;
+        const nid = esc(note.id);
+        const isAiBusy = wfAiGeneratingNoteId === note.id;
+
+        container.innerHTML = `
+          <div id="noteDocRoot" class="doc-page-root ${note.completed ? 'is-note-done' : ''}" data-note-id="${nid}">
+            <header class="doc-topbar">
+              <nav id="docBreadcrumb" class="doc-breadcrumb" aria-label="Breadcrumb">
+                ${renderDocBreadcrumbHtml(note)}
+              </nav>
+              <div class="doc-actions">
+                <button type="button" class="doc-act-btn sprint" onclick="openSprintModal('${nid}')" title="${esc(t('sprint15'))}">
+                  ${ICON.timer}<span class="doc-act-lbl-hide-sm">${esc(t('sprint15'))}</span>
+                </button>
+                <button type="button" id="lightboxAiStepBtn" class="doc-act-btn ai" ${isAiBusy ? 'disabled' : ''} onclick="generateAiWorkflowSteps('${nid}')" title="${esc(t('aiStepsBtn'))}">
+                  ${isAiBusy ? ICON.spinner : ICON.spark}<span class="doc-act-lbl-hide-sm">${esc(isAiBusy ? t('formAiStepsLoading') : t('aiStepsBtn'))}</span>
+                </button>
+                <button type="button" id="docCompleteBtn" class="doc-act-btn done ${note.completed ? 'is-done' : ''}" onclick="toggleNoteComplete('${nid}')" title="${esc(note.completed ? t('completed') : t('done'))}">
+                  ${ICON.check}<span class="doc-act-lbl-hide-sm">${esc(note.completed ? t('completed') : t('done'))}</span>
+                </button>
+                <button type="button" id="docMetaToggleBtn" class="doc-act-btn info ${docMetaEditorOpen ? 'is-active' : ''}" onclick="toggleDocMetaPanel()" title="${esc(t('docCardInfo'))}">
+                  ${DOC_GEAR_SVG}<span class="doc-act-lbl-hide-sm">${esc(t('docCardInfo'))}</span>
+                </button>
+                <button type="button" class="doc-act-icon-btn" onclick="deleteNote('${nid}')" title="${esc(t('del'))}" aria-label="${esc(t('del'))}">
+                  ${DOC_TRASH_SVG}
+                </button>
+              </div>
+            </header>
+
+            <article class="doc-canvas">
+              <textarea id="docTitleInput" class="doc-title-input" rows="1"
+                placeholder="${esc(t('docTitlePh'))}"
+                autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false"
+                data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other"
+                oninput="onDocTitleInput('${nid}', this)"
+                onblur="flushDocFieldSave()"
+                onkeydown="onDocTitleKeydown(event, '${nid}')">${esc(note.title || '')}</textarea>
+
+              <div id="docAttrRow" class="doc-attr-row">
+                ${renderDocAttrRowHtml(note)}
+              </div>
+
+              <div id="docPreviewMeta" style="${docMetaEditorOpen ? 'display:none;' : ''}">
+                ${renderDocPreviewMetaHtml(note)}
+              </div>
+
+              <section id="docMetaPanel" class="doc-meta-panel ${docMetaEditorOpen ? 'is-open' : ''}" aria-label="${esc(t('docCardInfo'))}">
+                ${renderDocMetaPanelHtml(note)}
+              </section>
+
+              <div class="doc-divider" aria-hidden="true"></div>
+
+              <div id="lightboxStepsBox" class="doc-outliner-host"></div>
+
+              <div class="doc-blank-clickzone" onclick="handleDocBlankAreaClick('${nid}', event)"></div>
+            </article>
+          </div>
+        `;
+
+        renderLightboxStepsOutliner(note.id);
+        requestAnimationFrame(() => {
+          docAutoResizeTitle($('docTitleInput'));
+          wfResizeAllInputs();
+        });
+      }
+
+      function handleDocBlankAreaClick(noteId, e) {
+        if (e && e.target.closest('button, input, textarea, select, a')) return;
+        const note = notes.find(n => n.id === noteId);
+        if (!note) return;
+        const inputs = Array.from($('lightboxStepsBox')?.querySelectorAll('.wf-node-input') || []);
+        const lastInput = inputs[inputs.length - 1];
+        if (lastInput && (!note.steps?.length || !lastInput.value.trim())) {
+          lastInput.focus();
+          const len = lastInput.value.length;
+          try { lastInput.setSelectionRange(len, len); } catch (_) {}
+          return;
+        }
+        if (!Array.isArray(note.steps)) note.steps = [];
+        const newStep = {
+          id: uid('step'),
+          text: '',
+          indent: 0,
+          style: 'bullet',
+          done: false,
+          completed: false,
+          collapsed: false
+        };
+        note.steps.push(newStep);
+        note.updatedAt = new Date().toISOString();
+        wfActiveStepId = newStep.id;
+        commitLocalChange({ noteId, skipRender: true });
+        renderLightboxStepsOutliner(noteId, { stepId: newStep.id, caret: 0 });
+      }
+
+      // Preserve openLightboxModal / closeLightboxModal names for seamless compatibility
+      function openLightboxModal(id) {
+        openNoteDocumentView(id);
+      }
+      function closeLightboxModal(fromPopstate = false) {
+        closeNoteDocumentView(fromPopstate);
       }
 
       // Legacy step helpers kept compatible with any external references
@@ -16779,16 +17635,24 @@
           if (document.querySelector('.attach-menu.open')) { closeAllAttachMenus(); return; }
           if (chatOpen) { closeChatDrawer(); return; }
           if ($('confirmModal').classList.contains('open')) { resolveConfirm(false); return; }
-          ['lightboxModal', 'createModal', 'sprintModal', 'courseModal', 'slotsEditorModal', 'semesterSettingsModal', 'allCoursesSheet', 'aiTimetableModal', 'aiSyllabusModal'].forEach(id => {
+          let closedModal = false;
+          ['createModal', 'sprintModal', 'courseModal', 'slotsEditorModal', 'semesterSettingsModal', 'allCoursesSheet', 'aiTimetableModal', 'aiSyllabusModal'].forEach(id => {
             if ($(id)?.classList.contains('open')) {
+              closedModal = true;
               if (id === 'sprintModal') closeSprintModal();
-              else if (id === 'lightboxModal') closeLightboxModal();
               else closeModal(id);
             }
           });
+          if (closedModal) return;
+          const activeEl = document.activeElement;
+          const isTypingFocused = Boolean(activeEl && (/INPUT|TEXTAREA|SELECT/.test(activeEl.tagName) || activeEl.isContentEditable));
+          if (activeNoteDocId && !isTypingFocused) {
+            closeNoteDocumentView();
+          }
           return;
         }
         if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || e.ctrlKey || e.metaKey || e.altKey || document.querySelector('.modal-overlay.open')) return;
+        if (activeNoteDocId) return;
         if (e.key === '/') { e.preventDefault(); $('quickPromptInput').focus(); }
         else if (e.key.toLowerCase() === 'n') { e.preventDefault(); openNewModal(); }
       });
@@ -17038,13 +17902,12 @@
         }
 
         // 1. 優先關閉最上層 Modal
-        const openModals = ['confirmModal', 'allCoursesSheet', 'aiSyllabusModal', 'aiTimetableModal', 'semesterSettingsModal', 'slotsEditorModal', 'courseModal', 'sprintModal', 'createModal', 'lightboxModal'];
+        const openModals = ['confirmModal', 'allCoursesSheet', 'aiSyllabusModal', 'aiTimetableModal', 'semesterSettingsModal', 'slotsEditorModal', 'courseModal', 'sprintModal', 'createModal'];
         for (const id of openModals) {
           const el = $(id);
           if (el && el.classList.contains('open')) {
             if (id === 'confirmModal') resolveConfirm(false, true);
             else if (id === 'sprintModal') closeSprintModal(true);
-            else if (id === 'lightboxModal') closeLightboxModal(true);
             else closeModal(id, true);
             return;
           }
@@ -17066,6 +17929,12 @@
             return;
           }
           closeChatDrawer(true);
+          return;
+        }
+
+        // 2.5 若目前正在檢視全頁筆記文件，返回來源頁
+        if (activeNoteDocId) {
+          closeNoteDocumentView(true);
           return;
         }
 
