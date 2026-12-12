@@ -4102,19 +4102,19 @@
         flex-shrink: 0;
       }
       .chat-head-title {
-        display: flex; align-items: center; gap: 7px; flex: 1 1 auto; min-width: 0;
+        display: flex; align-items: center; gap: 8px; flex: 1 1 auto; min-width: 0;
         font-size: 14.5px; font-weight: 700; color: var(--on-surface);
-        white-space: nowrap;
+        white-space: nowrap; overflow: hidden;
       }
       .chat-head-title svg { fill: url(#gemGradBrand); flex-shrink: 0; }
-      #chatTitleLabel { flex-shrink: 0; }
+      #chatTitleLabel { flex-shrink: 0; font-size: 14px; font-weight: 600; color: var(--on-surface); }
       .chat-model-label {
-        font-size: 12px; font-weight: 500; color: var(--muted);
-        white-space: nowrap; overflow: visible; text-overflow: clip; max-width: none;
-        flex-shrink: 0;
+        flex: 1 1 auto; min-width: 0;
+        font-size: 14px; font-weight: 600; color: var(--on-surface);
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
       }
       .chat-head-actions {
-        display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
+        display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
       }
       .chat-clear-icon-btn {
         width: 34px; height: 34px; padding: 0; border: none; border-radius: 50%;
@@ -4188,6 +4188,45 @@
       .chat-body {
         flex: 1; overflow-y: auto; padding: 16px 18px;
         display: flex; flex-direction: column; gap: 16px;
+        position: relative;
+      }
+      .chat-scroll-bottom-btn {
+        position: absolute;
+        left: 50%;
+        bottom: 92px;
+        transform: translateX(-50%) translateY(10px) scale(0.92);
+        z-index: 16;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 1px solid rgba(15, 23, 42, 0.10);
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        color: #1E293B;
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14), 0 1px 3px rgba(15, 23, 42, 0.08);
+        cursor: pointer;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .18s ease, transform .2s var(--spring), background-color .15s ease;
+      }
+      .chat-scroll-bottom-btn.visible {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateX(-50%) translateY(0) scale(1);
+      }
+      .chat-scroll-bottom-btn:hover {
+        background: #FFFFFF;
+        color: #0B57D0;
+      }
+      .chat-scroll-bottom-btn:active {
+        transform: translateX(-50%) scale(0.92);
       }
       .chat-welcome {
         margin: auto 0; text-align: center; padding: 20px 14px;
@@ -5365,7 +5404,7 @@
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 10px;
+          gap: 8px;
           padding: 12px 12px 11px 16px;
         }
         .chat-head-title {
@@ -5374,7 +5413,7 @@
           display: flex;
           align-items: center;
           gap: 8px;
-          overflow: visible;
+          overflow: hidden;
         }
         #chatTitleLabel {
           display: none !important;
@@ -5382,16 +5421,19 @@
         .chat-model-label {
           flex: 1 1 auto;
           min-width: 0;
-          font-size: 14px;
+          font-size: 13.5px;
           font-weight: 600;
           color: var(--on-surface);
           white-space: nowrap;
-          overflow: visible;
-          text-overflow: clip;
-          max-width: none;
+          overflow: hidden;
+          text-overflow: ellipsis;
         }
         .chat-head-actions {
           flex-shrink: 0;
+          gap: 4px;
+        }
+        .chat-scroll-bottom-btn {
+          bottom: calc(96px + env(safe-area-inset-bottom));
         }
         .chat-foot,
         .chat-composer-wrap,
@@ -5842,16 +5884,80 @@
       }
       .outline-indent-btn:hover { background: #E2E8F0; color: #0F172A; }
 
-      /* Timetable View */
-      .tt-toolbar {
-        display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-        margin-bottom: 18px;
+      /* Schedule (Timetable + Bus) Unified View */
+      .nav-item { position: relative; }
+      .nav-alert-dot {
+        width: 7px; height: 7px; border-radius: 50%;
+        background: #F59E0B;
+        box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.22);
+        flex-shrink: 0;
+        margin-left: auto;
       }
-      .tt-semester-wrap { display: flex; align-items: center; gap: 8px; }
+      .nav-alert-dot.is-expired {
+        background: #EF4444;
+        box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.22);
+      }
+      body.sidebar-collapsed .nav-alert-dot {
+        position: absolute; top: 8px; right: 10px; margin-left: 0;
+      }
+      .schedule-topbar {
+        display: flex; align-items: center; justify-content: space-between;
+        flex-wrap: nowrap; gap: 10px; margin-bottom: 10px;
+      }
+      .schedule-seg-tabs {
+        display: inline-flex; align-items: center; gap: 2px;
+        padding: 3px; border-radius: 999px;
+        background: #F1F5F9; border: 1px solid #E2E8F0;
+        flex-shrink: 0;
+      }
+      .schedule-seg-btn {
+        display: inline-flex; align-items: center; gap: 6px;
+        height: 30px; padding: 0 13px; border-radius: 999px;
+        border: none; background: transparent;
+        font-size: 13px; font-weight: 600; color: #64748B;
+        white-space: nowrap; cursor: pointer;
+        transition: background-color .16s ease, color .16s ease, box-shadow .16s ease;
+      }
+      .schedule-seg-btn:hover { color: #1E293B; }
+      .schedule-seg-btn.active {
+        background: #FFFFFF; color: #0F172A;
+        box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+      }
+      .schedule-tab-dot {
+        width: 6px; height: 6px; border-radius: 50%;
+        background: #F59E0B; flex-shrink: 0;
+      }
+      .schedule-tab-dot.is-expired { background: #EF4444; }
+      .schedule-actions {
+        display: inline-flex; align-items: center; gap: 6px;
+        flex-wrap: nowrap; flex-shrink: 0;
+      }
+      .schedule-action-btn {
+        height: 34px !important; min-height: 34px !important;
+        padding: 0 11px !important;
+        font-size: 13px !important; font-weight: 600;
+        white-space: nowrap !important; flex-shrink: 0 !important;
+        border-radius: 10px !important;
+        display: inline-flex; align-items: center; gap: 5px;
+      }
+      .schedule-action-btn .lbl-short { display: none; }
+      .schedule-sem-strip {
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        margin-bottom: 10px; padding: 0 2px;
+      }
+      .tt-toolbar {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: nowrap;
+        margin-bottom: 12px;
+      }
+      .tt-semester-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; }
+      .tt-semester-tag {
+        font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+        color: #64748B; background: #F1F5F9; padding: 3px 8px; border-radius: 6px; flex-shrink: 0;
+      }
       .tt-semester-input {
-        font-size: 26px; font-weight: 800; color: #0F172A; letter-spacing: -.02em;
-        border: 1px solid transparent; background: transparent; border-radius: 10px;
-        padding: 3px 8px 3px 2px; font-family: inherit; width: auto; min-width: 140px; max-width: 280px;
+        font-size: 17px; font-weight: 700; color: #0F172A; letter-spacing: -.01em;
+        border: 1px solid transparent; background: transparent; border-radius: 8px;
+        padding: 2px 8px 2px 4px; font-family: inherit; width: auto; min-width: 110px; max-width: 240px;
         transition: background .16s var(--ease), border-color .16s var(--ease);
       }
       .tt-semester-input:hover { background: #F1F5F9; }
@@ -5859,6 +5965,191 @@
       .tt-panel {
         background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 18px;
         overflow: hidden;
+      }
+
+      /* Bus Schedule Sub-View */
+      .bus-alert-banner {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        padding: 11px 14px; border-radius: 14px; margin-bottom: 12px;
+        background: #FFFBEB; border: 1px solid #FDE68A; color: #92400E;
+        font-size: 13px; line-height: 1.45;
+      }
+      .bus-alert-banner.is-expired {
+        background: #FEF2F2; border-color: #FECACA; color: #991B1B;
+      }
+      .bus-alert-banner-text {
+        display: flex; align-items: center; gap: 8px; flex: 1 1 auto; min-width: 0; font-weight: 500;
+      }
+      .bus-alert-update-btn {
+        height: 30px; padding: 0 11px; border-radius: 999px; border: 1px solid rgba(146, 64, 14, 0.24);
+        background: #FFFFFF; color: #92400E; font-size: 12px; font-weight: 700;
+        cursor: pointer; white-space: nowrap; flex-shrink: 0;
+        transition: background-color .15s ease, transform .12s ease;
+      }
+      .bus-alert-banner.is-expired .bus-alert-update-btn {
+        border-color: rgba(153, 27, 27, 0.24); color: #991B1B;
+      }
+      .bus-alert-update-btn:hover { background: #FEF3C7; }
+      .bus-alert-banner.is-expired .bus-alert-update-btn:hover { background: #FEE2E2; }
+      .bus-filter-bar {
+        display: flex; align-items: center; justify-content: space-between; gap: 8px;
+        margin-bottom: 14px; flex-wrap: wrap;
+      }
+      .bus-filter-pills {
+        display: inline-flex; align-items: center; gap: 6px;
+      }
+      .bus-filter-pill {
+        height: 30px; padding: 0 12px; border-radius: 999px;
+        border: 1px solid #E2E8F0; background: #FFFFFF; color: #475569;
+        font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap;
+        transition: all .15s ease;
+      }
+      .bus-filter-pill:hover { border-color: #CBD5E1; color: #0F172A; }
+      .bus-filter-pill.active {
+        background: #0F172A; border-color: #0F172A; color: #FFFFFF;
+      }
+      .bus-now-clock {
+        font-size: 12px; font-weight: 600; color: #64748B;
+        font-variant-numeric: tabular-nums;
+      }
+      .bus-grid {
+        display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px;
+      }
+      .bus-card {
+        background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px;
+        padding: 15px 16px; display: flex; flex-direction: column; gap: 11px;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+        transition: box-shadow .16s ease, border-color .16s ease;
+      }
+      .bus-card:hover {
+        border-color: #CBD5E1;
+        box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+      }
+      .bus-card-head {
+        display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+      }
+      .bus-card-title-wrap { min-width: 0; flex: 1 1 auto; }
+      .bus-card-title {
+        font-size: 15.5px; font-weight: 700; color: #0F172A; line-height: 1.3;
+        display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+      }
+      .bus-day-tag {
+        font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+        background: #EFF6FF; color: #1D4ED8; white-space: nowrap;
+      }
+      .bus-day-tag.is-weekend { background: #FDF2F8; color: #BE185D; }
+      .bus-day-tag.is-daily { background: #F0FDF4; color: #15803D; }
+      .bus-card-dir {
+        font-size: 12.5px; color: #64748B; margin-top: 2px;
+      }
+      .bus-next-pill {
+        display: inline-flex; align-items: center; gap: 5px;
+        padding: 5px 10px; border-radius: 999px;
+        background: #ECFEFF; border: 1px solid #A5F3FC; color: #0F766E;
+        font-size: 12px; font-weight: 700; white-space: nowrap; flex-shrink: 0;
+        font-variant-numeric: tabular-nums;
+      }
+      .bus-next-pill.is-soon {
+        background: #EFF6FF; border-color: #93C5FD; color: #1D4ED8;
+      }
+      .bus-next-pill.is-ended {
+        background: #F8FAFC; border-color: #E2E8F0; color: #64748B; font-weight: 600;
+      }
+      .bus-time-grid {
+        display: flex; flex-wrap: wrap; gap: 6px;
+      }
+      .bus-time-chip {
+        display: inline-flex; align-items: center; gap: 4px;
+        padding: 4px 9px; border-radius: 8px;
+        background: #F8FAFC; border: 1px solid #E2E8F0;
+        color: #1E293B; font-size: 13px; font-weight: 600;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-variant-numeric: tabular-nums;
+        line-height: 1.25;
+      }
+      .bus-time-chip.is-past {
+        opacity: 0.45; color: #64748B; background: #F8FAFC; border-color: #F1F5F9;
+      }
+      .bus-time-chip.is-next {
+        background: #0F766E; border-color: #0F766E; color: #FFFFFF;
+        box-shadow: 0 2px 8px rgba(15, 118, 110, 0.28);
+      }
+      .bus-time-chip-del {
+        border: none; background: transparent; color: inherit; opacity: 0.45;
+        cursor: pointer; padding: 0 1px; font-size: 13px; line-height: 1;
+        display: none;
+      }
+      .bus-time-chip:hover .bus-time-chip-del { display: inline; opacity: 0.85; }
+      .bus-card-foot {
+        display: flex; align-items: center; justify-content: space-between; gap: 8px;
+        padding-top: 8px; border-top: 1px solid #F1F5F9; flex-wrap: wrap;
+      }
+      .bus-meta-row {
+        display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0;
+      }
+      .bus-valid-badge {
+        font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+        background: #F1F5F9; color: #475569; font-variant-numeric: tabular-nums;
+      }
+      .bus-valid-badge.is-soon { background: #FEF3C7; color: #B45309; }
+      .bus-valid-badge.is-expired { background: #FEE2E2; color: #B91C1C; }
+      .bus-source-note {
+        font-size: 11.5px; color: #64748B; max-width: 210px;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      .bus-card-actions {
+        display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
+      }
+      .bus-card-btn {
+        height: 27px; padding: 0 9px; border-radius: 7px; border: 1px solid #E2E8F0;
+        background: #FFFFFF; color: #475569; font-size: 12px; font-weight: 600;
+        cursor: pointer; transition: all .14s ease;
+      }
+      .bus-card-btn:hover { background: #F8FAFC; color: #0F172A; border-color: #CBD5E1; }
+      .bus-card-btn.danger:hover { background: #FEF2F2; color: #DC2626; border-color: #FECACA; }
+      .bus-empty-box {
+        background: #FFFFFF; border: 1px dashed #CBD5E1; border-radius: 18px;
+        padding: 36px 20px; text-align: center; color: #64748B;
+        display: flex; flex-direction: column; align-items: center; gap: 10px;
+      }
+      .bus-import-tabs {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+        padding: 4px; background: #F1F5F9; border-radius: 12px; margin-bottom: 12px;
+      }
+      .bus-import-tab {
+        height: 34px; border: none; border-radius: 9px; background: transparent;
+        font-size: 12.5px; font-weight: 600; color: #64748B; cursor: pointer;
+        transition: all .15s ease; white-space: nowrap; padding: 0 6px;
+      }
+      .bus-import-tab.active {
+        background: #FFFFFF; color: #0F172A; box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+      }
+      .bus-pdf-pill {
+        display: inline-flex; align-items: center; gap: 8px;
+        padding: 8px 12px; border-radius: 10px;
+        background: #EFF6FF; border: 1px solid #BFDBFE; color: #1E40AF;
+        font-size: 12.5px; font-weight: 600; margin-top: 8px;
+      }
+      @media (max-width: 768px) {
+        .schedule-topbar {
+          gap: 6px; margin-bottom: 8px;
+        }
+        .schedule-seg-btn {
+          height: 28px; padding: 0 9px; font-size: 12px; gap: 4px;
+        }
+        .schedule-seg-btn .seg-sub { display: none; }
+        .schedule-actions { gap: 4px; }
+        .schedule-action-btn {
+          height: 30px !important; min-height: 30px !important;
+          padding: 0 8px !important; font-size: 12px !important; border-radius: 8px !important;
+        }
+        .schedule-action-btn .lbl-full { display: none; }
+        .schedule-action-btn .lbl-short { display: inline; }
+        .schedule-sem-strip { margin-bottom: 8px; }
+        .tt-semester-input { font-size: 15px; max-width: 170px; }
+        .bus-grid { grid-template-columns: 1fr; }
+        .bus-alert-banner { flex-direction: column; align-items: flex-start; gap: 8px; }
+        .bus-import-tab { font-size: 11.5px; }
       }
       .tt-scroll-wrap {
         width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
@@ -6364,7 +6655,8 @@
             <svg class="icon-outline" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
             <svg class="icon-filled" width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M6 2.75A3.25 3.25 0 0 0 2.75 6v12A3.25 3.25 0 0 0 6 21.25h12A3.25 3.25 0 0 0 21.25 18V6A3.25 3.25 0 0 0 18 2.75H6Zm2.25 6.5V4.5H6A1.5 1.5 0 0 0 4.5 6v3.25h3.75Zm1.75 0h4V4.5h-4v4.75Zm5.75 0H19.5V6A1.5 1.5 0 0 0 18 4.5h-2.25v4.75ZM4.5 11v3.25h3.75V11H4.5Zm5.5 0v3.25h4V11h-4Zm5.75 0v3.25H19.5V11h-3.75ZM4.5 16v2A1.5 1.5 0 0 0 6 19.5h2.25V16H4.5Zm5.5 0v3.5h4V16h-4Zm5.75 0v3.5H18a1.5 1.5 0 0 0 1.5-1.5v-2h-3.75Z"/></svg>
           </span>
-          <span class="sidebar-hide nav-label" data-i18n="navTimetable">課表</span>
+          <span class="sidebar-hide nav-label" data-i18n="navTimetable">Schedule</span>
+          <span id="navScheduleAlertDot" class="nav-alert-dot" style="display:none;" aria-hidden="true"></span>
         </button>
         <button class="nav-item" data-tab="settings" onclick="switchNavTab('settings')">
           <span class="nav-icon">
@@ -6764,6 +7056,109 @@
       </div>
     </div>
 
+    <!-- ================= Bus Schedule Manual Add / Edit Modal ================= -->
+    <div id="busEditModal" class="modal-overlay" onclick="if(event.target===this) closeModal('busEditModal')">
+      <div class="modal-box" style="max-width:500px;" onclick="event.stopPropagation()">
+        <div class="sheet-handle"></div>
+        <div class="modal-head">
+          <h2 class="modal-title" id="busEditModalHeading"></h2>
+          <button class="icon-btn sm" onclick="closeModal('busEditModal')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div>
+            <label class="field-lbl" id="busFormRouteLbl" for="busFormRouteName"></label>
+            <input id="busFormRouteName" class="modal-input" style="margin-bottom:0;" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div>
+              <label class="field-lbl" id="busFormDirLbl" for="busFormDirection"></label>
+              <input id="busFormDirection" class="modal-input" style="margin-bottom:0;" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
+            </div>
+            <div>
+              <label class="field-lbl" id="busFormDayTypeLbl" for="busFormDayType"></label>
+              <select id="busFormDayType" class="modal-input" style="margin-bottom:0;">
+                <option value="weekday"></option>
+                <option value="weekend"></option>
+                <option value="daily"></option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="field-lbl" id="busFormTimesLbl" for="busFormTimes"></label>
+            <textarea id="busFormTimes" class="modal-input" rows="4" style="margin-bottom:0; font-family:ui-monospace,SFMono-Regular,Menlo,monospace;" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other"></textarea>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div>
+              <label class="field-lbl" id="busFormValidLbl" for="busFormValidUntil"></label>
+              <input id="busFormValidUntil" type="date" class="modal-input" style="margin-bottom:0;">
+            </div>
+            <div>
+              <label class="field-lbl" id="busFormSourceLbl" for="busFormSourceNote"></label>
+              <input id="busFormSourceNote" class="modal-input" style="margin-bottom:0;" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
+            </div>
+          </div>
+        </div>
+        <div class="row gap8" style="justify-content:space-between; margin-top:16px;">
+          <button type="button" class="btn btn-text" style="color:#DC2626;" onclick="deleteEditingBusSchedule()" id="busFormDeleteBtn"></button>
+          <div class="row gap8">
+            <button type="button" class="btn btn-text" onclick="closeModal('busEditModal')" id="busFormCancelBtn"></button>
+            <button type="button" class="btn btn-filled" onclick="saveBusScheduleForm()" id="busFormSaveBtn"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= AI 3-in-1 Bus Schedule Import Modal ================= -->
+    <div id="aiBusImportModal" class="modal-overlay" onclick="if(event.target===this) closeModal('aiBusImportModal')">
+      <div class="modal-box" style="max-width:580px;" onclick="event.stopPropagation()">
+        <div class="sheet-handle"></div>
+        <div class="modal-head">
+          <h2 class="modal-title" id="aiBusModalHeading"></h2>
+          <button class="icon-btn sm" onclick="closeModal('aiBusImportModal')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div class="bus-import-tabs" role="tablist">
+          <button type="button" id="aiBusTabFile" class="bus-import-tab active" onclick="setAiBusImportMode('file')"></button>
+          <button type="button" id="aiBusTabUrl" class="bus-import-tab" onclick="setAiBusImportMode('url')"></button>
+          <button type="button" id="aiBusTabText" class="bus-import-tab" onclick="setAiBusImportMode('text')"></button>
+        </div>
+
+        <div id="aiBusPaneFile">
+          <input type="file" id="aiBusFileInput" accept="image/*,application/pdf,.pdf" style="display:none" onchange="handleAiBusFile(this.files[0]); this.value='';">
+          <div id="aiBusDropzone" class="ai-dropzone" onclick="$('aiBusFileInput').click()"
+              ondragover="event.preventDefault(); this.classList.add('dragover');"
+              ondragleave="this.classList.remove('dragover');"
+              ondrop="event.preventDefault(); this.classList.remove('dragover'); handleAiBusFile(event.dataTransfer.files[0]);">
+            <div id="aiBusDropLabel" style="font-size:13.5px; font-weight:600; color:#334155;"></div>
+            <div id="aiBusDropSub" style="font-size:12px; color:#64748B; margin-top:4px;"></div>
+            <div>
+              <button type="button" id="aiBusPasteBtn" class="ai-paste-btn" onclick="handleClipboardButtonPaste(event, 'bus')"></button>
+            </div>
+            <div id="aiBusFilePreview"></div>
+          </div>
+        </div>
+
+        <div id="aiBusPaneUrl" style="display:none; margin-bottom:10px;">
+          <input id="aiBusUrlInput" class="modal-input" style="margin-bottom:6px;" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
+          <div id="aiBusUrlHint" style="font-size:12px; color:#64748B; line-height:1.45;"></div>
+        </div>
+
+        <div id="aiBusPaneText" style="display:none; margin-bottom:10px;">
+          <textarea id="aiBusTextInput" class="modal-input" rows="5" style="margin-bottom:0;" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other"></textarea>
+        </div>
+
+        <div id="aiBusResultPreview"></div>
+        <div class="row gap8" style="justify-content:flex-end; margin-top:12px;">
+          <button type="button" class="btn btn-text" onclick="closeModal('aiBusImportModal')" id="aiBusCancelBtn"></button>
+          <button type="button" class="btn btn-ask-gemini" onclick="runAiParseBusSchedule()" id="aiBusParseBtn"></button>
+          <button type="button" class="btn btn-filled" onclick="confirmAiBusImport()" id="aiBusConfirmBtn" style="display:none;"></button>
+        </div>
+      </div>
+    </div>
+
     <!-- ================= Floating Gemini Chat Drawer ================= -->
     <button id="chatFabBtn" class="chat-fab rp" onclick="toggleChatDrawer()" title="Gemini Chat" aria-label="Gemini Chat">
       <svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2c.6 4.9 4.1 9 9 10-4.9.6-9 4.1-10 9-.6-4.9-4.1-9-9-10 4.9-.6 9-4.1 10-9z"/></svg>
@@ -6776,7 +7171,7 @@
       <div class="chat-head">
         <div class="chat-head-title">
           <svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 2c.6 4.9 4.1 9 9 10-4.9.6-9 4.1-10 9-.6-4.9-4.1-9-9-10 4.9-.6 9-4.1 10-9z"/></svg>
-          <span id="chatTitleLabel">Gemini 對話助手</span>
+          <span id="chatTitleLabel">Gemini</span>
           <span id="chatModelBadge" class="chat-model-label"></span>
         </div>
         <div class="chat-head-actions">
@@ -6795,6 +7190,7 @@
         </div>
       </div>
       <div id="chatBody" class="chat-body"></div>
+      <button type="button" id="chatScrollBottomBtn" class="chat-scroll-bottom-btn" onclick="scrollChatToBottom(true)" title="捲至最新訊息" aria-label="Scroll to latest message">↓</button>
       <div class="chat-foot">
         <input type="file" id="chatImageInput" accept="image/*" multiple style="display:none" onchange="handleAttachmentFiles('chat', this.files); this.value='';">
         <input type="file" id="chatFileInput" accept=".pdf,.txt,.md,.csv,.json,image/*" multiple style="display:none" onchange="handleAttachmentFiles('chat', this.files); this.value='';">
@@ -7026,11 +7422,70 @@
           toolDeletedNote: title => `已刪除卡片：${title}`,
           toolNavigated: label => `已切換至：${label}`,
           archivedDividerLabel: n => `已完成 / 已過期 (${n})`,
-          navTimetable: '課表',
-          ttTitle: '每週課表',
-          ttEditSlots: '編輯節次時間',
-          ttAddCourse: '＋ 新增課程',
-          ttAiImport: 'AI 自動匯入課表',
+          navTimetable: 'Schedule',
+          ttTitle: 'Schedule',
+          ttEditSlots: 'Time Slots',
+          ttEditSlotsShort: '節次',
+          ttAddCourse: '+ Course',
+          ttAddCourseShort: '+ 課程',
+          ttAiImport: 'AI Import',
+          ttAiImportShort: '匯入',
+          schedTabTimetable: '課表',
+          schedTabTimetableSub: 'Timetable',
+          schedTabBus: '公車班表',
+          schedTabBusSub: 'Bus',
+          busAddBtn: '+ 新增班表',
+          busAddBtnShort: '+ 班表',
+          busAiImportBtn: 'AI 匯入班表',
+          busAiImportBtnShort: 'AI 匯入',
+          busFilterAll: '全部',
+          busFilterWeekday: '平日',
+          busFilterWeekend: '假日',
+          busDayWeekday: '平日',
+          busDayWeekend: '假日',
+          busDayDaily: '每日',
+          busNextLabel: (time, mins) => mins <= 0 ? `即將發車 ${time}` : (mins >= 60 ? `下一班 ${time}（還有 ${Math.floor(mins/60)}小時${mins%60 ? ` ${mins%60}分` : ''}）` : `下一班 ${time}（還有 ${mins} 分鐘）`),
+          busEndedLabel: first => first ? `今日已結束 · 首班 ${first}` : '今日班次已結束',
+          busOtherDayLabel: (dayLbl, first) => first ? `${dayLbl}首班 ${first}` : `${dayLbl}班表`,
+          busValidUntil: d => `有效至 ${d}`,
+          busExpiredDays: d => `已過期 ${d} 天`,
+          busExpiringDays: d => d === 0 ? '今日到期' : `${d} 天後到期`,
+          busBannerExpiring: (name, d) => d < 0 ? `《${name}》班表已過期 ${Math.abs(d)} 天，點擊重新匯入更新` : (d === 0 ? `《${name}》班表將於今日到期，點擊重新匯入更新` : `《${name}》班表將於 ${d} 天後到期，點擊重新匯入更新`),
+          busBannerUpdateBtn: '✦ 重新匯入更新',
+          busEmptyTitle: '尚未建立任何公車／校車班表',
+          busEmptyDesc: '上傳時刻表截圖／PDF、輸入官網網址或路線關鍵字，即可由 AI 一鍵解析班次與自動追蹤下一班車。',
+          busEditNew: '新增公車班表',
+          busEditTitle: '編輯公車班表',
+          busRouteLbl: '路線名稱',
+          busRoutePh: '例：清大校車（本部 ⇄ 南大）',
+          busDirLbl: '行駛方向（選填）',
+          busDirPh: '例：往本部 / 雙向',
+          busDayTypeLbl: '行駛日別',
+          busTimesLbl: '發車時刻（24小時制 HH:mm，逗號、空白或換行分隔）',
+          busTimesPh: '07:30, 07:50, 08:10, 08:30, 09:00',
+          busValidLbl: '有效期限（選填，到期前 7 天自動提醒）',
+          busSourceLbl: '來源備註（選填）',
+          busSourcePh: '例：115上學期校車時刻表',
+          busDeleteBtn: '刪除班表',
+          busSavedToast: '已儲存公車班表',
+          busDeletedToast: '已刪除公車班表',
+          aiBusHeading: 'AI 智慧匯入公車班表',
+          aiBusTabFile: '📷 圖片 / PDF',
+          aiBusTabUrl: '🌐 網址 / 搜尋',
+          aiBusTabText: '📝 貼上文字',
+          aiBusDropTitle: '點擊選擇圖片或 PDF、拖曳檔案，或按 Ctrl+V 貼上截圖',
+          aiBusDropSub: '支援 PNG / JPG / PDF 時刻表，AI 自動切分路線與平假日班次',
+          aiBusUrlPh: '輸入官網班表網址（https://...）或路線關鍵字（例：清大校車時刻表 115上學期）',
+          aiBusUrlHint: '將透過 Google 聯網搜尋擷取最新官方時刻表資訊並結構化為班次卡片。',
+          aiBusTextPh: '直接貼上公車／校車時刻表文字（例：往南大 平日 07:30 07:50 08:10...）',
+          aiBusParseBtn: '開始 AI 解析',
+          aiBusParsing: 'AI 解析班表中…',
+          aiBusSearching: '正在透過 Google 聯網查詢班表…',
+          aiBusConfirmBtn: '確認寫入班表',
+          aiBusFoundSummary: n => `解析到 ${n} 條班表路線（勾選欲寫入的項目）`,
+          aiBusImportedToast: n => `已匯入 ${n} 條公車班表`,
+          webSearchQuotaExhausted: '所有可用模型的免費聯網配額暫時已達上限，請稍後再試',
+          chatScrollBottomTip: '捲至最新訊息',
           ttCorner: '節次',
           ttDays: ['週一', '週二', '週三', '週四', '週五', '週六', '週日'],
           ttOpenWorkspace: '進入科目工作區（課業與大綱）→',
@@ -7271,11 +7726,70 @@
           toolDeletedNote: title => `已删除卡片：${title}`,
           toolNavigated: label => `已切换至：${label}`,
           archivedDividerLabel: n => `已完成 / 已过期 (${n})`,
-          navTimetable: '课表',
-          ttTitle: '每周课表',
-          ttEditSlots: '编辑节次时间',
-          ttAddCourse: '＋ 新增课程',
-          ttAiImport: 'AI 自动导入课表',
+          navTimetable: 'Schedule',
+          ttTitle: 'Schedule',
+          ttEditSlots: 'Time Slots',
+          ttEditSlotsShort: '节次',
+          ttAddCourse: '+ Course',
+          ttAddCourseShort: '+ 课程',
+          ttAiImport: 'AI Import',
+          ttAiImportShort: '导入',
+          schedTabTimetable: '课表',
+          schedTabTimetableSub: 'Timetable',
+          schedTabBus: '公交班表',
+          schedTabBusSub: 'Bus',
+          busAddBtn: '+ 新增班表',
+          busAddBtnShort: '+ 班表',
+          busAiImportBtn: 'AI 导入班表',
+          busAiImportBtnShort: 'AI 导入',
+          busFilterAll: '全部',
+          busFilterWeekday: '平日',
+          busFilterWeekend: '假日',
+          busDayWeekday: '平日',
+          busDayWeekend: '假日',
+          busDayDaily: '每日',
+          busNextLabel: (time, mins) => mins <= 0 ? `即将发车 ${time}` : (mins >= 60 ? `下一班 ${time}（还有 ${Math.floor(mins/60)}小时${mins%60 ? ` ${mins%60}分` : ''}）` : `下一班 ${time}（还有 ${mins} 分钟）`),
+          busEndedLabel: first => first ? `今日已结束 · 首班 ${first}` : '今日班次已结束',
+          busOtherDayLabel: (dayLbl, first) => first ? `${dayLbl}首班 ${first}` : `${dayLbl}班表`,
+          busValidUntil: d => `有效至 ${d}`,
+          busExpiredDays: d => `已过期 ${d} 天`,
+          busExpiringDays: d => d === 0 ? '今日到期' : `${d} 天后到期`,
+          busBannerExpiring: (name, d) => d < 0 ? `《${name}》班表已过期 ${Math.abs(d)} 天，点击重新导入更新` : (d === 0 ? `《${name}》班表将于今日到期，点击重新导入更新` : `《${name}》班表将于 ${d} 天后到期，点击重新导入更新`),
+          busBannerUpdateBtn: '✦ 重新导入更新',
+          busEmptyTitle: '尚未建立任何公交／校车班表',
+          busEmptyDesc: '上传时刻表截图／PDF、输入官网网址或路线关键字，即可由 AI 一键解析班次并实时追踪下一班车。',
+          busEditNew: '新增公交班表',
+          busEditTitle: '编辑公交班表',
+          busRouteLbl: '路线名称',
+          busRoutePh: '例：校车（本部 ⇄ 南区）',
+          busDirLbl: '行驶方向（选填）',
+          busDirPh: '例：往本部 / 双向',
+          busDayTypeLbl: '行驶日别',
+          busTimesLbl: '发车时刻（24小时制 HH:mm，逗号、空格或换行分隔）',
+          busTimesPh: '07:30, 07:50, 08:10, 08:30, 09:00',
+          busValidLbl: '有效期限（选填，到期前 7 天自动提醒）',
+          busSourceLbl: '来源备注（选填）',
+          busSourcePh: '例：115上学期校车时刻表',
+          busDeleteBtn: '删除班表',
+          busSavedToast: '已保存公交班表',
+          busDeletedToast: '已删除公交班表',
+          aiBusHeading: 'AI 智能导入公交班表',
+          aiBusTabFile: '📷 图片 / PDF',
+          aiBusTabUrl: '🌐 网址 / 搜索',
+          aiBusTabText: '📝 粘贴文字',
+          aiBusDropTitle: '点击选择图片或 PDF、拖拽文件，或按 Ctrl+V 粘贴截图',
+          aiBusDropSub: '支持 PNG / JPG / PDF 时刻表，AI 自动拆分路线与平假日班次',
+          aiBusUrlPh: '输入官网班表网址（https://...）或路线关键字',
+          aiBusUrlHint: '将通过 Google 联网搜索提取最新官方时刻表并结构化为班次卡片。',
+          aiBusTextPh: '直接粘贴公交／校车时刻表文字（例：往南区 平日 07:30 07:50 08:10...）',
+          aiBusParseBtn: '开始 AI 解析',
+          aiBusParsing: 'AI 解析班表中…',
+          aiBusSearching: '正在通过 Google 联网查询班表…',
+          aiBusConfirmBtn: '确认写入班表',
+          aiBusFoundSummary: n => `解析到 ${n} 条班表路线（勾选要写入的项目）`,
+          aiBusImportedToast: n => `已导入 ${n} 条公交班表`,
+          webSearchQuotaExhausted: '所有可用模型的免费联网配额暂时已达上限，请稍后再试',
+          chatScrollBottomTip: '滚动至最新消息',
           ttCorner: '节次',
           ttDays: ['周一', '周二', '周三', '周四', '周五', '周六', '周日'],
           ttOpenWorkspace: '进入科目工作区（课业与大纲）→',
@@ -7516,11 +8030,70 @@
           toolDeletedNote: title => `Deleted card: ${title}`,
           toolNavigated: label => `Switched view: ${label}`,
           archivedDividerLabel: n => `Completed / Expired (${n})`,
-          navTimetable: 'Timetable',
-          ttTitle: 'Weekly Timetable',
-          ttEditSlots: 'Edit Time Slots',
-          ttAddCourse: '+ Add Course',
-          ttAiImport: 'AI Import Timetable',
+          navTimetable: 'Schedule',
+          ttTitle: 'Schedule',
+          ttEditSlots: 'Time Slots',
+          ttEditSlotsShort: 'Slots',
+          ttAddCourse: '+ Course',
+          ttAddCourseShort: '+ Course',
+          ttAiImport: 'AI Import',
+          ttAiImportShort: 'AI Import',
+          schedTabTimetable: 'Timetable',
+          schedTabTimetableSub: '',
+          schedTabBus: 'Bus',
+          schedTabBusSub: '',
+          busAddBtn: '+ Add Bus',
+          busAddBtnShort: '+ Bus',
+          busAiImportBtn: 'AI Import Bus',
+          busAiImportBtnShort: 'AI Import',
+          busFilterAll: 'All',
+          busFilterWeekday: 'Weekday',
+          busFilterWeekend: 'Weekend',
+          busDayWeekday: 'Weekday',
+          busDayWeekend: 'Weekend',
+          busDayDaily: 'Daily',
+          busNextLabel: (time, mins) => mins <= 0 ? `Departing ${time}` : (mins >= 60 ? `Next ${time} (in ${Math.floor(mins/60)}h ${mins%60}m)` : `Next ${time} (in ${mins}m)`),
+          busEndedLabel: first => first ? `Done today · First ${first}` : 'No more buses today',
+          busOtherDayLabel: (dayLbl, first) => first ? `${dayLbl} first ${first}` : `${dayLbl} schedule`,
+          busValidUntil: d => `Valid until ${d}`,
+          busExpiredDays: d => `Expired ${d}d ago`,
+          busExpiringDays: d => d === 0 ? 'Expires today' : `Expires in ${d}d`,
+          busBannerExpiring: (name, d) => d < 0 ? `"${name}" schedule expired ${Math.abs(d)} day(s) ago. Re-import to update.` : (d === 0 ? `"${name}" schedule expires today. Re-import to update.` : `"${name}" schedule expires in ${d} day(s). Re-import to update.`),
+          busBannerUpdateBtn: '✦ Re-import',
+          busEmptyTitle: 'No bus schedules saved yet',
+          busEmptyDesc: 'Upload a timetable image/PDF, paste a URL or route keyword, or paste plain text to track the next bus automatically.',
+          busEditNew: 'Add Bus Schedule',
+          busEditTitle: 'Edit Bus Schedule',
+          busRouteLbl: 'Route Name',
+          busRoutePh: 'e.g., Campus Shuttle (Main ⇄ South)',
+          busDirLbl: 'Direction (optional)',
+          busDirPh: 'e.g., To Main Campus / Bidirectional',
+          busDayTypeLbl: 'Service Days',
+          busTimesLbl: 'Departure Times (24h HH:mm, separated by comma/space/newline)',
+          busTimesPh: '07:30, 07:50, 08:10, 08:30, 09:00',
+          busValidLbl: 'Valid Until (optional, alerts 7 days before expiry)',
+          busSourceLbl: 'Source Note (optional)',
+          busSourcePh: 'e.g., Fall Semester Official Timetable',
+          busDeleteBtn: 'Delete Route',
+          busSavedToast: 'Bus schedule saved',
+          busDeletedToast: 'Bus schedule deleted',
+          aiBusHeading: 'AI Smart Bus Import',
+          aiBusTabFile: '📷 Image / PDF',
+          aiBusTabUrl: '🌐 URL / Search',
+          aiBusTabText: '📝 Paste Text',
+          aiBusDropTitle: 'Click to pick image or PDF, drag-and-drop, or press Ctrl+V',
+          aiBusDropSub: 'Supports PNG / JPG / PDF timetables with multi-route extraction',
+          aiBusUrlPh: 'Enter official timetable URL (https://...) or route keyword',
+          aiBusUrlHint: 'Uses Google Search grounding to fetch up-to-date schedule details without CORS issues.',
+          aiBusTextPh: 'Paste bus timetable text here (e.g., Weekday 07:30 07:50 08:10...)',
+          aiBusParseBtn: 'Parse with AI',
+          aiBusParsing: 'Parsing bus schedule…',
+          aiBusSearching: 'Searching official schedule via Google…',
+          aiBusConfirmBtn: 'Save to Bus Schedule',
+          aiBusFoundSummary: n => `Found ${n} bus route(s) (check items to save)`,
+          aiBusImportedToast: n => `Imported ${n} bus schedule(s)`,
+          webSearchQuotaExhausted: 'Free web search quota is temporarily exhausted across all available models. Please try again later.',
+          chatScrollBottomTip: 'Scroll to latest message',
           ttCorner: 'Slot',
           ttDays: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
           ttOpenWorkspace: 'Open Course Workspace (Tasks & Outline) →',
@@ -7803,6 +8376,7 @@
       const cloneDefaults = () => JSON.parse(JSON.stringify(DEFAULT_NOTES));
       const STORAGE_KEY_TIMETABLE = 'mindnote_timetable_config_v1';
       const STORAGE_KEY_COURSES = 'mindnote_courses_v1';
+      const STORAGE_KEY_BUS_SCHEDULES = 'mindnote_bus_schedules_v1';
 
       const DEFAULT_TIMETABLE_CONFIG = {
         semester: '115-1 學期',
@@ -8053,6 +8627,71 @@
         courses = Array.isArray(parsedC) ? parsedC.filter(Boolean).map((c, i) => normalizeCourse(c, i)) : [];
       } catch (e) { courses = []; }
 
+      function normalizeBusTimeStr(raw) {
+        const s = String(raw || '').trim();
+        const m = s.match(/^(\d{1,2})[:：.](\d{2})$/);
+        if (!m) return '';
+        const h = parseInt(m[1], 10);
+        const mi = parseInt(m[2], 10);
+        if (!Number.isFinite(h) || !Number.isFinite(mi) || h < 0 || h > 23 || mi < 0 || mi > 59) return '';
+        return `${String(h).padStart(2, '0')}:${String(mi).padStart(2, '0')}`;
+      }
+
+      function parseBusTimesInput(raw) {
+        const arr = Array.isArray(raw)
+          ? raw
+          : String(raw || '').split(/[\s,，、;；\n]+/);
+        const set = new Set();
+        arr.forEach(item => {
+          const norm = normalizeBusTimeStr(item);
+          if (norm) set.add(norm);
+        });
+        return [...set].sort();
+      }
+
+      function normalizeBusSchedule(b, idx = 0) {
+        const safeId = String(b?.id || `bus_${Date.now()}_${idx}`).replace(/[^a-zA-Z0-9_-]/g, '') || uid('bus');
+        const rawDay = String(b?.dayType || 'weekday').trim().toLowerCase();
+        const dayType = (rawDay === 'weekend' || rawDay === 'daily' || rawDay === 'weekday') ? rawDay : 'weekday';
+        const rawValid = String(b?.validUntil || '').trim().replace(/\//g, '-');
+        const validMatch = rawValid.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+        const validUntil = validMatch
+          ? `${validMatch[1]}-${String(parseInt(validMatch[2], 10)).padStart(2, '0')}-${String(parseInt(validMatch[3], 10)).padStart(2, '0')}`
+          : '';
+        const ts = Number(b?.updatedAt);
+        return {
+          id: safeId,
+          routeName: String(b?.routeName || 'Untitled Route').trim() || 'Untitled Route',
+          direction: String(b?.direction || '').trim(),
+          dayType,
+          times: parseBusTimesInput(b?.times || []),
+          validUntil,
+          sourceNote: String(b?.sourceNote || '').trim(),
+          updatedAt: Number.isFinite(ts) && ts > 0 ? ts : Date.now(),
+          deleted: Boolean(b?.deleted)
+        };
+      }
+
+      let busSchedules = [];
+      try {
+        const savedB = localStorage.getItem(STORAGE_KEY_BUS_SCHEDULES);
+        const parsedB = savedB ? JSON.parse(savedB) : [];
+        busSchedules = Array.isArray(parsedB) ? parsedB.filter(Boolean).map((b, i) => normalizeBusSchedule(b, i)) : [];
+      } catch (e) { busSchedules = []; }
+
+      let scheduleSubTab = 'timetable'; // 'timetable' | 'bus'
+      let busDayFilter = 'all';         // 'all' | 'weekday' | 'weekend'
+      let editingBusId = null;
+      let busCountdownTimer = null;
+
+      const getActiveBusSchedules = () => busSchedules.filter(b => b && !b.deleted);
+      function getExpiringBusSchedules() {
+        return getActiveBusSchedules()
+          .map(b => ({ bus: b, daysLeft: b.validUntil ? daysUntil(b.validUntil) : null }))
+          .filter(x => x.daysLeft !== null && x.daysLeft <= 7)
+          .sort((a, b) => a.daysLeft - b.daysLeft);
+      }
+
       const getActiveCourses = () => courses.filter(c => c && !c.deleted);
       const getCourseById = id => (id ? getActiveCourses().find(c => c.id === id) || null : null);
 
@@ -8110,6 +8749,7 @@
           localStorage.setItem('mindnote_notes_v2', JSON.stringify(notes.filter(n => !n.isOptimistic)));
           localStorage.setItem(STORAGE_KEY_COURSES, JSON.stringify(courses));
           localStorage.setItem(STORAGE_KEY_TIMETABLE, JSON.stringify(timetableConfig));
+          localStorage.setItem(STORAGE_KEY_BUS_SCHEDULES, JSON.stringify(busSchedules));
         } catch (e) { showToast('⚠️ Storage full, please export backup'); }
         if (!opts.skipRender) {
           renderCurrentView();
@@ -8275,7 +8915,34 @@
         return (r.updatedAt || 0) > (l.updatedAt || 0) ? r : l;
       }
 
-      function buildSyncSignature(noteList, deletedMap, courseList = [], ttCfg = null) {
+      function mergeBusSchedulesList(localList, remoteList) {
+        const lMap = new Map();
+        (Array.isArray(localList) ? localList : []).forEach((b, i) => {
+          if (!b) return;
+          const norm = normalizeBusSchedule(b, i);
+          lMap.set(norm.id, norm);
+        });
+        const rMap = new Map();
+        (Array.isArray(remoteList) ? remoteList : []).forEach((b, i) => {
+          if (!b) return;
+          const norm = normalizeBusSchedule(b, i);
+          rMap.set(norm.id, norm);
+        });
+        const allIds = new Set([...lMap.keys(), ...rMap.keys()]);
+        const merged = [];
+        for (const id of allIds) {
+          const lb = lMap.get(id);
+          const rb = rMap.get(id);
+          if (lb && rb) {
+            merged.push((rb.updatedAt || 0) > (lb.updatedAt || 0) ? rb : lb);
+          } else {
+            merged.push(lb || rb);
+          }
+        }
+        return merged.sort((a, b) => a.id.localeCompare(b.id));
+      }
+
+      function buildSyncSignature(noteList, deletedMap, courseList = [], ttCfg = null, busList = []) {
         const cleanNotes = (Array.isArray(noteList) ? noteList : [])
           .filter(n => n && !n.isOptimistic)
           .map(normalizeNote)
@@ -8287,7 +8954,11 @@
           .map((c, i) => normalizeCourse(c, i))
           .sort((a, b) => a.id.localeCompare(b.id));
         const cleanTt = ttCfg ? normalizeTimetableConfig(ttCfg) : null;
-        return JSON.stringify({ notes: cleanNotes, deletedIds: cleanDel, courses: cleanCourses, timetableConfig: cleanTt });
+        const cleanBus = (Array.isArray(busList) ? busList : [])
+          .filter(Boolean)
+          .map((b, i) => normalizeBusSchedule(b, i))
+          .sort((a, b) => a.id.localeCompare(b.id));
+        return JSON.stringify({ notes: cleanNotes, deletedIds: cleanDel, courses: cleanCourses, timetableConfig: cleanTt, busSchedules: cleanBus });
       }
 
       function renderCloudIconSvg(status) {
@@ -8476,16 +9147,18 @@
           const localDel = loadDeletedIds();
           const localCourses = courses.map((c, i) => normalizeCourse(c, i));
           const localTt = normalizeTimetableConfig(timetableConfig);
+          const localBus = busSchedules.map((b, i) => normalizeBusSchedule(b, i));
 
           // 3. First-time creation of private Gist
           if (!gistObj) {
             const initialPayload = {
-              version: 2,
+              version: 3,
               updatedAt: new Date().toISOString(),
               notes: localReal,
               deletedIds: localDel,
               courses: localCourses,
-              timetableConfig: localTt
+              timetableConfig: localTt,
+              busSchedules: localBus
             };
             const createRes = await ghApiFetch('https://api.github.com/gists', token, {
               method: 'POST',
@@ -8526,6 +9199,7 @@
           let remoteDeleted = {};
           let remoteCourses = [];
           let remoteTt = null;
+          let remoteBus = [];
           if (rawContent.trim()) {
             try {
               const parsed = JSON.parse(rawContent);
@@ -8533,17 +9207,19 @@
               if (parsed.deletedIds && typeof parsed.deletedIds === 'object') remoteDeleted = parsed.deletedIds;
               if (Array.isArray(parsed.courses)) remoteCourses = parsed.courses;
               if (parsed.timetableConfig && typeof parsed.timetableConfig === 'object') remoteTt = parsed.timetableConfig;
+              if (Array.isArray(parsed.busSchedules)) remoteBus = parsed.busSchedules;
             } catch (e) {}
           }
 
-          // 5. Merge per-card timestamps + deletion tombstones + courses + timetableConfig
+          // 5. Merge per-card timestamps + deletion tombstones + courses + timetableConfig + busSchedules
           const merged = mergeNotesAndTombstones(localReal, localDel, remoteNotes, remoteDeleted);
           const mergedCourses = mergeCoursesList(localCourses, remoteCourses);
           const mergedTt = mergeTimetableConfigs(localTt, remoteTt);
+          const mergedBus = mergeBusSchedulesList(localBus, remoteBus);
 
-          const localSig = buildSyncSignature(localReal, localDel, localCourses, localTt);
-          const remoteSig = buildSyncSignature(remoteNotes, remoteDeleted, remoteCourses, remoteTt);
-          const mergedSig = buildSyncSignature(merged.notes, merged.deletedIds, mergedCourses, mergedTt);
+          const localSig = buildSyncSignature(localReal, localDel, localCourses, localTt, localBus);
+          const remoteSig = buildSyncSignature(remoteNotes, remoteDeleted, remoteCourses, remoteTt, remoteBus);
+          const mergedSig = buildSyncSignature(merged.notes, merged.deletedIds, mergedCourses, mergedTt, mergedBus);
 
           // Update local state silently if changed
           if (mergedSig !== localSig) {
@@ -8551,6 +9227,7 @@
             notes = [...optimistic, ...merged.notes];
             courses = mergedCourses;
             timetableConfig = mergedTt;
+            busSchedules = mergedBus;
             saveDeletedIds(merged.deletedIds);
             commitLocalChange({ triggerSync: false });
           } else {
@@ -8560,12 +9237,13 @@
           // Push back to Gist only if merged differs from remote
           if (mergedSig !== remoteSig || !fileEntry) {
             const nextPayload = {
-              version: 2,
+              version: 3,
               updatedAt: new Date().toISOString(),
               notes: merged.notes,
               deletedIds: merged.deletedIds,
               courses: mergedCourses,
-              timetableConfig: mergedTt
+              timetableConfig: mergedTt,
+              busSchedules: mergedBus
             };
             const patchRes = await ghApiFetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}`, token, {
               method: 'PATCH',
@@ -9301,6 +9979,19 @@
                                 : pending.filter(n => n.type === k).length;
           el.textContent = c || '';
         });
+        const dot = $('navScheduleAlertDot');
+        if (dot && typeof getExpiringBusSchedules === 'function') {
+          const expiring = getExpiringBusSchedules();
+          if (expiring.length > 0) {
+            const hasExpired = expiring.some(x => x.daysLeft < 0);
+            dot.style.display = 'inline-block';
+            dot.classList.toggle('is-expired', hasExpired);
+            dot.title = t('busBannerExpiring')(expiring[0].bus.routeName, expiring[0].daysLeft);
+          } else {
+            dot.style.display = 'none';
+            dot.classList.remove('is-expired');
+          }
+        }
       }
 
       // ==========================================
@@ -9503,21 +10194,31 @@
 
       function formatShortModelName(modelId) {
         if (!modelId) return '';
-        return String(modelId)
+        let clean = String(modelId)
           .replace(/^models\//i, '')
-          .replace(/^gemini[\s-_]*/i, '')
           .replace(/[-_]+/g, ' ')
-          .replace(/\b([a-z])/g, (m) => m.toUpperCase())
+          .replace(/\s+/g, ' ')
           .trim();
+        if (!clean) return '';
+        clean = clean.replace(/\b([a-z])/g, (m) => m.toUpperCase());
+        if (!/^Gemini\b/i.test(clean) && !/^Gemma\b/i.test(clean)) {
+          clean = 'Gemini ' + clean;
+        }
+        return clean;
       }
 
       function updateChatHeaderModelLabel(overrideModel = '') {
         const badge = $('chatModelBadge');
+        const titleEl = $('chatTitleLabel');
         if (!badge) return;
         const hasKey = Boolean(getStoredGeminiKey());
         if (!hasKey) {
           badge.textContent = '';
           badge.removeAttribute('title');
+          if (titleEl) {
+            titleEl.textContent = 'Gemini';
+            titleEl.style.display = '';
+          }
           return;
         }
         const rawModel = String(
@@ -9526,8 +10227,8 @@
             ? liveSession.modelName
             : getStoredChatModel())
         ).trim();
-        const isMobile = window.innerWidth <= 768;
-        badge.textContent = isMobile ? formatShortModelName(rawModel) : rawModel;
+        if (titleEl) titleEl.style.display = 'none';
+        badge.textContent = formatShortModelName(rawModel) || 'Gemini';
         badge.title = rawModel;
       }
 
@@ -12346,7 +13047,665 @@
         commitLocalChange({ skipRender: true });
       }
 
+      function ensureBusCountdownTicker() {
+        if (busCountdownTimer) return;
+        busCountdownTimer = setInterval(() => {
+          if (currentTab === 'timetable' && scheduleSubTab === 'bus' && !document.querySelector('.modal-overlay.open')) {
+            const container = $('view-container');
+            if (container) renderTimetableView(container);
+          }
+        }, 30000);
+      }
+
+      function switchScheduleSubTab(subTab) {
+        scheduleSubTab = subTab === 'bus' ? 'bus' : 'timetable';
+        haptic(6);
+        if (scheduleSubTab === 'bus') ensureBusCountdownTicker();
+        renderCurrentView();
+      }
+
+      function setBusDayFilter(filter) {
+        busDayFilter = (filter === 'weekday' || filter === 'weekend') ? filter : 'all';
+        renderCurrentView();
+      }
+
+      function computeNextBusInfo(bus, nowDate = new Date()) {
+        const times = Array.isArray(bus?.times) ? bus.times : [];
+        const firstTime = times[0] || '';
+        const dow = nowDate.getDay(); // 0=Sun, 6=Sat
+        const isWeekend = dow === 0 || dow === 6;
+        const isApplicableToday =
+          bus.dayType === 'daily' ||
+          (bus.dayType === 'weekend' && isWeekend) ||
+          (bus.dayType === 'weekday' && !isWeekend);
+        const nowMins = nowDate.getHours() * 60 + nowDate.getMinutes();
+
+        if (!times.length) {
+          return { isApplicableToday, nextTime: '', nextIndex: -1, minsUntil: null, firstTime: '' };
+        }
+        if (!isApplicableToday) {
+          return { isApplicableToday: false, nextTime: '', nextIndex: -1, minsUntil: null, firstTime };
+        }
+        for (let i = 0; i < times.length; i++) {
+          const [h, m] = times[i].split(':').map(Number);
+          const tMins = h * 60 + m;
+          if (tMins >= nowMins) {
+            return { isApplicableToday: true, nextTime: times[i], nextIndex: i, minsUntil: tMins - nowMins, firstTime };
+          }
+        }
+        return { isApplicableToday: true, nextTime: '', nextIndex: -1, minsUntil: null, firstTime };
+      }
+
+      function renderBusScheduleSubViewHtml() {
+        const now = new Date();
+        const nowStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        const activeList = getActiveBusSchedules();
+        const expiring = getExpiringBusSchedules();
+
+        const bannersHtml = expiring.map(({ bus, daysLeft }) => {
+          const isExp = daysLeft < 0;
+          return `
+            <div class="bus-alert-banner ${isExp ? 'is-expired' : ''}">
+              <div class="bus-alert-banner-text">
+                <span aria-hidden="true">${isExp ? '🚨' : '⚠️'}</span>
+                <span>${esc(t('busBannerExpiring')(bus.routeName, daysLeft))}</span>
+              </div>
+              <button type="button" class="bus-alert-update-btn" onclick="openAiBusImportModal({ routeName: '${esc(bus.routeName)}', sourceNote: '${esc(bus.sourceNote || '')}', replaceBusId: '${esc(bus.id)}' })">${esc(t('busBannerUpdateBtn'))}</button>
+            </div>`;
+        }).join('');
+
+        const filtered = activeList.filter(b => {
+          if (busDayFilter === 'weekday') return b.dayType === 'weekday' || b.dayType === 'daily';
+          if (busDayFilter === 'weekend') return b.dayType === 'weekend' || b.dayType === 'daily';
+          return true;
+        });
+
+        const dayLabelFor = (dt) => dt === 'weekend' ? t('busDayWeekend') : (dt === 'daily' ? t('busDayDaily') : t('busDayWeekday'));
+
+        const cardsHtml = filtered.length
+          ? `<div class="bus-grid">${filtered.map(bus => {
+              const info = computeNextBusInfo(bus, now);
+              let nextBadgeHtml = '';
+              if (info.isApplicableToday) {
+                if (info.nextTime) {
+                  const soonClass = info.minsUntil !== null && info.minsUntil <= 15 ? ' is-soon' : '';
+                  nextBadgeHtml = `<span class="bus-next-pill${soonClass}">${esc(t('busNextLabel')(info.nextTime, info.minsUntil))}</span>`;
+                } else {
+                  nextBadgeHtml = `<span class="bus-next-pill is-ended">${esc(t('busEndedLabel')(info.firstTime))}</span>`;
+                }
+              } else {
+                nextBadgeHtml = `<span class="bus-next-pill is-ended">${esc(t('busOtherDayLabel')(dayLabelFor(bus.dayType), info.firstTime))}</span>`;
+              }
+
+              const nowMins = now.getHours() * 60 + now.getMinutes();
+              const chipsHtml = (bus.times || []).map((tm, idx) => {
+                const [h, m] = tm.split(':').map(Number);
+                const tMins = h * 60 + m;
+                const isNext = info.isApplicableToday && idx === info.nextIndex;
+                const isPast = info.isApplicableToday && tMins < nowMins;
+                return `
+                  <span class="bus-time-chip${isNext ? ' is-next' : (isPast ? ' is-past' : '')}">
+                    <span>${esc(tm)}</span>
+                    <button type="button" class="bus-time-chip-del" onclick="removeSingleBusTime('${esc(bus.id)}', '${esc(tm)}')" title="Remove ${esc(tm)}" aria-label="Remove ${esc(tm)}">&times;</button>
+                  </span>`;
+              }).join('');
+
+              let validBadgeHtml = '';
+              if (bus.validUntil) {
+                const dLeft = daysUntil(bus.validUntil);
+                const cls = dLeft !== null && dLeft < 0 ? ' is-expired' : (dLeft !== null && dLeft <= 7 ? ' is-soon' : '');
+                const formatted = bus.validUntil.replace(/-/g, '/');
+                const extra = dLeft !== null && dLeft < 0
+                  ? ` · ${t('busExpiredDays')(Math.abs(dLeft))}`
+                  : (dLeft !== null && dLeft <= 7 ? ` · ${t('busExpiringDays')(dLeft)}` : '');
+                validBadgeHtml = `<span class="bus-valid-badge${cls}">${esc(t('busValidUntil')(formatted) + extra)}</span>`;
+              }
+
+              const dayTagCls = bus.dayType === 'weekend' ? ' is-weekend' : (bus.dayType === 'daily' ? ' is-daily' : '');
+              return `
+                <article class="bus-card">
+                  <div class="bus-card-head">
+                    <div class="bus-card-title-wrap">
+                      <div class="bus-card-title">
+                        <span>${esc(bus.routeName)}</span>
+                        <span class="bus-day-tag${dayTagCls}">${esc(dayLabelFor(bus.dayType))}</span>
+                      </div>
+                      ${bus.direction ? `<div class="bus-card-dir">${esc(bus.direction)}</div>` : ''}
+                    </div>
+                    ${nextBadgeHtml}
+                  </div>
+                  <div class="bus-time-grid">${chipsHtml || `<span style="font-size:12.5px; color:#94A3B8;">—</span>`}</div>
+                  <div class="bus-card-foot">
+                    <div class="bus-meta-row">
+                      ${validBadgeHtml}
+                      ${bus.sourceNote ? `<span class="bus-source-note" title="${esc(bus.sourceNote)}">${esc(bus.sourceNote)}</span>` : ''}
+                    </div>
+                    <div class="bus-card-actions">
+                      <button type="button" class="bus-card-btn" onclick="openBusEditModal('${esc(bus.id)}')">${esc(t('edit') || '編輯')}</button>
+                      <button type="button" class="bus-card-btn danger" onclick="deleteBusScheduleById('${esc(bus.id)}')">${esc(t('del') || '刪除')}</button>
+                    </div>
+                  </div>
+                </article>`;
+            }).join('')}</div>`
+          : `<div class="bus-empty-box">
+              <div style="font-size:28px;">🚌</div>
+              <div style="font-size:15px; font-weight:700; color:#0F172A;">${esc(t('busEmptyTitle'))}</div>
+              <div style="font-size:13px; max-width:440px; line-height:1.55;">${esc(t('busEmptyDesc'))}</div>
+              <div class="row gap8" style="margin-top:4px;">
+                <button type="button" class="btn btn-outlined sm" onclick="openBusEditModal()">${esc(t('busAddBtn'))}</button>
+                <button type="button" class="btn btn-ask-gemini sm" onclick="openAiBusImportModal()">${ICON.spark}<span>${esc(t('busAiImportBtn'))}</span></button>
+              </div>
+            </div>`;
+
+        return `
+          ${bannersHtml}
+          <div class="bus-filter-bar">
+            <div class="bus-filter-pills">
+              <button type="button" class="bus-filter-pill ${busDayFilter === 'all' ? 'active' : ''}" onclick="setBusDayFilter('all')">${esc(t('busFilterAll'))}</button>
+              <button type="button" class="bus-filter-pill ${busDayFilter === 'weekday' ? 'active' : ''}" onclick="setBusDayFilter('weekday')">${esc(t('busFilterWeekday'))}</button>
+              <button type="button" class="bus-filter-pill ${busDayFilter === 'weekend' ? 'active' : ''}" onclick="setBusDayFilter('weekend')">${esc(t('busFilterWeekend'))}</button>
+            </div>
+            <span class="bus-now-clock">🕒 ${esc(nowStr)}</span>
+          </div>
+          ${cardsHtml}`;
+      }
+
+      // Manual Bus Schedule CRUD
+      function openBusEditModal(busId = null) {
+        const existing = busId ? getActiveBusSchedules().find(b => b.id === busId) || null : null;
+        editingBusId = existing ? existing.id : null;
+        $('busEditModalHeading').textContent = existing ? t('busEditTitle') : t('busEditNew');
+        $('busFormRouteLbl').textContent = t('busRouteLbl');
+        $('busFormRouteName').placeholder = t('busRoutePh');
+        $('busFormRouteName').value = existing ? existing.routeName : '';
+        $('busFormDirLbl').textContent = t('busDirLbl');
+        $('busFormDirection').placeholder = t('busDirPh');
+        $('busFormDirection').value = existing ? existing.direction : '';
+        $('busFormDayTypeLbl').textContent = t('busDayTypeLbl');
+        const sel = $('busFormDayType');
+        if (sel && sel.options.length >= 3) {
+          sel.options[0].textContent = t('busDayWeekday');
+          sel.options[1].textContent = t('busDayWeekend');
+          sel.options[2].textContent = t('busDayDaily');
+          sel.value = existing ? existing.dayType : 'weekday';
+        }
+        $('busFormTimesLbl').textContent = t('busTimesLbl');
+        $('busFormTimes').placeholder = t('busTimesPh');
+        $('busFormTimes').value = existing ? (existing.times || []).join(', ') : '';
+        $('busFormValidLbl').textContent = t('busValidLbl');
+        $('busFormValidUntil').value = existing ? (existing.validUntil || '') : '';
+        $('busFormSourceLbl').textContent = t('busSourceLbl');
+        $('busFormSourceNote').placeholder = t('busSourcePh');
+        $('busFormSourceNote').value = existing ? (existing.sourceNote || '') : '';
+        $('busFormCancelBtn').textContent = t('cancel');
+        $('busFormSaveBtn').textContent = t('save');
+        const delBtn = $('busFormDeleteBtn');
+        if (delBtn) {
+          delBtn.textContent = t('busDeleteBtn');
+          delBtn.style.display = existing ? 'inline-flex' : 'none';
+        }
+        openModal('busEditModal');
+        setTimeout(() => $('busFormRouteName')?.focus(), 160);
+      }
+
+      function saveBusScheduleForm() {
+        const routeName = String($('busFormRouteName')?.value || '').trim();
+        if (!routeName) {
+          $('busFormRouteName')?.focus();
+          return;
+        }
+        const direction = String($('busFormDirection')?.value || '').trim();
+        const dayType = String($('busFormDayType')?.value || 'weekday');
+        const times = parseBusTimesInput($('busFormTimes')?.value || '');
+        const validUntil = String($('busFormValidUntil')?.value || '').trim();
+        const sourceNote = String($('busFormSourceNote')?.value || '').trim();
+        const now = Date.now();
+
+        if (editingBusId) {
+          busSchedules = busSchedules.map(b => b.id === editingBusId
+            ? normalizeBusSchedule({ ...b, routeName, direction, dayType, times, validUntil, sourceNote, updatedAt: now, deleted: false })
+            : b);
+        } else {
+          busSchedules.push(normalizeBusSchedule({
+            id: uid('bus'),
+            routeName,
+            direction,
+            dayType,
+            times,
+            validUntil,
+            sourceNote,
+            updatedAt: now,
+            deleted: false
+          }));
+        }
+        closeModal('busEditModal');
+        scheduleSubTab = 'bus';
+        commitLocalChange();
+        playTickChime();
+        showToast(`✅ ${t('busSavedToast')}`, 'api');
+      }
+
+      function deleteEditingBusSchedule() {
+        if (!editingBusId) return;
+        const id = editingBusId;
+        closeModal('busEditModal');
+        deleteBusScheduleById(id);
+      }
+
+      async function deleteBusScheduleById(busId) {
+        const target = getActiveBusSchedules().find(b => b.id === busId);
+        if (!target) return;
+        if (!(await askConfirm(t('busDeleteBtn'), `${t('busDeleteBtn')}「${target.routeName}」?`))) return;
+        busSchedules = busSchedules.map(b => b.id === busId ? { ...b, deleted: true, updatedAt: Date.now() } : b);
+        commitLocalChange();
+        playTickChime();
+        showToast(t('busDeletedToast'), 'api');
+      }
+
+      function removeSingleBusTime(busId, timeStr) {
+        const now = Date.now();
+        busSchedules = busSchedules.map(b => {
+          if (b.id !== busId) return b;
+          return { ...b, times: (b.times || []).filter(tm => tm !== timeStr), updatedAt: now };
+        });
+        commitLocalChange();
+      }
+
+      // AI 3-in-1 Bus Schedule Import State & Engine
+      let aiBusState = {
+        mode: 'file', // 'file' | 'url' | 'text'
+        fileBase64: '',
+        mimeType: '',
+        fileName: '',
+        previewUrl: '',
+        parsed: null,
+        loading: false,
+        replaceBusId: ''
+      };
+
+      function setAiBusImportMode(mode) {
+        aiBusState.mode = (mode === 'url' || mode === 'text') ? mode : 'file';
+        $('aiBusTabFile')?.classList.toggle('active', aiBusState.mode === 'file');
+        $('aiBusTabUrl')?.classList.toggle('active', aiBusState.mode === 'url');
+        $('aiBusTabText')?.classList.toggle('active', aiBusState.mode === 'text');
+        if ($('aiBusPaneFile')) $('aiBusPaneFile').style.display = aiBusState.mode === 'file' ? '' : 'none';
+        if ($('aiBusPaneUrl')) $('aiBusPaneUrl').style.display = aiBusState.mode === 'url' ? '' : 'none';
+        if ($('aiBusPaneText')) $('aiBusPaneText').style.display = aiBusState.mode === 'text' ? '' : 'none';
+      }
+
+      function clearAiBusFile(e) {
+        if (e) e.stopPropagation();
+        aiBusState.fileBase64 = '';
+        aiBusState.mimeType = '';
+        aiBusState.fileName = '';
+        aiBusState.previewUrl = '';
+        if ($('aiBusFilePreview')) $('aiBusFilePreview').innerHTML = '';
+      }
+
+      function openAiBusImportModal(prefill = null) {
+        aiBusState = {
+          mode: prefill && prefill.routeName ? 'url' : 'file',
+          fileBase64: '',
+          mimeType: '',
+          fileName: '',
+          previewUrl: '',
+          parsed: null,
+          loading: false,
+          replaceBusId: prefill?.replaceBusId || ''
+        };
+        $('aiBusModalHeading').textContent = t('aiBusHeading');
+        $('aiBusTabFile').textContent = t('aiBusTabFile');
+        $('aiBusTabUrl').textContent = t('aiBusTabUrl');
+        $('aiBusTabText').textContent = t('aiBusTabText');
+        $('aiBusDropLabel').textContent = t('aiBusDropTitle');
+        $('aiBusDropSub').textContent = t('aiBusDropSub');
+        if ($('aiBusPasteBtn')) $('aiBusPasteBtn').textContent = t('aiPasteBtn');
+        $('aiBusFilePreview').innerHTML = '';
+        $('aiBusUrlInput').placeholder = t('aiBusUrlPh');
+        $('aiBusUrlInput').value = prefill?.routeName
+          ? `${prefill.routeName} 最新時刻表${prefill.sourceNote ? ' ' + prefill.sourceNote : ''}`
+          : '';
+        $('aiBusUrlHint').textContent = t('aiBusUrlHint');
+        $('aiBusTextInput').placeholder = t('aiBusTextPh');
+        $('aiBusTextInput').value = '';
+        $('aiBusResultPreview').innerHTML = '';
+        $('aiBusCancelBtn').textContent = t('cancel');
+        $('aiBusParseBtn').innerHTML = `${ICON.spark}<span>${esc(t('aiBusParseBtn'))}</span>`;
+        $('aiBusParseBtn').disabled = false;
+        $('aiBusConfirmBtn').textContent = t('aiBusConfirmBtn');
+        $('aiBusConfirmBtn').style.display = 'none';
+        setAiBusImportMode(aiBusState.mode);
+        openModal('aiBusImportModal');
+      }
+
+      function readBinaryFileAsBase64(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const dataUrl = String(reader.result || '');
+            const m = dataUrl.match(/^data:([^;]+);base64,(.+)$/);
+            const mimeType = m ? m[1] : (file.type || 'application/octet-stream');
+            const base64 = (m ? m[2] : (dataUrl.includes(',') ? dataUrl.split(',')[1] : dataUrl)).replace(/\s+/g, '');
+            resolve({ base64, mimeType, dataUrl, fileName: file.name || 'upload' });
+          };
+          reader.onerror = () => reject(new Error('File read failed'));
+          reader.readAsDataURL(file);
+        });
+      }
+
+      async function handleAiBusFile(file) {
+        if (!file) return;
+        setAiBusImportMode('file');
+        const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name || '');
+        const isImg = (file.type || '').startsWith('image/');
+        if (!isPdf && !isImg) {
+          renderAiImportErrorBox('aiBusResultPreview', 'Unsupported File', { status: 0, errorMessage: '請上傳 PNG / JPG 圖片或 PDF 檔案' });
+          return;
+        }
+        try {
+          const res = isImg ? await readImageFileAsBase64(file) : await readBinaryFileAsBase64(file);
+          aiBusState.fileBase64 = res.base64;
+          aiBusState.mimeType = isPdf ? 'application/pdf' : res.mimeType;
+          aiBusState.fileName = res.fileName || file.name || (isPdf ? 'timetable.pdf' : 'timetable.png');
+          aiBusState.previewUrl = res.dataUrl;
+          const previewEl = $('aiBusFilePreview');
+          if (previewEl) {
+            if (isPdf) {
+              previewEl.innerHTML = `
+                <div class="bus-pdf-pill" onclick="event.stopPropagation()">
+                  <span>📄 ${esc(aiBusState.fileName)}</span>
+                  <button type="button" class="ai-thumb-clear" style="position:static; width:20px; height:20px;" title="Remove PDF" onclick="clearAiBusFile(event)">&times;</button>
+                </div>`;
+            } else {
+              previewEl.innerHTML = `
+                <div class="ai-thumb-wrap" onclick="event.stopPropagation()">
+                  <img class="ai-dropzone-thumb" src="${res.dataUrl}" alt="Bus schedule preview">
+                  <button type="button" class="ai-thumb-clear" title="Remove image" onclick="clearAiBusFile(event)">&times;</button>
+                  <div class="ai-thumb-meta">${esc(aiBusState.fileName)} (${esc(aiBusState.mimeType)})</div>
+                </div>`;
+            }
+          }
+          if ($('aiBusResultPreview')) $('aiBusResultPreview').innerHTML = '';
+          const dz = $('aiBusDropzone');
+          if (dz) {
+            dz.classList.add('paste-flash');
+            setTimeout(() => dz.classList.remove('paste-flash'), 320);
+          }
+        } catch (err) {
+          renderAiImportErrorBox('aiBusResultPreview', 'File Read Error', { status: 0, errorMessage: err?.message || 'Read failed', rawResponse: err });
+        }
+      }
+
+      async function fetchGeminiStructuredImportWithFallback({ apiKey, preferredModel, parts, logTag }) {
+        const candidates = [];
+        const addC = (m) => {
+          const c = String(m || '').replace(/^models\//, '').trim();
+          if (c && !candidates.includes(c)) candidates.push(c);
+        };
+        addC(preferredModel);
+        if (typeof getWebSearchCandidateModels === 'function') {
+          getWebSearchCandidateModels().forEach(addC);
+        }
+        let lastErr = null;
+        for (const model of candidates) {
+          try {
+            return await fetchGeminiStructuredImport({ apiKey, model, parts, logTag });
+          } catch (err) {
+            lastErr = err;
+            const msg = String(err?.message || '');
+            if (/API_KEY_INVALID|API key not valid/i.test(msg)) throw err;
+            if (/\(429\)|quota|RESOURCE_EXHAUSTED|\(404\)|\(503\)|\(500\)/i.test(msg)) {
+              console.warn(`[${logTag}] ${model} failed, trying fallback model...`, msg);
+              continue;
+            }
+            throw err;
+          }
+        }
+        throw lastErr || new Error(t('webSearchQuotaExhausted'));
+      }
+
+      async function runAiParseBusSchedule() {
+        if (aiBusState.loading) return;
+        const apiKey = getStoredGeminiKey().trim();
+        if (!apiKey) {
+          renderAiImportErrorBox('aiBusResultPreview', 'API Key Missing', { status: 0, errorMessage: '請先至 Settings 填寫 Google Gemini API Key' });
+          return;
+        }
+
+        const mode = aiBusState.mode;
+        const urlOrKw = String($('aiBusUrlInput')?.value || '').trim();
+        const rawText = String($('aiBusTextInput')?.value || '').trim();
+
+        if (mode === 'file' && !aiBusState.fileBase64) {
+          renderAiImportErrorBox('aiBusResultPreview', 'Missing File', { status: 0, errorMessage: '請先選擇圖片／PDF 或貼上截圖' });
+          return;
+        }
+        if (mode === 'url' && !urlOrKw) {
+          renderAiImportErrorBox('aiBusResultPreview', 'Missing Query', { status: 0, errorMessage: '請輸入官網網址或路線關鍵字' });
+          return;
+        }
+        if (mode === 'text' && !rawText) {
+          renderAiImportErrorBox('aiBusResultPreview', 'Missing Text', { status: 0, errorMessage: '請貼上公車或校車時刻表文字' });
+          return;
+        }
+
+        aiBusState.loading = true;
+        aiBusState.parsed = null;
+        const parseBtn = $('aiBusParseBtn');
+        const confirmBtn = $('aiBusConfirmBtn');
+        const preview = $('aiBusResultPreview');
+        if (parseBtn) {
+          parseBtn.disabled = true;
+          parseBtn.innerHTML = `${ICON.spinner}<span>${esc(mode === 'url' ? t('aiBusSearching') : t('aiBusParsing'))}</span>`;
+        }
+        if (confirmBtn) confirmBtn.style.display = 'none';
+        if (preview) preview.innerHTML = '';
+
+        try {
+          let webCollectedText = '';
+          let webSourceHint = '';
+          if (mode === 'url') {
+            const searchPrompt = `請使用 Google 搜尋查詢以下公車／校車時刻表網址或關鍵字，完整列出路線名稱、行駛方向、平日／假日／每日分類、所有 24 小時制發車時刻（HH:mm），以及時刻表適用期間或有效期限：\n${urlOrKw}`;
+            const searchRes = await executeWebSearchProxy(urlOrKw, {
+              promptText: searchPrompt,
+              maxOutputTokens: 2048,
+              timeoutMs: 22000
+            });
+            if (!searchRes.ok) {
+              throw new Error(searchRes.error || '聯網查詢失敗');
+            }
+            webCollectedText = searchRes.answer || '';
+            webSourceHint = (searchRes.sources && searchRes.sources[0])
+              ? (searchRes.sources[0].title || searchRes.sources[0].url)
+              : urlOrKw;
+          }
+
+          const prompt = `你是專業公車與校園專車時刻表解析引擎。請將輸入的時刻表資料（圖片、PDF、網頁搜尋摘要或文字）精準萃取為結構化 JSON。
+今天日期是 ${todayStr()}。
+請只輸出純 JSON（不可加任何額外說明文字），格式如下：
+{"schedules":[{"routeName":"路線名稱（例：清大校車 本部⇄南大）","direction":"行駛方向（例：往本部 / 往南大 / 雙向）","dayType":"weekday","times":["07:30","07:50","08:10"],"validUntil":"YYYY-MM-DD 或空字串","sourceNote":"備註或適用學期"}]}
+規則：
+1. 若時刻表包含多條路線、不同方向（去程／回程）或平日／假日分開的班次，請拆分成多筆 schedules 項目。
+2. dayType 僅允許 "weekday"（平日／週一至週五）、"weekend"（假日／例假日／週六日）或 "daily"（每日）。
+3. times 必須全部轉為 24 小時制 "HH:mm" 字串陣列（例如 "07:30", "13:05", "21:40"），依時間排序並去除重複；若原文寫「每20分一班（08:00-10:00）」，請展開成具體班次時刻陣列。
+4. validUntil：若資料有註明實施截止日、學期結束日或有效期限，請轉為 "YYYY-MM-DD"；否則留空字串 ""。
+5. 請輸出緊湊單行 JSON。`;
+
+          const parts = [{ text: prompt }];
+          if (mode === 'file' && aiBusState.fileBase64) {
+            parts.push({ inlineData: { mimeType: aiBusState.mimeType || 'image/png', data: aiBusState.fileBase64 } });
+            if (aiBusState.fileName) parts.push({ text: `檔案名稱：${aiBusState.fileName}` });
+          } else if (mode === 'url') {
+            parts.push({ text: `使用者查詢：${urlOrKw}\n來源提示：${webSourceHint}\n\nGoogle 聯網搜尋擷取內容：\n${webCollectedText}` });
+          } else if (mode === 'text') {
+            parts.push({ text: `以下為使用者貼上的時刻表文字：\n${rawText}` });
+          }
+
+          const rawOutput = await fetchGeminiStructuredImportWithFallback({
+            apiKey,
+            preferredModel: getStoredModel('chat'),
+            parts,
+            logTag: 'BusImport'
+          });
+
+          const cleaned = rawOutput.replace(/```json|```/gi, '').trim();
+          const startIdx = cleaned.search(/[\{\[]/);
+          const endIdx = Math.max(cleaned.lastIndexOf('}'), cleaned.lastIndexOf(']'));
+          if (startIdx === -1 || endIdx === -1 || endIdx < startIdx) {
+            throw new Error(`模型未回傳 JSON：${rawOutput.slice(0, 120)}`);
+          }
+          const parsed = JSON.parse(cleaned.slice(startIdx, endIdx + 1));
+          const rawList = Array.isArray(parsed) ? parsed : (parsed.schedules || parsed.routes || parsed.busSchedules || []);
+          const items = (Array.isArray(rawList) ? rawList : [])
+            .map((item, idx) => normalizeBusSchedule({
+              ...item,
+              id: uid('bus'),
+              sourceNote: item?.sourceNote || webSourceHint || (aiBusState.fileName ? aiBusState.fileName : '')
+            }, idx))
+            .filter(item => item.routeName && item.times.length > 0);
+
+          if (!items.length) {
+            throw new Error('未能從內容中解析出有效的 24 小時制發車時刻，請確認圖片清晰或改用「貼上文字」模式。');
+          }
+
+          aiBusState.parsed = items;
+          const dayLbl = (dt) => dt === 'weekend' ? t('busDayWeekend') : (dt === 'daily' ? t('busDayDaily') : t('busDayWeekday'));
+          if (preview) {
+            preview.innerHTML = `
+              <div class="ai-preview-box">
+                <div style="font-size:12.5px; font-weight:700; color:#0F172A; margin-bottom:8px;">${esc(t('aiBusFoundSummary')(items.length))}</div>
+                ${items.map((item, idx) => `
+                  <label class="ai-preview-item" style="cursor:pointer;">
+                    <input type="checkbox" class="ai-bus-pick" data-idx="${idx}" checked style="margin-top:3px;">
+                    <div style="flex:1; min-width:0;">
+                      <div style="font-weight:700; color:#0F172A;">
+                        ${esc(item.routeName)}
+                        <span class="bus-day-tag ${item.dayType === 'weekend' ? 'is-weekend' : (item.dayType === 'daily' ? 'is-daily' : '')}" style="margin-left:4px;">${esc(dayLbl(item.dayType))}</span>
+                      </div>
+                      <div style="font-size:12px; color:#64748B; margin-top:2px;">
+                        ${item.direction ? esc(item.direction) + ' · ' : ''}${item.times.length} 班 (${esc(item.times[0])} ~ ${esc(item.times[item.times.length - 1])})${item.validUntil ? ` · ${esc(t('busValidUntil')(item.validUntil.replace(/-/g, '/')))}` : ''}
+                      </div>
+                      <div style="font-size:11.5px; color:#475569; margin-top:3px; font-family:ui-monospace,monospace;">
+                        ${esc(item.times.slice(0, 10).join('  '))}${item.times.length > 10 ? ` … (+${item.times.length - 10})` : ''}
+                      </div>
+                    </div>
+                  </label>`).join('')}
+              </div>`;
+          }
+          if (confirmBtn) confirmBtn.style.display = 'inline-flex';
+        } catch (err) {
+          renderAiImportErrorBox('aiBusResultPreview', 'Bus Import Error', { status: 0, errorMessage: err?.message || '解析失敗', rawResponse: err });
+        } finally {
+          aiBusState.loading = false;
+          if (parseBtn) {
+            parseBtn.disabled = false;
+            parseBtn.innerHTML = `${ICON.spark}<span>${esc(t('aiBusParseBtn'))}</span>`;
+          }
+        }
+      }
+
+      function confirmAiBusImport() {
+        if (!Array.isArray(aiBusState.parsed) || !aiBusState.parsed.length) return;
+        const checkedIdx = new Set(
+          Array.from(document.querySelectorAll('#aiBusResultPreview .ai-bus-pick:checked'))
+            .map(el => Number(el.dataset.idx))
+            .filter(Number.isFinite)
+        );
+        const chosen = aiBusState.parsed.filter((_, idx) => checkedIdx.has(idx));
+        if (!chosen.length) return;
+
+        const now = Date.now();
+        // If triggered from an expiry banner update and exactly 1 route matched (or matching routeName), replace old entry cleanly
+        if (aiBusState.replaceBusId) {
+          const oldIdx = busSchedules.findIndex(b => b.id === aiBusState.replaceBusId);
+          if (oldIdx !== -1 && chosen.length === 1) {
+            busSchedules[oldIdx] = normalizeBusSchedule({ ...chosen[0], id: aiBusState.replaceBusId, updatedAt: now, deleted: false });
+          } else {
+            if (oldIdx !== -1) busSchedules[oldIdx] = { ...busSchedules[oldIdx], deleted: true, updatedAt: now };
+            chosen.forEach((item, i) => {
+              busSchedules.push(normalizeBusSchedule({ ...item, id: uid('bus'), updatedAt: now + i, deleted: false }));
+            });
+          }
+        } else {
+          chosen.forEach((item, i) => {
+            const dupIdx = busSchedules.findIndex(b =>
+              !b.deleted &&
+              b.routeName.trim().toLowerCase() === item.routeName.trim().toLowerCase() &&
+              b.direction.trim().toLowerCase() === item.direction.trim().toLowerCase() &&
+              b.dayType === item.dayType
+            );
+            if (dupIdx !== -1) {
+              busSchedules[dupIdx] = normalizeBusSchedule({ ...item, id: busSchedules[dupIdx].id, updatedAt: now + i, deleted: false });
+            } else {
+              busSchedules.push(normalizeBusSchedule({ ...item, id: uid('bus'), updatedAt: now + i, deleted: false }));
+            }
+          });
+        }
+
+        closeModal('aiBusImportModal');
+        scheduleSubTab = 'bus';
+        commitLocalChange();
+        playSuccessChime();
+        showToast(`✅ ${t('aiBusImportedToast')(chosen.length)}`, 'api');
+      }
+
       function renderTimetableView(container) {
+        const expiringBuses = getExpiringBusSchedules();
+        const hasExpiredBus = expiringBuses.some(x => x.daysLeft < 0);
+        const busDotHtml = expiringBuses.length > 0
+          ? `<span class="schedule-tab-dot${hasExpiredBus ? ' is-expired' : ''}" aria-hidden="true"></span>`
+          : '';
+
+        const segTimetableSub = t('schedTabTimetableSub') ? `<span class="seg-sub" style="opacity:.68; font-weight:500;">${esc(t('schedTabTimetableSub'))}</span>` : '';
+        const segBusSub = t('schedTabBusSub') ? `<span class="seg-sub" style="opacity:.68; font-weight:500;">${esc(t('schedTabBusSub'))}</span>` : '';
+
+        const rightActionsHtml = scheduleSubTab === 'bus'
+          ? `
+            <button type="button" class="btn btn-outlined sm schedule-action-btn" onclick="openBusEditModal()">
+              <span class="lbl-full">${esc(t('busAddBtn'))}</span>
+              <span class="lbl-short">${esc(t('busAddBtnShort'))}</span>
+            </button>
+            <button type="button" class="btn btn-ask-gemini sm schedule-action-btn" onclick="openAiBusImportModal()">
+              ${ICON.spark}
+              <span class="lbl-full">${esc(t('busAiImportBtn'))}</span>
+              <span class="lbl-short">${esc(t('busAiImportBtnShort'))}</span>
+            </button>`
+          : `
+            <button type="button" class="btn btn-outlined sm schedule-action-btn" onclick="openTimeSlotsModal()">
+              <span class="lbl-full">${esc(t('ttEditSlots'))}</span>
+              <span class="lbl-short">${esc(t('ttEditSlotsShort'))}</span>
+            </button>
+            <button type="button" class="btn btn-outlined sm schedule-action-btn" onclick="openCourseModal()">
+              <span class="lbl-full">${esc(t('ttAddCourse'))}</span>
+              <span class="lbl-short">${esc(t('ttAddCourseShort'))}</span>
+            </button>
+            <button type="button" class="btn btn-ask-gemini sm schedule-action-btn" onclick="openAiTimetableModal()">
+              ${ICON.spark}
+              <span class="lbl-full">${esc(t('ttAiImport'))}</span>
+              <span class="lbl-short">${esc(t('ttAiImportShort'))}</span>
+            </button>`;
+
+        const topbarHtml = `
+          <div class="schedule-topbar">
+            <div class="schedule-seg-tabs" role="tablist" aria-label="Schedule Mode">
+              <button type="button" class="schedule-seg-btn ${scheduleSubTab === 'timetable' ? 'active' : ''}" onclick="switchScheduleSubTab('timetable')" role="tab" aria-selected="${scheduleSubTab === 'timetable'}">
+                <span>${esc(t('schedTabTimetable'))}</span>${segTimetableSub}
+              </button>
+              <button type="button" class="schedule-seg-btn ${scheduleSubTab === 'bus' ? 'active' : ''}" onclick="switchScheduleSubTab('bus')" role="tab" aria-selected="${scheduleSubTab === 'bus'}">
+                <span>${esc(t('schedTabBus'))}</span>${segBusSub}${busDotHtml}
+              </button>
+            </div>
+            <div class="schedule-actions">
+              ${rightActionsHtml}
+            </div>
+          </div>`;
+
+        if (scheduleSubTab === 'bus') {
+          ensureBusCountdownTicker();
+          container.innerHTML = `${topbarHtml}${renderBusScheduleSubViewHtml()}`;
+          return;
+        }
+
         const activeCourses = getActiveCourses();
         const slots = timetableConfig.slots || [];
         const dayCount = timetableConfig.showWeekend ? 7 : 5;
@@ -12414,17 +13773,11 @@
         }
 
         container.innerHTML = `
-          <div class="tt-toolbar">
+          ${topbarHtml}
+          <div class="schedule-sem-strip">
             <div class="tt-semester-wrap">
-              <div>
-                <div class="eyebrow">${esc(t('ttTitle'))}</div>
-                <input class="tt-semester-input" value="${esc(timetableConfig.semester)}" onchange="updateTimetableSemester(this.value)" aria-label="Semester" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
-              </div>
-            </div>
-            <div class="row gap8 wrap">
-              <button type="button" class="btn btn-outlined sm" onclick="openTimeSlotsModal()">${esc(t('ttEditSlots'))}</button>
-              <button type="button" class="btn btn-outlined sm" onclick="openCourseModal()">${esc(t('ttAddCourse'))}</button>
-              <button type="button" class="btn btn-ask-gemini sm" onclick="openAiTimetableModal()">${ICON.spark}<span>${esc(t('ttAiImport'))}</span></button>
+              <span class="tt-semester-tag">${esc(t('ttTitle'))}</span>
+              <input class="tt-semester-input" value="${esc(timetableConfig.semester)}" onchange="updateTimetableSemester(this.value)" aria-label="Semester" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
             </div>
           </div>
           <section class="tt-panel">
@@ -12928,7 +14281,11 @@
               const file = typeof File === 'function'
                 ? new File([blob], `clipboard-image.${ext}`, { type: imgType })
                 : blob;
-              await handleImportImageFile(file, targetType);
+              if (targetType === 'bus') {
+                await handleAiBusFile(file);
+              } else {
+                await handleImportImageFile(file, targetType);
+              }
               return;
             }
           }
@@ -12939,11 +14296,12 @@
       }
 
       document.addEventListener('paste', (e) => {
+        const isBusOpen = isModalOpen('aiBusImportModal');
         const isSyllabusOpen = isModalOpen('aiSyllabusModal');
         const isTimetableOpen = isModalOpen('aiTimetableModal');
-        if (!isSyllabusOpen && !isTimetableOpen) return;
+        if (!isBusOpen && !isSyllabusOpen && !isTimetableOpen) return;
 
-        const targetType = isSyllabusOpen ? 'syllabus' : 'timetable';
+        const targetType = isBusOpen ? 'bus' : (isSyllabusOpen ? 'syllabus' : 'timetable');
         const items = Array.from(e.clipboardData?.items || []);
         const imageItem = items.find(item => item.type && item.type.startsWith('image/'));
         let file = imageItem ? imageItem.getAsFile() : null;
@@ -12954,7 +14312,8 @@
         if (!file) return; // Plain text paste: do NOT preventDefault so textareas work normally
 
         e.preventDefault();
-        handleImportImageFile(file, targetType);
+        if (targetType === 'bus') handleAiBusFile(file);
+        else handleImportImageFile(file, targetType);
       });
 
       // AI Timetable Import Modal
@@ -14960,6 +16319,7 @@
           notes: notes.filter(n => !n.isOptimistic),
           courses,
           timetableConfig,
+          busSchedules,
           exportedAt: new Date().toISOString()
         }, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob), a = document.createElement('a');
@@ -14975,6 +16335,7 @@
               notes = d.notes.filter(n => n && !n.isOptimistic).map(normalizeNote);
               if (Array.isArray(d.courses)) courses = d.courses.filter(Boolean).map((c, i) => normalizeCourse(c, i));
               if (d.timetableConfig && typeof d.timetableConfig === 'object') timetableConfig = normalizeTimetableConfig(d.timetableConfig);
+              if (Array.isArray(d.busSchedules)) busSchedules = d.busSchedules.filter(Boolean).map((b, i) => normalizeBusSchedule(b, i));
               commitLocalChange();
               showToast('✅ Imported', 'api');
             }
@@ -18328,9 +19689,81 @@
         }
       }
 
+      let isChatAutoScrollLocked = true;
+      let chatProgrammaticScrollUntil = 0;
+
+      function updateChatScrollBottomBtn() {
+        const btn = $('chatScrollBottomBtn');
+        const body = $('chatBody');
+        if (!btn || !body) return;
+        const tip = t('chatScrollBottomTip') || '捲至最新訊息';
+        btn.title = tip;
+        btn.setAttribute('aria-label', tip);
+        const hasOverflow = body.scrollHeight - body.clientHeight > 60;
+        const shouldShow = !isChatAutoScrollLocked && hasOverflow && chatHistory.length > 0;
+        btn.classList.toggle('visible', shouldShow);
+      }
+
+      function scrollChatToBottom(force = false) {
+        const body = $('chatBody');
+        if (!body) return;
+        if (force) isChatAutoScrollLocked = true;
+        if (!isChatAutoScrollLocked) {
+          updateChatScrollBottomBtn();
+          return;
+        }
+        chatProgrammaticScrollUntil = Date.now() + 260;
+        if (force && typeof body.scrollTo === 'function') {
+          body.scrollTo({ top: body.scrollHeight, behavior: 'smooth' });
+        } else {
+          body.scrollTop = body.scrollHeight;
+        }
+        updateChatScrollBottomBtn();
+      }
+
+      function initChatSmartScroll() {
+        const body = $('chatBody');
+        if (!body || body.dataset.smartScrollInit === '1') return;
+        body.dataset.smartScrollInit = '1';
+
+        let touchStartY = 0;
+        body.addEventListener('wheel', (e) => {
+          if (e.deltaY < 0) {
+            isChatAutoScrollLocked = false;
+            updateChatScrollBottomBtn();
+          }
+        }, { passive: true });
+
+        body.addEventListener('touchstart', (e) => {
+          if (e.touches && e.touches.length) touchStartY = e.touches[0].clientY;
+        }, { passive: true });
+
+        body.addEventListener('touchmove', (e) => {
+          if (e.touches && e.touches.length) {
+            const dy = e.touches[0].clientY - touchStartY;
+            if (dy > 8) {
+              isChatAutoScrollLocked = false;
+              updateChatScrollBottomBtn();
+            }
+          }
+        }, { passive: true });
+
+        body.addEventListener('scroll', () => {
+          if (Date.now() < chatProgrammaticScrollUntil) return;
+          const distFromBottom = body.scrollHeight - body.scrollTop - body.clientHeight;
+          if (distFromBottom > 56) {
+            isChatAutoScrollLocked = false;
+          } else if (distFromBottom <= 24) {
+            isChatAutoScrollLocked = true;
+          }
+          updateChatScrollBottomBtn();
+        }, { passive: true });
+      }
+
       function renderChatDrawer() {
         const body = $('chatBody');
         if (!body) return;
+        const prevScrollTop = body.scrollTop;
         const hasKey = Boolean(getStoredGeminiKey());
         const pendingCount = notes.filter(n => !n.completed && !n.isOptimistic).length;
         updateChatHeaderModelLabel();
@@ -18362,6 +19795,7 @@
               <div>${esc(t('chatNoKeyDesc'))}</div>
               <button type="button" class="btn btn-filled sm" onclick="closeChatDrawer(); switchNavTab('settings');">${esc(t('chatGoSettings'))}</button>
             </div>`;
+          updateChatScrollBottomBtn();
           return;
         }
 
@@ -18370,6 +19804,8 @@
             <div class="chat-welcome">
               <div>${esc(t('chatWelcome'))}</div>
             </div>`;
+          isChatAutoScrollLocked = true;
+          updateChatScrollBottomBtn();
           return;
         }
 
@@ -18476,7 +19912,14 @@
           <div class="chat-msg-wrap model">
             <div class="chat-bubble row gap8"><span class="globe-3d-wrap is-spinning" aria-hidden="true"><span class="globe-3d-sphere"><span class="globe-3d-ring r1"></span><span class="globe-3d-ring r2"></span><span class="globe-3d-ring r3"></span><span class="globe-3d-ring r4"></span></span></span><span>${esc(t('thinking'))}…</span></div>
           </div>` : '');
-        body.scrollTop = body.scrollHeight;
+
+        chatProgrammaticScrollUntil = Date.now() + 120;
+        if (isChatAutoScrollLocked) {
+          body.scrollTop = body.scrollHeight;
+        } else {
+          body.scrollTop = prevScrollTop;
+        }
+        updateChatScrollBottomBtn();
       }
 
       // ==========================================
@@ -18671,6 +20114,15 @@
           lines.push('(No courses configured in timetable yet)');
         }
 
+        const activeBuses = typeof getActiveBusSchedules === 'function' ? getActiveBusSchedules() : [];
+        if (activeBuses.length) {
+          lines.push(`[Saved Bus Schedules (${activeBuses.length})]:`);
+          activeBuses.forEach((b, idx) => {
+            const sample = (b.times || []).join(', ');
+            lines.push(`${idx + 1}. route="${b.routeName}"${b.direction ? ` | dir="${b.direction}"` : ''} | dayType=${b.dayType}${b.validUntil ? ` | validUntil=${b.validUntil}` : ''} | times=[${sample}]`);
+          });
+        }
+
         if (chatIncludeContext) {
           lines.push(buildFullCardsContext());
         } else {
@@ -18690,6 +20142,10 @@
           `- When creating multiple parallel tasks/subjects, batch them into a single create_notes call with crisp, filler-free action titles.`,
           `- Keep "steps" empty ([]) unless the user explicitly asks to break down action steps.`,
           `- After tool execution completes, confirm concisely what you did based on the tool result.`,
+          `[Real-Time Web Search Protocol — CRITICAL]:`,
+          `- You ALWAYS have real-time internet search capability via the \`web_search\` tool.`,
+          `- Whenever the user asks about real-time or external information (such as weather, stock prices, product prices, latest news, transit/bus schedules, academic facts, or anything after your knowledge cutoff), ALWAYS call \`web_search\` directly to retrieve up-to-date facts and NEVER claim that you cannot access the internet or lack real-time information.`,
+          `- For the user's personal tasks, courses, timetable, or saved bus schedules already listed in the App State Snapshot below, prioritize the snapshot and App tools instead of web_search.`,
           '',
           getAppContextSnapshot(),
           '',
@@ -18945,7 +20401,7 @@
                 timeoutMs: 28000,
                 role: 'chat',
                 systemInstruction: { parts: [{ text: buildChatSystemInstruction() }] },
-                tools: [{ functionDeclarations: APP_TOOL_DECLARATIONS }]
+                tools: [{ functionDeclarations: [...APP_TOOL_DECLARATIONS, WEB_SEARCH_TOOL_DECLARATION] }]
               }
             );
             if (!lastRes || !lastRes.ok) break;
@@ -18963,15 +20419,34 @@
               parts: fcs.map(fc => ({ functionCall: fc }))
             });
 
-            const responseParts = fcs.map(fc => {
-              const toolResult = executeAppTool(fc.name, fc.args || {});
-              return {
-                functionResponse: {
-                  name: fc.name,
-                  response: { result: toolResult }
-                }
-              };
-            });
+            const responseParts = [];
+            for (const fc of fcs) {
+              if (fc.name === 'web_search') {
+                const q = String(fc.args?.query || '').trim();
+                const pillId = createLiveSearchPill(q);
+                const searchRes = await executeWebSearchProxy(q);
+                updateLiveSearchPill(
+                  pillId,
+                  q,
+                  searchRes.ok ? (searchRes.sources || []) : [],
+                  searchRes.ok ? null : (searchRes.error || '搜尋失敗')
+                );
+                responseParts.push({
+                  functionResponse: {
+                    name: fc.name,
+                    response: { result: searchRes }
+                  }
+                });
+              } else {
+                const toolResult = executeAppTool(fc.name, fc.args || {});
+                responseParts.push({
+                  functionResponse: {
+                    name: fc.name,
+                    response: { result: toolResult }
+                  }
+                });
+              }
+            }
             contents.push({
               role: 'user',
               parts: responseParts
@@ -19005,6 +20480,8 @@
       async function sendChatMessage(overrideText = null, options = {}) {
         if (isChatLoading) return;
         if (!getStoredGeminiKey()) { renderChatDrawer(); return; }
+
+        isChatAutoScrollLocked = true;
 
         if (options && options.isRetry) {
           const existing = options.retryMsgId
@@ -19235,93 +20712,163 @@
         updateLiveSearchPill(null, query, sources, errorMsg);
       }
 
-      async function executeWebSearchProxy(query) {
+      function getWebSearchCandidateModels() {
+        const meta = typeof loadModelMetaMap === 'function' ? loadModelMetaMap() : {};
+        const isSearchEligible = (m) => {
+          const id = String(m || '').replace(/^models\//, '').trim();
+          if (!id || !isCleanGeminiModel(id)) return false;
+          if (/(live|native-audio|tts|audio|embedding|imagen|veo|aqa|translate|gemma)/i.test(id)) return false;
+          if (typeof modelSupportsMethod === 'function' && !modelSupportsMethod(id, 'generateContent', meta)) return false;
+          return true;
+        };
+
+        const storedLite = (typeof getStoredLiteModel === 'function' ? getStoredLiteModel() : '') || 'gemini-2.5-flash-lite';
+        const cached = typeof getCachedGeminiModels === 'function' ? getCachedGeminiModels() : [];
+        const selectable = (typeof getSelectableModels === 'function' ? getSelectableModels() : []).filter(isSearchEligible);
+        const preferredOrder = ['gemini-3.5-flash', 'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
+
+        const out = [];
+        const pushUnique = (m) => {
+          const id = String(m || '').replace(/^models\//, '').trim();
+          if (id && isSearchEligible(id) && !out.includes(id)) out.push(id);
+        };
+
+        // 1. Always try Settings' Fast Utility Model first
+        pushUnique(storedLite);
+
+        if (cached.length > 0 && selectable.length > 0) {
+          // 2. Prioritize known fast grounding models that exist under this API key
+          preferredOrder.forEach(p => {
+            if (selectable.includes(p)) pushUnique(p);
+          });
+          // 3. Fallback through remaining fetched generateContent models (fast/flash first, then others)
+          const sortedSelectable = typeof sortModelsForRole === 'function'
+            ? sortModelsForRole(selectable, 'lite', meta)
+            : selectable;
+          sortedSelectable.forEach(pushUnique);
+        } else {
+          // No fetched cache yet: use standard priority chain
+          preferredOrder.forEach(pushUnique);
+          selectable.forEach(pushUnique);
+        }
+
+        if (!out.length) out.push('gemini-2.5-flash', 'gemini-2.5-flash-lite');
+        return out;
+      }
+
+      async function executeWebSearchProxy(query, opts = {}) {
         const cleanQuery = String(query || '').trim();
         if (!cleanQuery) return { ok: false, error: '缺少搜尋關鍵字' };
 
         const apiKey = (typeof getStoredGeminiKey === 'function' ? getStoredGeminiKey() : '').trim();
         if (!apiKey) return { ok: false, error: '尚未設定 Gemini API Key' };
 
-        const fastModel = (typeof getStoredLiteModel === 'function' ? getStoredLiteModel() : '') || 'gemini-2.5-flash-lite';
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 12000);
+        const candidates = getWebSearchCandidateModels();
+        const promptText = String(opts?.promptText || '').trim() ||
+          `請使用 Google 搜尋查詢以下問題，直接給出最新、精準的數據、價格或事實重點（繁體中文、精簡適合閱讀與語音播報，250字以內）：\n${cleanQuery}`;
+        const maxOutputTokens = Number(opts?.maxOutputTokens) || 640;
+        const timeoutMs = Number(opts?.timeoutMs) || 12000;
 
-        try {
-          const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(fastModel)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-          const res = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            signal: controller.signal,
-            body: JSON.stringify({
-              contents: [{
-                role: 'user',
-                parts: [{
-                  text: `請使用 Google 搜尋查詢以下問題，直接給出最新、精準的數據、價格或事實重點（繁體中文、精簡適合語音播報，200字以內）：\n${cleanQuery}`
-                }]
-              }],
-              tools: [{ googleSearch: {} }],
-              generationConfig: {
-                temperature: 0.1,
-                maxOutputTokens: 512
-              }
-            })
-          });
+        let quotaErrorCount = 0;
+        let lastError = '';
 
-          if (!res.ok) {
-            const errData = await res.json().catch(() => ({}));
-            const errMsg = errData?.error?.message || res.statusText || 'Unknown error';
-            console.error('[Live web_search Proxy Error]', {
-              status: res.status,
-              model: fastModel,
-              query: cleanQuery,
-              message: errMsg,
-              error: errData
+        for (let i = 0; i < candidates.length; i++) {
+          const model = candidates[i];
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), timeoutMs);
+
+          try {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+            const res = await fetch(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              signal: controller.signal,
+              body: JSON.stringify({
+                contents: [{
+                  role: 'user',
+                  parts: [{ text: promptText }]
+                }],
+                tools: [{ googleSearch: {} }],
+                generationConfig: {
+                  temperature: 0.1,
+                  maxOutputTokens
+                }
+              })
             });
-            return { ok: false, error: `HTTP ${res.status} (${fastModel}): ${errMsg}` };
-          }
 
-          const data = await res.json();
-          const parts = data?.candidates?.[0]?.content?.parts || [];
-          const answer = parts
-            .filter(p => !p.thought && typeof p.text === 'string')
-            .map(p => p.text)
-            .join('\n')
-            .trim();
+            if (!res.ok) {
+              const errData = await res.json().catch(() => ({}));
+              const errMsg = errData?.error?.message || res.statusText || 'Unknown error';
+              const isInvalidKey = /API_KEY_INVALID|API key not valid/i.test(errMsg);
+              if (!isInvalidKey && typeof recordModelStatus === 'function') {
+                recordModelStatus(model, 'error', String(res.status));
+              }
+              const isQuota = res.status === 429 || /quota|RESOURCE_EXHAUSTED|rate.?limit/i.test(errMsg);
+              const isRetryable = isQuota || res.status === 404 || res.status === 500 || res.status === 503 || /not found|not supported|overloaded|unavailable/i.test(errMsg);
 
-          const chunks = data?.candidates?.[0]?.groundingMetadata?.groundingChunks || [];
-          const seenUrls = new Set();
-          const sources = [];
-          for (const c of chunks) {
-            const rawUrl = String(c?.web?.uri || '').trim();
-            if (!/^https?:\/\//i.test(rawUrl) || seenUrls.has(rawUrl)) continue;
-            seenUrls.add(rawUrl);
-            let title = String(c?.web?.title || '').trim();
-            if (!title) {
-              try { title = new URL(rawUrl).hostname.replace(/^www\./, ''); } catch (e) { title = rawUrl; }
+              if (isQuota) quotaErrorCount++;
+              lastError = `HTTP ${res.status} (${model}): ${errMsg}`;
+              console.warn('[web_search Proxy Fallback]', { status: res.status, model, query: cleanQuery, retryable: isRetryable, message: errMsg });
+
+              if (isInvalidKey) {
+                return { ok: false, error: `HTTP ${res.status}: ${errMsg}` };
+              }
+              if (isRetryable && i < candidates.length - 1) {
+                continue;
+              }
+              break;
             }
-            sources.push({ title, url: rawUrl });
-            if (sources.length >= 4) break;
-          }
 
-          return {
-            ok: true,
-            query: cleanQuery,
-            answer: answer || '查無明確結果',
-            sources
-          };
-        } catch (err) {
-          console.error('[Live web_search Proxy Exception]', {
-            model: fastModel,
-            query: cleanQuery,
-            err
-          });
-          if (err?.name === 'AbortError') {
-            return { ok: false, error: `聯網搜尋逾時 (${fastModel})，請稍後再試` };
+            if (typeof recordModelStatus === 'function') recordModelStatus(model, 'ok');
+            const data = await res.json();
+            const parts = data?.candidates?.[0]?.content?.parts || [];
+            const answer = parts
+              .filter(p => !p.thought && typeof p.text === 'string')
+              .map(p => p.text)
+              .join('\n')
+              .trim();
+
+            const chunks = data?.candidates?.[0]?.groundingMetadata?.groundingChunks || [];
+            const seenUrls = new Set();
+            const sources = [];
+            for (const c of chunks) {
+              const rawUrl = String(c?.web?.uri || '').trim();
+              if (!/^https?:\/\//i.test(rawUrl) || seenUrls.has(rawUrl)) continue;
+              seenUrls.add(rawUrl);
+              let title = String(c?.web?.title || '').trim();
+              if (!title) {
+                try { title = new URL(rawUrl).hostname.replace(/^www\./, ''); } catch (e) { title = rawUrl; }
+              }
+              sources.push({ title, url: rawUrl });
+              if (sources.length >= 4) break;
+            }
+
+            return {
+              ok: true,
+              query: cleanQuery,
+              model,
+              answer: answer || '查無明確結果',
+              sources
+            };
+          } catch (err) {
+            console.warn('[web_search Proxy Exception]', { model, query: cleanQuery, err });
+            lastError = err?.name === 'AbortError'
+              ? `聯網搜尋逾時 (${model})`
+              : (err?.message || '聯網搜尋發生錯誤');
+            if (i < candidates.length - 1) continue;
+          } finally {
+            clearTimeout(timer);
           }
-          return { ok: false, error: err?.message || '聯網搜尋發生錯誤' };
-        } finally {
-          clearTimeout(timer);
         }
+
+        if (quotaErrorCount > 0) {
+          return {
+            ok: false,
+            quotaExhausted: true,
+            error: t('webSearchQuotaExhausted')
+          };
+        }
+        return { ok: false, error: lastError || '聯網搜尋發生錯誤' };
       }
 
       function extractGroundingSourcesFromMetadata(meta) {
@@ -20557,7 +22104,7 @@
           if (chatOpen) { closeChatDrawer(); return; }
           if ($('confirmModal').classList.contains('open')) { resolveConfirm(false); return; }
           let closedModal = false;
-          ['createModal', 'sprintModal', 'courseModal', 'slotsEditorModal', 'semesterSettingsModal', 'allCoursesSheet', 'aiTimetableModal', 'aiSyllabusModal'].forEach(id => {
+          ['createModal', 'sprintModal', 'courseModal', 'slotsEditorModal', 'semesterSettingsModal', 'allCoursesSheet', 'aiTimetableModal', 'aiSyllabusModal', 'busEditModal', 'aiBusImportModal'].forEach(id => {
             if ($(id)?.classList.contains('open')) {
               closedModal = true;
               if (id === 'sprintModal') closeSprintModal();
@@ -20823,7 +22370,7 @@
         }
 
         // 1. 優先關閉最上層 Modal
-        const openModals = ['confirmModal', 'allCoursesSheet', 'aiSyllabusModal', 'aiTimetableModal', 'semesterSettingsModal', 'slotsEditorModal', 'courseModal', 'sprintModal', 'createModal'];
+        const openModals = ['confirmModal', 'allCoursesSheet', 'aiBusImportModal', 'busEditModal', 'aiSyllabusModal', 'aiTimetableModal', 'semesterSettingsModal', 'slotsEditorModal', 'courseModal', 'sprintModal', 'createModal'];
         for (const id of openModals) {
           const el = $(id);
           if (el && el.classList.contains('open')) {
@@ -20904,6 +22451,7 @@
         initFormTimePickerOptions();
         initPromptBarFocusHandlers();
         loadChatHistorySession();
+        initChatSmartScroll();
         initChatResizeHandles();
         applyDesktopChatSize();
         document.body.dataset.tab = currentTab;
@@ -20911,6 +22459,7 @@
         renderCurrentView();
         renderChatDrawer();
         updateSyncCloudButtons();
+        ensureBusCountdownTicker();
 
         const existingKey = getStoredGeminiKey();
         if (existingKey) {
