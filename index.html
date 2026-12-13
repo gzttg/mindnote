@@ -6094,21 +6094,94 @@
       }
       .bus-alert-update-btn:hover { background: #FEF3C7; }
       .bus-alert-banner.is-expired .bus-alert-update-btn:hover { background: #FEE2E2; }
-      /* Pure Real-Time Dual-Track Bus Tracker Layout */
+      /* Universal Dynamic Bus Tracker Layout */
       .bus-tracker-shell {
         display: flex; flex-direction: column; gap: 12px;
-        max-width: 820px; margin: 0 auto; padding-bottom: 28px;
+        max-width: 920px; margin: 0 auto; padding-bottom: 28px;
       }
+
+      /* Empty State Onboarding Card (0 Systems) */
+      .bus-empty-card {
+        background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 22px;
+        padding: 40px 24px 36px; text-align: center;
+        display: flex; flex-direction: column; align-items: center; gap: 10px;
+        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
+      }
+      .bus-empty-icon {
+        width: 56px; height: 56px; border-radius: 18px;
+        background: linear-gradient(135deg, #EFF6FF 0%, #F1F5F9 100%);
+        border: 1px solid #DBEAFE; color: #2563EB;
+        display: flex; align-items: center; justify-content: center;
+        margin-bottom: 4px;
+      }
+      .bus-empty-title {
+        font-size: 18px; font-weight: 800; color: #0F172A; margin: 0;
+        letter-spacing: -.01em;
+      }
+      .bus-empty-desc {
+        font-size: 13.5px; color: #64748B; line-height: 1.6;
+        max-width: 440px; margin: 0 0 10px;
+      }
+      .bus-empty-actions {
+        display: flex; align-items: center; justify-content: center;
+        gap: 10px; flex-wrap: wrap;
+      }
+
+      /* Multi-System Switcher Bar */
+      .bus-sys-bar {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 8px;
+      }
+      .bus-sys-scroll {
+        display: flex; align-items: center; gap: 6px;
+        overflow-x: auto; flex: 1 1 auto; min-width: 0;
+        padding: 2px 1px; scrollbar-width: none;
+      }
+      .bus-sys-scroll::-webkit-scrollbar { display: none; }
+      .bus-sys-pill {
+        height: 34px; padding: 0 13px; border-radius: 999px;
+        border: 1px solid #E2E8F0; background: #FFFFFF; color: #475569;
+        font-size: 13px; font-weight: 700; cursor: pointer;
+        white-space: nowrap; flex-shrink: 0;
+        display: inline-flex; align-items: center; gap: 6px;
+        transition: all .16s var(--ease);
+      }
+      .bus-sys-pill:hover { border-color: #CBD5E1; color: #0F172A; background: #F8FAFC; }
+      .bus-sys-pill.active {
+        background: #0F172A; border-color: #0F172A; color: #FFFFFF;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
+      }
+      .bus-sys-actions {
+        display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0;
+      }
+      .bus-icon-pill {
+        height: 30px; padding: 0 9px; border-radius: 999px;
+        border: 1px solid #E2E8F0; background: #FFFFFF; color: #475569;
+        font-size: 12px; font-weight: 700; cursor: pointer;
+        display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+        white-space: nowrap; transition: all .15s ease;
+      }
+      .bus-icon-pill:hover { background: #F1F5F9; color: #0F172A; border-color: #CBD5E1; }
+
+      /* Adaptive Direction Switcher */
       .bus-dir-switch {
         display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
         padding: 5px; border-radius: 16px;
         background: #F1F5F9; border: 1px solid #E2E8F0;
       }
+      .bus-dir-switch.is-multi {
+        display: flex; overflow-x: auto; gap: 5px;
+        scrollbar-width: none;
+      }
+      .bus-dir-switch.is-multi::-webkit-scrollbar { display: none; }
+      .bus-dir-switch.is-multi .bus-dir-btn {
+        flex: 0 0 auto; min-height: 40px; padding: 7px 15px; white-space: nowrap;
+      }
       .bus-dir-btn {
-        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-        min-height: 46px; padding: 8px 14px; border-radius: 12px;
+        display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+        min-height: 44px; padding: 8px 14px; border-radius: 12px;
         border: none; background: transparent; color: #64748B;
-        font-size: 14.5px; font-weight: 700; cursor: pointer;
+        font-size: 14px; font-weight: 700; cursor: pointer;
         transition: background-color .18s var(--ease), color .18s var(--ease), box-shadow .18s var(--ease), transform .12s ease;
       }
       .bus-dir-btn:hover { color: #1E293B; }
@@ -6116,7 +6189,6 @@
         background: #FFFFFF; color: #0F172A;
         box-shadow: 0 3px 12px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
       }
-      .bus-dir-btn .dir-emoji { font-size: 16px; line-height: 1; flex-shrink: 0; }
 
       /* Minimal Single-Line Status Bar */
       .bus-status-bar {
@@ -6142,7 +6214,7 @@
         display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap;
       }
       .bus-route-label-muted {
-        font-size: 12px; font-weight: 600; color: #64748B;
+        font-size: 12.5px; font-weight: 700; color: #475569;
       }
       .bus-route-select {
         height: 30px; padding: 0 10px; border-radius: 999px;
@@ -6165,14 +6237,13 @@
         box-shadow: 0 1px 4px rgba(15, 23, 42, 0.18);
       }
 
-      /* Line Dots & Vehicle Type Icons */
+      /* Dynamic Line Dots & Vehicle Type Icons */
       .bus-line-dot {
         width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0;
         display: inline-block;
+        background: var(--line-color, #3B82F6);
+        box-shadow: 0 0 0 2px color-mix(in srgb, var(--line-color, #3B82F6) 18%, transparent);
       }
-      .bus-line-dot.is-red { background: #EF4444; box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.16); }
-      .bus-line-dot.is-green { background: #10B981; box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.16); }
-      .bus-line-dot.is-general { background: #3B82F6; box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.16); }
 
       .bus-veh-badge {
         display: inline-flex; align-items: center; gap: 3px;
@@ -6196,24 +6267,30 @@
         background: #FEE2E2; color: #B91C1C; border-color: #FECACA;
       }
 
-      /* Side-by-Side Dual-Column Independent Tracks (Left Green / Right Red) */
-      .bus-dual-columns {
+      /* Adaptive Multi-Line Grid (1 / 2 / 3+ Lines) with Dynamic CSS Variable Color Engine */
+      .bus-lines-grid {
         display: grid;
-        grid-template-columns: 1fr 1fr;
         gap: 16px;
         align-items: start;
       }
+      .bus-lines-grid.cols-1 {
+        grid-template-columns: 1fr;
+      }
+      .bus-lines-grid.cols-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+      .bus-lines-grid.cols-multi {
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      }
       .bus-col-card {
+        --line-color: #3B82F6;
         background: #FFFFFF;
         border: 1px solid #E2E8F0;
-        border-top: 3.5px solid #EF4444;
+        border-top: 3.5px solid var(--line-color);
         border-radius: 18px;
         padding: 13px 14px 14px;
         box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
         min-width: 0;
-      }
-      .bus-col-card.is-green {
-        border-top-color: #10B981;
       }
       .bus-col-head {
         display: flex; flex-direction: column; gap: 6px;
@@ -6227,6 +6304,7 @@
       .bus-col-title {
         display: inline-flex; align-items: center; gap: 7px;
         font-size: 14.5px; font-weight: 800; color: #0F172A;
+        min-width: 0;
       }
       .bus-col-status-pill {
         display: inline-flex; align-items: center; gap: 4px;
@@ -6237,10 +6315,9 @@
         white-space: nowrap;
       }
       .bus-col-status-pill.is-running {
-        background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA;
-      }
-      .bus-col-card.is-green .bus-col-status-pill.is-running {
-        background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0;
+        background: color-mix(in srgb, var(--line-color) 11%, white);
+        color: var(--line-color);
+        border: 1px solid color-mix(in srgb, var(--line-color) 28%, white);
       }
       .bus-col-status-pill.is-soon {
         background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE;
@@ -6271,11 +6348,8 @@
         top: calc(var(--col-row-h) / 2);
         bottom: calc(var(--col-row-h) / 2);
         width: 4px; border-radius: 999px;
-        background: #FCA5A5;
+        background: color-mix(in srgb, var(--line-color) 42%, white);
         z-index: 1;
-      }
-      .bus-col-card.is-green .bus-col-track {
-        background: #6EE7B7;
       }
 
       .bus-col-marker {
@@ -6292,16 +6366,11 @@
       .bus-live-badge {
         width: 26px; height: 26px; border-radius: 50%;
         background: #FFFFFF;
-        border: 2.5px solid #EF4444;
-        color: #DC2626;
-        box-shadow: 0 3px 10px rgba(239, 68, 68, 0.3), 0 0 0 3px rgba(239, 68, 68, 0.14);
+        border: 2.5px solid var(--line-color);
+        color: var(--line-color);
+        box-shadow: 0 3px 10px color-mix(in srgb, var(--line-color) 32%, transparent), 0 0 0 3px color-mix(in srgb, var(--line-color) 15%, transparent);
         display: flex; align-items: center; justify-content: center;
         animation: busMarkerGlow 2s ease-in-out infinite;
-      }
-      .bus-col-card.is-green .bus-live-badge {
-        border-color: #10B981;
-        color: #059669;
-        box-shadow: 0 3px 10px rgba(16, 185, 129, 0.3), 0 0 0 3px rgba(16, 185, 129, 0.14);
       }
       .bus-col-marker.is-standby .bus-live-badge {
         background: #F0F9FF;
@@ -6342,19 +6411,14 @@
       }
       .bus-stop-node {
         width: 12px; height: 12px; border-radius: 50%;
-        background: #FFFFFF; border: 3px solid #EF4444;
+        background: #FFFFFF; border: 3px solid var(--line-color);
         box-shadow: 0 0 0 2px #FFFFFF;
         transition: transform .18s ease;
       }
-      .bus-stop-node.is-green { border-color: #10B981; }
       .bus-stop-node.is-endpoint {
         width: 14px; height: 14px;
-        background: #EF4444; border-color: #FFFFFF;
-        box-shadow: 0 0 0 2.5px #EF4444;
-      }
-      .bus-stop-node.is-green.is-endpoint {
-        background: #10B981;
-        box-shadow: 0 0 0 2.5px #10B981;
+        background: var(--line-color); border-color: #FFFFFF;
+        box-shadow: 0 0 0 2.5px var(--line-color);
       }
       .bus-stop-node.is-active { transform: scale(1.22); }
 
@@ -6386,12 +6450,8 @@
         background: #0F766E; color: #FFFFFF; border-color: #0F766E;
         animation: busLivePulse 1.6s ease-in-out infinite;
       }
-      .bus-col-eta.is-arriving.is-red {
-        background: #DC2626; color: #FFFFFF; border-color: #DC2626;
-        animation: busLivePulse 1.5s ease-in-out infinite;
-      }
-      .bus-col-eta.is-arriving.is-green {
-        background: #059669; color: #FFFFFF; border-color: #059669;
+      .bus-col-eta.is-arriving {
+        background: var(--line-color); color: #FFFFFF; border-color: var(--line-color);
         animation: busLivePulse 1.5s ease-in-out infinite;
       }
       .bus-col-eta.is-departed { background: #ECFEFF; color: #0E7490; border-color: #A5F3FC; }
@@ -6427,9 +6487,9 @@
         cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
       }
 
-      /* Full Timetable Modal (5608-style) */
+      /* Full Timetable Modal */
       .bus-tt-modal-box {
-        max-width: 640px !important;
+        max-width: 650px !important;
         max-height: 86vh;
         display: flex; flex-direction: column;
       }
@@ -6500,12 +6560,11 @@
       }
       .bus-tt-line-tag {
         display: inline-flex; align-items: center; gap: 4px;
-        padding: 2px 7px; border-radius: 999px;
+        padding: 2px 8px; border-radius: 999px;
         font-size: 11px; font-weight: 700;
-        background: #FEF2F2; color: #B91C1C;
+        background: color-mix(in srgb, var(--line-color, #3B82F6) 12%, white);
+        color: var(--line-color, #3B82F6);
       }
-      .bus-tt-line-tag.is-green { background: #ECFDF5; color: #047857; }
-      .bus-tt-line-tag.is-general { background: #EFF6FF; color: #1D4ED8; }
       .bus-tt-origin { font-size: 12px; color: #64748B; font-weight: 500; }
       .bus-tt-row-right {
         display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
@@ -6538,6 +6597,65 @@
       .bus-dow-chip.active {
         background: #DC2626; border-color: #DC2626; color: #FFFFFF;
       }
+
+      /* Manual Universal Bus System Editor Modal */
+      .bus-ed-modal-box {
+        max-width: 620px !important;
+        max-height: 88vh;
+        display: flex; flex-direction: column;
+      }
+      .bus-ed-scroll {
+        overflow-y: auto; flex: 1 1 auto; min-height: 0;
+        display: flex; flex-direction: column; gap: 12px;
+        padding-right: 2px;
+      }
+      .bus-ed-card {
+        padding: 12px; border-radius: 14px;
+        background: #F8FAFC; border: 1px solid #E2E8F0;
+        display: flex; flex-direction: column; gap: 10px;
+      }
+      .bus-ed-tabs {
+        display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+      }
+      .bus-ed-color-row {
+        display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+      }
+      .bus-ed-swatch {
+        width: 24px; height: 24px; border-radius: 50%;
+        border: 2px solid transparent; cursor: pointer; padding: 0;
+        transition: transform .14s ease, box-shadow .14s ease;
+      }
+      .bus-ed-swatch:hover { transform: scale(1.1); }
+      .bus-ed-swatch.active {
+        box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #0F172A;
+      }
+      .bus-ed-color-native {
+        width: 28px; height: 24px; border: 1px solid #CBD5E1;
+        border-radius: 7px; padding: 1px; background: #FFFFFF; cursor: pointer;
+      }
+      .bus-ed-stop-list {
+        display: flex; flex-direction: column; gap: 6px;
+      }
+      .bus-ed-stop-row {
+        display: grid; grid-template-columns: 22px minmax(0, 1fr) 74px auto;
+        align-items: center; gap: 6px;
+      }
+      .bus-ed-stop-idx {
+        font-size: 11.5px; font-weight: 800; color: #64748B; text-align: center;
+        font-variant-numeric: tabular-nums;
+      }
+      .bus-ed-stop-acts {
+        display: inline-flex; align-items: center; gap: 2px;
+      }
+      .bus-ed-mini-btn {
+        width: 26px; height: 28px; border-radius: 7px;
+        border: 1px solid #E2E8F0; background: #FFFFFF; color: #475569;
+        font-size: 12px; font-weight: 700; cursor: pointer;
+        display: inline-flex; align-items: center; justify-content: center;
+      }
+      .bus-ed-mini-btn:hover { background: #F1F5F9; color: #0F172A; }
+      .bus-ed-mini-btn.is-del:hover { background: #FEE2E2; color: #DC2626; border-color: #FECACA; }
+      .bus-ed-mini-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
       /* Shared Badges & Modals */
       .bus-day-tag {
@@ -6574,25 +6692,26 @@
         background: #EFF6FF; border: 1px solid #BFDBFE; color: #1E40AF;
         font-size: 12.5px; font-weight: 600; margin-top: 8px;
       }
-      .bus-edit-slot-bar {
-        display: flex; flex-direction: column; gap: 8px;
-        padding: 10px 12px; border-radius: 12px;
-        background: #F8FAFC; border: 1px solid #E2E8F0;
-      }
-      .bus-edit-seg-row {
-        display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
-      }
       .bus-edit-pill {
         height: 30px; padding: 0 11px; border-radius: 8px;
         border: 1px solid #E2E8F0; background: #FFFFFF; color: #475569;
         font-size: 12.5px; font-weight: 700; cursor: pointer;
         display: inline-flex; align-items: center; gap: 5px;
+        transition: all .14s ease;
       }
+      .bus-edit-pill:hover { border-color: #CBD5E1; color: #0F172A; }
       .bus-edit-pill.active {
         background: #0F172A; border-color: #0F172A; color: #FFFFFF;
       }
-      .bus-edit-pill.active.is-red { background: #DC2626; border-color: #DC2626; color: #FFFFFF; }
-      .bus-edit-pill.active.is-green { background: #059669; border-color: #059669; color: #FFFFFF; }
+      .bus-edit-pill.is-colored.active {
+        background: var(--line-color, #0F172A);
+        border-color: var(--line-color, #0F172A);
+        color: #FFFFFF;
+      }
+      .bus-edit-pill.is-colored.active .bus-line-dot {
+        background: #FFFFFF;
+        box-shadow: none;
+      }
 
       @media (max-width: 768px) {
         .schedule-topbar {
@@ -6614,13 +6733,24 @@
         .bus-alert-banner { flex-direction: column; align-items: flex-start; gap: 8px; }
         .bus-import-tab { font-size: 11.5px; }
         .bus-dir-btn {
-          min-height: 44px; padding: 8px 8px; font-size: 13px; gap: 5px;
+          min-height: 42px; padding: 7px 9px; font-size: 13px; gap: 5px;
         }
         .bus-status-bar { padding: 7px 11px; border-radius: 12px; }
         .bus-dep-grid { grid-template-columns: 1fr; }
       }
       @media (max-width: 640px) {
-        .bus-dual-columns { gap: 8px; }
+        .bus-lines-grid.cols-2 { gap: 8px; }
+        .bus-lines-grid.cols-multi {
+          display: flex;
+          overflow-x: auto;
+          scroll-snap-type: x mandatory;
+          gap: 10px;
+          padding-bottom: 6px;
+        }
+        .bus-lines-grid.cols-multi .bus-col-card {
+          flex: 0 0 84%;
+          scroll-snap-align: start;
+        }
         .bus-col-card {
           padding: 10px 8px 11px;
           border-radius: 15px;
@@ -6644,6 +6774,7 @@
         .bus-stop-node.is-endpoint { width: 12px; height: 12px; }
         .bus-live-badge { width: 22px; height: 22px; border-width: 2px; }
         .bus-col-marker.is-large .bus-live-badge { width: 24px; height: 24px; }
+        .bus-ed-stop-row { grid-template-columns: 18px minmax(0, 1fr) 62px auto; gap: 4px; }
       }
       .tt-scroll-wrap {
         width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
@@ -7550,9 +7681,9 @@
       </div>
     </div>
 
-    <!-- ================= Bus Schedule Manual Add / Edit Modal ================= -->
+    <!-- ================= Universal Bus Route / System Editor Modal ================= -->
     <div id="busEditModal" class="modal-overlay" onclick="if(event.target===this) closeModal('busEditModal')">
-      <div class="modal-box" style="max-width:540px;" onclick="event.stopPropagation()">
+      <div class="modal-box bus-ed-modal-box" onclick="event.stopPropagation()">
         <div class="sheet-handle"></div>
         <div class="modal-head">
           <h2 class="modal-title" id="busEditModalHeading"></h2>
@@ -7560,54 +7691,7 @@
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
           </button>
         </div>
-        <div style="display:flex; flex-direction:column; gap:11px;">
-          <div>
-            <label class="field-lbl" id="busFormRouteLbl" for="busFormRouteName"></label>
-            <input id="busFormRouteName" class="modal-input" style="margin-bottom:0;" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
-          </div>
-          <div class="bus-edit-slot-bar">
-            <div class="bus-edit-seg-row">
-              <button type="button" class="bus-edit-pill" id="busEditDirUphill" onclick="switchBusEditSlot({ dir: 'uphill' })">⛰️ 上山（往台積館）</button>
-              <button type="button" class="bus-edit-pill" id="busEditDirDownhill" onclick="switchBusEditSlot({ dir: 'downhill' })">🏙️ 下山（往北校門口）</button>
-            </div>
-            <div class="bus-edit-seg-row" style="justify-content:space-between;">
-              <div style="display:inline-flex; gap:6px; flex-wrap:wrap;">
-                <button type="button" class="bus-edit-pill is-red" id="busEditLineRed" onclick="switchBusEditSlot({ line: 'red' })"><span class="bus-line-dot is-red"></span><span id="busEditLineRedLbl">紅線</span></button>
-                <button type="button" class="bus-edit-pill is-green" id="busEditLineGreen" onclick="switchBusEditSlot({ line: 'green' })"><span class="bus-line-dot is-green"></span><span id="busEditLineGreenLbl">綠線</span></button>
-              </div>
-              <div style="display:inline-flex; gap:4px;">
-                <button type="button" class="bus-edit-pill" id="busEditDayWeekday" onclick="switchBusEditSlot({ dayType: 'weekday' })"></button>
-                <button type="button" class="bus-edit-pill" id="busEditDayWeekend" onclick="switchBusEditSlot({ dayType: 'weekend' })"></button>
-                <button type="button" class="bus-edit-pill" id="busEditDayDaily" onclick="switchBusEditSlot({ dayType: 'daily' })"></button>
-              </div>
-            </div>
-          </div>
-          <div>
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-              <label class="field-lbl" id="busFormTimesLbl" for="busFormTimes" style="margin-bottom:4px;"></label>
-              <span id="busFormSlotCount" style="font-size:11.5px; font-weight:700; color:#64748B;"></span>
-            </div>
-            <textarea id="busFormTimes" class="modal-input" rows="4" style="margin-bottom:0; font-family:ui-monospace,SFMono-Regular,Menlo,monospace;" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other"></textarea>
-            <div id="busFormSlotHint" style="font-size:11.5px; color:#64748B; margin-top:4px;"></div>
-          </div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-            <div>
-              <label class="field-lbl" id="busFormValidLbl" for="busFormValidUntil"></label>
-              <input id="busFormValidUntil" type="date" class="modal-input" style="margin-bottom:0;">
-            </div>
-            <div>
-              <label class="field-lbl" id="busFormSourceLbl" for="busFormSourceNote"></label>
-              <input id="busFormSourceNote" class="modal-input" style="margin-bottom:0;" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
-            </div>
-          </div>
-        </div>
-        <div class="row gap8" style="justify-content:space-between; margin-top:16px;">
-          <button type="button" class="btn btn-text" style="color:#DC2626;" onclick="deleteEditingBusSchedule()" id="busFormDeleteBtn"></button>
-          <div class="row gap8">
-            <button type="button" class="btn btn-text" onclick="closeModal('busEditModal')" id="busFormCancelBtn"></button>
-            <button type="button" class="btn btn-filled" onclick="saveBusScheduleForm()" id="busFormSaveBtn"></button>
-          </div>
-        </div>
+        <div id="busEditModalBody" style="display:flex; flex-direction:column; min-height:0; flex:1 1 auto;"></div>
       </div>
     </div>
 
@@ -7670,7 +7754,8 @@
             <span id="busTtModalBadge"></span>
           </div>
           <div style="display:inline-flex; align-items:center; gap:6px;">
-            <button type="button" class="btn btn-outlined xs" id="busTtBulkBtn" onclick="closeModal('busTimetableModal'); openBusEditModal();">批次編輯</button>
+            <button type="button" class="btn btn-outlined xs" id="busTtBulkBtn" onclick="toggleBusTtBulkPaste()">批次貼上</button>
+            <button type="button" class="btn btn-outlined xs" id="busTtManageBtn" onclick="closeModal('busTimetableModal'); openBusSystemEditorModal(getCurrentBusSystem()?.id || null);">⚙ 編輯路線</button>
             <button class="icon-btn sm" onclick="closeModal('busTimetableModal')">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
             </button>
@@ -8034,38 +8119,55 @@
           busExpiringDays: d => d === 0 ? '今日到期' : `${d} 天後到期`,
           busBannerExpiring: (name, d) => d < 0 ? `《${name}》班表已過期 ${Math.abs(d)} 天，點擊重新匯入更新` : (d === 0 ? `《${name}》班表將於今日到期，點擊重新匯入更新` : `《${name}》班表將於 ${d} 天後到期，點擊重新匯入更新`),
           busBannerUpdateBtn: '✦ 重新匯入更新',
-          busEmptyTitle: '尚未建立任何公車／校車班表',
-          busEmptyDesc: '上傳時刻表截圖／PDF、輸入官網網址或路線關鍵字，即可由 AI 一鍵解析班次與自動追蹤下一班車。',
-          busEditNew: '新增公車班表',
-          busEditTitle: '編輯公車班次與資訊',
-          busRouteLbl: '路線名稱',
-          busRoutePh: '例：清大校園公車',
-          busDirLbl: '行駛方向（選填）',
-          busDirPh: '例：上山（往台積館）',
+          busEmptyTitle: '建立你的公車／校車動態',
+          busEmptyDesc: '支援任何大學校車、校園接駁或市區公車。上傳時刻表截圖／PDF、貼上官網網址由 AI 一鍵建表，或手動自由建立路線與站點。',
+          busEmptyAiBtn: '✦ AI 一鍵掃描建表',
+          busEmptyManualBtn: '+ 手動建立路線',
+          busAddSystemBtn: '+ 新增路線',
+          busManageSystemBtn: '⚙ 管理路線',
+          busManageRouteBtnShort: '⚙ 路線',
+          busEditNew: '手動建立公車／校車路線',
+          busEditTitle: '管理路線、方向與站點',
+          busRouteLbl: '公車系統／路線名稱',
+          busRoutePh: '例：校園接駁車、236 路公車',
+          busDirLbl: '方向名稱',
+          busDirPh: '例：去程（往校區）',
           busDayTypeLbl: '行駛日別',
           busTimesLbl: '發車時刻（24小時制 HH:mm，逗號、空白或換行分隔）',
           busTimesPh: '07:30, 07:50, 08:10, 08:30, 09:00',
           busValidLbl: '有效期限（選填，到期前 7 天自動提醒）',
           busSourceLbl: '來源備註（選填）',
-          busSourcePh: '例：115上學期校車時刻表',
-          busDeleteBtn: '重設為預設範本',
-          busSavedToast: '已儲存公車班表',
-          busDeletedToast: '已重設公車班表',
-          aiBusHeading: 'AI 智慧匯入公車班表',
+          busSourcePh: '例：本學期官方時刻表',
+          busDeleteBtn: '刪除此路線系統',
+          busSavedToast: '已儲存公車路線',
+          busDeletedToast: '已刪除公車路線',
+          busSysDirsLbl: '行駛方向',
+          busSysAddDir: '+ 新增方向',
+          busSysLinesLbl: '分支／路線線別',
+          busSysAddLine: '+ 新增分支',
+          busSysLinePh: '例：主線、直達車、A 線',
+          busSysColorLbl: '代表色',
+          busSysStopsLbl: '沿途站點（第一站為起點，車程耗時留空可日後補填）',
+          busSysAddStop: '+ 新增站點',
+          busSysStopPh: '輸入站名',
+          busSysOffsetPh: '分',
+          aiBusHeading: 'AI 智慧建表（任何公車／校車）',
           aiBusTabFile: '📷 圖片 / PDF',
           aiBusTabUrl: '🌐 網址 / 搜尋',
           aiBusTabText: '📝 貼上文字',
           aiBusDropTitle: '點擊選擇圖片或 PDF、拖曳檔案，或按 Ctrl+V 貼上截圖',
-          aiBusDropSub: '支援 PNG / JPG / PDF 時刻表，AI 自動切分上山／下山與紅綠線班次',
-          aiBusUrlPh: '輸入官網班表網址（https://...）或路線關鍵字（例：清大校園公車時刻表）',
-          aiBusUrlHint: '將透過 Google 聯網搜尋擷取最新官方時刻表，自動分類上山／下山與紅綠線班次。',
-          aiBusTextPh: '直接貼上公車／校車時刻表文字（例：上山 紅線 平日 07:30 07:50 08:10...）',
+          aiBusDropSub: '支援任何學校校車與市區公車時刻表，AI 自動解析方向、分支顏色、站點與發車時刻',
+          aiBusUrlPh: '輸入官網時刻表網址（https://...）或路線關鍵字（例：XX大學校車時刻表）',
+          aiBusUrlHint: '將透過 Google 聯網搜尋擷取最新官方時刻表，自動建立完整方向、站點與班次。',
+          aiBusTextPh: '直接貼上任何公車／校車時刻表文字（含方向、站點與發車時間…）',
           aiBusParseBtn: '開始 AI 解析',
           aiBusParsing: 'AI 解析班表中…',
           aiBusSearching: '正在透過 Google 聯網查詢班表…',
-          aiBusConfirmBtn: '確認寫入班表',
-          aiBusFoundSummary: (upN, dnN) => `解析完成：上山 ${upN} 班 · 下山 ${dnN} 班（勾選欲寫入的方向）`,
-          aiBusImportedToast: n => `已更新 ${n} 個班次至公車班表`,
+          aiBusConfirmBtn: '確認建立路線',
+          aiBusModeNew: '新增為獨立路線系統',
+          aiBusModeReplace: name => `更新並覆蓋「${name}」`,
+          aiBusFoundSummary: (dN, lN, tN) => `解析完成：${dN} 個方向 · ${lN} 條分支 · 共 ${tN} 班次`,
+          aiBusImportedToast: (name, n) => `已寫入「${name}」（共 ${n} 班次）`,
           webSearchQuotaExhausted: '所有可用模型的免費聯網配額暫時已達上限，請稍後再試',
           chatScrollBottomTip: '捲至最新訊息',
           ttCorner: '節次',
@@ -8384,38 +8486,55 @@
           busExpiringDays: d => d === 0 ? '今日到期' : `${d} 天后到期`,
           busBannerExpiring: (name, d) => d < 0 ? `《${name}》班表已过期 ${Math.abs(d)} 天，点击重新导入更新` : (d === 0 ? `《${name}》班表将于今日到期，点击重新导入更新` : `《${name}》班表将于 ${d} 天后到期，点击重新导入更新`),
           busBannerUpdateBtn: '✦ 重新导入更新',
-          busEmptyTitle: '尚未建立任何公交／校车班表',
-          busEmptyDesc: '上传时刻表截图／PDF、输入官网网址或路线关键字，即可由 AI 一键解析班次并实时追踪下一班车。',
-          busEditNew: '新增公交班表',
-          busEditTitle: '编辑公交班次与信息',
-          busRouteLbl: '路线名称',
-          busRoutePh: '例：清大校园公车',
-          busDirLbl: '行驶方向（选填）',
-          busDirPh: '例：上山（往台积馆）',
+          busEmptyTitle: '建立你的公交／校车动态',
+          busEmptyDesc: '支持任何大学校车、校园接驳或市区公交。上传时刻表截图／PDF、粘贴官网网址由 AI 一键建表，或手动自由建立路线与站点。',
+          busEmptyAiBtn: '✦ AI 一键扫描建表',
+          busEmptyManualBtn: '+ 手动建立路线',
+          busAddSystemBtn: '+ 新增路线',
+          busManageSystemBtn: '⚙ 管理路线',
+          busManageRouteBtnShort: '⚙ 路线',
+          busEditNew: '手动建立公交／校车路线',
+          busEditTitle: '管理路线、方向与站点',
+          busRouteLbl: '公交系统／路线名称',
+          busRoutePh: '例：校园接驳车、236 路公交',
+          busDirLbl: '方向名称',
+          busDirPh: '例：去程（往校区）',
           busDayTypeLbl: '行驶日别',
           busTimesLbl: '发车时刻（24小时制 HH:mm，逗号、空格或换行分隔）',
           busTimesPh: '07:30, 07:50, 08:10, 08:30, 09:00',
           busValidLbl: '有效期限（选填，到期前 7 天自动提醒）',
           busSourceLbl: '来源备注（选填）',
-          busSourcePh: '例：115上学期校车时刻表',
-          busDeleteBtn: '重设为默认范本',
-          busSavedToast: '已保存公交班表',
-          busDeletedToast: '已重设公交班表',
-          aiBusHeading: 'AI 智能导入公交班表',
+          busSourcePh: '例：本学期官方时刻表',
+          busDeleteBtn: '删除此路线系统',
+          busSavedToast: '已保存公交路线',
+          busDeletedToast: '已删除公交路线',
+          busSysDirsLbl: '行驶方向',
+          busSysAddDir: '+ 新增方向',
+          busSysLinesLbl: '分支／路线线别',
+          busSysAddLine: '+ 新增分支',
+          busSysLinePh: '例：主线、直达车、A 线',
+          busSysColorLbl: '代表色',
+          busSysStopsLbl: '沿途站点（第一站为起点，车程耗时留空可日后补填）',
+          busSysAddStop: '+ 新增站点',
+          busSysStopPh: '输入站名',
+          busSysOffsetPh: '分',
+          aiBusHeading: 'AI 智能建表（任何公交／校车）',
           aiBusTabFile: '📷 图片 / PDF',
           aiBusTabUrl: '🌐 网址 / 搜索',
           aiBusTabText: '📝 粘贴文字',
           aiBusDropTitle: '点击选择图片或 PDF、拖拽文件，或按 Ctrl+V 粘贴截图',
-          aiBusDropSub: '支持 PNG / JPG / PDF 时刻表，AI 自动拆分上山／下山与红绿线班次',
-          aiBusUrlPh: '输入官网班表网址（https://...）或路线关键字',
-          aiBusUrlHint: '将通过 Google 联网搜索提取最新官方时刻表，自动分类上山／下山与红绿线班次。',
-          aiBusTextPh: '直接粘贴公交／校车时刻表文字（例：上山 红线 平日 07:30 07:50 08:10...）',
+          aiBusDropSub: '支持任何学校校车与市区公交时刻表，AI 自动解析方向、分支颜色、站点与发车时刻',
+          aiBusUrlPh: '输入官网时刻表网址（https://...）或路线关键字（例：XX大学校车时刻表）',
+          aiBusUrlHint: '将通过 Google 联网搜索提取最新官方时刻表，自动建立完整方向、站点与班次。',
+          aiBusTextPh: '直接粘贴任何公交／校车时刻表文字（含方向、站点与发车时间…）',
           aiBusParseBtn: '开始 AI 解析',
           aiBusParsing: 'AI 解析班表中…',
           aiBusSearching: '正在通过 Google 联网查询班表…',
-          aiBusConfirmBtn: '确认写入班表',
-          aiBusFoundSummary: (upN, dnN) => `解析完成：上山 ${upN} 班 · 下山 ${dnN} 班（勾选要写入的方向）`,
-          aiBusImportedToast: n => `已更新 ${n} 个班次至公交班表`,
+          aiBusConfirmBtn: '确认建立路线',
+          aiBusModeNew: '新增为独立路线系统',
+          aiBusModeReplace: name => `更新并覆盖“${name}”`,
+          aiBusFoundSummary: (dN, lN, tN) => `解析完成：${dN} 个方向 · ${lN} 条分支 · 共 ${tN} 班次`,
+          aiBusImportedToast: (name, n) => `已写入“${name}”（共 ${n} 班次）`,
           webSearchQuotaExhausted: '所有可用模型的免费联网配额暂时已达上限，请稍后再试',
           chatScrollBottomTip: '滚动至最新消息',
           ttCorner: '节次',
@@ -8734,38 +8853,55 @@
           busExpiringDays: d => d === 0 ? 'Expires today' : `Expires in ${d}d`,
           busBannerExpiring: (name, d) => d < 0 ? `"${name}" schedule expired ${Math.abs(d)} day(s) ago. Re-import to update.` : (d === 0 ? `"${name}" schedule expires today. Re-import to update.` : `"${name}" schedule expires in ${d} day(s). Re-import to update.`),
           busBannerUpdateBtn: '✦ Re-import',
-          busEmptyTitle: 'No bus schedules saved yet',
-          busEmptyDesc: 'Upload a timetable image/PDF, paste a URL or route keyword, or paste plain text to track the next bus automatically.',
-          busEditNew: 'Add Bus Schedule',
-          busEditTitle: 'Edit Bus Departures',
-          busRouteLbl: 'Route Name',
-          busRoutePh: 'e.g., NTHU Campus Shuttle',
-          busDirLbl: 'Direction (optional)',
-          busDirPh: 'e.g., Uphill / Downhill',
+          busEmptyTitle: 'Build Your Live Bus & Shuttle Tracker',
+          busEmptyDesc: 'Works for any campus shuttle or city bus. Scan a timetable image/PDF, search by URL/keyword with AI, or create custom routes & stops manually.',
+          busEmptyAiBtn: '✦ AI One-Click Scan',
+          busEmptyManualBtn: '+ Create Route Manually',
+          busAddSystemBtn: '+ Add Route',
+          busManageSystemBtn: '⚙ Manage Route',
+          busManageRouteBtnShort: '⚙ Route',
+          busEditNew: 'Create Bus / Shuttle Route',
+          busEditTitle: 'Manage Route, Directions & Stops',
+          busRouteLbl: 'Bus System / Route Name',
+          busRoutePh: 'e.g., Campus Shuttle, Route 236',
+          busDirLbl: 'Direction Label',
+          busDirPh: 'e.g., Outbound (To Campus)',
           busDayTypeLbl: 'Service Days',
           busTimesLbl: 'Departure Times (24h HH:mm, separated by comma/space/newline)',
           busTimesPh: '07:30, 07:50, 08:10, 08:30, 09:00',
           busValidLbl: 'Valid Until (optional, alerts 7 days before expiry)',
           busSourceLbl: 'Source Note (optional)',
           busSourcePh: 'e.g., Fall Semester Official Timetable',
-          busDeleteBtn: 'Reset to Preset',
-          busSavedToast: 'Bus schedule saved',
-          busDeletedToast: 'Bus schedule reset',
-          aiBusHeading: 'AI Smart Bus Import',
+          busDeleteBtn: 'Delete Route System',
+          busSavedToast: 'Bus route saved',
+          busDeletedToast: 'Bus route deleted',
+          busSysDirsLbl: 'Directions',
+          busSysAddDir: '+ Add Direction',
+          busSysLinesLbl: 'Lines / Branches',
+          busSysAddLine: '+ Add Line',
+          busSysLinePh: 'e.g., Main Line, Express, Line A',
+          busSysColorLbl: 'Line Color',
+          busSysStopsLbl: 'Stops (first stop is origin; leave minutes blank if unknown)',
+          busSysAddStop: '+ Add Stop',
+          busSysStopPh: 'Stop name',
+          busSysOffsetPh: 'min',
+          aiBusHeading: 'AI Smart Bus Builder (Universal)',
           aiBusTabFile: '📷 Image / PDF',
           aiBusTabUrl: '🌐 URL / Search',
           aiBusTabText: '📝 Paste Text',
           aiBusDropTitle: 'Click to pick image or PDF, drag-and-drop, or press Ctrl+V',
-          aiBusDropSub: 'Supports PNG / JPG / PDF timetables with uphill/downhill & red/green line parsing',
-          aiBusUrlPh: 'Enter official timetable URL (https://...) or route keyword',
-          aiBusUrlHint: 'Uses Google Search grounding to fetch up-to-date schedule details without CORS issues.',
-          aiBusTextPh: 'Paste bus timetable text here (e.g., Uphill Red Weekday 07:30 07:50...)',
+          aiBusDropSub: 'Works with any campus shuttle or city bus timetable — auto-extracts directions, lines, colors, stops & trips',
+          aiBusUrlPh: 'Enter timetable URL (https://...) or route keyword (e.g., University Shuttle Schedule)',
+          aiBusUrlHint: 'Uses Google Search grounding to fetch up-to-date schedule details and build routes automatically.',
+          aiBusTextPh: 'Paste any bus or shuttle timetable text (directions, stops, departure times…)',
           aiBusParseBtn: 'Parse with AI',
           aiBusParsing: 'Parsing bus schedule…',
           aiBusSearching: 'Searching official schedule via Google…',
-          aiBusConfirmBtn: 'Save to Bus Schedule',
-          aiBusFoundSummary: (upN, dnN) => `Parsed: ${upN} uphill · ${dnN} downhill trips (check directions to save)`,
-          aiBusImportedToast: n => `Updated ${n} bus departures`,
+          aiBusConfirmBtn: 'Save Bus Route',
+          aiBusModeNew: 'Add as new route system',
+          aiBusModeReplace: name => `Replace & update "${name}"`,
+          aiBusFoundSummary: (dN, lN, tN) => `Parsed: ${dN} direction(s) · ${lN} line(s) · ${tN} trips`,
+          aiBusImportedToast: (name, n) => `Saved "${name}" (${n} trips)`,
           webSearchQuotaExhausted: 'Free web search quota is temporarily exhausted across all available models. Please try again later.',
           chatScrollBottomTip: 'Scroll to latest message',
           ttCorner: 'Slot',
@@ -9050,7 +9186,9 @@
       const cloneDefaults = () => JSON.parse(JSON.stringify(DEFAULT_NOTES));
       const STORAGE_KEY_TIMETABLE = 'mindnote_timetable_config_v1';
       const STORAGE_KEY_COURSES = 'mindnote_courses_v1';
-      const STORAGE_KEY_BUS_SCHEDULES = 'mindnote_bus_schedules_v1';
+      const STORAGE_KEY_BUS_SYSTEMS = 'mindnote_bus_systems_v1';
+      const STORAGE_KEY_BUS_LEGACY = 'mindnote_bus_schedules_v1';
+      const BUS_DEFAULT_PALETTE = ['#3B82F6', '#10B981', '#EF4444', '#F59E0B', '#8B5CF6', '#EC4899', '#06B6D4', '#6366F1'];
 
       const DEFAULT_TIMETABLE_CONFIG = {
         semester: '115-1 學期',
@@ -9323,103 +9461,21 @@
         return [...set].sort();
       }
 
-      function createDefaultNthuBusSchedule(updatedAt = 1) {
-        return {
-          id: 'nthu_campus_bus',
-          routeName: '清大校園公車',
-          validUntil: '',
-          sourceNote: '',
-          updatedAt,
-          deleted: false,
-          directions: {
-            uphill: {
-              label: '上山（往台積館）',
-              origin: '北校門口',
-              lines: {
-                red: {
-                  name: '紅線',
-                  color: '#EF4444',
-                  stops: [
-                    { name: '北校門口（起點）', offsetMin: 0 },
-                    { name: '綜二館', offsetMin: null },
-                    { name: '楓林小徑（女舍）', offsetMin: null },
-                    { name: '人社院 / 生科館', offsetMin: null },
-                    { name: '台積館（終點）', offsetMin: null }
-                  ]
-                },
-                green: {
-                  name: '綠線',
-                  color: '#10B981',
-                  stops: [
-                    { name: '北校門口（起點）', offsetMin: 0 },
-                    { name: '綜二館', offsetMin: null },
-                    { name: '楓林小徑（女舍）', offsetMin: null },
-                    { name: '奕園停車場', offsetMin: null },
-                    { name: '南門停車場 / 教育學院', offsetMin: null },
-                    { name: '台積館（終點）', offsetMin: null }
-                  ]
-                }
-              },
-              departures: []
-            },
-            downhill: {
-              label: '下山（往北校門口）',
-              origin: '台積館',
-              lines: {
-                red: {
-                  name: '紅線',
-                  color: '#EF4444',
-                  stops: [
-                    { name: '台積館（起點）', offsetMin: 0 },
-                    { name: '南門停車場 / 教育學院', offsetMin: null },
-                    { name: '奕園停車場', offsetMin: null },
-                    { name: '綜二館', offsetMin: null },
-                    { name: '北校門口（終點）', offsetMin: null }
-                  ]
-                },
-                green: {
-                  name: '綠線',
-                  color: '#10B981',
-                  stops: [
-                    { name: '台積館（起點）', offsetMin: 0 },
-                    { name: '人社院 / 生科館', offsetMin: null },
-                    { name: '綜二館', offsetMin: null },
-                    { name: '北校門口（終點）', offsetMin: null }
-                  ]
-                }
-              },
-              departures: []
-            }
-          }
-        };
-      }
-
-      const BUS_UNIFIED_STOPS = {
-        uphill: [
-          { key: '北校門口', name: '北校門口（起點）', lines: ['red', 'green'] },
-          { key: '綜二館', name: '綜二館', lines: ['red', 'green'] },
-          { key: '楓林小徑', name: '楓林小徑（女舍）', lines: ['red', 'green'] },
-          { key: '人社院', name: '人社院 / 生科館', lines: ['red'] },
-          { key: '奕園停車場', name: '奕園停車場', lines: ['green'] },
-          { key: '南門停車場', name: '南門停車場 / 教育學院', lines: ['green'] },
-          { key: '台積館', name: '台積館（終點）', lines: ['red', 'green'] }
-        ],
-        downhill: [
-          { key: '台積館', name: '台積館（起點）', lines: ['red', 'green'] },
-          { key: '南門停車場', name: '南門停車場 / 教育學院', lines: ['red'] },
-          { key: '奕園停車場', name: '奕園停車場', lines: ['red'] },
-          { key: '人社院', name: '人社院 / 生科館', lines: ['green'] },
-          { key: '綜二館', name: '綜二館', lines: ['red', 'green'] },
-          { key: '北校門口', name: '北校門口（終點）', lines: ['red', 'green'] }
-        ]
-      };
-
-      function normalizeBusLineKey(raw) {
-        const s = String(raw || '').trim().toLowerCase();
-        if (s === 'green' || s.includes('綠') || s.includes('绿') || s === 'g') return 'green';
-        if (s === 'red' || s.includes('紅') || s.includes('红') || s === 'r') return 'red';
-        if (s === 'general' || s === 'all' || s === 'normal' || s.includes('一般')) return 'general';
-        return 'red';
+      function sanitizeBusHexColor(raw, fallbackIdx = 0) {
+        const s = String(raw || '').trim();
+        if (/^#[0-9a-fA-F]{6}$/.test(s)) return s.toUpperCase();
+        if (/^#[0-9a-fA-F]{3}$/.test(s)) {
+          return `#${s[1]}${s[1]}${s[2]}${s[2]}${s[3]}${s[3]}`.toUpperCase();
+        }
+        const low = s.toLowerCase();
+        if (low.includes('red') || /紅|红/.test(s)) return '#EF4444';
+        if (low.includes('green') || /綠|绿/.test(s)) return '#10B981';
+        if (low.includes('blue') || /藍|蓝/.test(s)) return '#3B82F6';
+        if (low.includes('orange') || low.includes('amber') || low.includes('yellow') || /橘|橙|黃|黄/.test(s)) return '#F59E0B';
+        if (low.includes('purple') || low.includes('violet') || /紫/.test(s)) return '#8B5CF6';
+        if (low.includes('pink') || /粉/.test(s)) return '#EC4899';
+        if (low.includes('cyan') || low.includes('teal') || /青/.test(s)) return '#06B6D4';
+        return BUS_DEFAULT_PALETTE[Math.abs(Number(fallbackIdx) || 0) % BUS_DEFAULT_PALETTE.length];
       }
 
       function normalizeBusDayType(raw) {
@@ -9461,8 +9517,10 @@
         return [...out].sort((a, b) => a - b);
       }
 
-      function normalizeBusStops(rawStops, fallbackStops) {
-        const src = Array.isArray(rawStops) && rawStops.length ? rawStops : fallbackStops;
+      function normalizeBusStops(rawStops) {
+        const src = Array.isArray(rawStops) && rawStops.length
+          ? rawStops
+          : [{ name: '起點站', offsetMin: 0 }, { name: '終點站', offsetMin: null }];
         return src.map((st, idx) => {
           const name = String(typeof st === 'string' ? st : (st?.name || '')).trim() || `Stop ${idx + 1}`;
           let offsetMin = null;
@@ -9476,7 +9534,7 @@
         });
       }
 
-      function normalizeBusDepartures(rawDeps, defaultOrigin) {
+      function normalizeBusLineDepartures(rawDeps) {
         const list = Array.isArray(rawDeps) ? rawDeps : [];
         const seen = new Map();
         for (const item of list) {
@@ -9484,18 +9542,15 @@
           const isObj = typeof item === 'object';
           const time = normalizeBusTimeStr(isObj ? item.time : item);
           if (!time) continue;
-          const line = normalizeBusLineKey(isObj ? item.line : 'red');
           const dayType = normalizeBusDayType(isObj ? item.dayType : 'weekday');
-          const origin = String((isObj ? item.origin : '') || defaultOrigin || '').trim();
           const note = String((isObj ? item.note : '') || '').trim();
           const busType = normalizeBusType(isObj ? item.busType : 'normal', note);
           const excludeDays = normalizeBusExcludeDays(isObj ? item.excludeDays : []);
-          const key = `${time}|${line}|${dayType}|${origin}`;
+          const key = `${time}|${dayType}`;
           const prev = seen.get(key);
           if (!prev) {
-            seen.set(key, { time, line, origin, dayType, busType, excludeDays, note });
+            seen.set(key, { time, dayType, busType, excludeDays, note });
           } else {
-            // Merge richer metadata if duplicate slot encountered
             if (busType === 'large') prev.busType = 'large';
             if (excludeDays.length) prev.excludeDays = [...new Set([...prev.excludeDays, ...excludeDays])].sort((a, b) => a - b);
             if (note && !prev.note) prev.note = note;
@@ -9503,15 +9558,8 @@
         }
         return [...seen.values()].sort((a, b) => {
           if (a.time !== b.time) return a.time.localeCompare(b.time);
-          if (a.line !== b.line) return a.line.localeCompare(b.line);
           return a.dayType.localeCompare(b.dayType);
         });
-      }
-
-      function inferBusDirectionKey(dirText, routeText = '') {
-        const s = `${dirText || ''} ${routeText || ''}`.toLowerCase();
-        if (/下山|往北校|往校門|往本部|回程|downhill|main gate|north gate/.test(s)) return 'downhill';
-        return 'uphill';
       }
 
       function getTodayBusDayInfo(nowDate = new Date()) {
@@ -9542,122 +9590,227 @@
         return `${prefix}${list.map(d => names[d]).join('、')}${suffix}`;
       }
 
-      function normalizeBusSchedule(b, idx = 0) {
-        const tpl = createDefaultNthuBusSchedule(1);
-        const safeId = String(b?.id || `bus_${Date.now()}_${idx}`).replace(/[^a-zA-Z0-9_-]/g, '') || uid('bus');
-        const rawValid = String(b?.validUntil || '').trim().replace(/\//g, '-');
+      function normalizeBusLineObj(rawLine, lineIdx = 0) {
+        const safeId = String(rawLine?.id || `line_${lineIdx + 1}_${Math.random().toString(36).slice(2, 6)}`).replace(/[^a-zA-Z0-9_-]/g, '') || `line_${lineIdx + 1}`;
+        const name = String(rawLine?.name || '').trim() || `Line ${lineIdx + 1}`;
+        const color = sanitizeBusHexColor(rawLine?.color || name, lineIdx);
+        const stops = normalizeBusStops(rawLine?.stops);
+        const departures = normalizeBusLineDepartures(rawLine?.departures || []);
+        return { id: safeId, name, color, stops, departures };
+      }
+
+      function normalizeBusDirectionObj(rawDir, dirIdx = 0) {
+        const safeId = String(rawDir?.id || `dir_${dirIdx + 1}_${Math.random().toString(36).slice(2, 6)}`).replace(/[^a-zA-Z0-9_-]/g, '') || `dir_${dirIdx + 1}`;
+        const label = String(rawDir?.label || '').trim() || `Direction ${dirIdx + 1}`;
+        let rawLines = [];
+        if (Array.isArray(rawDir?.lines) && rawDir.lines.length) {
+          rawLines = rawDir.lines;
+        } else if (rawDir?.lines && typeof rawDir.lines === 'object') {
+          rawLines = Object.entries(rawDir.lines).map(([k, v], i) => ({ ...(v || {}), id: v?.id || k || `line_${i + 1}` }));
+        }
+        if (!rawLines.length) {
+          rawLines = [{ id: `line_1`, name: '主線', color: BUS_DEFAULT_PALETTE[0], stops: [{ name: '起點站', offsetMin: 0 }, { name: '終點站', offsetMin: null }], departures: [] }];
+        }
+        const seenLineIds = new Set();
+        const lines = rawLines.map((ln, idx) => {
+          const norm = normalizeBusLineObj(ln, idx);
+          if (seenLineIds.has(norm.id)) norm.id = `${norm.id}_${idx + 1}`;
+          seenLineIds.add(norm.id);
+          return norm;
+        });
+        return { id: safeId, label, lines };
+      }
+
+      function normalizeBusSystem(raw, idx = 0) {
+        const safeId = String(raw?.id || `sys_${Date.now()}_${idx}`).replace(/[^a-zA-Z0-9_-]/g, '') || uid('sys');
+        const rawValid = String(raw?.validUntil || '').trim().replace(/\//g, '-');
         const validMatch = rawValid.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
         const validUntil = validMatch
           ? `${validMatch[1]}-${String(parseInt(validMatch[2], 10)).padStart(2, '0')}-${String(parseInt(validMatch[3], 10)).padStart(2, '0')}`
           : '';
-        const ts = Number(b?.updatedAt);
-        const routeName = String(b?.routeName || tpl.routeName).trim() || tpl.routeName;
+        const ts = Number(raw?.updatedAt);
+        const name = String(raw?.name || raw?.routeName || '').trim() || `Route ${idx + 1}`;
 
-        const normDir = (dirKey, rawDir) => {
-          const fallback = tpl.directions[dirKey];
-          const label = String(rawDir?.label || fallback.label).trim() || fallback.label;
-          const origin = String(rawDir?.origin || fallback.origin).trim() || fallback.origin;
-          const rawLines = rawDir?.lines || {};
-          const redRaw = rawLines.red || {};
-          const greenRaw = rawLines.green || {};
-          return {
-            label,
-            origin,
-            lines: {
-              red: {
-                name: String(redRaw.name || fallback.lines.red.name).trim() || '紅線',
-                color: String(redRaw.color || '#EF4444').trim() || '#EF4444',
-                stops: normalizeBusStops(redRaw.stops, fallback.lines.red.stops)
-              },
-              green: {
-                name: String(greenRaw.name || fallback.lines.green.name).trim() || '綠線',
-                color: String(greenRaw.color || '#10B981').trim() || '#10B981',
-                stops: normalizeBusStops(greenRaw.stops, fallback.lines.green.stops)
-              }
-            },
-            departures: normalizeBusDepartures(rawDir?.departures || [], origin)
-          };
-        };
-
-        let directions;
-        if (b && b.directions && typeof b.directions === 'object') {
-          directions = {
-            uphill: normDir('uphill', b.directions.uphill),
-            downhill: normDir('downhill', b.directions.downhill)
-          };
-        } else {
-          // Backward-compatible migration from legacy flat bus schedules (times[])
-          directions = {
-            uphill: normDir('uphill', null),
-            downhill: normDir('downhill', null)
-          };
-          const legacyTimes = parseBusTimesInput(b?.times || []);
-          if (legacyTimes.length) {
-            const dKey = inferBusDirectionKey(b?.direction, routeName);
-            const lKey = normalizeBusLineKey(`${b?.routeName || ''} ${b?.direction || ''}`);
-            const dt = normalizeBusDayType(b?.dayType || 'weekday');
-            const orig = directions[dKey].origin;
-            directions[dKey].departures = normalizeBusDepartures(
-              legacyTimes.map(tm => ({ time: tm, line: lKey, origin: orig, dayType: dt })),
-              orig
-            );
-          }
+        let rawDirs = [];
+        if (Array.isArray(raw?.directions) && raw.directions.length) {
+          rawDirs = raw.directions;
+        } else if (raw?.directions && typeof raw.directions === 'object') {
+          rawDirs = Object.entries(raw.directions).map(([k, v]) => ({ ...(v || {}), id: v?.id || k }));
         }
+        if (!rawDirs.length) {
+          rawDirs = [{ id: 'dir_1', label: '去程', lines: [] }];
+        }
+
+        const seenDirIds = new Set();
+        const directions = rawDirs.map((d, dIdx) => {
+          const norm = normalizeBusDirectionObj(d, dIdx);
+          if (seenDirIds.has(norm.id)) norm.id = `${norm.id}_${dIdx + 1}`;
+          seenDirIds.add(norm.id);
+          return norm;
+        });
 
         return {
           id: safeId,
-          routeName,
+          name,
           validUntil,
-          sourceNote: String(b?.sourceNote || '').trim(),
+          sourceNote: String(raw?.sourceNote || '').trim(),
           updatedAt: Number.isFinite(ts) && ts > 0 ? ts : Date.now(),
-          deleted: Boolean(b?.deleted),
+          deleted: Boolean(raw?.deleted),
           directions
         };
       }
 
-      let busSchedules = [];
-      try {
-        const savedB = localStorage.getItem(STORAGE_KEY_BUS_SCHEDULES);
-        const parsedB = savedB ? JSON.parse(savedB) : [];
-        busSchedules = Array.isArray(parsedB) ? parsedB.filter(Boolean).map((b, i) => normalizeBusSchedule(b, i)) : [];
-      } catch (e) { busSchedules = []; }
+      function migrateLegacyBusSchedulesToSystems(legacyList) {
+        if (!Array.isArray(legacyList) || !legacyList.length) return [];
+        const migrated = [];
+        legacyList.forEach((old, idx) => {
+          if (!old || typeof old !== 'object' || old.deleted) return;
+          // Already universal schema (directions is an Array)
+          if (Array.isArray(old.directions)) {
+            migrated.push(normalizeBusSystem(old, idx));
+            return;
+          }
+          // Legacy v2 object (directions is an object map e.g. uphill/downhill)
+          if (old.directions && typeof old.directions === 'object') {
+            const dirEntries = Object.entries(old.directions);
+            let totalDeps = 0;
+            let hasCustomOffsets = false;
+            dirEntries.forEach(([, dVal]) => {
+              if (Array.isArray(dVal?.departures)) totalDeps += dVal.departures.length;
+              if (dVal?.lines && typeof dVal.lines === 'object') {
+                Object.values(dVal.lines).forEach(ln => {
+                  if (Array.isArray(ln?.stops)) {
+                    ln.stops.forEach((st, sIdx) => {
+                      if (sIdx > 0 && st && st.offsetMin !== null && st.offsetMin !== undefined) hasCustomOffsets = true;
+                    });
+                  }
+                });
+              }
+            });
+            // Skip untouched auto-seeded v2 empty stub so users who never configured Bus get the clean universal onboarding
+            const isUntouchedStub = old.id === 'nthu_campus_bus' && Number(old.updatedAt) <= 1 && totalDeps === 0 && !old.validUntil && !old.sourceNote && !hasCustomOffsets;
+            if (isUntouchedStub) return;
 
-      function ensureDefaultBusSchedule() {
-        const active = busSchedules.filter(b => b && !b.deleted);
-        if (active.length === 0) {
-          const existingPresetIdx = busSchedules.findIndex(b => b && b.id === 'nthu_campus_bus');
-          if (existingPresetIdx === -1) {
-            busSchedules.push(createDefaultNthuBusSchedule(1));
-          } else {
-            busSchedules[existingPresetIdx] = createDefaultNthuBusSchedule(1);
+            const directions = dirEntries.map(([dKey, dVal], dIdx) => {
+              const oldDeps = Array.isArray(dVal?.departures) ? dVal.departures : [];
+              const lineEntries = dVal?.lines && typeof dVal.lines === 'object'
+                ? Object.entries(dVal.lines)
+                : [];
+              const lines = lineEntries.length
+                ? lineEntries.map(([lKey, lVal], lIdx) => {
+                    const matchedDeps = oldDeps.filter(dep => {
+                      const dl = String(dep?.line || '').toLowerCase();
+                      return dl === lKey.toLowerCase() || dl === 'general' || lineEntries.length === 1;
+                    });
+                    return normalizeBusLineObj({
+                      id: `line_${lKey}_${lIdx + 1}`,
+                      name: lVal?.name || lKey,
+                      color: lVal?.color || sanitizeBusHexColor(lKey, lIdx),
+                      stops: lVal?.stops || [],
+                      departures: matchedDeps
+                    }, lIdx);
+                  })
+                : [normalizeBusLineObj({ id: 'line_1', name: '主線', color: BUS_DEFAULT_PALETTE[0], stops: [{ name: dVal?.origin || '起點站', offsetMin: 0 }, { name: '終點站', offsetMin: null }], departures: oldDeps }, 0)];
+              return {
+                id: `dir_${dKey}_${dIdx + 1}`,
+                label: String(dVal?.label || dKey).trim() || `Direction ${dIdx + 1}`,
+                lines
+              };
+            });
+
+            migrated.push(normalizeBusSystem({
+              id: old.id && old.id !== 'nthu_campus_bus' ? old.id : `sys_migrated_${idx + 1}`,
+              name: old.routeName || old.name || `Bus Route ${idx + 1}`,
+              validUntil: old.validUntil || '',
+              sourceNote: old.sourceNote || '',
+              updatedAt: Number(old.updatedAt) > 1 ? Number(old.updatedAt) : Date.now(),
+              deleted: false,
+              directions
+            }, idx));
+            return;
+          }
+
+          // Legacy v1 flat object (times[])
+          const legacyTimes = parseBusTimesInput(old.times || []);
+          if (!legacyTimes.length && !old.routeName) return;
+          const dt = normalizeBusDayType(old.dayType || 'weekday');
+          migrated.push(normalizeBusSystem({
+            id: old.id || `sys_legacy_${idx + 1}`,
+            name: old.routeName || `Bus Route ${idx + 1}`,
+            validUntil: old.validUntil || '',
+            sourceNote: old.sourceNote || '',
+            updatedAt: Number(old.updatedAt) || Date.now(),
+            deleted: false,
+            directions: [{
+              id: 'dir_1',
+              label: String(old.direction || '去程').trim() || '去程',
+              lines: [{
+                id: 'line_1',
+                name: '主線',
+                color: BUS_DEFAULT_PALETTE[idx % BUS_DEFAULT_PALETTE.length],
+                stops: [{ name: '起點站', offsetMin: 0 }, { name: '終點站', offsetMin: null }],
+                departures: legacyTimes.map(tm => ({ time: tm, dayType: dt, busType: 'normal', excludeDays: [], note: '' }))
+              }]
+            }]
+          }, idx));
+        });
+        return migrated;
+      }
+
+      let busSystems = [];
+      try {
+        const savedSys = localStorage.getItem(STORAGE_KEY_BUS_SYSTEMS);
+        if (savedSys !== null) {
+          const parsedSys = JSON.parse(savedSys);
+          busSystems = Array.isArray(parsedSys) ? parsedSys.filter(Boolean).map((s, i) => normalizeBusSystem(s, i)) : [];
+        } else {
+          // One-time seamless backward-compatible migration from legacy busSchedules
+          const savedLegacy = localStorage.getItem(STORAGE_KEY_BUS_LEGACY);
+          if (savedLegacy) {
+            const parsedLegacy = JSON.parse(savedLegacy);
+            busSystems = migrateLegacyBusSchedulesToSystems(parsedLegacy);
+            if (busSystems.length) {
+              localStorage.setItem(STORAGE_KEY_BUS_SYSTEMS, JSON.stringify(busSystems));
+            }
           }
         }
-      }
-      ensureDefaultBusSchedule();
+      } catch (e) { busSystems = []; }
 
       let scheduleSubTab = 'timetable'; // 'timetable' | 'bus'
-      let busActiveRouteId = 'nthu_campus_bus';
-      let busDirection = 'uphill';      // 'uphill' | 'downhill'
-      let busLine = 'red';              // 'red' | 'green'
-      let busDayMode = ([0, 6].includes(new Date().getDay())) ? 'weekend' : 'weekday'; // auto-detect today
-      let busEditingOffsetKey = null; // e.g. 'green:2' | 'red:3'
-      let editingBusId = null;
+      let busActiveSystemId = '';
+      let busActiveDirectionId = '';
+      let busEditingOffsetKey = null; // e.g. 'lineId:stopIdx'
       let busCountdownTimer = null;
 
-      const getActiveBusSchedules = () => busSchedules.filter(b => b && !b.deleted);
-      function getCurrentBusRoute() {
-        ensureDefaultBusSchedule();
-        const active = getActiveBusSchedules();
-        const found = active.find(b => b.id === busActiveRouteId) || active.find(b => b.id === 'nthu_campus_bus') || active[0];
-        if (found) busActiveRouteId = found.id;
+      const getActiveBusSystems = () => busSystems.filter(s => s && !s.deleted);
+      function getCurrentBusSystem() {
+        const active = getActiveBusSystems();
+        if (!active.length) {
+          busActiveSystemId = '';
+          return null;
+        }
+        const found = active.find(s => s.id === busActiveSystemId) || active[0];
+        busActiveSystemId = found.id;
         return found;
       }
-      function getExpiringBusSchedules() {
-        return getActiveBusSchedules()
-          .map(b => ({ bus: b, daysLeft: b.validUntil ? daysUntil(b.validUntil) : null }))
+      function getCurrentBusDirection(sys) {
+        if (!sys || !Array.isArray(sys.directions) || !sys.directions.length) {
+          busActiveDirectionId = '';
+          return null;
+        }
+        const found = sys.directions.find(d => d.id === busActiveDirectionId) || sys.directions[0];
+        busActiveDirectionId = found.id;
+        return found;
+      }
+      function getExpiringBusSystems() {
+        return getActiveBusSystems()
+          .map(s => ({ bus: s, daysLeft: s.validUntil ? daysUntil(s.validUntil) : null }))
           .filter(x => x.daysLeft !== null && x.daysLeft <= 7)
           .sort((a, b) => a.daysLeft - b.daysLeft);
       }
+      // Compatibility alias used by sidebar badge & timetable header
+      const getExpiringBusSchedules = getExpiringBusSystems;
+      const getActiveBusSchedules = getActiveBusSystems;
 
       const getActiveCourses = () => courses.filter(c => c && !c.deleted);
       const getCourseById = id => (id ? getActiveCourses().find(c => c.id === id) || null : null);
@@ -9716,7 +9869,7 @@
           localStorage.setItem('mindnote_notes_v2', JSON.stringify(notes.filter(n => !n.isOptimistic)));
           localStorage.setItem(STORAGE_KEY_COURSES, JSON.stringify(courses));
           localStorage.setItem(STORAGE_KEY_TIMETABLE, JSON.stringify(timetableConfig));
-          localStorage.setItem(STORAGE_KEY_BUS_SCHEDULES, JSON.stringify(busSchedules));
+          localStorage.setItem(STORAGE_KEY_BUS_SYSTEMS, JSON.stringify(busSystems));
         } catch (e) { showToast('⚠️ Storage full, please export backup'); }
         if (!opts.skipRender) {
           renderCurrentView();
@@ -9882,17 +10035,17 @@
         return (r.updatedAt || 0) > (l.updatedAt || 0) ? r : l;
       }
 
-      function mergeBusSchedulesList(localList, remoteList) {
+      function mergeBusSystemsList(localList, remoteList) {
         const lMap = new Map();
-        (Array.isArray(localList) ? localList : []).forEach((b, i) => {
-          if (!b) return;
-          const norm = normalizeBusSchedule(b, i);
+        (Array.isArray(localList) ? localList : []).forEach((s, i) => {
+          if (!s) return;
+          const norm = normalizeBusSystem(s, i);
           lMap.set(norm.id, norm);
         });
         const rMap = new Map();
-        (Array.isArray(remoteList) ? remoteList : []).forEach((b, i) => {
-          if (!b) return;
-          const norm = normalizeBusSchedule(b, i);
+        (Array.isArray(remoteList) ? remoteList : []).forEach((s, i) => {
+          if (!s) return;
+          const norm = normalizeBusSystem(s, i);
           rMap.set(norm.id, norm);
         });
         const allIds = new Set([...lMap.keys(), ...rMap.keys()]);
@@ -9923,9 +10076,9 @@
         const cleanTt = ttCfg ? normalizeTimetableConfig(ttCfg) : null;
         const cleanBus = (Array.isArray(busList) ? busList : [])
           .filter(Boolean)
-          .map((b, i) => normalizeBusSchedule(b, i))
+          .map((s, i) => normalizeBusSystem(s, i))
           .sort((a, b) => a.id.localeCompare(b.id));
-        return JSON.stringify({ notes: cleanNotes, deletedIds: cleanDel, courses: cleanCourses, timetableConfig: cleanTt, busSchedules: cleanBus });
+        return JSON.stringify({ notes: cleanNotes, deletedIds: cleanDel, courses: cleanCourses, timetableConfig: cleanTt, busSystems: cleanBus });
       }
 
       function renderCloudIconSvg(status) {
@@ -10114,18 +10267,18 @@
           const localDel = loadDeletedIds();
           const localCourses = courses.map((c, i) => normalizeCourse(c, i));
           const localTt = normalizeTimetableConfig(timetableConfig);
-          const localBus = busSchedules.map((b, i) => normalizeBusSchedule(b, i));
+          const localBus = busSystems.map((s, i) => normalizeBusSystem(s, i));
 
           // 3. First-time creation of private Gist
           if (!gistObj) {
             const initialPayload = {
-              version: 3,
+              version: 4,
               updatedAt: new Date().toISOString(),
               notes: localReal,
               deletedIds: localDel,
               courses: localCourses,
               timetableConfig: localTt,
-              busSchedules: localBus
+              busSystems: localBus
             };
             const createRes = await ghApiFetch('https://api.github.com/gists', token, {
               method: 'POST',
@@ -10174,15 +10327,16 @@
               if (parsed.deletedIds && typeof parsed.deletedIds === 'object') remoteDeleted = parsed.deletedIds;
               if (Array.isArray(parsed.courses)) remoteCourses = parsed.courses;
               if (parsed.timetableConfig && typeof parsed.timetableConfig === 'object') remoteTt = parsed.timetableConfig;
-              if (Array.isArray(parsed.busSchedules)) remoteBus = parsed.busSchedules;
+              if (Array.isArray(parsed.busSystems)) remoteBus = parsed.busSystems;
+              else if (Array.isArray(parsed.busSchedules)) remoteBus = migrateLegacyBusSchedulesToSystems(parsed.busSchedules);
             } catch (e) {}
           }
 
-          // 5. Merge per-card timestamps + deletion tombstones + courses + timetableConfig + busSchedules
+          // 5. Merge per-card timestamps + deletion tombstones + courses + timetableConfig + busSystems
           const merged = mergeNotesAndTombstones(localReal, localDel, remoteNotes, remoteDeleted);
           const mergedCourses = mergeCoursesList(localCourses, remoteCourses);
           const mergedTt = mergeTimetableConfigs(localTt, remoteTt);
-          const mergedBus = mergeBusSchedulesList(localBus, remoteBus);
+          const mergedBus = mergeBusSystemsList(localBus, remoteBus);
 
           const localSig = buildSyncSignature(localReal, localDel, localCourses, localTt, localBus);
           const remoteSig = buildSyncSignature(remoteNotes, remoteDeleted, remoteCourses, remoteTt, remoteBus);
@@ -10194,25 +10348,23 @@
             notes = [...optimistic, ...merged.notes];
             courses = mergedCourses;
             timetableConfig = mergedTt;
-            busSchedules = mergedBus;
-            ensureDefaultBusSchedule();
+            busSystems = mergedBus;
             saveDeletedIds(merged.deletedIds);
             commitLocalChange({ triggerSync: false });
           } else {
-            ensureDefaultBusSchedule();
             saveDeletedIds(merged.deletedIds);
           }
 
           // Push back to Gist only if merged differs from remote
           if (mergedSig !== remoteSig || !fileEntry) {
             const nextPayload = {
-              version: 3,
+              version: 4,
               updatedAt: new Date().toISOString(),
               notes: merged.notes,
               deletedIds: merged.deletedIds,
               courses: mergedCourses,
               timetableConfig: mergedTt,
-              busSchedules: mergedBus
+              busSystems: mergedBus
             };
             const patchRes = await ghApiFetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}`, token, {
               method: 'PATCH',
@@ -14072,30 +14224,20 @@
         renderCurrentView();
       }
 
-      function setBusDirection(dirKey) {
-        busDirection = dirKey === 'downhill' ? 'downhill' : 'uphill';
+      function selectBusSystem(sysId) {
+        busActiveSystemId = String(sysId || '');
+        const sys = getCurrentBusSystem();
+        busActiveDirectionId = sys?.directions?.[0]?.id || '';
         busEditingOffsetKey = null;
         haptic(6);
         renderCurrentView();
       }
+      const selectBusRoute = selectBusSystem;
 
-      function setBusLine(lineKey) {
-        busLine = lineKey === 'green' ? 'green' : 'red';
+      function setBusDirection(dirId) {
+        busActiveDirectionId = String(dirId || '');
         busEditingOffsetKey = null;
-        haptic(5);
-        renderCurrentView();
-      }
-
-      function setBusDayMode(mode) {
-        busDayMode = mode === 'weekend' ? 'weekend' : 'weekday';
-        busEditingOffsetKey = null;
-        haptic(5);
-        renderCurrentView();
-      }
-
-      function selectBusRoute(routeId) {
-        busActiveRouteId = String(routeId || 'nthu_campus_bus');
-        busEditingOffsetKey = null;
+        haptic(6);
         renderCurrentView();
       }
 
@@ -14112,12 +14254,6 @@
         return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
       }
 
-      function getBusLineDisplayName(lineKey, dirObj) {
-        if (lineKey === 'green') return dirObj?.lines?.green?.name || t('busGreenLine');
-        if (lineKey === 'red') return dirObj?.lines?.red?.name || t('busRedLine');
-        return t('busGeneralLine');
-      }
-
       function getRouteDurationForLine(stops) {
         const filled = (stops || [])
           .map(s => (s && s.offsetMin !== null && s.offsetMin !== undefined ? Number(s.offsetMin) : null))
@@ -14130,102 +14266,45 @@
         return String(rawName || '').replace(/（起點）|\(起點\)|（終點）|\(終點\)|（起点）|（终点）/g, '').trim() || rawName;
       }
 
-      function buildUnifiedDualTrackRows(dirKey, dirObj) {
-        const tpl = BUS_UNIFIED_STOPS[dirKey] || BUS_UNIFIED_STOPS.uphill;
-        const redStops = dirObj?.lines?.red?.stops || [];
-        const greenStops = dirObj?.lines?.green?.stops || [];
-
-        const findStopMatch = (stopsList, tplItem, isFirst, isLast) => {
-          if (!stopsList.length) return { idx: -1, stop: null };
-          const key = tplItem.key;
-          const exactIdx = stopsList.findIndex(s => formatCleanStopName(s?.name || '').includes(key));
-          if (exactIdx !== -1) return { idx: exactIdx, stop: stopsList[exactIdx] };
-          if (isFirst) return { idx: 0, stop: stopsList[0] };
-          if (isLast) return { idx: stopsList.length - 1, stop: stopsList[stopsList.length - 1] };
-          return { idx: -1, stop: null };
-        };
-
-        return tpl.map((item, uIdx) => {
-          const isFirst = uIdx === 0;
-          const isLast = uIdx === tpl.length - 1;
-          const hasRed = item.lines.includes('red');
-          const hasGreen = item.lines.includes('green');
-          const rMatch = hasRed ? findStopMatch(redStops, item, isFirst, isLast) : { idx: -1, stop: null };
-          const gMatch = hasGreen ? findStopMatch(greenStops, item, isFirst, isLast) : { idx: -1, stop: null };
-          return {
-            unifiedIdx: uIdx,
-            key: item.key,
-            name: item.name,
-            cleanName: formatCleanStopName(item.name),
-            isFirst,
-            isLast,
-            hasRed,
-            hasGreen,
-            redIdx: rMatch.idx,
-            redStop: rMatch.stop,
-            greenIdx: gMatch.idx,
-            greenStop: gMatch.stop
-          };
-        });
-      }
-
-      function analyzeDualTrackDirection(dirObj, dayMode, nowDate = new Date()) {
+      function analyzeBusLineDepartures(lineObj, dayMode, nowDate = new Date()) {
         const nowMinsInt = nowDate.getHours() * 60 + nowDate.getMinutes();
         const nowMinsFloat = nowMinsInt + nowDate.getSeconds() / 60;
         const todayInfo = getTodayBusDayInfo(nowDate);
         const isViewingToday = dayMode === todayInfo.todayDayMode;
-        const allDeps = Array.isArray(dirObj?.departures) ? dirObj.departures : [];
+        const stops = Array.isArray(lineObj?.stops) ? lineObj.stops : [];
+        const originName = stops[0]?.name ? formatCleanStopName(stops[0].name) : '';
+        const dur = getRouteDurationForLine(stops);
 
-        const matchingDayAll = allDeps
+        const allDeps = (Array.isArray(lineObj?.departures) ? lineObj.departures : [])
           .filter(d => d && (d.dayType === 'daily' || d.dayType === dayMode))
           .map(d => ({
             ...d,
+            origin: originName,
             tMins: busTimeToMins(d.time),
             minsUntil: busTimeToMins(d.time) - nowMinsInt,
             elapsed: nowMinsFloat - busTimeToMins(d.time),
             isExcludedToday: isViewingToday && isDepartureExcludedOnDow(d, todayInfo.dow)
           }))
-          .sort((a, b) => a.tMins - b.tMins || a.line.localeCompare(b.line));
+          .sort((a, b) => a.tMins - b.tMins);
 
-        // Active departures for real-time live tracking (auto-skips excludeDays matching today)
-        const activeLiveDeps = matchingDayAll.filter(d => !d.isExcludedToday);
-
-        const otherDayMode = dayMode === 'weekend' ? 'weekday' : 'weekend';
-        const otherDayCount = allDeps.filter(d => d && (d.dayType === 'daily' || d.dayType === otherDayMode)).length;
-
-        const analyzeLine = (lineKey) => {
-          const lineStops = dirObj?.lines?.[lineKey]?.stops || [];
-          const dur = getRouteDurationForLine(lineStops);
-          const lineDeps = activeLiveDeps.filter(d => d.line === lineKey || d.line === 'general');
-          const remaining = lineDeps.filter(d => d.tMins >= nowMinsInt);
-          const next = remaining.length ? remaining[0] : null;
-          let running = null;
-          for (let i = lineDeps.length - 1; i >= 0; i--) {
-            const d = lineDeps[i];
-            if (d.tMins < nowMinsInt && d.elapsed > 0 && d.elapsed <= dur) {
-              running = { ...d, routeDuration: dur };
-              break;
-            }
+        const activeDeps = allDeps.filter(d => !d.isExcludedToday);
+        const remaining = activeDeps.filter(d => d.tMins >= nowMinsInt);
+        const next = remaining.length ? remaining[0] : null;
+        let running = null;
+        for (let i = activeDeps.length - 1; i >= 0; i--) {
+          const d = activeDeps[i];
+          if (d.tMins < nowMinsInt && d.elapsed > 0 && d.elapsed <= dur) {
+            running = { ...d, routeDuration: dur };
+            break;
           }
-          return {
-            total: lineDeps.length,
-            remaining,
-            next,
-            running,
-            firstBus: lineDeps.length ? lineDeps[0] : null
-          };
-        };
-
+        }
         return {
-          todayInfo,
-          isViewingToday,
-          totalDayCount: matchingDayAll.length,
-          activeLiveCount: activeLiveDeps.length,
-          otherDayCount,
-          matchingDayAll,
-          activeRemaining: activeLiveDeps.filter(d => d.tMins >= nowMinsInt),
-          red: analyzeLine('red'),
-          green: analyzeLine('green')
+          total: activeDeps.length,
+          allDayCount: allDeps.length,
+          remaining,
+          next,
+          running,
+          firstBus: activeDeps.length ? activeDeps[0] : null
         };
       }
 
@@ -14346,27 +14425,9 @@
         return { stopStates, marker, hasIntermediateOffsets };
       }
 
-      function mapLineFloatIdxToUnified(stopFloatIndex, unifiedRows, lineKey) {
-        const lineToUnified = [];
-        unifiedRows.forEach(r => {
-          const lIdx = lineKey === 'green' ? r.greenIdx : r.redIdx;
-          if (lIdx >= 0) lineToUnified[lIdx] = r.unifiedIdx;
-        });
-        if (!lineToUnified.length) return 0;
-        const maxLineIdx = lineToUnified.length - 1;
-        const clamped = Math.min(maxLineIdx, Math.max(0, stopFloatIndex));
-        const i0 = Math.floor(clamped);
-        const i1 = Math.min(maxLineIdx, Math.ceil(clamped));
-        const u0 = lineToUnified[i0] ?? 0;
-        const u1 = lineToUnified[i1] ?? u0;
-        const frac = clamped - i0;
-        return u0 + (u1 - u0) * frac;
-      }
-
-      function startEditStopOffset(lineKey, stopIdx) {
+      function startEditStopOffset(lineId, stopIdx) {
         if (stopIdx <= 0) return;
-        const lk = lineKey === 'green' ? 'green' : 'red';
-        busEditingOffsetKey = `${lk}:${stopIdx}`;
+        busEditingOffsetKey = `${lineId}:${stopIdx}`;
         renderCurrentView();
         setTimeout(() => {
           const inp = $('busOffsetInlineInput');
@@ -14379,13 +14440,12 @@
         renderCurrentView();
       }
 
-      function saveStopOffset(lineKey, stopIdx, rawVal) {
-        const route = getCurrentBusRoute();
-        if (!route) return;
-        const lk = lineKey === 'green' ? 'green' : 'red';
-        const stops = route.directions?.[busDirection]?.lines?.[lk]?.stops || [];
-        const targetStop = stops[stopIdx];
-        if (!targetStop || stopIdx <= 0) {
+      function saveStopOffset(lineId, stopIdx, rawVal) {
+        const sys = getCurrentBusSystem();
+        const dir = getCurrentBusDirection(sys);
+        const lineObj = dir?.lines?.find(l => l.id === lineId);
+        const targetStop = lineObj?.stops?.[stopIdx];
+        if (!sys || !targetStop || stopIdx <= 0) {
           busEditingOffsetKey = null;
           renderCurrentView();
           return;
@@ -14403,16 +14463,16 @@
           }
         }
         targetStop.offsetMin = nextOffset;
-        route.updatedAt = Date.now();
+        sys.updatedAt = Date.now();
         busEditingOffsetKey = null;
         commitLocalChange();
         playTickChime();
       }
 
-      function renderBusLineColumnHtml(lineKey, activeDir, lineData, sim) {
-        const isGreen = lineKey === 'green';
-        const lineName = getBusLineDisplayName(lineKey, activeDir);
-        const stops = activeDir?.lines?.[lineKey]?.stops || [];
+      function renderBusLineColumnHtml(lineObj, lineData, sim) {
+        const safeColor = sanitizeBusHexColor(lineObj?.color, 0);
+        const safeLineId = esc(lineObj.id).replace(/'/g, '&#39;');
+        const stops = Array.isArray(lineObj?.stops) ? lineObj.stops : [];
 
         let statusPillHtml = '';
         let subLineHtml = '';
@@ -14461,7 +14521,7 @@
           const isEndpoint = idx === 0 || idx === stops.length - 1;
           const stState = sim.stopStates[idx] || { text: '--', cls: 'is-empty', isActive: false };
           const curOffset = st?.offsetMin;
-          const editKey = `${lineKey}:${idx}`;
+          const editKey = `${lineObj.id}:${idx}`;
 
           let offsetControlHtml = '';
           if (idx > 0) {
@@ -14470,15 +14530,15 @@
               offsetControlHtml = `
                 <div class="bus-offset-editor">
                   <input id="busOffsetInlineInput" type="number" min="0" max="240" inputmode="numeric"
-                    class="bus-offset-input" value="${esc(curVal)}" placeholder="分"
-                    onkeydown="if(event.key==='Enter'){event.preventDefault();saveStopOffset('${lineKey}', ${idx}, this.value);}else if(event.key==='Escape'){event.preventDefault();cancelEditStopOffset();}"
-                    onblur="saveStopOffset('${lineKey}', ${idx}, this.value)">
-                  <button type="button" class="bus-offset-save" onmousedown="event.preventDefault()" onclick="saveStopOffset('${lineKey}', ${idx}, $('busOffsetInlineInput')?.value)" title="Save">✓</button>
+                    class="bus-offset-input" value="${esc(curVal)}" placeholder="${esc(t('busSysOffsetPh'))}"
+                    onkeydown="if(event.key==='Enter'){event.preventDefault();saveStopOffset('${safeLineId}', ${idx}, this.value);}else if(event.key==='Escape'){event.preventDefault();cancelEditStopOffset();}"
+                    onblur="saveStopOffset('${safeLineId}', ${idx}, this.value)">
+                  <button type="button" class="bus-offset-save" onmousedown="event.preventDefault()" onclick="saveStopOffset('${safeLineId}', ${idx}, $('busOffsetInlineInput')?.value)" title="Save">✓</button>
                 </div>`;
             } else {
               const hasVal = curOffset !== null && curOffset !== undefined;
               offsetControlHtml = `
-                <button type="button" class="bus-offset-btn${hasVal ? ' has-val' : ''}" onclick="startEditStopOffset('${lineKey}', ${idx})">
+                <button type="button" class="bus-offset-btn${hasVal ? ' has-val' : ''}" onclick="startEditStopOffset('${safeLineId}', ${idx})">
                   ${esc(hasVal ? t('busOffsetVal')(curOffset) : t('busFillOffset'))}
                 </button>`;
             }
@@ -14487,12 +14547,12 @@
           return `
             <div class="bus-col-row">
               <div class="bus-node-cell">
-                <span class="bus-stop-node ${isGreen ? 'is-green' : 'is-red'}${isEndpoint ? ' is-endpoint' : ''}${stState.isActive ? ' is-active' : ''}"></span>
+                <span class="bus-stop-node${isEndpoint ? ' is-endpoint' : ''}${stState.isActive ? ' is-active' : ''}"></span>
               </div>
               <div class="bus-col-stop-body">
                 <span class="bus-col-stop-name" title="${esc(cleanName)}">${esc(cleanName)}</span>
                 <div class="bus-col-stop-meta">
-                  <span class="bus-col-eta ${isGreen ? 'is-green' : 'is-red'} ${stState.cls}">${esc(stState.text)}</span>
+                  <span class="bus-col-eta ${stState.cls}">${esc(stState.text)}</span>
                   ${offsetControlHtml}
                 </div>
               </div>
@@ -14500,12 +14560,12 @@
         }).join('');
 
         return `
-          <section class="bus-col-card ${isGreen ? 'is-green' : 'is-red'}">
+          <section class="bus-col-card" style="--line-color:${safeColor};">
             <div class="bus-col-head">
               <div class="bus-col-head-top">
                 <span class="bus-col-title">
-                  <span class="bus-line-dot ${isGreen ? 'is-green' : 'is-red'}"></span>
-                  <span>${esc(lineName)}</span>
+                  <span class="bus-line-dot"></span>
+                  <span>${esc(lineObj.name)}</span>
                 </span>
                 ${statusPillHtml}
               </div>
@@ -14520,61 +14580,124 @@
       }
 
       function renderBusScheduleSubViewHtml() {
+        const activeSystems = getActiveBusSystems();
+
+        // 0 Systems: Clean Universal Onboarding Empty Card
+        if (!activeSystems.length) {
+          return `
+            <div class="bus-tracker-shell">
+              <div class="bus-empty-card">
+                <div class="bus-empty-icon" aria-hidden="true">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="3" width="16" height="14" rx="3"/>
+                    <path d="M4 10h16"/>
+                    <path d="M8 17v2.5M16 17v2.5"/>
+                    <circle cx="8" cy="13.5" r="1" fill="currentColor"/>
+                    <circle cx="16" cy="13.5" r="1" fill="currentColor"/>
+                  </svg>
+                </div>
+                <h3 class="bus-empty-title">${esc(t('busEmptyTitle'))}</h3>
+                <p class="bus-empty-desc">${esc(t('busEmptyDesc'))}</p>
+                <div class="bus-empty-actions">
+                  <button type="button" class="btn btn-ask-gemini" onclick="openAiBusImportModal()">
+                    ${ICON.spark}<span>${esc(t('busEmptyAiBtn').replace(/^✦\s*/, ''))}</span>
+                  </button>
+                  <button type="button" class="btn btn-outlined" onclick="openBusSystemEditorModal(null)">
+                    ${esc(t('busEmptyManualBtn'))}
+                  </button>
+                </div>
+              </div>
+            </div>`;
+        }
+
         const now = new Date();
         const nowStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-        const route = getCurrentBusRoute();
-        const expiring = getExpiringBusSchedules();
+        const sys = getCurrentBusSystem();
+        const activeDir = getCurrentBusDirection(sys);
+        const expiring = getExpiringBusSystems();
 
         const bannersHtml = expiring.map(({ bus, daysLeft }) => {
           const isExp = daysLeft < 0;
+          const safeName = esc(bus.name).replace(/'/g, '&#39;');
+          const safeNote = esc(bus.sourceNote || '').replace(/'/g, '&#39;');
+          const safeId = esc(bus.id).replace(/'/g, '&#39;');
           return `
             <div class="bus-alert-banner ${isExp ? 'is-expired' : ''}">
               <div class="bus-alert-banner-text">
                 <span aria-hidden="true">${isExp ? '🚨' : '⚠️'}</span>
-                <span>${esc(t('busBannerExpiring')(bus.routeName, daysLeft))}</span>
+                <span>${esc(t('busBannerExpiring')(bus.name, daysLeft))}</span>
               </div>
-              <button type="button" class="bus-alert-update-btn" onclick="openAiBusImportModal({ routeName: '${esc(bus.routeName)}', sourceNote: '${esc(bus.sourceNote || '')}', replaceBusId: '${esc(bus.id)}' })">${esc(t('busBannerUpdateBtn'))}</button>
+              <button type="button" class="bus-alert-update-btn" onclick="openAiBusImportModal({ routeName: '${safeName}', sourceNote: '${safeNote}', replaceBusId: '${safeId}' })">${esc(t('busBannerUpdateBtn'))}</button>
             </div>`;
         }).join('');
 
-        const upDir = route.directions.uphill;
-        const dnDir = route.directions.downhill;
-        const activeDir = busDirection === 'downhill' ? dnDir : upDir;
+        // Multi-System Switcher (> 1 systems)
+        const sysBarHtml = activeSystems.length > 1 ? `
+          <div class="bus-sys-bar">
+            <div class="bus-sys-scroll" role="tablist" aria-label="Bus Systems">
+              ${activeSystems.map(s => {
+                const firstColor = sanitizeBusHexColor(s.directions?.[0]?.lines?.[0]?.color, 0);
+                const sid = esc(s.id).replace(/'/g, '&#39;');
+                return `
+                  <button type="button" class="bus-sys-pill ${s.id === sys.id ? 'active' : ''}" onclick="selectBusSystem('${sid}')" role="tab" aria-selected="${s.id === sys.id}">
+                    <span class="bus-line-dot" style="--line-color:${firstColor}; width:7px; height:7px;"></span>
+                    <span>${esc(s.name)}</span>
+                  </button>`;
+              }).join('')}
+            </div>
+            <div class="bus-sys-actions">
+              <button type="button" class="bus-icon-pill" onclick="openBusSystemEditorModal('${esc(sys.id).replace(/'/g, '&#39;')}')" title="${esc(t('busManageSystemBtn'))}">⚙</button>
+              <button type="button" class="bus-icon-pill" onclick="openBusSystemEditorModal(null)" title="${esc(t('busAddSystemBtn'))}">+</button>
+            </div>
+          </div>` : '';
 
-        // Strictly auto-follow today's weekday/weekend schedule on the main live view
-        const todayInfo = getTodayBusDayInfo(now);
-        const todayMode = todayInfo.todayDayMode;
-        busDayMode = todayMode;
-
-        const dualStats = analyzeDualTrackDirection(activeDir, todayMode, now);
-        const greenSim = computeLiveStopStates(activeDir.lines.green.stops || [], dualStats.green.running, dualStats.green.next, activeDir.origin);
-        const redSim = computeLiveStopStates(activeDir.lines.red.stops || [], dualStats.red.running, dualStats.red.next, activeDir.origin);
-
-        let validBadgeHtml = '';
-        if (route.validUntil) {
-          const dLeft = daysUntil(route.validUntil);
-          const cls = dLeft !== null && dLeft < 0 ? ' is-expired' : (dLeft !== null && dLeft <= 7 ? ' is-soon' : '');
-          const formatted = route.validUntil.replace(/-/g, '/');
-          validBadgeHtml = `<span class="bus-valid-badge${cls}">${esc(t('busValidUntil')(formatted))}</span>`;
+        // Adaptive Direction Switcher (0-1 hidden, 2 split grid, 3+ horizontal pills)
+        const dirs = Array.isArray(sys.directions) ? sys.directions : [];
+        let dirSwitchHtml = '';
+        if (dirs.length >= 2) {
+          const isMulti = dirs.length >= 3;
+          dirSwitchHtml = `
+            <div class="bus-dir-switch${isMulti ? ' is-multi' : ''}" role="tablist" aria-label="Bus Direction">
+              ${dirs.map(d => {
+                const did = esc(d.id).replace(/'/g, '&#39;');
+                const isAct = activeDir && d.id === activeDir.id;
+                return `
+                  <button type="button" class="bus-dir-btn ${isAct ? 'active' : ''}" onclick="setBusDirection('${did}')" role="tab" aria-selected="${isAct}">
+                    <span>${esc(d.label)}</span>
+                  </button>`;
+              }).join('')}
+            </div>`;
         }
 
-        const greenColHtml = renderBusLineColumnHtml('green', activeDir, dualStats.green, greenSim);
-        const redColHtml = renderBusLineColumnHtml('red', activeDir, dualStats.red, redSim);
+        // Pure Today Live Tracking
+        const todayInfo = getTodayBusDayInfo(now);
+        const todayMode = todayInfo.todayDayMode;
+
+        let validBadgeHtml = '';
+        if (sys.validUntil) {
+          const dLeft = daysUntil(sys.validUntil);
+          const cls = dLeft !== null && dLeft < 0 ? ' is-expired' : (dLeft !== null && dLeft <= 7 ? ' is-soon' : '');
+          validBadgeHtml = `<span class="bus-valid-badge${cls}">${esc(t('busValidUntil')(sys.validUntil.replace(/-/g, '/')))}</span>`;
+        }
+
+        const lines = Array.isArray(activeDir?.lines) ? activeDir.lines : [];
+        const gridCls = lines.length <= 1 ? 'cols-1' : (lines.length === 2 ? 'cols-2' : 'cols-multi');
+        const colsHtml = lines.map(ln => {
+          const stats = analyzeBusLineDepartures(ln, todayMode, now);
+          const originFallback = ln.stops?.[0]?.name ? formatCleanStopName(ln.stops[0].name) : '';
+          const sim = computeLiveStopStates(ln.stops || [], stats.running, stats.next, originFallback);
+          return renderBusLineColumnHtml(ln, stats, sim);
+        }).join('');
+
+        const singleSysQuickActions = activeSystems.length === 1 ? `
+          <button type="button" class="bus-icon-pill" onclick="openBusSystemEditorModal('${esc(sys.id).replace(/'/g, '&#39;')}')" title="${esc(t('busManageSystemBtn'))}">${esc(t('busManageRouteBtnShort'))}</button>
+          <button type="button" class="bus-icon-pill" onclick="openBusSystemEditorModal(null)" title="${esc(t('busAddSystemBtn'))}">+</button>` : '';
 
         return `
           <div class="bus-tracker-shell">
             ${bannersHtml}
-
-            <div class="bus-dir-switch" role="tablist" aria-label="Bus Direction">
-              <button type="button" class="bus-dir-btn ${busDirection === 'uphill' ? 'active' : ''}" onclick="setBusDirection('uphill')" role="tab" aria-selected="${busDirection === 'uphill'}">
-                <span class="dir-emoji" aria-hidden="true">⛰️</span>
-                <span>${esc(upDir.label)}</span>
-              </button>
-              <button type="button" class="bus-dir-btn ${busDirection === 'downhill' ? 'active' : ''}" onclick="setBusDirection('downhill')" role="tab" aria-selected="${busDirection === 'downhill'}">
-                <span class="dir-emoji" aria-hidden="true">🏙️</span>
-                <span>${esc(dnDir.label)}</span>
-              </button>
-            </div>
+            ${sysBarHtml}
+            ${dirSwitchHtml}
 
             <div class="bus-status-bar">
               <div class="bus-today-meta">
@@ -14584,30 +14707,33 @@
                 </span>
               </div>
               <div class="bus-status-bar-right">
-                <span class="bus-route-label-muted">${esc(route.routeName)}</span>
+                <span class="bus-route-label-muted">${esc(sys.name)}</span>
                 ${validBadgeHtml}
+                ${singleSysQuickActions}
               </div>
             </div>
 
-            <div class="bus-dual-columns">
-              ${greenColHtml}
-              ${redColHtml}
+            <div class="bus-lines-grid ${gridCls}">
+              ${colsHtml}
             </div>
           </div>`;
       }
 
       // ==========================================
-      // Standalone "Full Timetable & Departures" Modal (5608-style)
+      // Universal Full Timetable & Departures Modal (with Inline Bulk Paste)
       // ==========================================
       let busTtModalState = {
-        dir: 'uphill',
+        dirId: '',
         dayType: 'weekday',
-        line: 'all', // 'all' | 'red' | 'green'
+        lineId: 'all', // 'all' | line.id
         editorOpen: false,
-        editOrigKey: null, // null = adding new, string = editing existing key
+        bulkOpen: false,
+        bulkLineId: '',
+        bulkDayType: 'weekday',
+        editOrig: null, // { lineId, time, dayType } | null
         form: {
           time: '08:00',
-          line: 'red',
+          lineId: '',
           dayType: 'weekday',
           busType: 'normal',
           excludeDays: [],
@@ -14615,40 +14741,93 @@
         }
       };
 
-      function getBusDepIdentityKey(dep) {
-        return `${dep.time}|${dep.line}|${dep.dayType}|${dep.origin || ''}`;
-      }
-
       function openBusTimetableModal() {
-        busTtModalState.dir = busDirection;
+        const sys = getCurrentBusSystem();
+        if (!sys) {
+          openBusSystemEditorModal(null);
+          return;
+        }
+        const curDir = getCurrentBusDirection(sys);
+        busTtModalState.dirId = curDir?.id || sys.directions[0]?.id || '';
         busTtModalState.dayType = getTodayBusDayInfo(new Date()).todayDayMode;
-        busTtModalState.line = 'all';
+        busTtModalState.lineId = 'all';
         busTtModalState.editorOpen = false;
-        busTtModalState.editOrigKey = null;
+        busTtModalState.bulkOpen = false;
+        busTtModalState.editOrig = null;
         renderBusTimetableModalContent();
         openModal('busTimetableModal');
       }
 
       function setBusTtFilter(patch) {
-        if (patch.dir) busTtModalState.dir = patch.dir === 'downhill' ? 'downhill' : 'uphill';
+        if (patch.dirId !== undefined) {
+          busTtModalState.dirId = patch.dirId;
+          busTtModalState.lineId = 'all';
+        }
         if (patch.dayType) busTtModalState.dayType = patch.dayType === 'weekend' ? 'weekend' : 'weekday';
-        if (patch.line) busTtModalState.line = (patch.line === 'red' || patch.line === 'green') ? patch.line : 'all';
+        if (patch.lineId !== undefined) busTtModalState.lineId = patch.lineId || 'all';
         busTtModalState.editorOpen = false;
-        busTtModalState.editOrigKey = null;
+        busTtModalState.bulkOpen = false;
+        busTtModalState.editOrig = null;
         renderBusTimetableModalContent();
       }
 
-      function openBusTtDepEditor(depKey = null) {
-        const route = getCurrentBusRoute();
-        const dirObj = route?.directions?.[busTtModalState.dir];
-        if (depKey && dirObj) {
-          const found = (dirObj.departures || []).find(d => getBusDepIdentityKey(d) === depKey);
+      function toggleBusTtBulkPaste() {
+        const sys = getCurrentBusSystem();
+        if (!sys) return;
+        const dirObj = sys.directions.find(d => d.id === busTtModalState.dirId) || sys.directions[0];
+        if (!dirObj || !dirObj.lines.length) return;
+        busTtModalState.bulkOpen = !busTtModalState.bulkOpen;
+        if (busTtModalState.bulkOpen) {
+          busTtModalState.editorOpen = false;
+          busTtModalState.editOrig = null;
+          busTtModalState.bulkLineId = (busTtModalState.lineId !== 'all' && dirObj.lines.some(l => l.id === busTtModalState.lineId))
+            ? busTtModalState.lineId
+            : dirObj.lines[0].id;
+          busTtModalState.bulkDayType = busTtModalState.dayType;
+        }
+        renderBusTimetableModalContent();
+        if (busTtModalState.bulkOpen) setTimeout(() => $('busTtBulkTimesInput')?.focus(), 40);
+      }
+
+      function applyBusTtBulkPaste() {
+        const sys = getCurrentBusSystem();
+        if (!sys) return;
+        const dirObj = sys.directions.find(d => d.id === busTtModalState.dirId) || sys.directions[0];
+        const lineObj = dirObj?.lines?.find(l => l.id === busTtModalState.bulkLineId) || dirObj?.lines?.[0];
+        if (!lineObj) return;
+        const times = parseBusTimesInput($('busTtBulkTimesInput')?.value || '');
+        const targetDayType = normalizeBusDayType(busTtModalState.bulkDayType);
+        const keepOthers = (lineObj.departures || []).filter(d => d.dayType !== targetDayType);
+        const prevMap = new Map((lineObj.departures || []).filter(d => d.dayType === targetDayType).map(d => [d.time, d]));
+        const nextForDay = times.map(tm => {
+          const prev = prevMap.get(tm);
+          return prev ? prev : { time: tm, dayType: targetDayType, busType: 'normal', excludeDays: [], note: '' };
+        });
+        lineObj.departures = normalizeBusLineDepartures([...keepOthers, ...nextForDay]);
+        sys.updatedAt = Date.now();
+        busTtModalState.bulkOpen = false;
+        commitLocalChange();
+        renderBusTimetableModalContent();
+        playTickChime();
+        showToast(`✅ ${t('busSavedToast')}`, 'api');
+      }
+
+      function openBusTtDepEditor(lineId = null, time = null, dayType = null) {
+        const sys = getCurrentBusSystem();
+        if (!sys) return;
+        const dirObj = sys.directions.find(d => d.id === busTtModalState.dirId) || sys.directions[0];
+        if (!dirObj || !dirObj.lines.length) return;
+        busTtModalState.bulkOpen = false;
+
+        if (lineId && time && dayType) {
+          const lineObj = dirObj.lines.find(l => l.id === lineId);
+          const found = lineObj?.departures?.find(d => d.time === time && d.dayType === dayType);
           if (found) {
             busTtModalState.editorOpen = true;
-            busTtModalState.editOrigKey = depKey;
+            busTtModalState.editOrig = { lineId, time: found.time, dayType: found.dayType };
             busTtModalState.form = {
               time: found.time,
-              line: found.line === 'green' ? 'green' : 'red',
+              lineId,
               dayType: normalizeBusDayType(found.dayType),
               busType: found.busType === 'large' ? 'large' : 'normal',
               excludeDays: [...(found.excludeDays || [])],
@@ -14658,11 +14837,14 @@
             return;
           }
         }
+        const defaultLineId = (busTtModalState.lineId !== 'all' && dirObj.lines.some(l => l.id === busTtModalState.lineId))
+          ? busTtModalState.lineId
+          : dirObj.lines[0].id;
         busTtModalState.editorOpen = true;
-        busTtModalState.editOrigKey = null;
+        busTtModalState.editOrig = null;
         busTtModalState.form = {
           time: '08:00',
-          line: busTtModalState.line === 'green' ? 'green' : 'red',
+          lineId: defaultLineId,
           dayType: busTtModalState.dayType,
           busType: 'normal',
           excludeDays: [],
@@ -14679,7 +14861,6 @@
         else arr.push(dow);
         arr.sort((a, b) => a - b);
         busTtModalState.form.excludeDays = arr;
-        // Preserve current inputs before re-render
         const tInp = $('busTtDepTimeInput');
         const nInp = $('busTtDepNoteInput');
         if (tInp) busTtModalState.form.time = tInp.value;
@@ -14697,46 +14878,51 @@
       }
 
       function saveBusTtSingleDep() {
-        const route = getCurrentBusRoute();
-        if (!route) return;
-        const dirObj = route.directions[busTtModalState.dir];
+        const sys = getCurrentBusSystem();
+        if (!sys) return;
+        const dirObj = sys.directions.find(d => d.id === busTtModalState.dirId) || sys.directions[0];
+        if (!dirObj) return;
         const rawTime = String($('busTtDepTimeInput')?.value || busTtModalState.form.time || '').trim();
         const normTime = normalizeBusTimeStr(rawTime);
         if (!normTime) {
           $('busTtDepTimeInput')?.focus();
           return;
         }
+        const targetLine = dirObj.lines.find(l => l.id === busTtModalState.form.lineId) || dirObj.lines[0];
+        if (!targetLine) return;
         const note = String($('busTtDepNoteInput')?.value || '').trim();
         const newDep = {
           time: normTime,
-          line: busTtModalState.form.line === 'green' ? 'green' : 'red',
-          origin: dirObj.origin,
           dayType: normalizeBusDayType(busTtModalState.form.dayType),
           busType: busTtModalState.form.busType === 'large' ? 'large' : 'normal',
           excludeDays: normalizeBusExcludeDays(busTtModalState.form.excludeDays || []),
           note
         };
-        let nextList = Array.isArray(dirObj.departures) ? [...dirObj.departures] : [];
-        if (busTtModalState.editOrigKey) {
-          nextList = nextList.filter(d => getBusDepIdentityKey(d) !== busTtModalState.editOrigKey);
+        if (busTtModalState.editOrig) {
+          const origLine = dirObj.lines.find(l => l.id === busTtModalState.editOrig.lineId);
+          if (origLine) {
+            origLine.departures = (origLine.departures || []).filter(
+              d => !(d.time === busTtModalState.editOrig.time && d.dayType === busTtModalState.editOrig.dayType)
+            );
+          }
         }
-        nextList.push(newDep);
-        dirObj.departures = normalizeBusDepartures(nextList, dirObj.origin);
-        route.updatedAt = Date.now();
+        targetLine.departures = normalizeBusLineDepartures([...(targetLine.departures || []), newDep]);
+        sys.updatedAt = Date.now();
         busTtModalState.editorOpen = false;
-        busTtModalState.editOrigKey = null;
+        busTtModalState.editOrig = null;
         commitLocalChange();
         renderBusTimetableModalContent();
         playTickChime();
       }
 
-      function deleteBusTtSingleDep(depKey) {
-        const route = getCurrentBusRoute();
-        if (!route) return;
-        const dirObj = route.directions[busTtModalState.dir];
-        if (!dirObj) return;
-        dirObj.departures = (dirObj.departures || []).filter(d => getBusDepIdentityKey(d) !== depKey);
-        route.updatedAt = Date.now();
+      function deleteBusTtSingleDep(lineId, time, dayType) {
+        const sys = getCurrentBusSystem();
+        if (!sys) return;
+        const dirObj = sys.directions.find(d => d.id === busTtModalState.dirId) || sys.directions[0];
+        const lineObj = dirObj?.lines?.find(l => l.id === lineId);
+        if (!lineObj) return;
+        lineObj.departures = (lineObj.departures || []).filter(d => !(d.time === time && d.dayType === dayType));
+        sys.updatedAt = Date.now();
         commitLocalChange();
         renderBusTimetableModalContent();
         playTickChime();
@@ -14745,49 +14931,108 @@
       function renderBusTimetableModalContent() {
         const body = $('busTimetableModalBody');
         if (!body) return;
-        const route = getCurrentBusRoute();
-        const upDir = route.directions.uphill;
-        const dnDir = route.directions.downhill;
-        const dirObj = busTtModalState.dir === 'downhill' ? dnDir : upDir;
+        const sys = getCurrentBusSystem();
+        if (!sys) {
+          body.innerHTML = '';
+          return;
+        }
+        const dirObj = sys.directions.find(d => d.id === busTtModalState.dirId) || sys.directions[0];
+        busTtModalState.dirId = dirObj.id;
+        const lines = Array.isArray(dirObj.lines) ? dirObj.lines : [];
+        if (busTtModalState.lineId !== 'all' && !lines.some(l => l.id === busTtModalState.lineId)) {
+          busTtModalState.lineId = 'all';
+        }
+
         const now = new Date();
         const nowMinsInt = now.getHours() * 60 + now.getMinutes();
         const todayInfo = getTodayBusDayInfo(now);
         const isViewingToday = busTtModalState.dayType === todayInfo.todayDayMode;
 
         if ($('busTtModalHeading')) {
-          $('busTtModalHeading').textContent = `${t('busTimetableBtn')} · ${route.routeName}`;
+          $('busTtModalHeading').textContent = `${t('busTimetableBtn')} · ${sys.name}`;
         }
-        if ($('busTtBulkBtn')) {
-          $('busTtBulkBtn').textContent = t('busBulkEditBtn');
-        }
+        if ($('busTtBulkBtn')) $('busTtBulkBtn').textContent = t('busBulkEditBtn');
+        if ($('busTtManageBtn')) $('busTtManageBtn').textContent = t('busManageRouteBtnShort');
         if ($('busTtModalBadge')) {
-          $('busTtModalBadge').innerHTML = route.validUntil
-            ? `<span class="bus-valid-badge">${esc(t('busValidUntil')(route.validUntil.replace(/-/g, '/')))}</span>`
+          $('busTtModalBadge').innerHTML = sys.validUntil
+            ? `<span class="bus-valid-badge">${esc(t('busValidUntil')(sys.validUntil.replace(/-/g, '/')))}</span>`
             : '';
         }
 
-        const allDayDeps = (dirObj.departures || [])
-          .filter(d => d && (d.dayType === 'daily' || d.dayType === busTtModalState.dayType))
-          .filter(d => busTtModalState.line === 'all' || d.line === busTtModalState.line || d.line === 'general')
-          .map(d => ({
-            ...d,
-            tMins: busTimeToMins(d.time),
-            depKey: getBusDepIdentityKey(d),
-            isExcludedToday: isViewingToday && isDepartureExcludedOnDow(d, todayInfo.dow)
-          }))
-          .sort((a, b) => a.tMins - b.tMins || a.line.localeCompare(b.line));
+        // Gather departures across matching lines in this direction
+        const allDayDeps = [];
+        lines.forEach(ln => {
+          if (busTtModalState.lineId !== 'all' && ln.id !== busTtModalState.lineId) return;
+          const originName = ln.stops?.[0]?.name ? formatCleanStopName(ln.stops[0].name) : '';
+          (ln.departures || []).forEach(d => {
+            if (!d || (d.dayType !== 'daily' && d.dayType !== busTtModalState.dayType)) return;
+            allDayDeps.push({
+              ...d,
+              lineId: ln.id,
+              lineName: ln.name,
+              lineColor: sanitizeBusHexColor(ln.color, 0),
+              origin: originName,
+              tMins: busTimeToMins(d.time),
+              rowId: `${ln.id}|${d.time}|${d.dayType}`,
+              isExcludedToday: isViewingToday && isDepartureExcludedOnDow(d, todayInfo.dow)
+            });
+          });
+        });
+        allDayDeps.sort((a, b) => a.tMins - b.tMins || a.lineName.localeCompare(b.lineName));
 
         const upcomingDeps = allDayDeps.filter(d => !d.isExcludedToday && d.tMins >= nowMinsInt);
-        const firstUpcomingKey = upcomingDeps.length ? upcomingDeps[0].depKey : '';
+        const firstUpcomingId = upcomingDeps.length ? upcomingDeps[0].rowId : '';
 
         const dowLabels = currentLang === 'en'
           ? ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa']
           : ['日', '一', '二', '三', '四', '五', '六'];
 
+        // Inline Bulk Paste Panel
+        let bulkHtml = '';
+        if (busTtModalState.bulkOpen && lines.length) {
+          const bLine = lines.find(l => l.id === busTtModalState.bulkLineId) || lines[0];
+          busTtModalState.bulkLineId = bLine.id;
+          const existingTimes = (bLine.departures || [])
+            .filter(d => d.dayType === busTtModalState.bulkDayType)
+            .map(d => d.time)
+            .join(', ');
+          bulkHtml = `
+            <div class="bus-dep-editor">
+              <div style="font-size:12.5px; font-weight:800; color:#0F172A;">
+                ${esc(t('busBulkEditBtn'))}（${esc(dirObj.label)}）
+              </div>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;">
+                ${lines.length > 1 ? `
+                  <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                    ${lines.map(ln => {
+                      const c = sanitizeBusHexColor(ln.color, 0);
+                      const lid = esc(ln.id).replace(/'/g, '&#39;');
+                      return `<button type="button" class="bus-edit-pill is-colored ${bLine.id === ln.id ? 'active' : ''}" style="--line-color:${c};" onclick="busTtModalState.bulkLineId='${lid}'; renderBusTimetableModalContent();"><span class="bus-line-dot"></span><span>${esc(ln.name)}</span></button>`;
+                    }).join('')}
+                  </div>` : `<span style="font-size:12px; font-weight:700; color:#475569;">${esc(bLine.name)}</span>`}
+                <div style="display:flex; gap:4px;">
+                  ${['weekday', 'weekend', 'daily'].map(dt => {
+                    const lbl = dt === 'weekday' ? t('busDayWeekday') : (dt === 'weekend' ? t('busDayWeekend') : t('busDayDaily'));
+                    return `<button type="button" class="bus-edit-pill ${busTtModalState.bulkDayType === dt ? 'active' : ''}" onclick="busTtModalState.bulkDayType='${dt}'; renderBusTimetableModalContent();">${esc(lbl)}</button>`;
+                  }).join('')}
+                </div>
+              </div>
+              <div>
+                <label class="field-lbl" for="busTtBulkTimesInput">${esc(t('busTimesLbl'))}</label>
+                <textarea id="busTtBulkTimesInput" class="modal-input" rows="3" style="margin-bottom:0; font-family:ui-monospace,SFMono-Regular,Menlo,monospace;" placeholder="${esc(t('busTimesPh'))}" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">${esc(existingTimes)}</textarea>
+              </div>
+              <div style="display:flex; justify-content:flex-end; gap:8px;">
+                <button type="button" class="btn btn-text sm" onclick="busTtModalState.bulkOpen=false; renderBusTimetableModalContent();">${esc(t('cancel'))}</button>
+                <button type="button" class="btn btn-filled sm" onclick="applyBusTtBulkPaste()">${esc(t('save'))}</button>
+              </div>
+            </div>`;
+        }
+
+        // Single Departure Editor
         const editorHtml = busTtModalState.editorOpen ? `
           <div class="bus-dep-editor">
             <div style="font-size:12.5px; font-weight:800; color:#0F172A;">
-              ${busTtModalState.editOrigKey ? '編輯班次' : '新增單筆班次'}（${esc(dirObj.label)}）
+              ${busTtModalState.editOrig ? '編輯班次' : '新增單筆班次'}（${esc(dirObj.label)}）
             </div>
             <div class="bus-dep-grid">
               <div>
@@ -14801,13 +15046,17 @@
                   <button type="button" class="bus-edit-pill ${busTtModalState.form.busType === 'large' ? 'active' : ''}" onclick="updateBusTtFormField('busType','large')">${BUS_ICON_LARGE_SVG}<span>${esc(t('busLargeCoachTag'))}</span></button>
                 </div>
               </div>
+              ${lines.length > 1 ? `
               <div>
-                <label class="field-lbl">線別</label>
-                <div style="display:flex; gap:6px;">
-                  <button type="button" class="bus-edit-pill is-red ${busTtModalState.form.line === 'red' ? 'active' : ''}" onclick="updateBusTtFormField('line','red')"><span class="bus-line-dot is-red"></span><span>${esc(t('busRedLine'))}</span></button>
-                  <button type="button" class="bus-edit-pill is-green ${busTtModalState.form.line === 'green' ? 'active' : ''}" onclick="updateBusTtFormField('line','green')"><span class="bus-line-dot is-green"></span><span>${esc(t('busGreenLine'))}</span></button>
+                <label class="field-lbl">路線分支</label>
+                <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                  ${lines.map(ln => {
+                    const c = sanitizeBusHexColor(ln.color, 0);
+                    const lid = esc(ln.id).replace(/'/g, '&#39;');
+                    return `<button type="button" class="bus-edit-pill is-colored ${busTtModalState.form.lineId === ln.id ? 'active' : ''}" style="--line-color:${c};" onclick="updateBusTtFormField('lineId','${lid}')"><span class="bus-line-dot"></span><span>${esc(ln.name)}</span></button>`;
+                  }).join('')}
                 </div>
-              </div>
+              </div>` : ''}
               <div>
                 <label class="field-lbl">平假日</label>
                 <div style="display:flex; gap:4px; flex-wrap:wrap;">
@@ -14837,15 +15086,12 @@
 
         const upcomingHtml = upcomingDeps.length
           ? `<div class="bus-tt-upcoming-wrap">
-              ${upcomingDeps.slice(0, 12).map((d, i) => {
-                const dotCls = d.line === 'green' ? 'is-green' : (d.line === 'general' ? 'is-general' : 'is-red');
-                return `
-                  <span class="bus-tt-up-chip${i === 0 ? ' is-first' : ''}">
-                    <span class="bus-line-dot ${dotCls}"></span>
-                    <span>${esc(d.time)}</span>
-                    ${renderBusVehicleBadgeHtml(d.busType)}
-                  </span>`;
-              }).join('')}
+              ${upcomingDeps.slice(0, 12).map((d, i) => `
+                <span class="bus-tt-up-chip${i === 0 ? ' is-first' : ''}">
+                  <span class="bus-line-dot" style="--line-color:${d.lineColor};"></span>
+                  <span>${esc(d.time)}</span>
+                  ${renderBusVehicleBadgeHtml(d.busType)}
+                </span>`).join('')}
               ${upcomingDeps.length > 12 ? `<span class="bus-tt-up-chip" style="color:#64748B;">+${upcomingDeps.length - 12}</span>` : ''}
             </div>`
           : `<div style="font-size:12.5px; color:#64748B; padding:6px 2px;">🌙 ${esc(t('busNoRemainingToday'))}</div>`;
@@ -14854,78 +15100,92 @@
           ? `<div class="bus-tt-list">
               ${allDayDeps.map(d => {
                 const isPast = isViewingToday && d.tMins < nowMinsInt && !d.isExcludedToday;
-                const isNext = d.depKey === firstUpcomingKey;
-                const lineCls = d.line === 'green' ? 'is-green' : (d.line === 'general' ? 'is-general' : 'is-red');
-                const lineName = getBusLineDisplayName(d.line, dirObj);
+                const isNext = d.rowId === firstUpcomingId;
                 const exclLabel = formatBusExcludeDaysLabel(d.excludeDays);
                 const exclBadge = exclLabel ? `<span class="bus-note-pill is-excl">${esc(exclLabel)}</span>` : '';
                 const noteBadge = d.note && d.note !== exclLabel ? `<span class="bus-note-pill">${esc(d.note)}</span>` : '';
-                const safeKey = esc(d.depKey).replace(/'/g, '&#39;');
+                const sLid = esc(d.lineId).replace(/'/g, '&#39;');
+                const sTm = esc(d.time).replace(/'/g, '&#39;');
+                const sDt = esc(d.dayType).replace(/'/g, '&#39;');
                 return `
                   <div class="bus-tt-row${d.isExcludedToday ? ' is-excluded' : (isNext ? ' is-next' : (isPast ? ' is-past' : ''))}">
                     <div class="bus-tt-row-left">
                       <span class="bus-tt-time">${esc(d.time)}</span>
-                      <span class="bus-tt-line-tag ${lineCls}">
-                        <span class="bus-line-dot ${lineCls}" style="width:7px; height:7px; box-shadow:none;"></span>
-                        <span>${esc(lineName)}</span>
+                      <span class="bus-tt-line-tag" style="--line-color:${d.lineColor};">
+                        <span class="bus-line-dot" style="--line-color:${d.lineColor}; width:7px; height:7px; box-shadow:none;"></span>
+                        <span>${esc(d.lineName)}</span>
                       </span>
-                      <span class="bus-tt-origin">${esc(d.origin || dirObj.origin)}</span>
+                      ${d.origin ? `<span class="bus-tt-origin">${esc(d.origin)}</span>` : ''}
                       ${renderBusVehicleBadgeHtml(d.busType)}
                       ${exclBadge}
                       ${noteBadge}
                     </div>
                     <div class="bus-tt-row-right">
-                      <button type="button" class="bus-tt-icon-btn" onclick="openBusTtDepEditor('${safeKey}')" title="編輯" aria-label="Edit">
+                      <button type="button" class="bus-tt-icon-btn" onclick="openBusTtDepEditor('${sLid}','${sTm}','${sDt}')" title="編輯" aria-label="Edit">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
                       </button>
-                      <button type="button" class="bus-tt-icon-btn is-del" onclick="deleteBusTtSingleDep('${safeKey}')" title="刪除" aria-label="Delete">
+                      <button type="button" class="bus-tt-icon-btn is-del" onclick="deleteBusTtSingleDep('${sLid}','${sTm}','${sDt}')" title="刪除" aria-label="Delete">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
                       </button>
                     </div>
                   </div>`;
               }).join('')}
             </div>`
-          : `<div style="padding:18px; text-align:center; font-size:13px; color:#64748B; border:1px dashed #CBD5E1; border-radius:14px;">尚無符合此篩選條件的發車班次，可點擊「+ 新增班次」或使用 AI 匯入。</div>`;
+          : `<div style="padding:18px; text-align:center; font-size:13px; color:#64748B; border:1px dashed #CBD5E1; border-radius:14px;">尚無符合此篩選條件的發車班次，可點擊「+ 新增班次」、「批次貼上」或使用 AI 匯入。</div>`;
 
-        const activeRouteList = getActiveBusSchedules();
-        const modalRouteSelectorHtml = activeRouteList.length > 1
+        const activeSysList = getActiveBusSystems();
+        const modalSysSelectorHtml = activeSysList.length > 1
           ? `<div class="bus-tt-filter-row">
-               <select class="bus-route-select" style="width:100%;" onchange="selectBusRoute(this.value); renderBusTimetableModalContent();" aria-label="Select bus route">
-                 ${activeRouteList.map(r => `<option value="${esc(r.id)}" ${r.id === route.id ? 'selected' : ''}>${esc(r.routeName)}</option>`).join('')}
+               <select class="bus-route-select" style="width:100%;" onchange="selectBusSystem(this.value); busTtModalState.dirId=getCurrentBusSystem()?.directions?.[0]?.id||''; busTtModalState.lineId='all'; renderBusTimetableModalContent();" aria-label="Select bus system">
+                 ${activeSysList.map(s => `<option value="${esc(s.id)}" ${s.id === sys.id ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}
                </select>
              </div>`
           : '';
 
+        const dirButtonsHtml = sys.directions.length > 1
+          ? `<div style="display:inline-flex; gap:5px; flex-wrap:wrap;">
+              ${sys.directions.map(d => {
+                const did = esc(d.id).replace(/'/g, '&#39;');
+                return `<button type="button" class="bus-edit-pill ${dirObj.id === d.id ? 'active' : ''}" onclick="setBusTtFilter({ dirId: '${did}' })">${esc(d.label)}</button>`;
+              }).join('')}
+            </div>`
+          : `<span style="font-size:12.5px; font-weight:700; color:#334155;">${esc(dirObj.label)}</span>`;
+
+        const lineFilterHtml = lines.length > 1
+          ? `<div style="display:inline-flex; gap:5px; flex-wrap:wrap;">
+              <button type="button" class="bus-edit-pill ${busTtModalState.lineId === 'all' ? 'active' : ''}" onclick="setBusTtFilter({ lineId: 'all' })">${esc(t('busFilterAll'))}</button>
+              ${lines.map(ln => {
+                const c = sanitizeBusHexColor(ln.color, 0);
+                const lid = esc(ln.id).replace(/'/g, '&#39;');
+                return `<button type="button" class="bus-edit-pill is-colored ${busTtModalState.lineId === ln.id ? 'active' : ''}" style="--line-color:${c};" onclick="setBusTtFilter({ lineId: '${lid}' })"><span class="bus-line-dot"></span><span>${esc(ln.name)}</span></button>`;
+              }).join('')}
+            </div>`
+          : `<div style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:700; color:#334155;"><span class="bus-line-dot" style="--line-color:${sanitizeBusHexColor(lines[0]?.color, 0)};"></span><span>${esc(lines[0]?.name || '')}</span></div>`;
+
         body.innerHTML = `
           <div class="bus-tt-filters">
-            ${modalRouteSelectorHtml}
+            ${modalSysSelectorHtml}
             <div class="bus-tt-filter-row">
-              <div style="display:inline-flex; gap:5px; flex-wrap:wrap;">
-                <button type="button" class="bus-edit-pill ${busTtModalState.dir === 'uphill' ? 'active' : ''}" onclick="setBusTtFilter({ dir: 'uphill' })">⛰️ ${esc(upDir.label)}</button>
-                <button type="button" class="bus-edit-pill ${busTtModalState.dir === 'downhill' ? 'active' : ''}" onclick="setBusTtFilter({ dir: 'downhill' })">🏙️ ${esc(dnDir.label)}</button>
-              </div>
+              ${dirButtonsHtml}
               <div class="bus-day-seg">
                 <button type="button" class="bus-day-seg-btn ${busTtModalState.dayType === 'weekday' ? 'active' : ''}" onclick="setBusTtFilter({ dayType: 'weekday' })">${esc(t('busDayWeekday'))}</button>
                 <button type="button" class="bus-day-seg-btn ${busTtModalState.dayType === 'weekend' ? 'active' : ''}" onclick="setBusTtFilter({ dayType: 'weekend' })">${esc(t('busDayWeekend'))}</button>
               </div>
             </div>
             <div class="bus-tt-filter-row">
-              <div style="display:inline-flex; gap:5px; flex-wrap:wrap;">
-                <button type="button" class="bus-edit-pill ${busTtModalState.line === 'all' ? 'active' : ''}" onclick="setBusTtFilter({ line: 'all' })">${esc(t('busFilterAll'))}</button>
-                <button type="button" class="bus-edit-pill is-green ${busTtModalState.line === 'green' ? 'active' : ''}" onclick="setBusTtFilter({ line: 'green' })"><span class="bus-line-dot is-green"></span><span>${esc(t('busGreenLine'))}</span></button>
-                <button type="button" class="bus-edit-pill is-red ${busTtModalState.line === 'red' ? 'active' : ''}" onclick="setBusTtFilter({ line: 'red' })"><span class="bus-line-dot is-red"></span><span>${esc(t('busRedLine'))}</span></button>
-              </div>
+              ${lineFilterHtml}
               <button type="button" class="btn btn-filled xs" onclick="openBusTtDepEditor(null)">${esc(t('busAddSingleDep'))}</button>
             </div>
           </div>
 
+          ${bulkHtml}
           ${editorHtml}
 
           <div class="bus-tt-scroll">
             <div>
               <div class="bus-tt-sec-head">
                 <span>${esc(t('busUpcomingSection'))}（${upcomingDeps.length}）</span>
-                ${route.sourceNote ? `<span style="font-weight:500; color:#94A3B8;">${esc(route.sourceNote)}</span>` : ''}
+                ${sys.sourceNote ? `<span style="font-weight:500; color:#94A3B8;">${esc(sys.sourceNote)}</span>` : ''}
               </div>
               ${upcomingHtml}
             </div>
@@ -14940,183 +15200,323 @@
           </div>`;
       }
 
-      // Manual Bus Schedule Bulk Slot Editor (Uphill/Downhill × Red/Green × Weekday/Weekend/Daily)
-      let busEditDraft = null;
+      // ==========================================
+      // Universal Manual Route / System Editor Modal
+      // ==========================================
+      let busSysEditorDraft = null;
 
-      function getBusEditSlotKey(dir, line, dayType) {
-        return `${dir}|${line}|${dayType}`;
-      }
-
-      function flushBusEditCurrentSlotToDraft() {
-        if (!busEditDraft) return;
-        const times = parseBusTimesInput($('busFormTimes')?.value || '');
-        const key = getBusEditSlotKey(busEditDraft.dir, busEditDraft.line, busEditDraft.dayType);
-        busEditDraft.slots[key] = times;
-      }
-
-      function syncBusEditSlotUi() {
-        if (!busEditDraft) return;
-        $('busEditDirUphill')?.classList.toggle('active', busEditDraft.dir === 'uphill');
-        $('busEditDirDownhill')?.classList.toggle('active', busEditDraft.dir === 'downhill');
-        $('busEditLineRed')?.classList.toggle('active', busEditDraft.line === 'red');
-        $('busEditLineGreen')?.classList.toggle('active', busEditDraft.line === 'green');
-        $('busEditDayWeekday')?.classList.toggle('active', busEditDraft.dayType === 'weekday');
-        $('busEditDayWeekend')?.classList.toggle('active', busEditDraft.dayType === 'weekend');
-        $('busEditDayDaily')?.classList.toggle('active', busEditDraft.dayType === 'daily');
-
-        const key = getBusEditSlotKey(busEditDraft.dir, busEditDraft.line, busEditDraft.dayType);
-        const list = busEditDraft.slots[key] || [];
-        if ($('busFormTimes')) $('busFormTimes').value = list.join(', ');
-        if ($('busFormSlotCount')) $('busFormSlotCount').textContent = t('busSlotCount')(list.length);
-      }
-
-      function switchBusEditSlot(patch) {
-        if (!busEditDraft) return;
-        flushBusEditCurrentSlotToDraft();
-        if (patch.dir) busEditDraft.dir = patch.dir === 'downhill' ? 'downhill' : 'uphill';
-        if (patch.line) busEditDraft.line = patch.line === 'green' ? 'green' : 'red';
-        if (patch.dayType) busEditDraft.dayType = normalizeBusDayType(patch.dayType);
-        syncBusEditSlotUi();
-      }
-
-      function openBusEditModal(busId = null) {
-        const target = (busId ? getActiveBusSchedules().find(b => b.id === busId) : null) || getCurrentBusRoute();
-        editingBusId = target ? target.id : null;
-
-        const slots = {};
-        const metaMap = {}; // preserve busType / excludeDays / note for matching slots!
-        const initDirSlots = (dirKey, dirObj) => {
-          for (const l of ['red', 'green']) {
-            for (const dt of ['weekday', 'weekend', 'daily']) {
-              slots[getBusEditSlotKey(dirKey, l, dt)] = [];
+      function createFreshBusSystemDraft() {
+        return {
+          isNew: true,
+          id: `sys_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          name: '',
+          validUntil: '',
+          sourceNote: '',
+          activeDirIdx: 0,
+          activeLineIdx: 0,
+          directions: [
+            {
+              id: `dir_1_${Math.random().toString(36).slice(2, 5)}`,
+              label: '去程',
+              lines: [
+                {
+                  id: `line_1_${Math.random().toString(36).slice(2, 5)}`,
+                  name: '主線',
+                  color: BUS_DEFAULT_PALETTE[0],
+                  stops: [
+                    { name: '', offsetMin: 0 },
+                    { name: '', offsetMin: null }
+                  ],
+                  departures: []
+                }
+              ]
             }
-          }
-          (dirObj?.departures || []).forEach(dep => {
-            const l = dep.line === 'green' ? 'green' : 'red';
-            const dt = normalizeBusDayType(dep.dayType);
-            const k = getBusEditSlotKey(dirKey, l, dt);
-            if (!slots[k].includes(dep.time)) slots[k].push(dep.time);
-            metaMap[`${k}|${dep.time}`] = {
-              busType: dep.busType || 'normal',
-              excludeDays: Array.isArray(dep.excludeDays) ? [...dep.excludeDays] : [],
-              note: dep.note || ''
-            };
-          });
-          Object.keys(slots).forEach(k => slots[k].sort());
+          ]
         };
-        initDirSlots('uphill', target?.directions?.uphill);
-        initDirSlots('downhill', target?.directions?.downhill);
-
-        busEditDraft = {
-          dir: busDirection,
-          line: busLine,
-          dayType: busDayMode,
-          slots,
-          metaMap
-        };
-
-        $('busEditModalHeading').textContent = t('busEditTitle');
-        $('busFormRouteLbl').textContent = t('busRouteLbl');
-        $('busFormRouteName').placeholder = t('busRoutePh');
-        $('busFormRouteName').value = target ? target.routeName : '清大校園公車';
-
-        if ($('busEditDirUphill')) $('busEditDirUphill').textContent = `⛰️ ${target?.directions?.uphill?.label || '上山（往台積館）'}`;
-        if ($('busEditDirDownhill')) $('busEditDirDownhill').textContent = `🏙️ ${target?.directions?.downhill?.label || '下山（往北校門口）'}`;
-        if ($('busEditLineRedLbl')) $('busEditLineRedLbl').textContent = t('busRedLine');
-        if ($('busEditLineGreenLbl')) $('busEditLineGreenLbl').textContent = t('busGreenLine');
-        if ($('busEditDayWeekday')) $('busEditDayWeekday').textContent = t('busDayWeekday');
-        if ($('busEditDayWeekend')) $('busEditDayWeekend').textContent = t('busDayWeekend');
-        if ($('busEditDayDaily')) $('busEditDayDaily').textContent = t('busDayDaily');
-
-        $('busFormTimesLbl').textContent = t('busTimesLbl');
-        $('busFormTimes').placeholder = t('busTimesPh');
-        if ($('busFormSlotHint')) $('busFormSlotHint').textContent = t('busSlotHint');
-        $('busFormValidLbl').textContent = t('busValidLbl');
-        $('busFormValidUntil').value = target ? (target.validUntil || '') : '';
-        $('busFormSourceLbl').textContent = t('busSourceLbl');
-        $('busFormSourceNote').placeholder = t('busSourcePh');
-        $('busFormSourceNote').value = target ? (target.sourceNote || '') : '';
-        $('busFormCancelBtn').textContent = t('cancel');
-        $('busFormSaveBtn').textContent = t('save');
-        const delBtn = $('busFormDeleteBtn');
-        if (delBtn) {
-          delBtn.textContent = t('busDeleteBtn');
-          delBtn.style.display = target ? 'inline-flex' : 'none';
-        }
-        syncBusEditSlotUi();
-        openModal('busEditModal');
-        setTimeout(() => $('busFormTimes')?.focus(), 160);
       }
 
-      function saveBusScheduleForm() {
-        const routeName = String($('busFormRouteName')?.value || '').trim();
-        if (!routeName) {
-          $('busFormRouteName')?.focus();
+      function openBusSystemEditorModal(sysId = null) {
+        const target = sysId ? getActiveBusSystems().find(s => s.id === sysId) : null;
+        if (target) {
+          const cloned = JSON.parse(JSON.stringify(target));
+          busSysEditorDraft = {
+            isNew: false,
+            id: cloned.id,
+            name: cloned.name || '',
+            validUntil: cloned.validUntil || '',
+            sourceNote: cloned.sourceNote || '',
+            activeDirIdx: Math.max(0, cloned.directions.findIndex(d => d.id === busActiveDirectionId)),
+            activeLineIdx: 0,
+            directions: cloned.directions
+          };
+        } else {
+          busSysEditorDraft = createFreshBusSystemDraft();
+        }
+        if ($('busEditModalHeading')) {
+          $('busEditModalHeading').textContent = busSysEditorDraft.isNew ? t('busEditNew') : t('busEditTitle');
+        }
+        renderBusSystemEditorModal();
+        openModal('busEditModal');
+        setTimeout(() => $('busSysNameInput')?.focus(), 140);
+      }
+      const openBusEditModal = openBusSystemEditorModal;
+
+      function flushBusSysEditorInputs() {
+        if (!busSysEditorDraft) return;
+        const nameEl = $('busSysNameInput');
+        const validEl = $('busSysValidInput');
+        const noteEl = $('busSysNoteInput');
+        if (nameEl) busSysEditorDraft.name = nameEl.value;
+        if (validEl) busSysEditorDraft.validUntil = validEl.value;
+        if (noteEl) busSysEditorDraft.sourceNote = noteEl.value;
+
+        const dir = busSysEditorDraft.directions[busSysEditorDraft.activeDirIdx];
+        if (dir) {
+          const dirLabelEl = $('busSysDirLabelInput');
+          if (dirLabelEl) dir.label = dirLabelEl.value;
+          const line = dir.lines[busSysEditorDraft.activeLineIdx];
+          if (line) {
+            const lnNameEl = $('busSysLineNameInput');
+            if (lnNameEl) line.name = lnNameEl.value;
+            line.stops.forEach((st, idx) => {
+              const sNameEl = $(`busSysStopName_${idx}`);
+              const sOffEl = $(`busSysStopOff_${idx}`);
+              if (sNameEl) st.name = sNameEl.value;
+              if (idx === 0) {
+                st.offsetMin = 0;
+              } else if (sOffEl) {
+                const raw = String(sOffEl.value || '').trim();
+                const num = Number(raw);
+                st.offsetMin = (raw !== '' && Number.isFinite(num) && num >= 0 && num <= 240) ? Math.round(num) : null;
+              }
+            });
+          }
+        }
+      }
+
+      function busSysEdAction(action, payload) {
+        if (!busSysEditorDraft) return;
+        flushBusSysEditorInputs();
+        const dirs = busSysEditorDraft.directions;
+        let dIdx = Math.min(Math.max(0, busSysEditorDraft.activeDirIdx), dirs.length - 1);
+        let dir = dirs[dIdx];
+        let lIdx = Math.min(Math.max(0, busSysEditorDraft.activeLineIdx), dir.lines.length - 1);
+        let line = dir.lines[lIdx];
+
+        if (action === 'selectDir') {
+          busSysEditorDraft.activeDirIdx = Number(payload) || 0;
+          busSysEditorDraft.activeLineIdx = 0;
+        } else if (action === 'addDir') {
+          const nextNum = dirs.length + 1;
+          const newLabel = nextNum === 2 ? '回程' : `方向 ${nextNum}`;
+          // Conveniently reverse stops from current direction if available
+          const baseStops = (line?.stops || []).filter(s => String(s?.name || '').trim()).map(s => s.name);
+          const initStops = baseStops.length >= 2
+            ? [...baseStops].reverse().map((nm, i) => ({ name: nm, offsetMin: i === 0 ? 0 : null }))
+            : [{ name: '', offsetMin: 0 }, { name: '', offsetMin: null }];
+          dirs.push({
+            id: `dir_${Date.now()}_${nextNum}`,
+            label: newLabel,
+            lines: [{
+              id: `line_${Date.now()}_1`,
+              name: line?.name || '主線',
+              color: line?.color || BUS_DEFAULT_PALETTE[0],
+              stops: initStops,
+              departures: []
+            }]
+          });
+          busSysEditorDraft.activeDirIdx = dirs.length - 1;
+          busSysEditorDraft.activeLineIdx = 0;
+        } else if (action === 'deleteDir' && dirs.length > 1) {
+          dirs.splice(dIdx, 1);
+          busSysEditorDraft.activeDirIdx = Math.max(0, dIdx - 1);
+          busSysEditorDraft.activeLineIdx = 0;
+        } else if (action === 'selectLine') {
+          busSysEditorDraft.activeLineIdx = Number(payload) || 0;
+        } else if (action === 'addLine') {
+          const nextNum = dir.lines.length + 1;
+          const usedColors = new Set(dir.lines.map(l => String(l.color || '').toUpperCase()));
+          const nextColor = BUS_DEFAULT_PALETTE.find(c => !usedColors.has(c)) || BUS_DEFAULT_PALETTE[(nextNum - 1) % BUS_DEFAULT_PALETTE.length];
+          dir.lines.push({
+            id: `line_${Date.now()}_${nextNum}`,
+            name: `分支 ${nextNum}`,
+            color: nextColor,
+            stops: [{ name: '', offsetMin: 0 }, { name: '', offsetMin: null }],
+            departures: []
+          });
+          busSysEditorDraft.activeLineIdx = dir.lines.length - 1;
+        } else if (action === 'deleteLine' && dir.lines.length > 1) {
+          dir.lines.splice(lIdx, 1);
+          busSysEditorDraft.activeLineIdx = Math.max(0, lIdx - 1);
+        } else if (action === 'setColor') {
+          line.color = sanitizeBusHexColor(payload, lIdx);
+        } else if (action === 'addStop') {
+          line.stops.push({ name: '', offsetMin: null });
+        } else if (action === 'removeStop' && line.stops.length > 1) {
+          const sIdx = Number(payload);
+          if (sIdx >= 0 && sIdx < line.stops.length) {
+            line.stops.splice(sIdx, 1);
+            if (line.stops[0]) line.stops[0].offsetMin = 0;
+          }
+        } else if (action === 'moveStop') {
+          const { idx, delta } = payload || {};
+          const targetIdx = idx + delta;
+          if (idx >= 0 && targetIdx >= 0 && targetIdx < line.stops.length) {
+            const tmp = line.stops[idx];
+            line.stops[idx] = line.stops[targetIdx];
+            line.stops[targetIdx] = tmp;
+            if (line.stops[0]) line.stops[0].offsetMin = 0;
+          }
+        }
+        renderBusSystemEditorModal();
+      }
+
+      function renderBusSystemEditorModal() {
+        const body = $('busEditModalBody');
+        if (!body || !busSysEditorDraft) return;
+        const d = busSysEditorDraft;
+        const dir = d.directions[d.activeDirIdx] || d.directions[0];
+        const line = dir.lines[d.activeLineIdx] || dir.lines[0];
+        const safeColor = sanitizeBusHexColor(line.color, d.activeLineIdx);
+
+        body.innerHTML = `
+          <div class="bus-ed-scroll">
+            <div>
+              <label class="field-lbl" for="busSysNameInput">${esc(t('busRouteLbl'))}</label>
+              <input id="busSysNameInput" class="modal-input" style="margin-bottom:0;" value="${esc(d.name)}" placeholder="${esc(t('busRoutePh'))}" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+              <div>
+                <label class="field-lbl" for="busSysValidInput">${esc(t('busValidLbl'))}</label>
+                <input id="busSysValidInput" type="date" class="modal-input" style="margin-bottom:0;" value="${esc(d.validUntil || '')}">
+              </div>
+              <div>
+                <label class="field-lbl" for="busSysNoteInput">${esc(t('busSourceLbl'))}</label>
+                <input id="busSysNoteInput" class="modal-input" style="margin-bottom:0;" value="${esc(d.sourceNote || '')}" placeholder="${esc(t('busSourcePh'))}" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
+              </div>
+            </div>
+
+            <div class="bus-ed-card">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                <span class="field-lbl" style="margin:0;">${esc(t('busSysDirsLbl'))}</span>
+                <button type="button" class="btn btn-outlined xs" onclick="busSysEdAction('addDir')">${esc(t('busSysAddDir'))}</button>
+              </div>
+              <div class="bus-ed-tabs">
+                ${d.directions.map((dr, idx) => `
+                  <button type="button" class="bus-edit-pill ${idx === d.activeDirIdx ? 'active' : ''}" onclick="busSysEdAction('selectDir', ${idx})">
+                    <span>${esc(dr.label || `Direction ${idx + 1}`)}</span>
+                  </button>`).join('')}
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <input id="busSysDirLabelInput" class="modal-input" style="margin-bottom:0; flex:1;" value="${esc(dir.label)}" placeholder="${esc(t('busDirPh'))}" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
+                ${d.directions.length > 1 ? `<button type="button" class="bus-ed-mini-btn is-del" style="width:auto; padding:0 10px; height:36px;" onclick="busSysEdAction('deleteDir')" title="刪除方向">刪除方向</button>` : ''}
+              </div>
+            </div>
+
+            <div class="bus-ed-card">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                <span class="field-lbl" style="margin:0;">${esc(t('busSysLinesLbl'))}</span>
+                <button type="button" class="btn btn-outlined xs" onclick="busSysEdAction('addLine')">${esc(t('busSysAddLine'))}</button>
+              </div>
+              <div class="bus-ed-tabs">
+                ${dir.lines.map((ln, idx) => {
+                  const lc = sanitizeBusHexColor(ln.color, idx);
+                  return `
+                    <button type="button" class="bus-edit-pill is-colored ${idx === d.activeLineIdx ? 'active' : ''}" style="--line-color:${lc};" onclick="busSysEdAction('selectLine', ${idx})">
+                      <span class="bus-line-dot"></span>
+                      <span>${esc(ln.name || `Line ${idx + 1}`)}</span>
+                    </button>`;
+                }).join('')}
+              </div>
+
+              <div style="display:flex; align-items:center; gap:8px;">
+                <input id="busSysLineNameInput" class="modal-input" style="margin-bottom:0; flex:1;" value="${esc(line.name)}" placeholder="${esc(t('busSysLinePh'))}" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
+                ${dir.lines.length > 1 ? `<button type="button" class="bus-ed-mini-btn is-del" style="width:auto; padding:0 10px; height:36px;" onclick="busSysEdAction('deleteLine')" title="刪除分支">刪除分支</button>` : ''}
+              </div>
+
+              <div>
+                <label class="field-lbl" style="margin-bottom:6px;">${esc(t('busSysColorLbl'))}</label>
+                <div class="bus-ed-color-row">
+                  ${BUS_DEFAULT_PALETTE.map(hex => `
+                    <button type="button" class="bus-ed-swatch ${safeColor === hex ? 'active' : ''}" style="background:${hex};" onclick="busSysEdAction('setColor', '${hex}')" aria-label="Color ${hex}"></button>
+                  `).join('')}
+                  <input type="color" class="bus-ed-color-native" value="${safeColor}" onchange="busSysEdAction('setColor', this.value)" title="Custom HEX color">
+                </div>
+              </div>
+
+              <div>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+                  <span class="field-lbl" style="margin:0;">${esc(t('busSysStopsLbl'))}</span>
+                  <button type="button" class="btn btn-outlined xs" onclick="busSysEdAction('addStop')">${esc(t('busSysAddStop'))}</button>
+                </div>
+                <div class="bus-ed-stop-list">
+                  ${line.stops.map((st, idx) => `
+                    <div class="bus-ed-stop-row">
+                      <span class="bus-ed-stop-idx">${idx + 1}</span>
+                      <input id="busSysStopName_${idx}" class="modal-input" style="margin-bottom:0; height:34px; padding:0 9px; font-size:13px;" value="${esc(st.name || '')}" placeholder="${esc(idx === 0 ? t('busOriginTag') : t('busSysStopPh'))}" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
+                      <input id="busSysStopOff_${idx}" type="number" min="0" max="240" class="modal-input" style="margin-bottom:0; height:34px; padding:0 6px; font-size:12.5px; text-align:center;" value="${idx === 0 ? '0' : (st.offsetMin !== null && st.offsetMin !== undefined ? esc(String(st.offsetMin)) : '')}" placeholder="${esc(t('busSysOffsetPh'))}" ${idx === 0 ? 'disabled' : ''}>
+                      <div class="bus-ed-stop-acts">
+                        <button type="button" class="bus-ed-mini-btn" onclick="busSysEdAction('moveStop', {idx:${idx}, delta:-1})" ${idx === 0 ? 'disabled' : ''} title="Up">↑</button>
+                        <button type="button" class="bus-ed-mini-btn" onclick="busSysEdAction('moveStop', {idx:${idx}, delta:1})" ${idx === line.stops.length - 1 ? 'disabled' : ''} title="Down">↓</button>
+                        <button type="button" class="bus-ed-mini-btn is-del" onclick="busSysEdAction('removeStop', ${idx})" ${line.stops.length <= 1 ? 'disabled' : ''} title="Remove">×</button>
+                      </div>
+                    </div>`).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row gap8" style="justify-content:space-between; margin-top:14px; padding-top:10px; border-top:1px solid #F1F5F9;">
+            ${!d.isNew ? `<button type="button" class="btn btn-text" style="color:#DC2626;" onclick="deleteEditingBusSystem()">${esc(t('busDeleteBtn'))}</button>` : '<span></span>'}
+            <div class="row gap8">
+              <button type="button" class="btn btn-text" onclick="closeModal('busEditModal')">${esc(t('cancel'))}</button>
+              <button type="button" class="btn btn-filled" onclick="saveBusSystemEditor()">${esc(t('save'))}</button>
+            </div>
+          </div>`;
+      }
+
+      function saveBusSystemEditor() {
+        if (!busSysEditorDraft) return;
+        flushBusSysEditorInputs();
+        const name = String(busSysEditorDraft.name || '').trim();
+        if (!name) {
+          $('busSysNameInput')?.focus();
           return;
         }
-        flushBusEditCurrentSlotToDraft();
-        const validUntil = String($('busFormValidUntil')?.value || '').trim();
-        const sourceNote = String($('busFormSourceNote')?.value || '').trim();
-        const now = Date.now();
+        const cleanedDirs = busSysEditorDraft.directions.map((dr, dIdx) => ({
+          id: dr.id || `dir_${dIdx + 1}`,
+          label: String(dr.label || '').trim() || `方向 ${dIdx + 1}`,
+          lines: dr.lines.map((ln, lIdx) => {
+            const nonEmptyStops = (ln.stops || []).filter(s => String(s?.name || '').trim());
+            const stops = nonEmptyStops.length ? nonEmptyStops : [{ name: '起點站', offsetMin: 0 }, { name: '終點站', offsetMin: null }];
+            return {
+              id: ln.id || `line_${lIdx + 1}`,
+              name: String(ln.name || '').trim() || `分支 ${lIdx + 1}`,
+              color: sanitizeBusHexColor(ln.color, lIdx),
+              stops,
+              departures: Array.isArray(ln.departures) ? ln.departures : []
+            };
+          })
+        }));
 
-        const target = (editingBusId ? busSchedules.find(b => b.id === editingBusId) : null) || getCurrentBusRoute();
-        const buildDeps = (dirKey, origin) => {
-          const out = [];
-          for (const l of ['red', 'green']) {
-            for (const dt of ['weekday', 'weekend', 'daily']) {
-              const k = getBusEditSlotKey(dirKey, l, dt);
-              const list = busEditDraft?.slots?.[k] || [];
-              list.forEach(tm => {
-                const prevMeta = busEditDraft?.metaMap?.[`${k}|${tm}`] || {};
-                out.push({
-                  time: tm,
-                  line: l,
-                  origin,
-                  dayType: dt,
-                  busType: prevMeta.busType || 'normal',
-                  excludeDays: prevMeta.excludeDays || [],
-                  note: prevMeta.note || ''
-                });
-              });
-            }
-          }
-          return normalizeBusDepartures(out, origin);
-        };
-
-        const upOrigin = target?.directions?.uphill?.origin || '北校門口';
-        const dnOrigin = target?.directions?.downhill?.origin || '台積館';
-        const updated = normalizeBusSchedule({
-          ...target,
-          id: target ? target.id : 'nthu_campus_bus',
-          routeName,
-          validUntil,
-          sourceNote,
-          updatedAt: now,
+        const updated = normalizeBusSystem({
+          id: busSysEditorDraft.id,
+          name,
+          validUntil: String(busSysEditorDraft.validUntil || '').trim(),
+          sourceNote: String(busSysEditorDraft.sourceNote || '').trim(),
+          updatedAt: Date.now(),
           deleted: false,
-          directions: {
-            uphill: {
-              ...target.directions.uphill,
-              departures: buildDeps('uphill', upOrigin)
-            },
-            downhill: {
-              ...target.directions.downhill,
-              departures: buildDeps('downhill', dnOrigin)
-            }
-          }
+          directions: cleanedDirs
         });
 
-        const idx = busSchedules.findIndex(b => b.id === updated.id);
-        if (idx !== -1) busSchedules[idx] = updated;
-        else busSchedules.push(updated);
+        const idx = busSystems.findIndex(s => s.id === updated.id);
+        if (idx !== -1) busSystems[idx] = updated;
+        else busSystems.push(updated);
 
-        if (busEditDraft) {
-          busDirection = busEditDraft.dir;
-          busLine = busEditDraft.line;
-          if (busEditDraft.dayType === 'weekday' || busEditDraft.dayType === 'weekend') {
-            busDayMode = busEditDraft.dayType;
-          }
-        }
-        busEditDraft = null;
+        busActiveSystemId = updated.id;
+        busActiveDirectionId = updated.directions[busSysEditorDraft.activeDirIdx]?.id || updated.directions[0]?.id || '';
+        busSysEditorDraft = null;
         closeModal('busEditModal');
         scheduleSubTab = 'bus';
         commitLocalChange();
@@ -15124,29 +15524,28 @@
         showToast(`✅ ${t('busSavedToast')}`, 'api');
       }
 
-      async function deleteEditingBusSchedule() {
-        if (!editingBusId) return;
-        const id = editingBusId;
-        const target = getActiveBusSchedules().find(b => b.id === id);
+      async function deleteEditingBusSystem() {
+        if (!busSysEditorDraft || busSysEditorDraft.isNew) return;
+        const id = busSysEditorDraft.id;
+        const target = getActiveBusSystems().find(s => s.id === id);
         if (!target) return;
-        if (!(await askConfirm(t('busDeleteBtn'), `${t('busDeleteBtn')}「${target.routeName}」?`))) return;
+        if (!(await askConfirm(t('busDeleteBtn'), `${t('busDeleteBtn')}「${target.name}」?`))) return;
         closeModal('busEditModal');
-        if (id === 'nthu_campus_bus') {
-          const fresh = createDefaultNthuBusSchedule(Date.now());
-          const idx = busSchedules.findIndex(b => b.id === id);
-          if (idx !== -1) busSchedules[idx] = fresh;
-          else busSchedules.push(fresh);
-        } else {
-          busSchedules = busSchedules.map(b => b.id === id ? { ...b, deleted: true, updatedAt: Date.now() } : b);
-          ensureDefaultBusSchedule();
+        busSystems = busSystems.map(s => s.id === id ? { ...s, deleted: true, updatedAt: Date.now() } : s);
+        if (busActiveSystemId === id) {
+          const nextActive = getActiveBusSystems()[0];
+          busActiveSystemId = nextActive ? nextActive.id : '';
+          busActiveDirectionId = nextActive?.directions?.[0]?.id || '';
         }
-        busEditDraft = null;
+        busSysEditorDraft = null;
         commitLocalChange();
         playTickChime();
         showToast(t('busDeletedToast'), 'api');
       }
 
-      // AI 3-in-1 Bus Schedule Import State & Engine (Directional Uphill / Downhill + Vehicle Type & Exclusions)
+      // ==========================================
+      // Universal AI 3-in-1 Bus Schedule Import Engine
+      // ==========================================
       let aiBusState = {
         mode: 'file', // 'file' | 'url' | 'text'
         fileBase64: '',
@@ -15155,7 +15554,8 @@
         previewUrl: '',
         parsed: null,
         loading: false,
-        replaceBusId: ''
+        replaceBusId: '',
+        importAction: 'new' // 'new' | 'replace'
       };
 
       function setAiBusImportMode(mode) {
@@ -15178,16 +15578,17 @@
       }
 
       function openAiBusImportModal(prefill = null) {
-        const curRoute = getCurrentBusRoute();
+        const replaceId = prefill?.replaceBusId || '';
         aiBusState = {
-          mode: prefill && prefill.routeName && prefill.replaceBusId && prefill.sourceNote ? 'url' : 'file',
+          mode: prefill && prefill.routeName && replaceId && prefill.sourceNote ? 'url' : 'file',
           fileBase64: '',
           mimeType: '',
           fileName: '',
           previewUrl: '',
           parsed: null,
           loading: false,
-          replaceBusId: prefill?.replaceBusId || curRoute?.id || 'nthu_campus_bus'
+          replaceBusId: replaceId,
+          importAction: replaceId ? 'replace' : 'new'
         };
         $('aiBusModalHeading').textContent = t('aiBusHeading');
         $('aiBusTabFile').textContent = t('aiBusTabFile');
@@ -15300,73 +15701,62 @@
         throw lastErr || new Error(t('webSearchQuotaExhausted'));
       }
 
-      function normalizeParsedAiBusPayload(parsed, fallbackNote = '') {
-        const curRoute = getCurrentBusRoute();
-        const upOrigDefault = curRoute?.directions?.uphill?.origin || '北校門口';
-        const dnOrigDefault = curRoute?.directions?.downhill?.origin || '台積館';
-        let routeName = curRoute?.routeName || '清大校園公車';
-        let validUntil = '';
-        let sourceNote = fallbackNote || '';
-        const upRaw = [];
-        const dnRaw = [];
+      function normalizeParsedUniversalBusSystem(parsed, fallbackNote = '') {
+        let obj = parsed;
+        if (Array.isArray(parsed)) {
+          obj = parsed[0] && typeof parsed[0] === 'object' && Array.isArray(parsed[0].directions)
+            ? parsed[0]
+            : { name: parsed[0]?.name || parsed[0]?.routeName || '公車路線', directions: parsed };
+        }
+        if (!obj || typeof obj !== 'object') return null;
 
-        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
-          if (parsed.routeName) routeName = String(parsed.routeName).trim();
-          if (parsed.validUntil) validUntil = String(parsed.validUntil).trim();
-          if (parsed.sourceNote) sourceNote = String(parsed.sourceNote).trim();
-
-          const dirSource = parsed.directions && typeof parsed.directions === 'object' ? parsed.directions : parsed;
-          const rawUp = Array.isArray(dirSource.uphill) ? dirSource.uphill : (Array.isArray(dirSource.uphill?.departures) ? dirSource.uphill.departures : []);
-          const rawDn = Array.isArray(dirSource.downhill) ? dirSource.downhill : (Array.isArray(dirSource.downhill?.departures) ? dirSource.downhill.departures : []);
-          rawUp.forEach(item => upRaw.push(item));
-          rawDn.forEach(item => dnRaw.push(item));
-
-          const legacyList = parsed.schedules || parsed.routes || parsed.busSchedules;
-          if (Array.isArray(legacyList)) {
-            legacyList.forEach(s => {
-              if (!s) return;
-              if (!parsed.routeName && s.routeName) routeName = String(s.routeName).trim();
-              if (!validUntil && s.validUntil) validUntil = String(s.validUntil).trim();
-              if (!sourceNote && s.sourceNote) sourceNote = String(s.sourceNote).trim();
-              const dKey = inferBusDirectionKey(s.direction, s.routeName);
-              const lKey = normalizeBusLineKey(`${s.line || ''} ${s.routeName || ''} ${s.direction || ''}`);
-              const dt = normalizeBusDayType(s.dayType || 'weekday');
-              const orig = String(s.origin || (dKey === 'downhill' ? dnOrigDefault : upOrigDefault)).trim();
-              const busType = normalizeBusType(s.busType, s.note);
-              const excludeDays = normalizeBusExcludeDays(s.excludeDays);
-              const note = String(s.note || '').trim();
-              parseBusTimesInput(s.times || []).forEach(tm => {
-                (dKey === 'downhill' ? dnRaw : upRaw).push({ time: tm, line: lKey, origin: orig, dayType: dt, busType, excludeDays, note });
-              });
-            });
-          }
-        } else if (Array.isArray(parsed)) {
-          parsed.forEach(s => {
-            if (!s) return;
-            const dKey = inferBusDirectionKey(s.direction, s.routeName);
-            const lKey = normalizeBusLineKey(`${s.line || ''} ${s.routeName || ''} ${s.direction || ''}`);
-            const dt = normalizeBusDayType(s.dayType || 'weekday');
-            const orig = String(s.origin || (dKey === 'downhill' ? dnOrigDefault : upOrigDefault)).trim();
-            const busType = normalizeBusType(s.busType, s.note);
-            const excludeDays = normalizeBusExcludeDays(s.excludeDays);
-            const note = String(s.note || '').trim();
-            parseBusTimesInput(s.times || [s.time]).forEach(tm => {
-              (dKey === 'downhill' ? dnRaw : upRaw).push({ time: tm, line: lKey, origin: orig, dayType: dt, busType, excludeDays, note });
-            });
+        // If AI returned universal directions array
+        if (Array.isArray(obj.directions) && obj.directions.length) {
+          const norm = normalizeBusSystem({
+            id: `sys_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
+            name: String(obj.name || obj.routeName || '').trim() || '公車路線',
+            validUntil: obj.validUntil || '',
+            sourceNote: String(obj.sourceNote || fallbackNote || '').trim(),
+            directions: obj.directions.map((d, dIdx) => ({
+              id: `dir_${dIdx + 1}`,
+              label: String(d?.label || d?.direction || `方向 ${dIdx + 1}`).trim(),
+              lines: Array.isArray(d?.lines) && d.lines.length
+                ? d.lines.map((ln, lIdx) => ({
+                    id: `line_${lIdx + 1}`,
+                    name: String(ln?.name || `路線 ${lIdx + 1}`).trim(),
+                    color: sanitizeBusHexColor(ln?.color || ln?.name, lIdx),
+                    stops: normalizeBusStops(ln?.stops),
+                    departures: normalizeBusLineDepartures(ln?.departures || ln?.times || [])
+                  }))
+                : [{
+                    id: 'line_1',
+                    name: String(d?.lineName || '主線').trim(),
+                    color: sanitizeBusHexColor(d?.color || d?.lineName, dIdx),
+                    stops: normalizeBusStops(d?.stops),
+                    departures: normalizeBusLineDepartures(d?.departures || d?.times || [])
+                  }]
+            }))
           });
+          return norm;
         }
 
-        const rawValid = validUntil.replace(/\//g, '-');
-        const vm = rawValid.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
-        const cleanValid = vm ? `${vm[1]}-${String(parseInt(vm[2], 10)).padStart(2, '0')}-${String(parseInt(vm[3], 10)).padStart(2, '0')}` : '';
+        // Fallback if AI returned a flat/legacy structure
+        const migrated = migrateLegacyBusSchedulesToSystems([{ ...obj, sourceNote: obj.sourceNote || fallbackNote }]);
+        if (migrated.length) return migrated[0];
+        return null;
+      }
 
-        return {
-          routeName: routeName || '清大校園公車',
-          validUntil: cleanValid,
-          sourceNote,
-          uphill: normalizeBusDepartures(upRaw, upOrigDefault),
-          downhill: normalizeBusDepartures(dnRaw, dnOrigDefault)
-        };
+      function countBusSystemTotals(sys) {
+        const dirs = Array.isArray(sys?.directions) ? sys.directions : [];
+        let lineCount = 0;
+        let depCount = 0;
+        dirs.forEach(d => {
+          (d.lines || []).forEach(ln => {
+            lineCount += 1;
+            depCount += (ln.departures || []).length;
+          });
+        });
+        return { dirCount: dirs.length, lineCount, depCount };
       }
 
       async function runAiParseBusSchedule() {
@@ -15410,13 +15800,14 @@
           let webCollectedText = '';
           let webSourceHint = '';
           if (mode === 'url') {
-            const searchPrompt = `請使用 Google 搜尋查詢以下公車／校園公車時刻表網址或關鍵字，完整列出：
-1. 上山（北校門口往台積館／去程）與下山（台積館往北校門口／回程）各自所有 24 小時制發車時刻（HH:mm）
-2. 每班車所屬線別（紅線／綠線／一般）、出發起點、車型（普通公車或大巴士/遊覽車）、平日或假日、以及特殊停駛星期（如週五不開）或備註
-3. 時刻表適用期間或有效期限：\n${urlOrKw}`;
+            const searchPrompt = `請使用 Google 搜尋查詢以下公車、校車或接駁車時刻表網址或關鍵字，完整列出：
+1. 路線／公車系統名稱，以及所有行駛方向（例如去程／回程、往 A／往 B、環狀線等）
+2. 每個方向下的分支路線名稱（如主線、支線、顏色線、區間車）、依序沿途停靠站點（若有預估車程分鐘請一併列出）
+3. 每個分支所有 24 小時制發車時刻（HH:mm），標明平日或假日、是否大巴士/遊覽車、以及特殊星期停駛規則（如週五不開）或備註
+4. 時刻表適用期間或有效期限：\n${urlOrKw}`;
             const searchRes = await executeWebSearchProxy(urlOrKw, {
               promptText: searchPrompt,
-              maxOutputTokens: 2048,
+              maxOutputTokens: 2400,
               timeoutMs: 22000
             });
             if (!searchRes.ok) {
@@ -15428,20 +15819,22 @@
               : urlOrKw;
           }
 
-          const prompt = `你是專業校園公車與客運時刻表解析引擎（特別熟悉清大校園公車上山／下山、紅線／綠線、大巴士與星期停駛註記）。請將輸入的時刻表資料（圖片、PDF、網頁搜尋摘要或文字）精準萃取為結構化 JSON。
+          const prompt = `你是通用型公車、大學校車與接駁車時刻表解析引擎，適用於全球任何學校校車、市區公車與客運。請將輸入資料（圖片、PDF、網頁搜尋結果或純文字）完整萃取為標準 4 層結構化 JSON。
 今天日期是 ${todayStr()}。
 請只輸出純 JSON（不可加任何額外說明文字），格式如下：
-{"routeName":"清大校園公車","validUntil":"YYYY-MM-DD 或空字串","sourceNote":"備註或適用學期","uphill":[{"time":"07:30","line":"red","origin":"北校門口","dayType":"weekday","busType":"normal","excludeDays":[],"note":""},{"time":"17:10","line":"green","origin":"北校門口","dayType":"weekday","busType":"large","excludeDays":[5],"note":"週五停駛"}],"downhill":[{"time":"07:45","line":"green","origin":"台積館","dayType":"weekday","busType":"normal","excludeDays":[],"note":""}]}
+{"name":"系統或路線名稱","validUntil":"YYYY-MM-DD 或空字串","sourceNote":"來源或適用學期備註","directions":[{"label":"方向名稱（例如：去程 往校區）","lines":[{"name":"分支名稱（例如：主線／直達車／紅線）","color":"#3B82F6","stops":[{"name":"起點站名","offsetMin":0},{"name":"中途站名","offsetMin":null},{"name":"終點站名","offsetMin":null}],"departures":[{"time":"07:30","dayType":"weekday","busType":"normal","excludeDays":[],"note":""},{"time":"17:10","dayType":"weekday","busType":"large","excludeDays":[5],"note":"週五停駛"}]}]}]}
 規則：
-1. 依方向切分至 "uphill"（上山／北校門口出發往台積館／去程）與 "downhill"（下山／台積館出發往北校門口／回程）。
-2. line 僅允許 "red"（紅線）、"green"（綠線）或 "general"（未標註線別或一般路線）。
-3. dayType 僅允許 "weekday"（平日／週一至週五）、"weekend"（假日／例假日／週六日）或 "daily"（每日）。
-4. busType：若該班次標註大巴、大巴士、遊覽車、大車或 43 人座，請填 "large"；其餘一般公車填 "normal"。
-5. excludeDays：整數陣列（0=週日, 1=週一, 2=週二, 3=週三, 4=週四, 5=週五, 6=週六）。例如「週五停駛／週五不開」請填 [5]；無特定星期排除則填 []。
-6. note：若有額外備註（如「週五停駛」「寒暑假停駛」「加開班次」）填簡短文字，否則填 ""。
-7. time 必須全部轉為 24 小時制 "HH:mm"（例如 "07:30", "13:05", "21:40"）；若原文寫「每20分一班（08:00-10:00）」，請展開成具體班次陣列。
-8. validUntil：若有註明實施截止日、學期結束日或有效期限，轉為 "YYYY-MM-DD"；否則留空字串 ""。
-9. 請輸出緊湊單行 JSON。`;
+1. 請完全依據輸入資料中的真實名稱命名 name、direction.label、line.name 與 stops，切勿編造不存在的學校或站名。若無區分分支，line.name 可填「主線」或該路線編號；若只有單向／環狀線，directions 陣列放 1 個項目即可。
+2. color：請自動對應線別語意給予高對比 HEX 顏色（如紅線 "#EF4444"、綠線 "#10B981"、藍線 "#3B82F6"、橘／黃線 "#F59E0B"、紫線 "#8B5CF6"）；無特定顏色則依序配發高對比色（如 "#3B82F6"、"#10B981"、"#EF4444"、"#F59E0B"）。
+3. stops：依行駛順序列出站點陣列。第一站 offsetMin 必為 0；後續站點若資料有明確車程分鐘數請填整數，否則填 null。若輸入未列出中途站點，至少填入起點與終點站名。
+4. departures：每條分支只放屬於該分支的班次：
+   - time：全部轉為 24 小時制 "HH:mm"（如 "07:30"、"13:05"）；若原文為區間班距（如 08:00-10:00 每20分一班），請展開為具體時刻。
+   - dayType：僅允許 "weekday"（平日）、"weekend"（假日／週六日）或 "daily"（每日）。
+   - busType：標註大巴、大巴士、遊覽車、大型車填 "large"；其餘填 "normal"。
+   - excludeDays：整數陣列（0=週日, 1=週一, 2=週二, 3=週三, 4=週四, 5=週五, 6=週六），無排除日填 []。
+   - note：簡短備註文字，無則 ""。
+5. validUntil：若有註明有效期限或學期結束日，轉為 "YYYY-MM-DD"；否則 ""。
+6. 請輸出緊湊單行 JSON。`;
 
           const parts = [{ text: prompt }];
           if (mode === 'file' && aiBusState.fileBase64) {
@@ -15467,51 +15860,71 @@
             throw new Error(`模型未回傳 JSON：${rawOutput.slice(0, 120)}`);
           }
           const parsed = JSON.parse(cleaned.slice(startIdx, endIdx + 1));
-          const normalized = normalizeParsedAiBusPayload(parsed, webSourceHint || aiBusState.fileName || '');
+          const normalized = normalizeParsedUniversalBusSystem(parsed, webSourceHint || aiBusState.fileName || '');
+          const totals = countBusSystemTotals(normalized);
 
-          if (!normalized.uphill.length && !normalized.downhill.length) {
-            throw new Error('未能從內容中解析出有效的 24 小時制發車時刻，請確認圖片清晰或改用「貼上文字」模式。');
+          if (!normalized || (totals.depCount === 0 && totals.lineCount === 0)) {
+            throw new Error('未能從內容中解析出有效的路線或發車時刻，請確認圖片清晰或改用「貼上文字」模式。');
           }
 
           aiBusState.parsed = normalized;
-          const renderDirPreview = (dirKey, emoji, label, deps) => {
-            if (!deps.length) return '';
-            const redN = deps.filter(d => d.line === 'red').length;
-            const greenN = deps.filter(d => d.line === 'green').length;
-            const largeN = deps.filter(d => d.busType === 'large').length;
-            const exclN = deps.filter(d => Array.isArray(d.excludeDays) && d.excludeDays.length > 0).length;
-            const wkN = deps.filter(d => d.dayType === 'weekday' || d.dayType === 'daily').length;
-            const weN = deps.filter(d => d.dayType === 'weekend' || d.dayType === 'daily').length;
-            const extras = [largeN ? `大巴 ${largeN} 班` : '', exclN ? `含停駛規則 ${exclN} 班` : ''].filter(Boolean).join(' · ');
-            const samples = deps.slice(0, 10).map(d => `${d.time}(${d.line === 'green' ? '綠' : (d.line === 'general' ? '一般' : '紅')}${d.busType === 'large' ? '/大巴' : ''})`).join('  ');
+          const activeList = getActiveBusSystems();
+          const replaceTarget = (aiBusState.replaceBusId ? activeList.find(s => s.id === aiBusState.replaceBusId) : null)
+            || activeList.find(s => s.name === normalized.name)
+            || null;
+          if (aiBusState.replaceBusId && replaceTarget) {
+            aiBusState.importAction = 'replace';
+            aiBusState.replaceBusId = replaceTarget.id;
+          } else {
+            aiBusState.importAction = 'new';
+          }
+
+          const targetModeHtml = replaceTarget ? `
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+              <button type="button" class="bus-edit-pill ${aiBusState.importAction === 'new' ? 'active' : ''}" id="aiBusActNew" onclick="aiBusState.importAction='new'; $('aiBusActNew')?.classList.add('active'); $('aiBusActRep')?.classList.remove('active');">${esc(t('aiBusModeNew'))}</button>
+              <button type="button" class="bus-edit-pill ${aiBusState.importAction === 'replace' ? 'active' : ''}" id="aiBusActRep" onclick="aiBusState.importAction='replace'; aiBusState.replaceBusId='${esc(replaceTarget.id).replace(/'/g, '&#39;')}'; $('aiBusActRep')?.classList.add('active'); $('aiBusActNew')?.classList.remove('active');">${esc(t('aiBusModeReplace')(replaceTarget.name))}</button>
+            </div>` : '';
+
+          const dirsPreviewHtml = normalized.directions.map((dr, dIdx) => {
+            const linesSummaryHtml = (dr.lines || []).map(ln => {
+              const c = sanitizeBusHexColor(ln.color, 0);
+              const deps = ln.departures || [];
+              const samples = deps.slice(0, 8).map(x => `${x.time}${x.busType === 'large' ? '(大巴)' : ''}`).join(' ');
+              const stopsPreview = (ln.stops || []).map(s => formatCleanStopName(s.name)).join(' → ');
+              return `
+                <div style="margin-top:5px; padding:6px 8px; border-radius:9px; background:#F8FAFC; border-left:3px solid ${c};">
+                  <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; font-size:12px; font-weight:700; color:#0F172A;">
+                    <span style="display:inline-flex; align-items:center; gap:5px;">
+                      <span class="bus-line-dot" style="--line-color:${c}; width:7px; height:7px;"></span>
+                      <span>${esc(ln.name)}</span>
+                    </span>
+                    <span style="color:#64748B;">${(ln.stops || []).length} 站 · ${deps.length} 班</span>
+                  </div>
+                  ${stopsPreview ? `<div style="font-size:11px; color:#64748B; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(stopsPreview)}</div>` : ''}
+                  ${samples ? `<div style="font-size:11px; color:#475569; margin-top:2px; font-family:ui-monospace,monospace;">${esc(samples)}${deps.length > 8 ? ` … (+${deps.length - 8})` : ''}</div>` : ''}
+                </div>`;
+            }).join('');
             return `
-              <label class="ai-preview-item" style="cursor:pointer;">
-                <input type="checkbox" class="ai-bus-dir-pick" data-dir="${dirKey}" checked style="margin-top:3px;">
+              <label class="ai-preview-item" style="cursor:pointer; align-items:flex-start;">
+                <input type="checkbox" class="ai-bus-dir-pick" data-dir-idx="${dIdx}" checked style="margin-top:3px;">
                 <div style="flex:1; min-width:0;">
-                  <div style="font-weight:700; color:#0F172A;">
-                    ${emoji} ${esc(label)} · ${deps.length} 班
-                  </div>
-                  <div style="font-size:12px; color:#64748B; margin-top:2px;">
-                    紅線 ${redN} 班 · 綠線 ${greenN} 班 · 平日 ${wkN} / 假日 ${weN}${extras ? ` · ${extras}` : ''}（${esc(deps[0].time)} ~ ${esc(deps[deps.length - 1].time)}）
-                  </div>
-                  <div style="font-size:11.5px; color:#475569; margin-top:3px; font-family:ui-monospace,monospace;">
-                    ${esc(samples)}${deps.length > 10 ? ` … (+${deps.length - 10})` : ''}
-                  </div>
+                  <div style="font-weight:800; color:#0F172A; font-size:13px;">${esc(dr.label)}</div>
+                  ${linesSummaryHtml}
                 </div>
               </label>`;
-          };
+          }).join('');
 
           if (preview) {
             preview.innerHTML = `
               <div class="ai-preview-box">
-                <div style="font-size:12.5px; font-weight:700; color:#0F172A; margin-bottom:6px;">
-                  ${esc(normalized.routeName)}${normalized.validUntil ? ` · ${esc(t('busValidUntil')(normalized.validUntil.replace(/-/g, '/')))}` : ''}
+                <div style="font-size:13px; font-weight:800; color:#0F172A; margin-bottom:4px;">
+                  ${esc(normalized.name)}${normalized.validUntil ? ` · ${esc(t('busValidUntil')(normalized.validUntil.replace(/-/g, '/')))}` : ''}
                 </div>
                 <div style="font-size:12px; color:#475569; margin-bottom:8px;">
-                  ${esc(t('aiBusFoundSummary')(normalized.uphill.length, normalized.downhill.length))}
+                  ${esc(t('aiBusFoundSummary')(totals.dirCount, totals.lineCount, totals.depCount))}
                 </div>
-                ${renderDirPreview('uphill', '⛰️', '上山（往台積館）', normalized.uphill)}
-                ${renderDirPreview('downhill', '🏙️', '下山（往北校門口）', normalized.downhill)}
+                ${targetModeHtml}
+                ${dirsPreviewHtml}
               </div>`;
           }
           if (confirmBtn) confirmBtn.style.display = 'inline-flex';
@@ -15528,59 +15941,76 @@
 
       function confirmAiBusImport() {
         const p = aiBusState.parsed;
-        if (!p || (!p.uphill.length && !p.downhill.length)) return;
-        const checkedDirs = new Set(
-          Array.from(document.querySelectorAll('#aiBusResultPreview .ai-bus-dir-pick:checked'))
-            .map(el => el.dataset.dir)
-            .filter(Boolean)
-        );
-        if (!checkedDirs.size) return;
+        if (!p || !Array.isArray(p.directions) || !p.directions.length) return;
+        const pickedIndices = Array.from(document.querySelectorAll('#aiBusResultPreview .ai-bus-dir-pick:checked'))
+          .map(el => Number(el.dataset.dirIdx))
+          .filter(n => Number.isInteger(n) && n >= 0 && n < p.directions.length);
+        if (!pickedIndices.length) return;
 
-        const targetId = aiBusState.replaceBusId || busActiveRouteId || 'nthu_campus_bus';
-        const target = busSchedules.find(b => b.id === targetId && !b.deleted) || getCurrentBusRoute();
+        const selectedDirs = pickedIndices.map(i => JSON.parse(JSON.stringify(p.directions[i])));
         const now = Date.now();
-        let importedCount = 0;
+        let savedSys = null;
 
-        const nextUpDeps = checkedDirs.has('uphill') && p.uphill.length
-          ? (importedCount += p.uphill.length, p.uphill)
-          : target.directions.uphill.departures;
-        const nextDnDeps = checkedDirs.has('downhill') && p.downhill.length
-          ? (importedCount += p.downhill.length, p.downhill)
-          : target.directions.downhill.departures;
-
-        const updated = normalizeBusSchedule({
-          ...target,
-          routeName: p.routeName || target.routeName,
-          validUntil: p.validUntil || target.validUntil,
-          sourceNote: p.sourceNote || target.sourceNote,
-          updatedAt: now,
-          deleted: false,
-          directions: {
-            uphill: {
-              ...target.directions.uphill,
-              departures: nextUpDeps
-            },
-            downhill: {
-              ...target.directions.downhill,
-              departures: nextDnDeps
-            }
+        if (aiBusState.importAction === 'replace' && aiBusState.replaceBusId) {
+          const existingIdx = busSystems.findIndex(s => s.id === aiBusState.replaceBusId && !s.deleted);
+          if (existingIdx !== -1) {
+            const existing = busSystems[existingIdx];
+            // Preserve user's custom stop offsets when stop names match
+            const oldOffsetMap = new Map();
+            (existing.directions || []).forEach(dr => {
+              (dr.lines || []).forEach(ln => {
+                (ln.stops || []).forEach((st, sIdx) => {
+                  if (sIdx > 0 && st.offsetMin !== null && st.offsetMin !== undefined) {
+                    oldOffsetMap.set(formatCleanStopName(st.name), st.offsetMin);
+                  }
+                });
+              });
+            });
+            selectedDirs.forEach(dr => {
+              (dr.lines || []).forEach(ln => {
+                (ln.stops || []).forEach((st, sIdx) => {
+                  if (sIdx > 0 && (st.offsetMin === null || st.offsetMin === undefined)) {
+                    const savedOff = oldOffsetMap.get(formatCleanStopName(st.name));
+                    if (savedOff !== undefined) st.offsetMin = savedOff;
+                  }
+                });
+              });
+            });
+            savedSys = normalizeBusSystem({
+              ...existing,
+              name: p.name || existing.name,
+              validUntil: p.validUntil || existing.validUntil,
+              sourceNote: p.sourceNote || existing.sourceNote,
+              updatedAt: now,
+              deleted: false,
+              directions: selectedDirs
+            });
+            busSystems[existingIdx] = savedSys;
           }
-        });
-
-        const idx = busSchedules.findIndex(b => b.id === updated.id);
-        if (idx !== -1) busSchedules[idx] = updated;
-        else busSchedules.push(updated);
-        busActiveRouteId = updated.id;
-
-        if (!checkedDirs.has(busDirection)) {
-          busDirection = checkedDirs.has('uphill') ? 'uphill' : 'downhill';
         }
+
+        if (!savedSys) {
+          savedSys = normalizeBusSystem({
+            id: `sys_${now}_${Math.random().toString(36).slice(2, 6)}`,
+            name: p.name,
+            validUntil: p.validUntil,
+            sourceNote: p.sourceNote,
+            updatedAt: now,
+            deleted: false,
+            directions: selectedDirs
+          });
+          busSystems.push(savedSys);
+        }
+
+        busActiveSystemId = savedSys.id;
+        busActiveDirectionId = savedSys.directions[0]?.id || '';
+        const totals = countBusSystemTotals(savedSys);
 
         closeModal('aiBusImportModal');
         scheduleSubTab = 'bus';
         commitLocalChange();
         playSuccessChime();
-        showToast(`✅ ${t('aiBusImportedToast')(importedCount)}`, 'api');
+        showToast(`✅ ${t('aiBusImportedToast')(savedSys.name, totals.depCount)}`, 'api');
       }
 
       // Schedule Anti-Misoperation Horizontal Swipe Gesture (Timetable ⇄ Bus)
@@ -15649,23 +16079,35 @@
       }
 
       function renderTimetableView(container) {
-        const expiringBuses = getExpiringBusSchedules();
+        const expiringBuses = getExpiringBusSystems();
         const hasExpiredBus = expiringBuses.some(x => x.daysLeft < 0);
         const busDotHtml = expiringBuses.length > 0
           ? `<span class="schedule-tab-dot${hasExpiredBus ? ' is-expired' : ''}" aria-hidden="true"></span>`
           : '';
 
+        const hasBusSystems = getActiveBusSystems().length > 0;
         const rightActionsHtml = scheduleSubTab === 'bus'
-          ? `
-            <button type="button" class="btn btn-outlined sm schedule-action-btn" onclick="openBusTimetableModal()">
-              <span class="lbl-full">${esc(t('busTimetableBtnShort'))}</span>
-              <span class="lbl-short">${esc(t('busTimetableBtnShort'))}</span>
-            </button>
-            <button type="button" class="btn btn-ask-gemini sm schedule-action-btn" onclick="openAiBusImportModal()">
-              ${ICON.spark}
-              <span class="lbl-full">${esc(t('busAiImportBtn'))}</span>
-              <span class="lbl-short">${esc(t('busAiImportBtnShort'))}</span>
-            </button>`
+          ? (hasBusSystems
+              ? `
+                <button type="button" class="btn btn-outlined sm schedule-action-btn" onclick="openBusTimetableModal()">
+                  <span class="lbl-full">${esc(t('busTimetableBtnShort'))}</span>
+                  <span class="lbl-short">${esc(t('busTimetableBtnShort'))}</span>
+                </button>
+                <button type="button" class="btn btn-ask-gemini sm schedule-action-btn" onclick="openAiBusImportModal()">
+                  ${ICON.spark}
+                  <span class="lbl-full">${esc(t('busAiImportBtn'))}</span>
+                  <span class="lbl-short">${esc(t('busAiImportBtnShort'))}</span>
+                </button>`
+              : `
+                <button type="button" class="btn btn-outlined sm schedule-action-btn" onclick="openBusSystemEditorModal(null)">
+                  <span class="lbl-full">${esc(t('busAddSystemBtn'))}</span>
+                  <span class="lbl-short">${esc(t('busAddSystemBtn'))}</span>
+                </button>
+                <button type="button" class="btn btn-ask-gemini sm schedule-action-btn" onclick="openAiBusImportModal()">
+                  ${ICON.spark}
+                  <span class="lbl-full">${esc(t('busAiImportBtn'))}</span>
+                  <span class="lbl-short">${esc(t('busAiImportBtnShort'))}</span>
+                </button>`)
           : `
             <button type="button" class="btn btn-outlined sm schedule-action-btn" onclick="openTimeSlotsModal()">
               <span class="lbl-full">${esc(t('ttEditSlots'))}</span>
@@ -18315,7 +18757,7 @@
           notes: notes.filter(n => !n.isOptimistic),
           courses,
           timetableConfig,
-          busSchedules,
+          busSystems,
           exportedAt: new Date().toISOString()
         }, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob), a = document.createElement('a');
@@ -18331,8 +18773,8 @@
               notes = d.notes.filter(n => n && !n.isOptimistic).map(normalizeNote);
               if (Array.isArray(d.courses)) courses = d.courses.filter(Boolean).map((c, i) => normalizeCourse(c, i));
               if (d.timetableConfig && typeof d.timetableConfig === 'object') timetableConfig = normalizeTimetableConfig(d.timetableConfig);
-              if (Array.isArray(d.busSchedules)) busSchedules = d.busSchedules.filter(Boolean).map((b, i) => normalizeBusSchedule(b, i));
-              ensureDefaultBusSchedule();
+              if (Array.isArray(d.busSystems)) busSystems = d.busSystems.filter(Boolean).map((s, i) => normalizeBusSystem(s, i));
+              else if (Array.isArray(d.busSchedules)) busSystems = migrateLegacyBusSchedulesToSystems(d.busSchedules);
               commitLocalChange();
               showToast('✅ Imported', 'api');
             }
@@ -22152,22 +22594,24 @@
           lines.push('(No courses configured in timetable yet)');
         }
 
-        const activeBuses = typeof getActiveBusSchedules === 'function' ? getActiveBusSchedules() : [];
+        const activeBuses = typeof getActiveBusSystems === 'function' ? getActiveBusSystems() : [];
         if (activeBuses.length) {
-          lines.push(`[Saved Bus Schedules (${activeBuses.length})]:`);
-          activeBuses.forEach((b, idx) => {
+          lines.push(`[Saved Bus Systems (${activeBuses.length})]:`);
+          activeBuses.forEach((sys, idx) => {
             const fmtDeps = (deps) => (deps || []).map(d => {
-              const tags = [d.line, d.dayType];
+              const tags = [d.dayType];
               if (d.busType === 'large') tags.push('large-coach');
               if (Array.isArray(d.excludeDays) && d.excludeDays.length) tags.push(`excl:${d.excludeDays.join('/')}`);
               if (d.note) tags.push(d.note);
               return `${d.time}(${tags.join('|')})`;
             }).join(', ');
-            const up = b.directions?.uphill;
-            const dn = b.directions?.downhill;
-            lines.push(`${idx + 1}. route="${b.routeName}"${b.validUntil ? ` | validUntil=${b.validUntil}` : ''}${b.sourceNote ? ` | note="${b.sourceNote}"` : ''}`);
-            if (up) lines.push(`   - uphill(${up.label}, origin=${up.origin}): [${fmtDeps(up.departures) || 'empty'}]`);
-            if (dn) lines.push(`   - downhill(${dn.label}, origin=${dn.origin}): [${fmtDeps(dn.departures) || 'empty'}]`);
+            lines.push(`${idx + 1}. system="${sys.name}"${sys.validUntil ? ` | validUntil=${sys.validUntil}` : ''}${sys.sourceNote ? ` | note="${sys.sourceNote}"` : ''}`);
+            (sys.directions || []).forEach(dir => {
+              (dir.lines || []).forEach(ln => {
+                const stopsStr = (ln.stops || []).map(st => st.name).join(' → ');
+                lines.push(`   - [${dir.label} / ${ln.name}] stops=(${stopsStr}) | deps=[${fmtDeps(ln.departures) || 'empty'}]`);
+              });
+            });
           });
         }
 
