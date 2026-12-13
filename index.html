@@ -15673,7 +15673,16 @@
         }
       }
 
-      async function fetchGeminiStructuredImportWithFallback({ apiKey, preferredModel, parts, logTag }) {
+      async function fetchGeminiStructuredImportWithFallback({
+        apiKey,
+        preferredModel,
+        parts,
+        logTag,
+        useJsonMime = true,
+        maxOutputTokens = 8192,
+        temperature = 0.1,
+        maxTokensErrorMessage = ''
+      }) {
         const candidates = [];
         const addC = (m) => {
           const c = String(m || '').replace(/^models\//, '').trim();
@@ -15686,7 +15695,16 @@
         let lastErr = null;
         for (const model of candidates) {
           try {
-            return await fetchGeminiStructuredImport({ apiKey, model, parts, logTag });
+            return await fetchGeminiStructuredImport({
+              apiKey,
+              model,
+              parts,
+              logTag,
+              useJsonMime,
+              maxOutputTokens,
+              temperature,
+              maxTokensErrorMessage
+            });
           } catch (err) {
             lastErr = err;
             const msg = String(err?.message || '');
@@ -15701,49 +15719,266 @@
         throw lastErr || new Error(t('webSearchQuotaExhausted'));
       }
 
-      function normalizeParsedUniversalBusSystem(parsed, fallbackNote = '') {
-        let obj = parsed;
-        if (Array.isArray(parsed)) {
-          obj = parsed[0] && typeof parsed[0] === 'object' && Array.isArray(parsed[0].directions)
-            ? parsed[0]
-            : { name: parsed[0]?.name || parsed[0]?.routeName || '公車路線', directions: parsed };
+      const BUS_MAX_TOKENS_ERR_MSG = '班表內容過於龐大導致輸出被截斷，建議將圖片分批（例如分開上傳平日／假日或上山／下山）匯入';
+
+      function extractOuterJsonSlice(text) {
+        const s = String(text || '');
+        const startIdx = s.search(/[\{\[]/);
+        if (startIdx === -1) return '';
+        const openCh = s[startIdx];
+        const closeCh = openCh === '{' ? '}' : ']';
+        let depth = 0;
+        let inStr = false;
+        let escaped = false;
+        for (let i = startIdx; i < s.length; i++) {
+          const ch = s[i];
+          if (inStr) {
+            if (escaped) {
+              escaped = false;
+            } else if (ch === '\\') {
+              escaped = true;
+            } else if (ch === '"') {
+              inStr = false;
+            }
+            continue;
+          }
+          if (ch === '"') {
+            inStr = true;
+          } else if (ch === openCh) {
+            depth++;
+          } else if (ch === closeCh) {
+            depth--;
+            if (depth === 0) return s.slice(startIdx, i + 1);
+          }
+        }
+        const fallbackEnd = Math.max(s.lastIndexOf('}'), s.lastIndexOf(']'));
+        return fallbackEnd >= startIdx ? s.slice(startIdx, fallbackEnd + 1) : '';
+      }
+
+      function escapeControlCharsInsideStrings(jsonStr) {
+        let out = '';
+        let inStr = false;
+        let escaped = false;
+        for (let i = 0; i < jsonStr.length; i++) {
+          const ch = jsonStr[i];
+          const code = jsonStr.charCodeAt(i);
+          if (inStr) {
+            if (escaped) {
+              out += ch;
+              escaped = false;
+            } else if (ch === '\\') {
+              out += ch;
+              escaped = true;
+            } else if (ch === '"') {
+              out += ch;
+              inStr = false;
+            } else if (ch === '\n') {
+              out += '\\n';
+            } else if (ch === '\r') {
+              out += '\\r';
+            } else if (ch === '\t') {
+              out += '\\t';
+            } else if (code < 0x20 || code === 0x7F) {
+              // Strip illegal invisible control chars inside JSON string
+            } else {
+              out += ch;
+            }
+          } else {
+            if (ch === '"') {
+              inStr = true;
+              out += ch;
+            } else if ((code < 0x20 && ch !== '\n' && ch !== '\r' && ch !== '\t') || code === 0x7F) {
+              // Strip illegal control chars outside strings
+            } else {
+              out += ch;
+            }
+          }
+        }
+        return out;
+      }
+
+      function stripTrailingCommasOutsideStrings(jsonStr) {
+        let prev = jsonStr;
+        for (let pass = 0; pass < 4; pass++) {
+          const next = prev.replace(/,(\s*[}\]])/g, '$1');
+          if (next === prev) break;
+          prev = next;
+        }
+        return prev;
+      }
+
+      function safeParseAIJson(text, meta = null) {
+        const finishReason = meta?.finishReason || meta?.candidates?.[0]?.finishReason;
+        if (finishReason === 'MAX_TOKENS') {
+          throw new Error(BUS_MAX_TOKENS_ERR_MSG);
+        }
+
+        let cleaned = String(text || '')
+          .replace(/^\uFEFF/, '')
+          .replace(/[\u200B-\u200D\uFEFF]/g, '')
+          .replace(/```(?:json)?\s*/gi, '')
+          .replace(/```/g, '')
+          .trim();
+
+        const slice = extractOuterJsonSlice(cleaned);
+        if (!slice) {
+          throw new Error(`模型未回傳有效 JSON：${String(text || '').slice(0, 120)}`);
+        }
+
+        let candidate = stripTrailingCommasOutsideStrings(escapeControlCharsInsideStrings(slice));
+        try {
+          return JSON.parse(candidate);
+        } catch (firstErr) {
+          // Secondary defensive repair for occasional single-quoted or unquoted keys (prevents Safari "Property name must be a string literal")
+          try {
+            const repaired = stripTrailingCommasOutsideStrings(
+              candidate
+                .replace(/[\u201C\u201D]/g, '"')
+                .replace(/([{,]\s*)'([^'\\]+)'(\s*:)/g, '$1"$2"$3')
+                .replace(/([{,]\s*)([A-Za-z_$][A-Za-z0-9_$]*)(\s*:)/g, '$1"$2"$3')
+            );
+            return JSON.parse(repaired);
+          } catch (_) {
+            const msg = String(firstErr?.message || 'JSON 格式無效');
+            throw new Error(`AI 回傳 JSON 解析失敗（${msg}），建議重新解析或將圖片分批匯入。`);
+          }
+        }
+      }
+
+      function parseCompactDeparture(entry, dayType) {
+        if (entry && typeof entry === 'object') {
+          const rawTime = String(entry.time || '').trim();
+          const mObj = rawTime.match(/^(\d{1,2}):(\d{2})$/);
+          if (!mObj) return null;
+          const hh = parseInt(mObj[1], 10);
+          const mm = parseInt(mObj[2], 10);
+          if (hh < 0 || hh > 23 || mm < 0 || mm > 59) return null;
+          return {
+            time: `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`,
+            dayType: normalizeBusDayType(entry.dayType || dayType),
+            busType: normalizeBusVehicleType(entry.busType || 'normal'),
+            excludeDays: normalizeBusExcludeDays(entry.excludeDays),
+            note: String(entry.note || '').trim()
+          };
+        }
+        const parts = String(entry || '').split('|').map(s => s.trim()).filter(Boolean);
+        const time = parts[0] || '';
+        const tmMatch = time.match(/^(\d{1,2}):(\d{2})$/);
+        if (!tmMatch) return null;
+        const hh = parseInt(tmMatch[1], 10);
+        const mm = parseInt(tmMatch[2], 10);
+        if (hh < 0 || hh > 23 || mm < 0 || mm > 59) return null;
+        const normalizedTime = time.padStart(5, '0');
+        let busType = 'normal';
+        let excludeDays = [];
+        const notes = [];
+        for (let i = 1; i < parts.length; i++) {
+          const token = parts[i];
+          if (token.toUpperCase() === 'L') {
+            busType = 'large';
+          } else if (/^x[0-6](,[0-6])*$/i.test(token)) {
+            excludeDays = Array.from(new Set(token.slice(1).split(',').map(Number))).sort((a, b) => a - b);
+          } else {
+            notes.push(token);
+          }
+        }
+        return {
+          time: normalizedTime,
+          dayType,
+          busType,
+          excludeDays,
+          note: notes.join(' · ')
+        };
+      }
+
+      function expandCompactBusPayload(raw, fallbackNote = '') {
+        let obj = raw;
+        if (Array.isArray(raw)) {
+          obj = raw[0] && typeof raw[0] === 'object' && (Array.isArray(raw[0].dirs) || Array.isArray(raw[0].directions))
+            ? raw[0]
+            : { name: raw[0]?.name || raw[0]?.routeName || '公車路線', dirs: raw };
         }
         if (!obj || typeof obj !== 'object') return null;
 
-        // If AI returned universal directions array
-        if (Array.isArray(obj.directions) && obj.directions.length) {
-          const norm = normalizeBusSystem({
+        const rawDirs = Array.isArray(obj.dirs) && obj.dirs.length
+          ? obj.dirs
+          : (Array.isArray(obj.directions) && obj.directions.length ? obj.directions : null);
+
+        if (rawDirs) {
+          const expandLineDepartures = (ln) => {
+            const expanded = [];
+            if (Array.isArray(ln?.wd)) {
+              ln.wd.forEach(entry => {
+                const dep = parseCompactDeparture(entry, 'weekday');
+                if (dep) expanded.push(dep);
+              });
+            }
+            if (Array.isArray(ln?.we)) {
+              ln.we.forEach(entry => {
+                const dep = parseCompactDeparture(entry, 'weekend');
+                if (dep) expanded.push(dep);
+              });
+            }
+            if (Array.isArray(ln?.dy)) {
+              ln.dy.forEach(entry => {
+                const dep = parseCompactDeparture(entry, 'daily');
+                if (dep) expanded.push(dep);
+              });
+            }
+            if (Array.isArray(ln?.departures) && ln.departures.length) {
+              expanded.push(...normalizeBusLineDepartures(ln.departures));
+            } else if (!expanded.length && Array.isArray(ln?.times) && ln.times.length) {
+              ln.times.forEach(entry => {
+                const dep = parseCompactDeparture(entry, normalizeBusDayType(ln?.dayType || 'weekday'));
+                if (dep) expanded.push(dep);
+              });
+            }
+            return normalizeBusLineDepartures(expanded);
+          };
+
+          const directions = rawDirs.map((d, dIdx) => {
+            const rawLines = Array.isArray(d?.lines) && d.lines.length
+              ? d.lines
+              : [{
+                  name: d?.lineName || '主線',
+                  color: d?.color || d?.lineName,
+                  stops: d?.stops,
+                  wd: d?.wd,
+                  we: d?.we,
+                  dy: d?.dy,
+                  departures: d?.departures,
+                  times: d?.times
+                }];
+            return {
+              id: `dir_${dIdx + 1}`,
+              label: String(d?.label || d?.direction || `方向 ${dIdx + 1}`).trim(),
+              lines: rawLines.map((ln, lIdx) => ({
+                id: `line_${lIdx + 1}`,
+                name: String(ln?.name || `路線 ${lIdx + 1}`).trim(),
+                color: sanitizeBusHexColor(ln?.color || ln?.name, lIdx),
+                stops: normalizeBusStops(ln?.stops),
+                departures: expandLineDepartures(ln)
+              }))
+            };
+          });
+
+          return normalizeBusSystem({
             id: `sys_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
             name: String(obj.name || obj.routeName || '').trim() || '公車路線',
             validUntil: obj.validUntil || '',
             sourceNote: String(obj.sourceNote || fallbackNote || '').trim(),
-            directions: obj.directions.map((d, dIdx) => ({
-              id: `dir_${dIdx + 1}`,
-              label: String(d?.label || d?.direction || `方向 ${dIdx + 1}`).trim(),
-              lines: Array.isArray(d?.lines) && d.lines.length
-                ? d.lines.map((ln, lIdx) => ({
-                    id: `line_${lIdx + 1}`,
-                    name: String(ln?.name || `路線 ${lIdx + 1}`).trim(),
-                    color: sanitizeBusHexColor(ln?.color || ln?.name, lIdx),
-                    stops: normalizeBusStops(ln?.stops),
-                    departures: normalizeBusLineDepartures(ln?.departures || ln?.times || [])
-                  }))
-                : [{
-                    id: 'line_1',
-                    name: String(d?.lineName || '主線').trim(),
-                    color: sanitizeBusHexColor(d?.color || d?.lineName, dIdx),
-                    stops: normalizeBusStops(d?.stops),
-                    departures: normalizeBusLineDepartures(d?.departures || d?.times || [])
-                  }]
-            }))
+            directions
           });
-          return norm;
         }
 
         // Fallback if AI returned a flat/legacy structure
         const migrated = migrateLegacyBusSchedulesToSystems([{ ...obj, sourceNote: obj.sourceNote || fallbackNote }]);
         if (migrated.length) return migrated[0];
         return null;
+      }
+
+      function normalizeParsedUniversalBusSystem(parsed, fallbackNote = '') {
+        return expandCompactBusPayload(parsed, fallbackNote);
       }
 
       function countBusSystemTotals(sys) {
@@ -15802,13 +16037,13 @@
           if (mode === 'url') {
             const searchPrompt = `請使用 Google 搜尋查詢以下公車、校車或接駁車時刻表網址或關鍵字，完整列出：
 1. 路線／公車系統名稱，以及所有行駛方向（例如去程／回程、往 A／往 B、環狀線等）
-2. 每個方向下的分支路線名稱（如主線、支線、顏色線、區間車）、依序沿途停靠站點（若有預估車程分鐘請一併列出）
-3. 每個分支所有 24 小時制發車時刻（HH:mm），標明平日或假日、是否大巴士/遊覽車、以及特殊星期停駛規則（如週五不開）或備註
+2. 每個方向下的分支路線名稱（如主線、支線、顏色線、區間車）、依序沿途停靠站點
+3. 每個分支所有 24 小時制發車時刻（HH:mm），標明平日、假日或每日、是否大巴士/遊覽車、以及特殊星期停駛規則（如週五停駛）或備註
 4. 時刻表適用期間或有效期限：\n${urlOrKw}`;
             const searchRes = await executeWebSearchProxy(urlOrKw, {
               promptText: searchPrompt,
-              maxOutputTokens: 2400,
-              timeoutMs: 22000
+              maxOutputTokens: 4096,
+              timeoutMs: 24000
             });
             if (!searchRes.ok) {
               throw new Error(searchRes.error || '聯網查詢失敗');
@@ -15819,22 +16054,25 @@
               : urlOrKw;
           }
 
-          const prompt = `你是通用型公車、大學校車與接駁車時刻表解析引擎，適用於全球任何學校校車、市區公車與客運。請將輸入資料（圖片、PDF、網頁搜尋結果或純文字）完整萃取為標準 4 層結構化 JSON。
-今天日期是 ${todayStr()}。
-請只輸出純 JSON（不可加任何額外說明文字），格式如下：
-{"name":"系統或路線名稱","validUntil":"YYYY-MM-DD 或空字串","sourceNote":"來源或適用學期備註","directions":[{"label":"方向名稱（例如：去程 往校區）","lines":[{"name":"分支名稱（例如：主線／直達車／紅線）","color":"#3B82F6","stops":[{"name":"起點站名","offsetMin":0},{"name":"中途站名","offsetMin":null},{"name":"終點站名","offsetMin":null}],"departures":[{"time":"07:30","dayType":"weekday","busType":"normal","excludeDays":[],"note":""},{"time":"17:10","dayType":"weekday","busType":"large","excludeDays":[5],"note":"週五停駛"}]}]}]}
-規則：
-1. 請完全依據輸入資料中的真實名稱命名 name、direction.label、line.name 與 stops，切勿編造不存在的學校或站名。若無區分分支，line.name 可填「主線」或該路線編號；若只有單向／環狀線，directions 陣列放 1 個項目即可。
-2. color：請自動對應線別語意給予高對比 HEX 顏色（如紅線 "#EF4444"、綠線 "#10B981"、藍線 "#3B82F6"、橘／黃線 "#F59E0B"、紫線 "#8B5CF6"）；無特定顏色則依序配發高對比色（如 "#3B82F6"、"#10B981"、"#EF4444"、"#F59E0B"）。
-3. stops：依行駛順序列出站點陣列。第一站 offsetMin 必為 0；後續站點若資料有明確車程分鐘數請填整數，否則填 null。若輸入未列出中途站點，至少填入起點與終點站名。
-4. departures：每條分支只放屬於該分支的班次：
-   - time：全部轉為 24 小時制 "HH:mm"（如 "07:30"、"13:05"）；若原文為區間班距（如 08:00-10:00 每20分一班），請展開為具體時刻。
-   - dayType：僅允許 "weekday"（平日）、"weekend"（假日／週六日）或 "daily"（每日）。
-   - busType：標註大巴、大巴士、遊覽車、大型車填 "large"；其餘填 "normal"。
-   - excludeDays：整數陣列（0=週日, 1=週一, 2=週二, 3=週三, 4=週四, 5=週五, 6=週六），無排除日填 []。
-   - note：簡短備註文字，無則 ""。
-5. validUntil：若有註明有效期限或學期結束日，轉為 "YYYY-MM-DD"；否則 ""。
-6. 請輸出緊湊單行 JSON。`;
+          const prompt = `你是通用型公車、大學校車與接駁車時刻表解析引擎，適用於全球任何學校校車、市區公車與客運。今天日期是 ${todayStr()}。
+請將輸入資料完整萃取為「極致壓縮單行 JSON（Compact Wire Format）」。
+嚴格禁止任何 Markdown 圍欄、任何縮排、換行、多餘空白與額外說明文字，必須只輸出單行純 JSON，格式如下：
+{"name":"系統名稱","validUntil":"YYYY-MM-DD或空字串","dirs":[{"label":"方向名稱","lines":[{"name":"路線名","color":"#10B981","stops":["起點站","站2","終點站"],"wd":["07:30","07:50|L","08:10|x5|週五停駛"],"we":["09:00","10:00"],"dy":[]}]}]}
+壓縮規則：
+1. 請完全依據輸入資料的真實名稱填寫 name、label、lines[].name 與 stops，切勿編造不存在的學校或站名；無分支時 line.name 填「主線」，單向／環狀線則 dirs 只放 1 項。
+2. color：依線別語意給高對比 HEX 色碼（如紅線 "#EF4444"、綠線 "#10B981"、藍線 "#3B82F6"、橘／黃線 "#F59E0B"、紫線 "#8B5CF6"）；無特定顏色依序配發高對比 HEX。
+3. stops：只需輸出依行駛順序排列的站名純字串陣列（如 ["起點站","站2","終點站"]），無需任何物件或分鐘欄位；若資料未列中途站，至少填起點與終點站名。
+4. 班次壓縮陣列（每條線只放屬於該線的班次，嚴禁展開為物件）：
+   - wd：平日（weekday）班次字串陣列
+   - we：假日／週六日（weekend）班次字串陣列
+   - dy：每日（daily）班次字串陣列（無則填 []）
+   - 一般普通車直接寫 4 碼 24 小時制 "HH:mm"（例如 "08:10"）；若原文為固定班距區間（如 08:00-10:00 每20分一班），請展開為具體 "HH:mm"。
+   - 僅在有特殊屬性時於時間後方用 "|" 附加極簡標記：
+     * "|L"：代表大巴士／遊覽車／大型車
+     * "|x5"：代表特定星期停駛（數字 0=日、1=一、2=二、3=三、4=四、5=五、6=六，可多選如 "|x5,6"）
+     * 其餘文字（如 "|週五停駛"、"|寒暑假停駛"）：直接作為該班次備註
+5. validUntil：有註明適用期限或學期結束日轉為 "YYYY-MM-DD"，否則 ""。
+6. 嚴格遵守標準 JSON 語法（所有鍵名與字串一律使用雙引號，不可出現結尾逗號），禁止換行縮排與任何說明文字。`;
 
           const parts = [{ text: prompt }];
           if (mode === 'file' && aiBusState.fileBase64) {
@@ -15850,17 +16088,15 @@
             apiKey,
             preferredModel: getStoredModel('chat'),
             parts,
-            logTag: 'BusImport'
+            logTag: 'BusImport',
+            useJsonMime: mode !== 'url',
+            maxOutputTokens: 8192,
+            temperature: 0.1,
+            maxTokensErrorMessage: BUS_MAX_TOKENS_ERR_MSG
           });
 
-          const cleaned = rawOutput.replace(/```json|```/gi, '').trim();
-          const startIdx = cleaned.search(/[\{\[]/);
-          const endIdx = Math.max(cleaned.lastIndexOf('}'), cleaned.lastIndexOf(']'));
-          if (startIdx === -1 || endIdx === -1 || endIdx < startIdx) {
-            throw new Error(`模型未回傳 JSON：${rawOutput.slice(0, 120)}`);
-          }
-          const parsed = JSON.parse(cleaned.slice(startIdx, endIdx + 1));
-          const normalized = normalizeParsedUniversalBusSystem(parsed, webSourceHint || aiBusState.fileName || '');
+          const parsed = safeParseAIJson(rawOutput);
+          const normalized = expandCompactBusPayload(parsed, webSourceHint || aiBusState.fileName || '');
           const totals = countBusSystemTotals(normalized);
 
           if (!normalized || (totals.depCount === 0 && totals.lineCount === 0)) {
@@ -16777,40 +17013,57 @@
         return handleImportImageFile(file, 'timetable');
       }
 
-      async function fetchGeminiStructuredImport({ apiKey, model, parts, logTag }) {
+      async function fetchGeminiStructuredImport({
+        apiKey,
+        model,
+        parts,
+        logTag,
+        useJsonMime = true,
+        maxOutputTokens = 8192,
+        temperature = 0.1,
+        maxTokensErrorMessage = ''
+      }) {
         const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
         const isThinkingPreviewModel = /(thinking|preview|gemini-2\.5|gemini-3)/i.test(String(model || ''));
-        const buildGenerationConfig = (includeThinking) => {
+        const buildGenerationConfig = (includeThinking, includeJsonMime) => {
           const cfg = {
-            temperature: 0.1,
-            maxOutputTokens: 8192,
-            responseMimeType: 'application/json'
+            temperature,
+            maxOutputTokens
           };
+          if (includeJsonMime) {
+            cfg.responseMimeType = 'application/json';
+          }
           if (includeThinking) {
             cfg.thinkingConfig = { thinkingBudget: 512 };
           }
           return cfg;
         };
 
-        const sendRequest = async (includeThinking) => {
+        const sendRequest = async (includeThinking, includeJsonMime) => {
           const res = await fetch(endpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               contents: [{ role: 'user', parts }],
-              generationConfig: buildGenerationConfig(includeThinking)
+              generationConfig: buildGenerationConfig(includeThinking, includeJsonMime)
             })
           });
           const data = await res.json().catch(() => ({}));
           return { res, data };
         };
 
-        let { res, data } = await sendRequest(isThinkingPreviewModel);
+        let { res, data } = await sendRequest(isThinkingPreviewModel, useJsonMime);
 
         // 若該模型端點不支援 thinkingConfig 回傳 400，自動移除該欄位重試一次
         if (!res.ok && res.status === 400 && isThinkingPreviewModel) {
           console.warn(`[${logTag} AI] 400 with thinkingConfig, retrying without thinkingConfig...`, data);
-          ({ res, data } = await sendRequest(false));
+          ({ res, data } = await sendRequest(false, useJsonMime));
+        }
+
+        // 若特定模型不支援 responseMimeType 回傳 400，自動降級為純文字 JSON 再試一次
+        if (!res.ok && res.status === 400 && useJsonMime) {
+          console.warn(`[${logTag} AI] 400 with responseMimeType, retrying without responseMimeType...`, data);
+          ({ res, data } = await sendRequest(false, false));
         }
 
         if (!res.ok) {
@@ -16825,7 +17078,9 @@
         const finishReason = data?.candidates?.[0]?.finishReason;
         if (finishReason === 'MAX_TOKENS') {
           console.error(`[${logTag} MAX_TOKENS Truncated]`, data);
-          throw new Error('輸出超過長度上限被截斷（MAX_TOKENS）');
+          throw new Error(maxTokensErrorMessage || (logTag === 'BusImport'
+            ? BUS_MAX_TOKENS_ERR_MSG
+            : '輸出超過長度上限被截斷（MAX_TOKENS）'));
         }
 
         // 過濾掉思考模型的 thought part，只取最終文字輸出
