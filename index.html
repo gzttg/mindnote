@@ -6005,7 +6005,8 @@
       }
       .schedule-topbar {
         display: flex; align-items: center; justify-content: space-between;
-        flex-wrap: nowrap; gap: 10px; margin-bottom: 10px;
+        flex-wrap: wrap; gap: 8px; margin-bottom: 10px;
+        width: 100%; max-width: 100%; box-sizing: border-box;
       }
       .schedule-seg-tabs {
         display: inline-flex; align-items: center; gap: 2px;
@@ -6033,7 +6034,8 @@
       .schedule-tab-dot.is-expired { background: #EF4444; }
       .schedule-actions {
         display: inline-flex; align-items: center; gap: 6px;
-        flex-wrap: nowrap; flex-shrink: 0;
+        flex-wrap: wrap; justify-content: flex-end;
+        max-width: 100%; min-width: 0; margin-left: auto;
       }
       .schedule-action-btn {
         height: 34px !important; min-height: 34px !important;
@@ -6097,7 +6099,8 @@
       /* Universal Dynamic Bus Tracker Layout */
       .bus-tracker-shell {
         display: flex; flex-direction: column; gap: 12px;
-        max-width: 920px; margin: 0 auto; padding-bottom: 28px;
+        width: 100%; max-width: 920px; margin: 0 auto; padding-bottom: 28px;
+        box-sizing: border-box;
       }
 
       /* Empty State Onboarding Card (0 Systems) */
@@ -6614,6 +6617,36 @@
         background: #F8FAFC; border: 1px solid #E2E8F0;
         display: flex; flex-direction: column; gap: 10px;
       }
+      .bus-ed-sys-bar {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 8px; flex-wrap: wrap;
+        padding: 9px 11px; border-radius: 13px;
+        background: #F8FAFC; border: 1px solid #E2E8F0;
+      }
+      .bus-ed-sys-pills {
+        display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+        flex: 1 1 auto; min-width: 0;
+      }
+      .bus-ed-merge-btn {
+        height: 29px; padding: 0 10px; border-radius: 8px;
+        border: 1px solid #FDE68A; background: #FFFBEB; color: #92400E;
+        font-size: 12px; font-weight: 700; cursor: pointer;
+        display: inline-flex; align-items: center; gap: 4px;
+        white-space: nowrap; transition: all .14s ease;
+      }
+      .bus-ed-merge-btn:hover { background: #FEF3C7; border-color: #FCD34D; }
+      .ai-bus-warn-box {
+        display: flex; align-items: flex-start; gap: 8px;
+        padding: 9px 11px; border-radius: 11px; margin-bottom: 8px;
+        background: #FFFBEB; border: 1px solid #FDE68A; color: #92400E;
+        font-size: 12px; line-height: 1.5; font-weight: 500;
+      }
+      .ai-bus-summary-lines {
+        display: flex; flex-direction: column; gap: 3px;
+        padding: 7px 10px; border-radius: 10px; margin-bottom: 8px;
+        background: #F8FAFC; border: 1px solid #E2E8F0;
+        font-size: 12px; color: #334155; font-weight: 600;
+      }
       .bus-ed-tabs {
         display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
       }
@@ -6715,13 +6748,13 @@
 
       @media (max-width: 768px) {
         .schedule-topbar {
-          gap: 6px; margin-bottom: 8px;
+          gap: 6px; margin-bottom: 8px; flex-wrap: wrap;
         }
         .schedule-seg-btn {
           height: 28px; padding: 0 9px; font-size: 12px; gap: 4px;
         }
         .schedule-seg-btn .seg-sub { display: none; }
-        .schedule-actions { gap: 4px; }
+        .schedule-actions { gap: 5px; flex-wrap: wrap; }
         .schedule-action-btn {
           height: 30px !important; min-height: 30px !important;
           padding: 0 8px !important; font-size: 12px !important; border-radius: 8px !important;
@@ -8163,9 +8196,16 @@
           aiBusParseBtn: '開始 AI 解析',
           aiBusParsing: 'AI 解析班表中…',
           aiBusSearching: '正在透過 Google 聯網查詢班表…',
-          aiBusConfirmBtn: '確認建立路線',
-          aiBusModeNew: '新增為獨立路線系統',
-          aiBusModeReplace: name => `更新並覆蓋「${name}」`,
+          busSaveRouteBtn: '儲存路線',
+          busAddNewSystemBtn: '+ 新增系統',
+          busMergeDupBtn: '⇄ 合併重複系統',
+          busMergedToast: n => `已合併為 ${n} 套獨立路線系統`,
+          aiBusConfirmBtn: '確認匯入路線',
+          aiBusModeNew: '建立為新路線系統',
+          aiBusModeMerge: name => `合併至「${name}」（推薦）`,
+          aiBusModeReplace: name => `合併至「${name}」`,
+          aiBusWarnSingleLine: '偵測到此 PDF／圖片僅歸類為單一「主線」，若原表有不同顏色分支（如紅線／綠線），建議改上傳裁切清晰的圖片截圖，或於匯入後點擊 ⚙ 手動微調。',
+          aiBusWarnZeroTrips: '部分分支解析出 0 班次，建議檢查原檔清晰度或匯入後點擊時刻表補填。',
           aiBusFoundSummary: (dN, lN, tN) => `解析完成：${dN} 個方向 · ${lN} 條分支 · 共 ${tN} 班次`,
           aiBusImportedToast: (name, n) => `已寫入「${name}」（共 ${n} 班次）`,
           webSearchQuotaExhausted: '所有可用模型的免費聯網配額暫時已達上限，請稍後再試',
@@ -8530,9 +8570,16 @@
           aiBusParseBtn: '开始 AI 解析',
           aiBusParsing: 'AI 解析班表中…',
           aiBusSearching: '正在通过 Google 联网查询班表…',
-          aiBusConfirmBtn: '确认建立路线',
-          aiBusModeNew: '新增为独立路线系统',
-          aiBusModeReplace: name => `更新并覆盖“${name}”`,
+          busSaveRouteBtn: '保存路线',
+          busAddNewSystemBtn: '+ 新增系统',
+          busMergeDupBtn: '⇄ 合并重复系统',
+          busMergedToast: n => `已合并为 ${n} 套独立路线系统`,
+          aiBusConfirmBtn: '确认导入路线',
+          aiBusModeNew: '建立为新路线系统',
+          aiBusModeMerge: name => `合并至“${name}”（推荐）`,
+          aiBusModeReplace: name => `合并至“${name}”`,
+          aiBusWarnSingleLine: '检测到此 PDF／图片仅归类为单一“主线”，若原表有不同颜色分支（如红线／绿线），建议改上传裁切清晰的图片截图，或于导入后点击 ⚙ 手动微调。',
+          aiBusWarnZeroTrips: '部分分支解析出 0 班次，建议检查原档清晰度或导入后点击时刻表补填。',
           aiBusFoundSummary: (dN, lN, tN) => `解析完成：${dN} 个方向 · ${lN} 条分支 · 共 ${tN} 班次`,
           aiBusImportedToast: (name, n) => `已写入“${name}”（共 ${n} 班次）`,
           webSearchQuotaExhausted: '所有可用模型的免费联网配额暂时已达上限，请稍后再试',
@@ -8897,9 +8944,16 @@
           aiBusParseBtn: 'Parse with AI',
           aiBusParsing: 'Parsing bus schedule…',
           aiBusSearching: 'Searching official schedule via Google…',
-          aiBusConfirmBtn: 'Save Bus Route',
-          aiBusModeNew: 'Add as new route system',
-          aiBusModeReplace: name => `Replace & update "${name}"`,
+          busSaveRouteBtn: 'Save Route',
+          busAddNewSystemBtn: '+ New System',
+          busMergeDupBtn: '⇄ Merge Duplicates',
+          busMergedToast: n => `Merged into ${n} route system(s)`,
+          aiBusConfirmBtn: 'Confirm Import',
+          aiBusModeNew: 'Create as new system',
+          aiBusModeMerge: name => `Merge into "${name}" (Recommended)`,
+          aiBusModeReplace: name => `Merge into "${name}"`,
+          aiBusWarnSingleLine: 'Only a single generic line was detected from this PDF/image. If the timetable uses colors for multiple lines, try uploading a cropped screenshot or adjust via ⚙ after import.',
+          aiBusWarnZeroTrips: 'One or more parsed lines have 0 trips. You can re-scan a clearer crop or add trips manually in Timetable.',
           aiBusFoundSummary: (dN, lN, tN) => `Parsed: ${dN} direction(s) · ${lN} line(s) · ${tN} trips`,
           aiBusImportedToast: (name, n) => `Saved "${name}" (${n} trips)`,
           webSearchQuotaExhausted: 'Free web search quota is temporarily exhausted across all available models. Please try again later.',
@@ -14631,8 +14685,8 @@
             </div>`;
         }).join('');
 
-        // Multi-System Switcher (> 1 systems)
-        const sysBarHtml = activeSystems.length > 1 ? `
+        // Multi-System Switcher (>= 2 systems only; hidden when <= 1 system)
+        const sysBarHtml = activeSystems.length >= 2 ? `
           <div class="bus-sys-bar">
             <div class="bus-sys-scroll" role="tablist" aria-label="Bus Systems">
               ${activeSystems.map(s => {
@@ -14646,8 +14700,7 @@
               }).join('')}
             </div>
             <div class="bus-sys-actions">
-              <button type="button" class="bus-icon-pill" onclick="openBusSystemEditorModal('${esc(sys.id).replace(/'/g, '&#39;')}')" title="${esc(t('busManageSystemBtn'))}">⚙</button>
-              <button type="button" class="bus-icon-pill" onclick="openBusSystemEditorModal(null)" title="${esc(t('busAddSystemBtn'))}">+</button>
+              <button type="button" class="bus-icon-pill" onclick="openBusSystemEditorModal('${esc(sys.id).replace(/'/g, '&#39;')}')" title="${esc(t('busManageSystemBtn'))}" aria-label="${esc(t('busManageSystemBtn'))}">⚙</button>
             </div>
           </div>` : '';
 
@@ -14690,8 +14743,7 @@
         }).join('');
 
         const singleSysQuickActions = activeSystems.length === 1 ? `
-          <button type="button" class="bus-icon-pill" onclick="openBusSystemEditorModal('${esc(sys.id).replace(/'/g, '&#39;')}')" title="${esc(t('busManageSystemBtn'))}">${esc(t('busManageRouteBtnShort'))}</button>
-          <button type="button" class="bus-icon-pill" onclick="openBusSystemEditorModal(null)" title="${esc(t('busAddSystemBtn'))}">+</button>` : '';
+          <button type="button" class="bus-icon-pill" onclick="openBusSystemEditorModal('${esc(sys.id).replace(/'/g, '&#39;')}')" title="${esc(t('busManageSystemBtn'))}" aria-label="${esc(t('busManageSystemBtn'))}">⚙</button>` : '';
 
         return `
           <div class="bus-tracker-shell">
@@ -15023,7 +15075,7 @@
               </div>
               <div style="display:flex; justify-content:flex-end; gap:8px;">
                 <button type="button" class="btn btn-text sm" onclick="busTtModalState.bulkOpen=false; renderBusTimetableModalContent();">${esc(t('cancel'))}</button>
-                <button type="button" class="btn btn-filled sm" onclick="applyBusTtBulkPaste()">${esc(t('save'))}</button>
+                <button type="button" class="btn btn-filled sm" onclick="applyBusTtBulkPaste()">${esc(t('busSaveRouteBtn'))}</button>
               </div>
             </div>`;
         }
@@ -15080,7 +15132,7 @@
             </div>
             <div style="display:flex; justify-content:flex-end; gap:8px;">
               <button type="button" class="btn btn-text sm" onclick="busTtModalState.editorOpen=false; renderBusTimetableModalContent();">${esc(t('cancel'))}</button>
-              <button type="button" class="btn btn-filled sm" onclick="saveBusTtSingleDep()">${esc(t('save'))}</button>
+              <button type="button" class="btn btn-filled sm" onclick="saveBusTtSingleDep()">${esc(t('busSaveRouteBtn'))}</button>
             </div>
           </div>` : '';
 
@@ -15294,7 +15346,302 @@
         }
       }
 
+      // ==========================================
+      // Smart Merge & Duplicate Bus System Cleanup Helpers
+      // ==========================================
+      function normalizeBusSystemBaseName(name) {
+        const orig = String(name || '').trim();
+        if (!orig) return '';
+        let s = orig;
+        // Strip parenthesized direction qualifiers anywhere at the end (e.g. "（上山）", "(往台積館)", "(Outbound)")
+        for (let pass = 0; pass < 4; pass++) {
+          const next = s
+            .replace(/[\s\-—–/:：·]*[（(]\s*(?:上山|下山|去程|回程|返程|順向|逆向|往[^）)]*|to\s+[^）)]*|outbound|inbound|uphill|downhill)[^）)]*[）)]\s*$/i, '')
+            .replace(/[\s\-—–/:：·]+(?:上山|下山|去程|回程|返程|順向|逆向|往[^\s\-—–/:：·（(]+|outbound|inbound|uphill|downhill|時刻表|班表)\s*$/i, '')
+            .replace(/(?:上山|下山|去程|回程|返程)(?:方向|路線|時刻表|班表)?\s*$/i, '')
+            .replace(/[\s\-—–/:：·]+$/, '')
+            .trim();
+          if (next === s) break;
+          s = next;
+        }
+        return s || orig;
+      }
+
+      function extractBusDirCanonicalToken(label) {
+        const s = String(label || '').trim().toLowerCase();
+        if (/上山|uphill/.test(s)) return 'uphill';
+        if (/下山|downhill/.test(s)) return 'downhill';
+        if (/去程|outbound/.test(s)) return 'outbound';
+        if (/回程|返程|inbound/.test(s)) return 'inbound';
+        return '';
+      }
+
+      function normalizeBusDirKey(label) {
+        return String(label || '')
+          .replace(/[（(][^）)]*[）)]/g, '')
+          .replace(/[\s\-—–/:：·]+/g, '')
+          .trim()
+          .toLowerCase();
+      }
+
+      function findMatchingBusDirIndex(existingDirs, incomingLabel) {
+        const dirs = Array.isArray(existingDirs) ? existingDirs : [];
+        const rawIn = String(incomingLabel || '').trim().toLowerCase();
+        if (!rawIn) return -1;
+        // 1. Exact trimmed match
+        let idx = dirs.findIndex(d => String(d?.label || '').trim().toLowerCase() === rawIn);
+        if (idx !== -1) return idx;
+        // 2. Match ignoring parenthesized suffixes and spaces (e.g. "上山" <-> "上山（往台積館）")
+        const keyIn = normalizeBusDirKey(incomingLabel);
+        if (keyIn) {
+          idx = dirs.findIndex(d => normalizeBusDirKey(d?.label) === keyIn);
+          if (idx !== -1) return idx;
+        }
+        // 3. Unique canonical direction token match (uphill/downhill/outbound/inbound)
+        const tokIn = extractBusDirCanonicalToken(incomingLabel);
+        if (tokIn) {
+          const matches = dirs
+            .map((d, i) => ({ i, tok: extractBusDirCanonicalToken(d?.label) }))
+            .filter(x => x.tok === tokIn);
+          if (matches.length === 1) return matches[0].i;
+        }
+        return -1;
+      }
+
+      function normalizeBusLineKey(name) {
+        return String(name || '')
+          .replace(/[（(][^）)]*[）)]/g, '')
+          .replace(/[\s\-—–/:：·]+/g, '')
+          .trim()
+          .toLowerCase();
+      }
+
+      function findMatchingBusLineIndex(existingLines, incomingLineName) {
+        const lines = Array.isArray(existingLines) ? existingLines : [];
+        const rawIn = String(incomingLineName || '').trim().toLowerCase();
+        if (!rawIn) return -1;
+        let idx = lines.findIndex(l => String(l?.name || '').trim().toLowerCase() === rawIn);
+        if (idx !== -1) return idx;
+        const keyIn = normalizeBusLineKey(incomingLineName);
+        if (keyIn) {
+          idx = lines.findIndex(l => normalizeBusLineKey(l?.name) === keyIn);
+          if (idx !== -1) return idx;
+        }
+        return -1;
+      }
+
+      function mergeBusDirectionsSmart(baseDirs, incomingDirs) {
+        const resultDirs = JSON.parse(JSON.stringify(Array.isArray(baseDirs) ? baseDirs : []));
+        const inList = JSON.parse(JSON.stringify(Array.isArray(incomingDirs) ? incomingDirs : []));
+
+        // Collect all user-entered stop offsets across the existing system
+        const oldOffsetMap = new Map();
+        resultDirs.forEach(dr => {
+          (dr.lines || []).forEach(ln => {
+            (ln.stops || []).forEach((st, sIdx) => {
+              if (sIdx > 0 && st.offsetMin !== null && st.offsetMin !== undefined) {
+                const k = formatCleanStopName(st.name);
+                if (k) oldOffsetMap.set(k, st.offsetMin);
+              }
+            });
+          });
+        });
+
+        const restoreStopOffsets = (stops, localMap = null) => {
+          return (stops || []).map((st, sIdx) => {
+            if (sIdx === 0) return { ...st, offsetMin: 0 };
+            if (st.offsetMin !== null && st.offsetMin !== undefined) return st;
+            const k = formatCleanStopName(st.name);
+            const saved = (localMap && localMap.has(k)) ? localMap.get(k) : oldOffsetMap.get(k);
+            return { ...st, offsetMin: saved !== undefined ? saved : null };
+          });
+        };
+
+        inList.forEach((inDir, dIdx) => {
+          const matchDirIdx = findMatchingBusDirIndex(resultDirs, inDir.label);
+          if (matchDirIdx === -1) {
+            const newDir = {
+              id: `dir_${Date.now()}_${dIdx}_${Math.random().toString(36).slice(2, 5)}`,
+              label: String(inDir.label || `方向 ${resultDirs.length + 1}`).trim(),
+              lines: (inDir.lines || []).map((ln, lIdx) => ({
+                ...ln,
+                id: `line_${Date.now()}_${lIdx}_${Math.random().toString(36).slice(2, 5)}`,
+                stops: restoreStopOffsets(ln.stops || [])
+              }))
+            };
+            resultDirs.push(newDir);
+            return;
+          }
+
+          const targetDir = resultDirs[matchDirIdx];
+          if (inDir.label && inDir.label.length > (targetDir.label || '').length && normalizeBusDirKey(inDir.label) === normalizeBusDirKey(targetDir.label)) {
+            targetDir.label = inDir.label;
+          }
+          if (!Array.isArray(targetDir.lines)) targetDir.lines = [];
+
+          (inDir.lines || []).forEach((inLine, lIdx) => {
+            const matchLineIdx = findMatchingBusLineIndex(targetDir.lines, inLine.name);
+            if (matchLineIdx === -1) {
+              targetDir.lines.push({
+                ...inLine,
+                id: `line_${Date.now()}_${lIdx}_${Math.random().toString(36).slice(2, 5)}`,
+                stops: restoreStopOffsets(inLine.stops || [])
+              });
+              return;
+            }
+
+            const targetLine = targetDir.lines[matchLineIdx];
+            const localOffMap = new Map();
+            (targetLine.stops || []).forEach((st, sIdx) => {
+              if (sIdx > 0 && st.offsetMin !== null && st.offsetMin !== undefined) {
+                const k = formatCleanStopName(st.name);
+                if (k) localOffMap.set(k, st.offsetMin);
+              }
+            });
+
+            if (Array.isArray(inLine.stops) && inLine.stops.length >= 2) {
+              targetLine.stops = restoreStopOffsets(inLine.stops, localOffMap);
+            }
+            if (inLine.color) {
+              targetLine.color = sanitizeBusHexColor(inLine.color, matchLineIdx);
+            }
+            const inDeps = Array.isArray(inLine.departures) ? inLine.departures : [];
+            if (inDeps.length > 0) {
+              const incomingDayTypes = new Set(inDeps.map(d => normalizeBusDayType(d.dayType)));
+              const keepExistingDeps = (targetLine.departures || []).filter(d => !incomingDayTypes.has(normalizeBusDayType(d.dayType)));
+              targetLine.departures = normalizeBusLineDepartures([...keepExistingDeps, ...inDeps]);
+            }
+          });
+        });
+
+        return resultDirs;
+      }
+
+      function mergeDuplicateBusSystems(preferredPrimaryId = null) {
+        const active = getActiveBusSystems();
+        if (active.length < 2) return { merged: false, remainingCount: active.length };
+
+        const now = Date.now();
+        const groups = new Map();
+        active.forEach(s => {
+          const key = normalizeBusSystemBaseName(s.name).toLowerCase() || s.id;
+          if (!groups.has(key)) groups.set(key, []);
+          groups.get(key).push(s);
+        });
+
+        const dupGroups = Array.from(groups.values()).filter(g => g.length >= 2);
+        let groupsToMerge = dupGroups;
+        // Fallback: if no identical base names matched, merge all active systems into the selected primary system
+        if (!groupsToMerge.length) {
+          const sorted = [...active].sort((a, b) => (a.id === preferredPrimaryId ? -1 : (b.id === preferredPrimaryId ? 1 : 0)));
+          groupsToMerge = [sorted];
+        }
+
+        const removedIds = new Set();
+        const updatedById = new Map();
+        let resultingActiveId = preferredPrimaryId || busActiveSystemId;
+
+        groupsToMerge.forEach(group => {
+          const ordered = [...group].sort((a, b) => (a.id === preferredPrimaryId ? -1 : (b.id === preferredPrimaryId ? 1 : 0)));
+          const primary = ordered[0];
+          const cleanName = normalizeBusSystemBaseName(primary.name) || primary.name;
+          let mergedDirs = JSON.parse(JSON.stringify(primary.directions || []));
+          let bestValidUntil = primary.validUntil || '';
+          let bestSourceNote = primary.sourceNote || '';
+
+          for (let i = 1; i < ordered.length; i++) {
+            const dup = ordered[i];
+            mergedDirs = mergeBusDirectionsSmart(mergedDirs, dup.directions || []);
+            if (!bestValidUntil && dup.validUntil) bestValidUntil = dup.validUntil;
+            if (!bestSourceNote && dup.sourceNote) bestSourceNote = dup.sourceNote;
+            removedIds.add(dup.id);
+          }
+
+          const mergedSys = normalizeBusSystem({
+            ...primary,
+            name: cleanName,
+            validUntil: bestValidUntil,
+            sourceNote: bestSourceNote,
+            directions: mergedDirs,
+            updatedAt: now,
+            deleted: false
+          });
+          updatedById.set(primary.id, mergedSys);
+          if (!resultingActiveId || removedIds.has(resultingActiveId)) {
+            resultingActiveId = primary.id;
+          }
+        });
+
+        busSystems = busSystems.map(s => {
+          if (updatedById.has(s.id)) return updatedById.get(s.id);
+          if (removedIds.has(s.id)) return { ...s, deleted: true, updatedAt: now };
+          return s;
+        });
+
+        const nextActive = getActiveBusSystems();
+        const finalSys = nextActive.find(s => s.id === resultingActiveId) || nextActive[0] || null;
+        busActiveSystemId = finalSys ? finalSys.id : '';
+        busActiveDirectionId = finalSys?.directions?.[0]?.id || '';
+
+        return { merged: removedIds.size > 0, mergedCount: removedIds.size, remainingCount: nextActive.length, activeSysId: busActiveSystemId };
+      }
+
+      async function triggerMergeDuplicateBusSystems() {
+        const active = getActiveBusSystems();
+        if (active.length < 2) return;
+        const preferredId = (busSysEditorDraft && !busSysEditorDraft.isNew) ? busSysEditorDraft.id : busActiveSystemId;
+
+        const groups = new Map();
+        active.forEach(s => {
+          const k = normalizeBusSystemBaseName(s.name).toLowerCase() || s.id;
+          if (!groups.has(k)) groups.set(k, []);
+          groups.get(k).push(s);
+        });
+        const dupGroups = Array.from(groups.values()).filter(g => g.length >= 2);
+        const primarySys = active.find(s => s.id === preferredId) || active[0];
+        const confirmMsg = dupGroups.length
+          ? `偵測到 ${dupGroups.length} 組同名拆分系統（如 ${dupGroups[0].map(x => `「${x.name}」`).join(' + ')}），確定合併為單一系統並保留所有方向與班次？`
+          : `將目前 ${active.length} 套系統（${active.map(x => `「${x.name}」`).join('、')}）合併至「${normalizeBusSystemBaseName(primarySys.name) || primarySys.name}」並保留所有方向與班次？`;
+
+        if (!(await askConfirm(t('busMergeDupBtn').replace(/^⇄\s*/, ''), confirmMsg))) return;
+        const res = mergeDuplicateBusSystems(preferredId);
+        if (res.merged) {
+          commitLocalChange();
+          playSuccessChime();
+          showToast(`✅ ${t('busMergedToast')(res.remainingCount)}`, 'api');
+          if (res.activeSysId) {
+            openBusSystemEditorModal(res.activeSysId);
+          }
+        }
+      }
+
       function busSysEdAction(action, payload) {
+        if (action === 'switchSys') {
+          const target = getActiveBusSystems().find(s => s.id === payload);
+          if (target) {
+            const cloned = JSON.parse(JSON.stringify(target));
+            busSysEditorDraft = {
+              isNew: false,
+              id: cloned.id,
+              name: cloned.name || '',
+              validUntil: cloned.validUntil || '',
+              sourceNote: cloned.sourceNote || '',
+              activeDirIdx: 0,
+              activeLineIdx: 0,
+              directions: cloned.directions
+            };
+            if ($('busEditModalHeading')) $('busEditModalHeading').textContent = t('busEditTitle');
+            renderBusSystemEditorModal();
+          }
+          return;
+        }
+        if (action === 'newSys') {
+          busSysEditorDraft = createFreshBusSystemDraft();
+          if ($('busEditModalHeading')) $('busEditModalHeading').textContent = t('busEditNew');
+          renderBusSystemEditorModal();
+          setTimeout(() => $('busSysNameInput')?.focus(), 60);
+          return;
+        }
         if (!busSysEditorDraft) return;
         flushBusSysEditorInputs();
         const dirs = busSysEditorDraft.directions;
@@ -15378,9 +15725,30 @@
         const dir = d.directions[d.activeDirIdx] || d.directions[0];
         const line = dir.lines[d.activeLineIdx] || dir.lines[0];
         const safeColor = sanitizeBusHexColor(line.color, d.activeLineIdx);
+        const activeSystems = getActiveBusSystems();
+
+        const sysSwitcherBarHtml = `
+          <div class="bus-ed-sys-bar">
+            <div class="bus-ed-sys-pills">
+              ${activeSystems.map(s => {
+                const sid = esc(s.id).replace(/'/g, '&#39;');
+                const fc = sanitizeBusHexColor(s.directions?.[0]?.lines?.[0]?.color, 0);
+                const isAct = !d.isNew && s.id === d.id;
+                return `
+                  <button type="button" class="bus-edit-pill ${isAct ? 'active' : ''}" onclick="busSysEdAction('switchSys', '${sid}')">
+                    <span class="bus-line-dot" style="--line-color:${fc}; width:7px; height:7px; ${isAct ? 'background:#FFFFFF; box-shadow:none;' : ''}"></span>
+                    <span>${esc(s.name)}</span>
+                  </button>`;
+              }).join('')}
+              <button type="button" class="bus-edit-pill ${d.isNew ? 'active' : ''}" onclick="busSysEdAction('newSys')">${esc(t('busAddNewSystemBtn'))}</button>
+            </div>
+            ${activeSystems.length >= 2 ? `<button type="button" class="bus-ed-merge-btn" onclick="triggerMergeDuplicateBusSystems()">${esc(t('busMergeDupBtn'))}</button>` : ''}
+          </div>`;
 
         body.innerHTML = `
           <div class="bus-ed-scroll">
+            ${sysSwitcherBarHtml}
+
             <div>
               <label class="field-lbl" for="busSysNameInput">${esc(t('busRouteLbl'))}</label>
               <input id="busSysNameInput" class="modal-input" style="margin-bottom:0;" value="${esc(d.name)}" placeholder="${esc(t('busRoutePh'))}" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
@@ -15471,7 +15839,7 @@
             ${!d.isNew ? `<button type="button" class="btn btn-text" style="color:#DC2626;" onclick="deleteEditingBusSystem()">${esc(t('busDeleteBtn'))}</button>` : '<span></span>'}
             <div class="row gap8">
               <button type="button" class="btn btn-text" onclick="closeModal('busEditModal')">${esc(t('cancel'))}</button>
-              <button type="button" class="btn btn-filled" onclick="saveBusSystemEditor()">${esc(t('save'))}</button>
+              <button type="button" class="btn btn-filled" onclick="saveBusSystemEditor()">${esc(t('busSaveRouteBtn'))}</button>
             </div>
           </div>`;
       }
@@ -15673,6 +16041,62 @@
         }
       }
 
+      function getHighAccuracyMultimodalModels(preferredModel = '') {
+        const meta = typeof loadModelMetaMap === 'function' ? loadModelMetaMap() : {};
+        const isEligible = (m) => {
+          const id = String(m || '').replace(/^models\//, '').trim();
+          if (!id || (typeof isCleanGeminiModel === 'function' && !isCleanGeminiModel(id))) return false;
+          if (/(live|native-audio|tts|audio|embedding|imagen|veo|aqa|translate|gemma)/i.test(id)) return false;
+          if (typeof modelSupportsMethod === 'function' && !modelSupportsMethod(id, 'generateContent', meta)) return false;
+          return true;
+        };
+        const isLite = (m) => /lite/i.test(String(m || ''));
+        const cached = typeof getCachedGeminiModels === 'function' ? getCachedGeminiModels() : [];
+        const selectable = (typeof getSelectableModels === 'function' ? getSelectableModels() : []).filter(isEligible);
+        const preferredClean = String(preferredModel || '').replace(/^models\//, '').trim();
+        const chatStored = typeof getStoredModel === 'function' ? String(getStoredModel('chat') || '').replace(/^models\//, '').trim() : '';
+
+        const highTierOrder = ['gemini-3.5-flash', 'gemini-3.5-pro', 'gemini-2.5-pro', 'gemini-2.5-flash', 'gemini-2.0-flash'];
+        const nonLiteOut = [];
+        const liteOut = [];
+        const pushModel = (m) => {
+          const id = String(m || '').replace(/^models\//, '').trim();
+          if (!id || !isEligible(id)) return;
+          if (isLite(id)) {
+            if (!liteOut.includes(id)) liteOut.push(id);
+          } else {
+            if (!nonLiteOut.includes(id)) nonLiteOut.push(id);
+          }
+        };
+
+        // 1. User's preferred / chat model first (if non-lite)
+        if (preferredClean && !isLite(preferredClean)) pushModel(preferredClean);
+        if (chatStored && !isLite(chatStored)) pushModel(chatStored);
+
+        if (cached.length > 0 && selectable.length > 0) {
+          highTierOrder.forEach(p => {
+            if (selectable.includes(p)) pushModel(p);
+          });
+          const sorted = typeof sortModelsForRole === 'function'
+            ? sortModelsForRole(selectable, 'chat', meta)
+            : selectable;
+          sorted.forEach(pushModel);
+        } else {
+          highTierOrder.forEach(pushModel);
+          selectable.forEach(pushModel);
+        }
+
+        // 2. Lite models strictly last as emergency fallback
+        if (preferredClean && isLite(preferredClean)) pushModel(preferredClean);
+        if (chatStored && isLite(chatStored)) pushModel(chatStored);
+        if (typeof getWebSearchCandidateModels === 'function') {
+          getWebSearchCandidateModels().forEach(pushModel);
+        }
+        const combined = [...nonLiteOut, ...liteOut];
+        if (!combined.length) combined.push('gemini-2.5-flash', 'gemini-2.5-flash-lite');
+        return combined;
+      }
+
       async function fetchGeminiStructuredImportWithFallback({
         apiKey,
         preferredModel,
@@ -15681,16 +16105,21 @@
         useJsonMime = true,
         maxOutputTokens = 8192,
         temperature = 0.1,
-        maxTokensErrorMessage = ''
+        maxTokensErrorMessage = '',
+        preferHighAccuracy = false
       }) {
         const candidates = [];
         const addC = (m) => {
           const c = String(m || '').replace(/^models\//, '').trim();
           if (c && !candidates.includes(c)) candidates.push(c);
         };
-        addC(preferredModel);
-        if (typeof getWebSearchCandidateModels === 'function') {
-          getWebSearchCandidateModels().forEach(addC);
+        if (preferHighAccuracy) {
+          getHighAccuracyMultimodalModels(preferredModel).forEach(addC);
+        } else {
+          addC(preferredModel);
+          if (typeof getWebSearchCandidateModels === 'function') {
+            getWebSearchCandidateModels().forEach(addC);
+          }
         }
         let lastErr = null;
         for (const model of candidates) {
@@ -15856,7 +16285,7 @@
           return {
             time: `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`,
             dayType: normalizeBusDayType(entry.dayType || dayType),
-            busType: normalizeBusVehicleType(entry.busType || 'normal'),
+            busType: normalizeBusType(entry.busType || 'normal', entry.note || ''),
             excludeDays: normalizeBusExcludeDays(entry.excludeDays),
             note: String(entry.note || '').trim()
           };
@@ -16054,15 +16483,27 @@
               : urlOrKw;
           }
 
+          const curSysRef = getCurrentBusSystem();
+          let existingRefBlock = '';
+          if (curSysRef && Array.isArray(curSysRef.directions) && curSysRef.directions.length) {
+            const refLines = curSysRef.directions.map(dr => {
+              const lns = (dr.lines || []).map(l => `${l.name}(${sanitizeBusHexColor(l.color, 0)})`).join('、');
+              return `  - 方向「${dr.label}」：${lns}`;
+            }).join('\n');
+            existingRefBlock = `\n【參考現有系統結構】使用者目前已建立系統「${curSysRef.name}」：\n${refLines}\n若本次匯入屬於同一公車系統（例如另一個方向、另一張平日/假日表或更新版），請優先沿用上述相同的系統名稱（name）、方向名稱（label）、分支名稱（lines[].name）與代表色對齊，避免重複建檔。`;
+          }
+
           const prompt = `你是通用型公車、大學校車與接駁車時刻表解析引擎，適用於全球任何學校校車、市區公車與客運。今天日期是 ${todayStr()}。
 請將輸入資料完整萃取為「極致壓縮單行 JSON（Compact Wire Format）」。
 嚴格禁止任何 Markdown 圍欄、任何縮排、換行、多餘空白與額外說明文字，必須只輸出單行純 JSON，格式如下：
 {"name":"系統名稱","validUntil":"YYYY-MM-DD或空字串","dirs":[{"label":"方向名稱","lines":[{"name":"路線名","color":"#10B981","stops":["起點站","站2","終點站"],"wd":["07:30","07:50|L","08:10|x5|週五停駛"],"we":["09:00","10:00"],"dy":[]}]}]}
-壓縮規則：
-1. 請完全依據輸入資料的真實名稱填寫 name、label、lines[].name 與 stops，切勿編造不存在的學校或站名；無分支時 line.name 填「主線」，單向／環狀線則 dirs 只放 1 項。
-2. color：依線別語意給高對比 HEX 色碼（如紅線 "#EF4444"、綠線 "#10B981"、藍線 "#3B82F6"、橘／黃線 "#F59E0B"、紫線 "#8B5CF6"）；無特定顏色依序配發高對比 HEX。
-3. stops：只需輸出依行駛順序排列的站名純字串陣列（如 ["起點站","站2","終點站"]），無需任何物件或分鐘欄位；若資料未列中途站，至少填起點與終點站名。
-4. 班次壓縮陣列（每條線只放屬於該線的班次，嚴禁展開為物件）：
+解析與壓縮規則：
+1. 【核心系統名稱規則】name 欄位只能填寫核心公車系統名稱（例：「清大校園公車」、「236 路公車」），嚴禁將方向字眼（如「上山」、「下山」、「去程」、「返程」、「回程」、「往○○」）附加在 name 尾端；所有方向資訊只能放在 dirs[].label。
+2. 【視覺顏色與圖例細辨規則（重要）】若輸入為 PDF 或圖片，請務必仔細辨識表格中的「文字顏色」、「儲存格底色」、「標記符號（如 *、▲、●、★、紅字、綠字、藍字）」以及表頭／表尾圖例說明，將不同顏色或符號代表的分支路線確實拆分為對應的 lines[]（例如紅字班次歸入紅線 "#EF4444"、綠字班次歸入綠線 "#10B981"）。絕不可忽略視覺顏色而把多條線的班次全部混成單一藍色的「主線」！唯有原表真的只有單一路線時，line.name 才填「主線」。
+3. 請完全依據輸入資料的真實名稱填寫 name、label、lines[].name 與 stops，切勿編造不存在的學校或站名；單向／環狀線則 dirs 只放 1 項。
+4. color：依線別語意給高對比 HEX 色碼（紅線 "#EF4444"、綠線 "#10B981"、藍線 "#3B82F6"、橘／黃線 "#F59E0B"、紫線 "#8B5CF6"）；無特定顏色依序配發高對比 HEX。
+5. stops：只需輸出依行駛順序排列的站名純字串陣列（如 ["起點站","站2","終點站"]），無需任何物件或分鐘欄位；若資料未列中途站，至少填起點與終點站名。
+6. 班次壓縮陣列（每條線只放屬於該線的班次，嚴禁展開為物件）：
    - wd：平日（weekday）班次字串陣列
    - we：假日／週六日（weekend）班次字串陣列
    - dy：每日（daily）班次字串陣列（無則填 []）
@@ -16071,8 +16512,8 @@
      * "|L"：代表大巴士／遊覽車／大型車
      * "|x5"：代表特定星期停駛（數字 0=日、1=一、2=二、3=三、4=四、5=五、6=六，可多選如 "|x5,6"）
      * 其餘文字（如 "|週五停駛"、"|寒暑假停駛"）：直接作為該班次備註
-5. validUntil：有註明適用期限或學期結束日轉為 "YYYY-MM-DD"，否則 ""。
-6. 嚴格遵守標準 JSON 語法（所有鍵名與字串一律使用雙引號，不可出現結尾逗號），禁止換行縮排與任何說明文字。`;
+7. validUntil：有註明適用期限或學期結束日轉為 "YYYY-MM-DD"，否則 ""。
+8. 嚴格遵守標準 JSON 語法（所有鍵名與字串一律使用雙引號，不可出現結尾逗號），禁止換行縮排與任何說明文字。${existingRefBlock}`;
 
           const parts = [{ text: prompt }];
           if (mode === 'file' && aiBusState.fileBase64) {
@@ -16092,7 +16533,8 @@
             useJsonMime: mode !== 'url',
             maxOutputTokens: 8192,
             temperature: 0.1,
-            maxTokensErrorMessage: BUS_MAX_TOKENS_ERR_MSG
+            maxTokensErrorMessage: BUS_MAX_TOKENS_ERR_MSG,
+            preferHighAccuracy: mode === 'file'
           });
 
           const parsed = safeParseAIJson(rawOutput);
@@ -16103,23 +16545,58 @@
             throw new Error('未能從內容中解析出有效的路線或發車時刻，請確認圖片清晰或改用「貼上文字」模式。');
           }
 
+          // Strip accidental trailing direction words from parsed system name
+          const cleanedBaseName = normalizeBusSystemBaseName(normalized.name);
+          if (cleanedBaseName) normalized.name = cleanedBaseName;
+
           aiBusState.parsed = normalized;
           const activeList = getActiveBusSystems();
-          const replaceTarget = (aiBusState.replaceBusId ? activeList.find(s => s.id === aiBusState.replaceBusId) : null)
-            || activeList.find(s => s.name === normalized.name)
+          const parsedBaseKey = normalizeBusSystemBaseName(normalized.name).toLowerCase();
+          const mergeTarget = (aiBusState.replaceBusId ? activeList.find(s => s.id === aiBusState.replaceBusId) : null)
+            || activeList.find(s => normalizeBusSystemBaseName(s.name).toLowerCase() === parsedBaseKey)
+            || getCurrentBusSystem()
             || null;
-          if (aiBusState.replaceBusId && replaceTarget) {
-            aiBusState.importAction = 'replace';
-            aiBusState.replaceBusId = replaceTarget.id;
+
+          if (mergeTarget) {
+            aiBusState.importAction = 'merge';
+            aiBusState.replaceBusId = mergeTarget.id;
           } else {
             aiBusState.importAction = 'new';
+            aiBusState.replaceBusId = '';
           }
 
-          const targetModeHtml = replaceTarget ? `
-            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
-              <button type="button" class="bus-edit-pill ${aiBusState.importAction === 'new' ? 'active' : ''}" id="aiBusActNew" onclick="aiBusState.importAction='new'; $('aiBusActNew')?.classList.add('active'); $('aiBusActRep')?.classList.remove('active');">${esc(t('aiBusModeNew'))}</button>
-              <button type="button" class="bus-edit-pill ${aiBusState.importAction === 'replace' ? 'active' : ''}" id="aiBusActRep" onclick="aiBusState.importAction='replace'; aiBusState.replaceBusId='${esc(replaceTarget.id).replace(/'/g, '&#39;')}'; $('aiBusActRep')?.classList.add('active'); $('aiBusActNew')?.classList.remove('active');">${esc(t('aiBusModeReplace')(replaceTarget.name))}</button>
+          const targetSelectHtml = (mergeTarget && activeList.length > 1)
+            ? `<select id="aiBusMergeTargetSelect" class="bus-route-select" onchange="aiBusState.replaceBusId=this.value; aiBusState.importAction='merge'; $('aiBusActMerge')?.classList.add('active'); $('aiBusActNew')?.classList.remove('active');" aria-label="Merge target system">
+                ${activeList.map(s => `<option value="${esc(s.id)}" ${s.id === mergeTarget.id ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}
+              </select>`
+            : '';
+
+          const targetModeHtml = mergeTarget ? `
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+              <button type="button" class="bus-edit-pill ${aiBusState.importAction === 'merge' ? 'active' : ''}" id="aiBusActMerge" onclick="aiBusState.importAction='merge'; aiBusState.replaceBusId=$('aiBusMergeTargetSelect')?.value || '${esc(mergeTarget.id).replace(/'/g, '&#39;')}'; $('aiBusActMerge')?.classList.add('active'); $('aiBusActNew')?.classList.remove('active');">${esc(t('aiBusModeMerge')(mergeTarget.name))}</button>
+              ${targetSelectHtml}
+              <button type="button" class="bus-edit-pill ${aiBusState.importAction === 'new' ? 'active' : ''}" id="aiBusActNew" onclick="aiBusState.importAction='new'; $('aiBusActNew')?.classList.add('active'); $('aiBusActMerge')?.classList.remove('active');">${esc(t('aiBusModeNew'))}</button>
             </div>` : '';
+
+          // Structured direction/line count summary + pale-amber accuracy warnings
+          const dirSummaryLinesHtml = `
+            <div class="ai-bus-summary-lines">
+              ${normalized.directions.map(dr => {
+                const lineParts = (dr.lines || []).map(ln => `${ln.name} ${(ln.departures || []).length} 班`).join(' / ');
+                return `<div>• ${esc(dr.label)}：${esc(lineParts)}</div>`;
+              }).join('')}
+            </div>`;
+
+          const hasZeroTripLine = normalized.directions.some(dr => (dr.lines || []).some(ln => !(ln.departures || []).length));
+          const isSingleGenericMainLine = mode === 'file'
+            && normalized.directions.length > 0
+            && normalized.directions.every(dr => (dr.lines || []).length === 1 && /^(主線|主线|main line|line 1|路線 1)$/i.test(String(dr.lines[0]?.name || '').trim()));
+          const warnMsgs = [];
+          if (isSingleGenericMainLine) warnMsgs.push(t('aiBusWarnSingleLine'));
+          if (hasZeroTripLine) warnMsgs.push(t('aiBusWarnZeroTrips'));
+          const warnBoxHtml = warnMsgs.length
+            ? `<div class="ai-bus-warn-box"><span aria-hidden="true">⚠️</span><div>${warnMsgs.map(m => `<div>${esc(m)}</div>`).join('')}</div></div>`
+            : '';
 
           const dirsPreviewHtml = normalized.directions.map((dr, dIdx) => {
             const linesSummaryHtml = (dr.lines || []).map(ln => {
@@ -16156,9 +16633,11 @@
                 <div style="font-size:13px; font-weight:800; color:#0F172A; margin-bottom:4px;">
                   ${esc(normalized.name)}${normalized.validUntil ? ` · ${esc(t('busValidUntil')(normalized.validUntil.replace(/-/g, '/')))}` : ''}
                 </div>
-                <div style="font-size:12px; color:#475569; margin-bottom:8px;">
+                <div style="font-size:12px; color:#475569; margin-bottom:6px;">
                   ${esc(t('aiBusFoundSummary')(totals.dirCount, totals.lineCount, totals.depCount))}
                 </div>
+                ${dirSummaryLinesHtml}
+                ${warnBoxHtml}
                 ${targetModeHtml}
                 ${dirsPreviewHtml}
               </div>`;
@@ -16186,49 +16665,33 @@
         const selectedDirs = pickedIndices.map(i => JSON.parse(JSON.stringify(p.directions[i])));
         const now = Date.now();
         let savedSys = null;
+        let focusDirId = '';
 
-        if (aiBusState.importAction === 'replace' && aiBusState.replaceBusId) {
+        if ((aiBusState.importAction === 'merge' || aiBusState.importAction === 'replace') && aiBusState.replaceBusId) {
           const existingIdx = busSystems.findIndex(s => s.id === aiBusState.replaceBusId && !s.deleted);
           if (existingIdx !== -1) {
             const existing = busSystems[existingIdx];
-            // Preserve user's custom stop offsets when stop names match
-            const oldOffsetMap = new Map();
-            (existing.directions || []).forEach(dr => {
-              (dr.lines || []).forEach(ln => {
-                (ln.stops || []).forEach((st, sIdx) => {
-                  if (sIdx > 0 && st.offsetMin !== null && st.offsetMin !== undefined) {
-                    oldOffsetMap.set(formatCleanStopName(st.name), st.offsetMin);
-                  }
-                });
-              });
-            });
-            selectedDirs.forEach(dr => {
-              (dr.lines || []).forEach(ln => {
-                (ln.stops || []).forEach((st, sIdx) => {
-                  if (sIdx > 0 && (st.offsetMin === null || st.offsetMin === undefined)) {
-                    const savedOff = oldOffsetMap.get(formatCleanStopName(st.name));
-                    if (savedOff !== undefined) st.offsetMin = savedOff;
-                  }
-                });
-              });
-            });
+            const mergedDirs = mergeBusDirectionsSmart(existing.directions || [], selectedDirs);
+            const cleanExistingName = normalizeBusSystemBaseName(existing.name) || existing.name;
             savedSys = normalizeBusSystem({
               ...existing,
-              name: p.name || existing.name,
+              name: cleanExistingName || normalizeBusSystemBaseName(p.name) || p.name,
               validUntil: p.validUntil || existing.validUntil,
               sourceNote: p.sourceNote || existing.sourceNote,
               updatedAt: now,
               deleted: false,
-              directions: selectedDirs
+              directions: mergedDirs
             });
             busSystems[existingIdx] = savedSys;
+            const firstMatchedIdx = findMatchingBusDirIndex(savedSys.directions, selectedDirs[0]?.label);
+            focusDirId = (firstMatchedIdx !== -1 ? savedSys.directions[firstMatchedIdx]?.id : savedSys.directions[0]?.id) || '';
           }
         }
 
         if (!savedSys) {
           savedSys = normalizeBusSystem({
             id: `sys_${now}_${Math.random().toString(36).slice(2, 6)}`,
-            name: p.name,
+            name: normalizeBusSystemBaseName(p.name) || p.name,
             validUntil: p.validUntil,
             sourceNote: p.sourceNote,
             updatedAt: now,
@@ -16236,10 +16699,11 @@
             directions: selectedDirs
           });
           busSystems.push(savedSys);
+          focusDirId = savedSys.directions[0]?.id || '';
         }
 
         busActiveSystemId = savedSys.id;
-        busActiveDirectionId = savedSys.directions[0]?.id || '';
+        busActiveDirectionId = focusDirId || savedSys.directions[0]?.id || '';
         const totals = countBusSystemTotals(savedSys);
 
         closeModal('aiBusImportModal');
