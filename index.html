@@ -6118,34 +6118,31 @@
       }
       .bus-dir-btn .dir-emoji { font-size: 16px; line-height: 1; flex-shrink: 0; }
 
-      /* Status & Timetable Trigger Bar */
+      /* Minimal Single-Line Status Bar */
       .bus-status-bar {
         display: flex; align-items: center; justify-content: space-between;
         gap: 8px; flex-wrap: wrap;
-        padding: 9px 13px; border-radius: 15px;
+        padding: 8px 13px; border-radius: 13px;
         background: #FFFFFF; border: 1px solid #E2E8F0;
-        box-shadow: 0 1px 4px rgba(15, 23, 42, 0.025);
+        box-shadow: 0 1px 4px rgba(15, 23, 42, 0.02);
       }
       .bus-today-meta {
-        display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+        display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0;
       }
       .bus-today-chip {
         display: inline-flex; align-items: center; gap: 6px;
-        font-size: 12.5px; font-weight: 700; color: #0F172A;
+        font-size: 13px; font-weight: 700; color: #0F172A;
         font-variant-numeric: tabular-nums;
       }
       .bus-summary-clock-dot {
         width: 7px; height: 7px; border-radius: 50%; background: #10B981;
         animation: busLivePulse 2.2s ease-in-out infinite; flex-shrink: 0;
       }
-      .bus-today-clock {
-        font-size: 12px; font-weight: 700; color: #64748B;
-        padding: 2px 8px; border-radius: 999px;
-        background: #F8FAFC; border: 1px solid #E2E8F0;
-        font-variant-numeric: tabular-nums;
+      .bus-status-bar-right {
+        display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap;
       }
-      .bus-status-bar-actions {
-        display: inline-flex; align-items: center; gap: 7px; flex-wrap: wrap;
+      .bus-route-label-muted {
+        font-size: 12px; font-weight: 600; color: #64748B;
       }
       .bus-route-select {
         height: 30px; padding: 0 10px; border-radius: 999px;
@@ -6166,16 +6163,6 @@
       .bus-day-seg-btn.active {
         background: #0F172A; color: #FFFFFF;
         box-shadow: 0 1px 4px rgba(15, 23, 42, 0.18);
-      }
-      .bus-timetable-open-btn {
-        display: inline-flex; align-items: center; gap: 5px;
-        height: 30px; padding: 0 12px; border-radius: 999px;
-        border: 1px solid #CBD5E1; background: #F8FAFC; color: #0F172A;
-        font-size: 12.5px; font-weight: 700; cursor: pointer;
-        transition: all .15s ease; white-space: nowrap;
-      }
-      .bus-timetable-open-btn:hover {
-        background: #0F172A; border-color: #0F172A; color: #FFFFFF;
       }
 
       /* Line Dots & Vehicle Type Icons */
@@ -6209,171 +6196,118 @@
         background: #FEE2E2; color: #B91C1C; border-color: #FECACA;
       }
 
-      /* Dual-Line Live Status Strip (Red & Green Side-by-Side) */
-      .bus-dual-live-strip {
-        display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+      /* Side-by-Side Dual-Column Independent Tracks (Left Green / Right Red) */
+      .bus-dual-columns {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        align-items: start;
       }
-      .bus-line-live-card {
-        display: flex; flex-direction: column; gap: 6px;
-        padding: 12px 14px; border-radius: 16px;
-        background: #FFFFFF; border: 1px solid #E2E8F0;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
-        position: relative; overflow: hidden;
-      }
-      .bus-line-live-card::before {
-        content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
-        background: #EF4444;
-      }
-      .bus-line-live-card.is-green::before { background: #10B981; }
-      .bus-line-live-top {
-        display: flex; align-items: center; justify-content: space-between; gap: 6px;
-      }
-      .bus-line-live-name {
-        display: inline-flex; align-items: center; gap: 6px;
-        font-size: 13px; font-weight: 800; color: #0F172A;
-      }
-      .bus-line-live-state {
-        display: inline-flex; align-items: center; gap: 4px;
-        padding: 2px 8px; border-radius: 999px;
-        font-size: 11px; font-weight: 700;
-        background: #F1F5F9; color: #475569;
-      }
-      .bus-line-live-state.is-running {
-        background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA;
-      }
-      .bus-line-live-card.is-green .bus-line-live-state.is-running {
-        background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0;
-      }
-      .bus-line-live-state.is-soon {
-        background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE;
-      }
-      .bus-line-live-main {
-        display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-      }
-      .bus-line-live-time {
-        font-size: 19px; font-weight: 800; color: #0F172A;
-        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-        font-variant-numeric: tabular-nums; letter-spacing: -.02em;
-      }
-      .bus-line-live-sub {
-        font-size: 12px; color: #64748B; font-weight: 600;
-      }
-      .bus-line-live-right {
-        display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap;
-      }
-
-      /* Empty / Ended Prompt inside Live View */
-      .bus-ended-box {
-        display: flex; align-items: center; justify-content: space-between;
-        gap: 12px; flex-wrap: wrap;
-        padding: 13px 15px; border-radius: 15px;
-        background: #FFFFFF; border: 1px dashed #CBD5E1; color: #475569;
-        font-size: 13px; line-height: 1.5;
-      }
-      .bus-ended-actions {
-        display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
-      }
-
-      /* Dual-Track Vertical Stop Route Map (Red + Green Simultaneous) */
-      .bus-route-card {
-        background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 20px;
-        padding: 15px 18px 18px;
+      .bus-col-card {
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-top: 3.5px solid #EF4444;
+        border-radius: 18px;
+        padding: 13px 14px 14px;
         box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+        min-width: 0;
       }
-      .bus-route-head {
-        display: flex; align-items: center; justify-content: space-between;
-        gap: 10px; flex-wrap: wrap;
+      .bus-col-card.is-green {
+        border-top-color: #10B981;
+      }
+      .bus-col-head {
+        display: flex; flex-direction: column; gap: 6px;
         padding-bottom: 10px; margin-bottom: 6px;
         border-bottom: 1px solid #F1F5F9;
       }
-      .bus-route-title {
-        display: inline-flex; align-items: center; gap: 8px;
+      .bus-col-head-top {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 6px; flex-wrap: wrap;
+      }
+      .bus-col-title {
+        display: inline-flex; align-items: center; gap: 7px;
         font-size: 14.5px; font-weight: 800; color: #0F172A;
       }
-      .bus-route-hint {
-        font-size: 11.5px; color: #94A3B8;
+      .bus-col-status-pill {
+        display: inline-flex; align-items: center; gap: 4px;
+        padding: 2.5px 8px; border-radius: 999px;
+        font-size: 11px; font-weight: 700; line-height: 1.25;
+        background: #F1F5F9; color: #64748B;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      .bus-col-status-pill.is-running {
+        background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA;
+      }
+      .bus-col-card.is-green .bus-col-status-pill.is-running {
+        background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0;
+      }
+      .bus-col-status-pill.is-soon {
+        background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE;
+      }
+      .bus-col-status-pill.is-next {
+        background: #F8FAFC; color: #0F172A; border: 1px solid #E2E8F0;
+      }
+      .bus-col-sub {
+        display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+        font-size: 12px; font-weight: 600; color: #475569;
+        font-variant-numeric: tabular-nums;
+      }
+      .bus-col-sub-time {
+        font-size: 15px; font-weight: 800; color: #0F172A;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        letter-spacing: -.02em;
       }
 
-      .bus-dual-header {
-        --bus-col-eta: 102px;
-        --bus-col-track: 32px;
-        display: grid;
-        grid-template-columns: var(--bus-col-eta) var(--bus-col-track) var(--bus-col-track) minmax(0, 1fr);
-        align-items: center;
-        padding: 4px 0 6px;
-        font-size: 11px; font-weight: 800; color: #64748B;
-      }
-      .bus-dual-header-eta { text-align: right; padding-right: 10px; }
-      .bus-dual-header-track {
-        display: flex; align-items: center; justify-content: center;
-      }
-      .bus-track-chip {
-        display: inline-flex; align-items: center; justify-content: center;
-        padding: 2px 6px; border-radius: 6px; font-size: 10.5px; font-weight: 800;
-      }
-      .bus-track-chip.is-red { background: #FEF2F2; color: #DC2626; }
-      .bus-track-chip.is-green { background: #ECFDF5; color: #059669; }
-      .bus-dual-header-stop { padding-left: 10px; }
-
-      .bus-dual-timeline {
-        --stop-row-h: 68px;
-        --bus-col-eta: 102px;
-        --bus-col-track: 32px;
+      .bus-col-timeline {
+        --col-row-h: 62px;
+        --col-rail-w: 26px;
         position: relative;
         display: flex; flex-direction: column;
       }
-      .bus-dual-track-line {
+      .bus-col-track {
         position: absolute;
-        top: calc(var(--stop-row-h) / 2);
-        bottom: calc(var(--stop-row-h) / 2);
-        width: 5px; border-radius: 999px;
+        left: calc(var(--col-rail-w) / 2 - 2px);
+        top: calc(var(--col-row-h) / 2);
+        bottom: calc(var(--col-row-h) / 2);
+        width: 4px; border-radius: 999px;
+        background: #FCA5A5;
         z-index: 1;
       }
-      .bus-dual-track-line.is-red {
-        left: calc(var(--bus-col-eta) + var(--bus-col-track) / 2 - 2.5px);
-        background: #FCA5A5;
-      }
-      .bus-dual-track-line.is-green {
-        left: calc(var(--bus-col-eta) + var(--bus-col-track) + var(--bus-col-track) / 2 - 2.5px);
+      .bus-col-card.is-green .bus-col-track {
         background: #6EE7B7;
       }
 
-      .bus-live-marker {
+      .bus-col-marker {
         position: absolute;
+        left: calc(var(--col-rail-w) / 2);
         transform: translate(-50%, -50%);
         z-index: 6;
         pointer-events: none;
         transition: top 0.8s cubic-bezier(.22, 1, .36, 1);
       }
-      .bus-live-marker.is-red {
-        left: calc(var(--bus-col-eta) + var(--bus-col-track) / 2);
-      }
-      .bus-live-marker.is-green {
-        left: calc(var(--bus-col-eta) + var(--bus-col-track) + var(--bus-col-track) / 2);
-      }
-      .bus-live-marker.is-floating {
+      .bus-col-marker.is-floating {
         animation: busTransitFloat 2.8s ease-in-out infinite;
       }
       .bus-live-badge {
-        width: 28px; height: 28px; border-radius: 50%;
+        width: 26px; height: 26px; border-radius: 50%;
         background: #FFFFFF;
         border: 2.5px solid #EF4444;
         color: #DC2626;
-        box-shadow: 0 3px 10px rgba(239, 68, 68, 0.3), 0 0 0 3.5px rgba(239, 68, 68, 0.14);
+        box-shadow: 0 3px 10px rgba(239, 68, 68, 0.3), 0 0 0 3px rgba(239, 68, 68, 0.14);
         display: flex; align-items: center; justify-content: center;
         animation: busMarkerGlow 2s ease-in-out infinite;
       }
-      .bus-live-marker.is-green .bus-live-badge {
+      .bus-col-card.is-green .bus-live-badge {
         border-color: #10B981;
         color: #059669;
-        box-shadow: 0 3px 10px rgba(16, 185, 129, 0.3), 0 0 0 3.5px rgba(16, 185, 129, 0.14);
+        box-shadow: 0 3px 10px rgba(16, 185, 129, 0.3), 0 0 0 3px rgba(16, 185, 129, 0.14);
       }
-      .bus-live-marker.is-standby .bus-live-badge {
+      .bus-col-marker.is-standby .bus-live-badge {
         background: #F0F9FF;
       }
-      .bus-live-marker.is-large .bus-live-badge {
-        width: 30px; height: 30px;
-        border-width: 2.5px;
+      .bus-col-marker.is-large .bus-live-badge {
+        width: 28px; height: 28px;
       }
 
       @keyframes busLivePulse {
@@ -6389,66 +6323,32 @@
         50% { transform: translate(-50%, -32%); }
       }
 
-      .bus-dual-row {
+      .bus-col-row {
         display: grid;
-        grid-template-columns: var(--bus-col-eta) var(--bus-col-track) var(--bus-col-track) minmax(0, 1fr);
+        grid-template-columns: var(--col-rail-w) minmax(0, 1fr);
         align-items: center;
-        min-height: var(--stop-row-h);
-        height: var(--stop-row-h);
+        height: var(--col-row-h);
+        min-height: var(--col-row-h);
         position: relative;
         z-index: 2;
       }
-      .bus-dual-row:not(:last-child) .bus-stop-info {
+      .bus-col-row:not(:last-child) .bus-col-stop-body {
         border-bottom: 1px solid #F1F5F9;
       }
-
-      .bus-status-cell {
-        display: flex; flex-direction: column; align-items: flex-end; justify-content: center;
-        gap: 3px; padding-right: 9px; min-width: 0;
-      }
-      .bus-eta-mini {
-        display: inline-flex; align-items: center; gap: 4px;
-        padding: 2.5px 7px; border-radius: 8px;
-        font-size: 11px; font-weight: 700; line-height: 1.25;
-        white-space: nowrap; font-variant-numeric: tabular-nums;
-        background: #F8FAFC; color: #475569; border: 1px solid #E2E8F0;
-      }
-      .bus-eta-mini .mini-dot {
-        width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
-      }
-      .bus-eta-mini.is-red .mini-dot { background: #EF4444; }
-      .bus-eta-mini.is-green .mini-dot { background: #10B981; }
-      .bus-eta-mini.is-empty { color: #94A3B8; font-weight: 600; }
-      .bus-eta-mini.is-soon { background: #EFF6FF; color: #1D4ED8; border-color: #BFDBFE; }
-      .bus-eta-mini.is-departing {
-        background: #0F766E; color: #FFFFFF; border-color: #0F766E;
-        animation: busLivePulse 1.6s ease-in-out infinite;
-      }
-      .bus-eta-mini.is-departing .mini-dot { background: #FFFFFF; }
-      .bus-eta-mini.is-arriving.is-red {
-        background: #DC2626; color: #FFFFFF; border-color: #DC2626;
-        animation: busLivePulse 1.5s ease-in-out infinite;
-      }
-      .bus-eta-mini.is-arriving.is-green {
-        background: #059669; color: #FFFFFF; border-color: #059669;
-        animation: busLivePulse 1.5s ease-in-out infinite;
-      }
-      .bus-eta-mini.is-arriving .mini-dot { background: #FFFFFF; }
-      .bus-eta-mini.is-departed { background: #ECFEFF; color: #0E7490; border-color: #A5F3FC; }
 
       .bus-node-cell {
         display: flex; align-items: center; justify-content: center;
         position: relative; z-index: 3; height: 100%;
       }
       .bus-stop-node {
-        width: 13px; height: 13px; border-radius: 50%;
+        width: 12px; height: 12px; border-radius: 50%;
         background: #FFFFFF; border: 3px solid #EF4444;
-        box-shadow: 0 0 0 2.5px #FFFFFF;
+        box-shadow: 0 0 0 2px #FFFFFF;
         transition: transform .18s ease;
       }
       .bus-stop-node.is-green { border-color: #10B981; }
       .bus-stop-node.is-endpoint {
-        width: 15px; height: 15px;
+        width: 14px; height: 14px;
         background: #EF4444; border-color: #FFFFFF;
         box-shadow: 0 0 0 2.5px #EF4444;
       }
@@ -6458,35 +6358,48 @@
       }
       .bus-stop-node.is-active { transform: scale(1.22); }
 
-      .bus-stop-info {
+      .bus-col-stop-body {
         height: 100%;
-        display: flex; align-items: center; justify-content: space-between;
-        gap: 8px; padding: 0 2px 0 10px; min-width: 0;
+        display: flex; flex-direction: column; justify-content: center;
+        gap: 4px; padding: 4px 2px 4px 9px; min-width: 0;
       }
-      .bus-stop-name-wrap {
-        display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1 1 auto; flex-wrap: wrap;
-      }
-      .bus-stop-name {
-        font-size: calc(14.5px * var(--font-scale, 1));
-        font-weight: 700; color: #0F172A; line-height: 1.25;
+      .bus-col-stop-name {
+        font-size: calc(14px * var(--font-scale, 1));
+        font-weight: 700; color: #0F172A; line-height: 1.22;
         white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
       }
-      .bus-stop-tag {
-        font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 6px;
-        background: #F1F5F9; color: #475569; flex-shrink: 0;
+      .bus-col-stop-meta {
+        display: flex; align-items: center; gap: 5px;
+        min-width: 0; flex-wrap: nowrap;
       }
-      .bus-stop-tag.is-origin { background: #EFF6FF; color: #1D4ED8; }
-      .bus-stop-tag.is-terminal { background: #F8FAFC; color: #64748B; border: 1px solid #E2E8F0; }
-      .bus-stop-tag.is-red-only { background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
-      .bus-stop-tag.is-green-only { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
+      .bus-col-eta {
+        display: inline-flex; align-items: center;
+        padding: 1.5px 7px; border-radius: 7px;
+        font-size: 11px; font-weight: 700; line-height: 1.3;
+        white-space: nowrap; font-variant-numeric: tabular-nums;
+        background: #F8FAFC; color: #475569; border: 1px solid #E2E8F0;
+        flex-shrink: 0;
+      }
+      .bus-col-eta.is-empty { color: #94A3B8; font-weight: 600; }
+      .bus-col-eta.is-soon { background: #EFF6FF; color: #1D4ED8; border-color: #BFDBFE; }
+      .bus-col-eta.is-departing {
+        background: #0F766E; color: #FFFFFF; border-color: #0F766E;
+        animation: busLivePulse 1.6s ease-in-out infinite;
+      }
+      .bus-col-eta.is-arriving.is-red {
+        background: #DC2626; color: #FFFFFF; border-color: #DC2626;
+        animation: busLivePulse 1.5s ease-in-out infinite;
+      }
+      .bus-col-eta.is-arriving.is-green {
+        background: #059669; color: #FFFFFF; border-color: #059669;
+        animation: busLivePulse 1.5s ease-in-out infinite;
+      }
+      .bus-col-eta.is-departed { background: #ECFEFF; color: #0E7490; border-color: #A5F3FC; }
 
-      .bus-stop-right-tools {
-        display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0;
-      }
       .bus-offset-btn {
-        height: 27px; padding: 0 9px; border-radius: 999px;
+        height: 22px; padding: 0 7px; border-radius: 999px;
         border: 1px dashed #CBD5E1; background: #FFFFFF; color: #64748B;
-        font-size: 11px; font-weight: 600; cursor: pointer;
+        font-size: 10.5px; font-weight: 600; cursor: pointer;
         white-space: nowrap; flex-shrink: 0;
         transition: all .15s ease;
       }
@@ -6499,18 +6412,18 @@
         font-variant-numeric: tabular-nums;
       }
       .bus-offset-editor {
-        display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
+        display: inline-flex; align-items: center; gap: 3px; flex-shrink: 0;
       }
       .bus-offset-input {
-        width: 54px; height: 27px; padding: 0 6px; border-radius: 8px;
+        width: 46px; height: 23px; padding: 0 5px; border-radius: 7px;
         border: 1.5px solid #3B82F6; background: #FFFFFF; color: #0F172A;
-        font-size: 12px; font-weight: 700; text-align: center;
+        font-size: 11.5px; font-weight: 700; text-align: center;
         font-variant-numeric: tabular-nums; outline: none;
-        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+        box-shadow: 0 0 0 2.5px rgba(59, 130, 246, 0.12);
       }
       .bus-offset-save {
-        width: 26px; height: 26px; border-radius: 7px; border: none;
-        background: #0F172A; color: #FFFFFF; font-size: 12px; font-weight: 700;
+        width: 22px; height: 22px; border-radius: 6px; border: none;
+        background: #0F172A; color: #FFFFFF; font-size: 11px; font-weight: 700;
         cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
       }
 
@@ -6703,20 +6616,34 @@
         .bus-dir-btn {
           min-height: 44px; padding: 8px 8px; font-size: 13px; gap: 5px;
         }
-        .bus-status-bar { padding: 9px 11px; border-radius: 14px; }
-        .bus-dual-live-strip { grid-template-columns: 1fr; gap: 8px; }
-        .bus-route-card { padding: 13px 12px 15px; border-radius: 16px; }
-        .bus-dual-header,
-        .bus-dual-timeline {
-          --stop-row-h: 64px;
-          --bus-col-eta: 86px;
-          --bus-col-track: 26px;
-        }
-        .bus-eta-mini { font-size: 10.5px; padding: 2px 5.5px; }
-        .bus-stop-name { font-size: calc(13.5px * var(--font-scale, 1)); }
-        .bus-stop-info { padding-left: 7px; gap: 5px; }
-        .bus-offset-btn { padding: 0 7px; font-size: 10.5px; height: 25px; }
+        .bus-status-bar { padding: 7px 11px; border-radius: 12px; }
         .bus-dep-grid { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 640px) {
+        .bus-dual-columns { gap: 8px; }
+        .bus-col-card {
+          padding: 10px 8px 11px;
+          border-radius: 15px;
+        }
+        .bus-col-head { gap: 5px; padding-bottom: 8px; margin-bottom: 4px; }
+        .bus-col-title { font-size: 13.5px; gap: 5px; }
+        .bus-col-status-pill { font-size: 10px; padding: 2px 6px; }
+        .bus-col-sub { font-size: 11px; gap: 4px; }
+        .bus-col-sub-time { font-size: 13.5px; }
+        .bus-col-timeline {
+          --col-row-h: 60px;
+          --col-rail-w: 18px;
+        }
+        .bus-col-stop-body { padding-left: 6px; gap: 3px; }
+        .bus-col-stop-name { font-size: calc(12.5px * var(--font-scale, 1)); }
+        .bus-col-eta { font-size: 10px; padding: 1.5px 5.5px; }
+        .bus-offset-btn { height: 20px; padding: 0 5.5px; font-size: 10px; }
+        .bus-offset-input { width: 40px; height: 21px; font-size: 11px; }
+        .bus-offset-save { width: 20px; height: 20px; font-size: 10px; }
+        .bus-stop-node { width: 10px; height: 10px; border-width: 2.5px; }
+        .bus-stop-node.is-endpoint { width: 12px; height: 12px; }
+        .bus-live-badge { width: 22px; height: 22px; border-width: 2px; }
+        .bus-col-marker.is-large .bus-live-badge { width: 24px; height: 24px; }
       }
       .tt-scroll-wrap {
         width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
@@ -8040,12 +7967,10 @@
           ttAiImport: 'AI Import',
           ttAiImportShort: '匯入',
           schedTabTimetable: '課表',
-          schedTabTimetableSub: 'Timetable',
-          schedTabBus: '公車班表',
-          schedTabBusSub: 'Bus',
+          schedTabBus: '公車',
           busAddBtn: '編輯班次',
           busAddBtnShort: '編輯',
-          busAiImportBtn: 'AI 匯入班表',
+          busAiImportBtn: 'AI 匯入',
           busAiImportBtnShort: 'AI 匯入',
           busFilterAll: '全部',
           busFilterWeekday: '平日',
@@ -8069,10 +7994,9 @@
           busNoDeparturesDesc: '透過 AI 匯入時刻表圖片／PDF／官網搜尋，或點擊「編輯班次」直接貼上發車時刻。',
           busOriginTag: '起點',
           busTerminalTag: '終點',
-          busRedOnlyTag: '僅紅線',
-          busGreenOnlyTag: '僅綠線',
           busTimetableBtn: '📅 時刻表與發車資訊',
           busTimetableBtnShort: '📅 時刻表',
+          busTodayNowStrip: (dow, tm) => `今日：${dow} · ${tm}`,
           busTodayBadge: (dow, dayLbl) => `今日：${dow} · ${dayLbl}班表`,
           busPreviewBadge: (dow, dayLbl) => `今日 ${dow} · 預覽${dayLbl}班表`,
           busLargeCoachTag: '大巴',
@@ -8082,14 +8006,17 @@
           busAddSingleDep: '+ 新增班次',
           busBulkEditBtn: '批次貼上',
           busNoMoreForLine: '今日已末班',
+          busNoTripsToday: '今日無班次',
+          busRunningShort: '行駛中',
+          busNextShort: (tm, mins) => mins <= 0 ? `即將發車 ${tm}` : (mins >= 60 ? `下一班 ${tm} · ${Math.floor(mins/60)}h${mins%60 ? `${mins%60}m` : ''}` : `下一班 ${tm} · 還有 ${mins} 分`),
           busExcludedTodayTag: '今日停駛',
           liveMiniActive: 'Live 通話中',
           liveMiniMuted: 'Live 已靜音',
           liveMiniSpeaking: 'AI 回覆中',
           liveMiniSearching: 'Live 搜尋中',
-          busFillOffset: '+ 填耗時',
+          busFillOffset: '+ 耗時',
           busOffsetVal: m => `+${m} 分`,
-          busOffsetHint: '點擊右側「+ 填耗時」可自訂各站車程分鐘',
+          busOffsetHint: '點擊右側「+ 耗時」可自訂各站車程分鐘',
           busDepartingSoon: '即將發車',
           busArrivingNow: '進站中',
           busDeparted: '已發車',
@@ -8390,12 +8317,10 @@
           ttAiImport: 'AI Import',
           ttAiImportShort: '导入',
           schedTabTimetable: '课表',
-          schedTabTimetableSub: 'Timetable',
-          schedTabBus: '公交班表',
-          schedTabBusSub: 'Bus',
+          schedTabBus: '公交',
           busAddBtn: '编辑班次',
           busAddBtnShort: '编辑',
-          busAiImportBtn: 'AI 导入班表',
+          busAiImportBtn: 'AI 导入',
           busAiImportBtnShort: 'AI 导入',
           busFilterAll: '全部',
           busFilterWeekday: '平日',
@@ -8419,10 +8344,9 @@
           busNoDeparturesDesc: '通过 AI 导入时刻表图片／PDF／官网搜索，或点击“编辑班次”直接粘贴发车时刻。',
           busOriginTag: '起点',
           busTerminalTag: '终点',
-          busRedOnlyTag: '仅红线',
-          busGreenOnlyTag: '仅绿线',
           busTimetableBtn: '📅 时刻表与发车信息',
           busTimetableBtnShort: '📅 时刻表',
+          busTodayNowStrip: (dow, tm) => `今日：${dow} · ${tm}`,
           busTodayBadge: (dow, dayLbl) => `今日：${dow} · ${dayLbl}班表`,
           busPreviewBadge: (dow, dayLbl) => `今日 ${dow} · 预览${dayLbl}班表`,
           busLargeCoachTag: '大巴',
@@ -8432,14 +8356,17 @@
           busAddSingleDep: '+ 新增班次',
           busBulkEditBtn: '批量粘贴',
           busNoMoreForLine: '今日已末班',
+          busNoTripsToday: '今日无班次',
+          busRunningShort: '行驶中',
+          busNextShort: (tm, mins) => mins <= 0 ? `即将发车 ${tm}` : (mins >= 60 ? `下一班 ${tm} · ${Math.floor(mins/60)}h${mins%60 ? `${mins%60}m` : ''}` : `下一班 ${tm} · 还有 ${mins} 分`),
           busExcludedTodayTag: '今日停驶',
           liveMiniActive: 'Live 通话中',
           liveMiniMuted: 'Live 已静音',
           liveMiniSpeaking: 'AI 回复中',
           liveMiniSearching: 'Live 搜索中',
-          busFillOffset: '+ 填耗时',
+          busFillOffset: '+ 耗时',
           busOffsetVal: m => `+${m} 分`,
-          busOffsetHint: '点击右侧“+ 填耗时”可自定义各站车程分钟',
+          busOffsetHint: '点击右侧“+ 耗时”可自定义各站车程分钟',
           busDepartingSoon: '即将发车',
           busArrivingNow: '进站中',
           busDeparted: '已发车',
@@ -8740,12 +8667,10 @@
           ttAiImport: 'AI Import',
           ttAiImportShort: 'AI Import',
           schedTabTimetable: 'Timetable',
-          schedTabTimetableSub: '',
           schedTabBus: 'Bus',
-          schedTabBusSub: '',
           busAddBtn: 'Edit Times',
           busAddBtnShort: 'Edit',
-          busAiImportBtn: 'AI Import Bus',
+          busAiImportBtn: 'AI Import',
           busAiImportBtnShort: 'AI Import',
           busFilterAll: 'All',
           busFilterWeekday: 'Weekday',
@@ -8769,10 +8694,9 @@
           busNoDeparturesDesc: 'Use AI Import (image, PDF, or URL search) or click "Edit Times" to paste departure times.',
           busOriginTag: 'Origin',
           busTerminalTag: 'Terminal',
-          busRedOnlyTag: 'Red only',
-          busGreenOnlyTag: 'Green only',
           busTimetableBtn: '📅 Timetable & Info',
           busTimetableBtnShort: '📅 Timetable',
+          busTodayNowStrip: (dow, tm) => `Today: ${dow} · ${tm}`,
           busTodayBadge: (dow, dayLbl) => `Today: ${dow} · ${dayLbl}`,
           busPreviewBadge: (dow, dayLbl) => `Today ${dow} · Preview ${dayLbl}`,
           busLargeCoachTag: 'Coach',
@@ -8782,14 +8706,17 @@
           busAddSingleDep: '+ Add Trip',
           busBulkEditBtn: 'Bulk Paste',
           busNoMoreForLine: 'Ended today',
+          busNoTripsToday: 'No buses today',
+          busRunningShort: 'En route',
+          busNextShort: (tm, mins) => mins <= 0 ? `Departing ${tm}` : (mins >= 60 ? `Next ${tm} · ${Math.floor(mins/60)}h${mins%60 ? `${mins%60}m` : ''}` : `Next ${tm} · in ${mins}m`),
           busExcludedTodayTag: 'Skipped today',
           liveMiniActive: 'Live Active',
           liveMiniMuted: 'Live Muted',
           liveMiniSpeaking: 'AI Speaking',
           liveMiniSearching: 'Searching…',
-          busFillOffset: '+ Travel min',
-          busOffsetVal: m => `+${m} min`,
-          busOffsetHint: 'Tap "+ Travel min" on any stop to auto-calculate live ETAs',
+          busFillOffset: '+ Min',
+          busOffsetVal: m => `+${m}m`,
+          busOffsetHint: 'Tap "+ Min" on any stop to auto-calculate live ETAs',
           busDepartingSoon: 'Departing',
           busArrivingNow: 'Arriving',
           busDeparted: 'Departed',
@@ -9713,7 +9640,7 @@
       let busDirection = 'uphill';      // 'uphill' | 'downhill'
       let busLine = 'red';              // 'red' | 'green'
       let busDayMode = ([0, 6].includes(new Date().getDay())) ? 'weekend' : 'weekday'; // auto-detect today
-      let busEditingOffsetStopIdx = null;
+      let busEditingOffsetKey = null; // e.g. 'green:2' | 'red:3'
       let editingBusId = null;
       let busCountdownTimer = null;
 
@@ -14139,7 +14066,7 @@
         const target = subTab === 'bus' ? 'bus' : 'timetable';
         if (scheduleSubTab === target) return;
         scheduleSubTab = target;
-        busEditingOffsetStopIdx = null;
+        busEditingOffsetKey = null;
         haptic(6);
         if (scheduleSubTab === 'bus') ensureBusCountdownTicker();
         renderCurrentView();
@@ -14147,28 +14074,28 @@
 
       function setBusDirection(dirKey) {
         busDirection = dirKey === 'downhill' ? 'downhill' : 'uphill';
-        busEditingOffsetStopIdx = null;
+        busEditingOffsetKey = null;
         haptic(6);
         renderCurrentView();
       }
 
       function setBusLine(lineKey) {
         busLine = lineKey === 'green' ? 'green' : 'red';
-        busEditingOffsetStopIdx = null;
+        busEditingOffsetKey = null;
         haptic(5);
         renderCurrentView();
       }
 
       function setBusDayMode(mode) {
         busDayMode = mode === 'weekend' ? 'weekend' : 'weekday';
-        busEditingOffsetStopIdx = null;
+        busEditingOffsetKey = null;
         haptic(5);
         renderCurrentView();
       }
 
       function selectBusRoute(routeId) {
         busActiveRouteId = String(routeId || 'nthu_campus_bus');
-        busEditingOffsetStopIdx = null;
+        busEditingOffsetKey = null;
         renderCurrentView();
       }
 
@@ -14436,9 +14363,10 @@
         return u0 + (u1 - u0) * frac;
       }
 
-      function startEditStopOffset(unifiedRowIdx) {
-        if (unifiedRowIdx <= 0) return;
-        busEditingOffsetStopIdx = unifiedRowIdx;
+      function startEditStopOffset(lineKey, stopIdx) {
+        if (stopIdx <= 0) return;
+        const lk = lineKey === 'green' ? 'green' : 'red';
+        busEditingOffsetKey = `${lk}:${stopIdx}`;
         renderCurrentView();
         setTimeout(() => {
           const inp = $('busOffsetInlineInput');
@@ -14447,18 +14375,18 @@
       }
 
       function cancelEditStopOffset() {
-        busEditingOffsetStopIdx = null;
+        busEditingOffsetKey = null;
         renderCurrentView();
       }
 
-      function saveStopOffset(unifiedRowIdx, rawVal) {
+      function saveStopOffset(lineKey, stopIdx, rawVal) {
         const route = getCurrentBusRoute();
         if (!route) return;
-        const dirObj = route.directions?.[busDirection];
-        const rows = buildUnifiedDualTrackRows(busDirection, dirObj);
-        const row = rows[unifiedRowIdx];
-        if (!row || unifiedRowIdx <= 0) {
-          busEditingOffsetStopIdx = null;
+        const lk = lineKey === 'green' ? 'green' : 'red';
+        const stops = route.directions?.[busDirection]?.lines?.[lk]?.stops || [];
+        const targetStop = stops[stopIdx];
+        if (!targetStop || stopIdx <= 0) {
+          busEditingOffsetKey = null;
           renderCurrentView();
           return;
         }
@@ -14469,23 +14397,131 @@
           if (Number.isFinite(parsed) && parsed >= 0 && parsed <= 240) {
             nextOffset = Math.round(parsed);
           } else {
-            busEditingOffsetStopIdx = null;
+            busEditingOffsetKey = null;
             renderCurrentView();
             return;
           }
         }
-        if (row.redStop) row.redStop.offsetMin = nextOffset;
-        if (row.greenStop) row.greenStop.offsetMin = nextOffset;
+        targetStop.offsetMin = nextOffset;
         route.updatedAt = Date.now();
-        busEditingOffsetStopIdx = null;
+        busEditingOffsetKey = null;
         commitLocalChange();
         playTickChime();
+      }
+
+      function renderBusLineColumnHtml(lineKey, activeDir, lineData, sim) {
+        const isGreen = lineKey === 'green';
+        const lineName = getBusLineDisplayName(lineKey, activeDir);
+        const stops = activeDir?.lines?.[lineKey]?.stops || [];
+
+        let statusPillHtml = '';
+        let subLineHtml = '';
+
+        if (lineData.running) {
+          statusPillHtml = `<span class="bus-col-status-pill is-running">🚌 ${esc(t('busRunningShort'))}</span>`;
+          const nextTxt = lineData.next ? ` · ${t('busNextHeroPrefix')} ${lineData.next.time}` : '';
+          const noteHtml = lineData.running.note ? `<span class="bus-note-pill">${esc(lineData.running.note)}</span>` : '';
+          subLineHtml = `
+            <div class="bus-col-sub">
+              <span class="bus-col-sub-time">${esc(lineData.running.time)}</span>
+              ${renderBusVehicleBadgeHtml(lineData.running.busType)}
+              ${noteHtml}
+              ${nextTxt ? `<span>${esc(nextTxt)}</span>` : ''}
+            </div>`;
+        } else if (lineData.next) {
+          const isSoon = lineData.next.minsUntil <= 15;
+          statusPillHtml = `<span class="bus-col-status-pill ${isSoon ? 'is-soon' : 'is-next'}">${esc(t('busNextShort')(lineData.next.time, lineData.next.minsUntil))}</span>`;
+          const noteHtml = lineData.next.note ? `<span class="bus-note-pill">${esc(lineData.next.note)}</span>` : '';
+          subLineHtml = `
+            <div class="bus-col-sub">
+              ${renderBusVehicleBadgeHtml(lineData.next.busType)}
+              ${noteHtml}
+            </div>`;
+        } else if (lineData.total === 0) {
+          statusPillHtml = `<span class="bus-col-status-pill">${esc(t('busNoTripsToday'))}</span>`;
+        } else {
+          statusPillHtml = `<span class="bus-col-status-pill">${esc(t('busNoMoreForLine'))}</span>`;
+        }
+
+        let markerHtml = '';
+        if (sim.marker.visible) {
+          const isLarge = sim.marker.dep?.busType === 'large';
+          const svgIcon = isLarge ? BUS_ICON_LARGE_SVG : BUS_ICON_NORMAL_SVG;
+          const tip = sim.marker.bannerText || '';
+          markerHtml = `
+            <div class="bus-col-marker${sim.marker.mode === 'running-floating' ? ' is-floating' : ''}${sim.marker.isStandby ? ' is-standby' : ''}${isLarge ? ' is-large' : ''}"
+                 style="top: calc(var(--col-row-h) * ${sim.marker.stopFloatIndex.toFixed(3)} + var(--col-row-h) / 2);"
+                 title="${esc(tip)}" aria-hidden="true">
+              <div class="bus-live-badge">${svgIcon}</div>
+            </div>`;
+        }
+
+        const rowsHtml = stops.map((st, idx) => {
+          const cleanName = formatCleanStopName(st?.name || '');
+          const isEndpoint = idx === 0 || idx === stops.length - 1;
+          const stState = sim.stopStates[idx] || { text: '--', cls: 'is-empty', isActive: false };
+          const curOffset = st?.offsetMin;
+          const editKey = `${lineKey}:${idx}`;
+
+          let offsetControlHtml = '';
+          if (idx > 0) {
+            if (busEditingOffsetKey === editKey) {
+              const curVal = curOffset !== null && curOffset !== undefined ? String(curOffset) : '';
+              offsetControlHtml = `
+                <div class="bus-offset-editor">
+                  <input id="busOffsetInlineInput" type="number" min="0" max="240" inputmode="numeric"
+                    class="bus-offset-input" value="${esc(curVal)}" placeholder="分"
+                    onkeydown="if(event.key==='Enter'){event.preventDefault();saveStopOffset('${lineKey}', ${idx}, this.value);}else if(event.key==='Escape'){event.preventDefault();cancelEditStopOffset();}"
+                    onblur="saveStopOffset('${lineKey}', ${idx}, this.value)">
+                  <button type="button" class="bus-offset-save" onmousedown="event.preventDefault()" onclick="saveStopOffset('${lineKey}', ${idx}, $('busOffsetInlineInput')?.value)" title="Save">✓</button>
+                </div>`;
+            } else {
+              const hasVal = curOffset !== null && curOffset !== undefined;
+              offsetControlHtml = `
+                <button type="button" class="bus-offset-btn${hasVal ? ' has-val' : ''}" onclick="startEditStopOffset('${lineKey}', ${idx})">
+                  ${esc(hasVal ? t('busOffsetVal')(curOffset) : t('busFillOffset'))}
+                </button>`;
+            }
+          }
+
+          return `
+            <div class="bus-col-row">
+              <div class="bus-node-cell">
+                <span class="bus-stop-node ${isGreen ? 'is-green' : 'is-red'}${isEndpoint ? ' is-endpoint' : ''}${stState.isActive ? ' is-active' : ''}"></span>
+              </div>
+              <div class="bus-col-stop-body">
+                <span class="bus-col-stop-name" title="${esc(cleanName)}">${esc(cleanName)}</span>
+                <div class="bus-col-stop-meta">
+                  <span class="bus-col-eta ${isGreen ? 'is-green' : 'is-red'} ${stState.cls}">${esc(stState.text)}</span>
+                  ${offsetControlHtml}
+                </div>
+              </div>
+            </div>`;
+        }).join('');
+
+        return `
+          <section class="bus-col-card ${isGreen ? 'is-green' : 'is-red'}">
+            <div class="bus-col-head">
+              <div class="bus-col-head-top">
+                <span class="bus-col-title">
+                  <span class="bus-line-dot ${isGreen ? 'is-green' : 'is-red'}"></span>
+                  <span>${esc(lineName)}</span>
+                </span>
+                ${statusPillHtml}
+              </div>
+              ${subLineHtml}
+            </div>
+            <div class="bus-col-timeline">
+              <div class="bus-col-track" aria-hidden="true"></div>
+              ${markerHtml}
+              ${rowsHtml}
+            </div>
+          </section>`;
       }
 
       function renderBusScheduleSubViewHtml() {
         const now = new Date();
         const nowStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-        const activeList = getActiveBusSchedules();
         const route = getCurrentBusRoute();
         const expiring = getExpiringBusSchedules();
 
@@ -14504,22 +14540,15 @@
         const upDir = route.directions.uphill;
         const dnDir = route.directions.downhill;
         const activeDir = busDirection === 'downhill' ? dnDir : upDir;
-        const oppositeDirKey = busDirection === 'downhill' ? 'uphill' : 'downhill';
-        const oppositeDir = route.directions[oppositeDirKey];
 
-        const dualStats = analyzeDualTrackDirection(activeDir, busDayMode, now);
-        const unifiedRows = buildUnifiedDualTrackRows(busDirection, activeDir);
+        // Strictly auto-follow today's weekday/weekend schedule on the main live view
+        const todayInfo = getTodayBusDayInfo(now);
+        const todayMode = todayInfo.todayDayMode;
+        busDayMode = todayMode;
 
-        const redSim = computeLiveStopStates(activeDir.lines.red.stops || [], dualStats.red.running, dualStats.red.next, activeDir.origin);
+        const dualStats = analyzeDualTrackDirection(activeDir, todayMode, now);
         const greenSim = computeLiveStopStates(activeDir.lines.green.stops || [], dualStats.green.running, dualStats.green.next, activeDir.origin);
-
-        const dayModeLabel = busDayMode === 'weekend' ? t('busDayWeekend') : t('busDayWeekday');
-        const otherDayMode = busDayMode === 'weekend' ? 'weekday' : 'weekend';
-        const otherDayLabel = otherDayMode === 'weekend' ? t('busDayWeekend') : t('busDayWeekday');
-
-        const todayStatusText = dualStats.isViewingToday
-          ? t('busTodayBadge')(dualStats.todayInfo.dowLabel, dayModeLabel)
-          : t('busPreviewBadge')(dualStats.todayInfo.dowLabel, dayModeLabel);
+        const redSim = computeLiveStopStates(activeDir.lines.red.stops || [], dualStats.red.running, dualStats.red.next, activeDir.origin);
 
         let validBadgeHtml = '';
         if (route.validUntil) {
@@ -14529,170 +14558,8 @@
           validBadgeHtml = `<span class="bus-valid-badge${cls}">${esc(t('busValidUntil')(formatted))}</span>`;
         }
 
-        const routeSelectorHtml = activeList.length > 1
-          ? `<select class="bus-route-select" onchange="selectBusRoute(this.value)" aria-label="Select bus route">
-              ${activeList.map(r => `<option value="${esc(r.id)}" ${r.id === route.id ? 'selected' : ''}>${esc(r.routeName)}</option>`).join('')}
-            </select>`
-          : '';
-
-        // Dual-Line Live Status Cards (Red & Green side by side)
-        const renderLineLiveCard = (lineKey, lineData) => {
-          const isGreen = lineKey === 'green';
-          const lineName = getBusLineDisplayName(lineKey, activeDir);
-          const activeDep = lineData.running || lineData.next;
-          let stateBadgeHtml = '';
-          let mainHtml = '';
-
-          if (lineData.running) {
-            stateBadgeHtml = `<span class="bus-line-live-state is-running">🚌 ${esc(t('busDeparted'))}</span>`;
-            const nextSub = lineData.next ? ` · ${t('busNextHeroPrefix')} ${lineData.next.time}` : '';
-            const noteHtml = lineData.running.note ? `<span class="bus-note-pill">${esc(lineData.running.note)}</span>` : '';
-            mainHtml = `
-              <div class="bus-line-live-main">
-                <div>
-                  <span class="bus-line-live-time">${esc(lineData.running.time)}</span>
-                  <span class="bus-line-live-sub">${esc(nextSub)}</span>
-                </div>
-                <div class="bus-line-live-right">
-                  ${renderBusVehicleBadgeHtml(lineData.running.busType)}
-                  ${noteHtml}
-                </div>
-              </div>`;
-          } else if (lineData.next) {
-            const isSoon = lineData.next.minsUntil <= 15;
-            stateBadgeHtml = `<span class="bus-line-live-state${isSoon ? ' is-soon' : ''}">${esc(t('busCountdownLabel')(lineData.next.minsUntil))}</span>`;
-            const noteHtml = lineData.next.note ? `<span class="bus-note-pill">${esc(lineData.next.note)}</span>` : '';
-            mainHtml = `
-              <div class="bus-line-live-main">
-                <div style="display:flex; align-items:baseline; gap:6px;">
-                  <span class="bus-line-live-time">${esc(lineData.next.time)}</span>
-                  <span class="bus-line-live-sub">${esc(t('busOriginDepart')(lineData.next.origin || activeDir.origin))}</span>
-                </div>
-                <div class="bus-line-live-right">
-                  ${renderBusVehicleBadgeHtml(lineData.next.busType)}
-                  ${noteHtml}
-                </div>
-              </div>`;
-          } else {
-            stateBadgeHtml = `<span class="bus-line-live-state">${esc(t('busNoMoreForLine'))}</span>`;
-            const firstTxt = lineData.firstBus ? t('busTomorrowFirst')(lineData.firstBus.time, lineName) : t('busNoRemainingToday');
-            mainHtml = `<div class="bus-line-live-sub" style="padding:3px 0;">🌙 ${esc(firstTxt)}</div>`;
-          }
-
-          return `
-            <div class="bus-line-live-card ${isGreen ? 'is-green' : 'is-red'}">
-              <div class="bus-line-live-top">
-                <span class="bus-line-live-name">
-                  <span class="bus-line-dot ${isGreen ? 'is-green' : 'is-red'}"></span>
-                  <span>${esc(lineName)}</span>
-                </span>
-                ${stateBadgeHtml}
-              </div>
-              ${mainHtml}
-            </div>`;
-        };
-
-        let liveOverviewHtml = '';
-        if (dualStats.totalDayCount === 0) {
-          liveOverviewHtml = `
-            <div class="bus-ended-box">
-              <div style="flex:1 1 250px; min-width:0;">
-                <div style="font-weight:700; color:#0F172A; margin-bottom:2px;">${esc(t('busNoDeparturesYet')(activeDir.label, dayModeLabel))}</div>
-                <div style="font-size:12.5px; color:#64748B;">${esc(t('busNoDeparturesDesc'))}</div>
-              </div>
-              <div class="bus-ended-actions">
-                ${dualStats.otherDayCount > 0 ? `<button type="button" class="btn btn-outlined sm" onclick="setBusDayMode('${otherDayMode}')">${esc(otherDayLabel)} (${dualStats.otherDayCount})</button>` : ''}
-                <button type="button" class="btn btn-outlined sm" onclick="openBusTimetableModal()">${esc(t('busTimetableBtnShort'))}</button>
-                <button type="button" class="btn btn-ask-gemini sm" onclick="openAiBusImportModal({ routeName: '${esc(route.routeName)}', replaceBusId: '${esc(route.id)}' })">${ICON.spark}<span>${esc(t('busAiImportBtnShort'))}</span></button>
-              </div>
-            </div>`;
-        } else {
-          liveOverviewHtml = `
-            <div class="bus-dual-live-strip">
-              ${renderLineLiveCard('red', dualStats.red)}
-              ${renderLineLiveCard('green', dualStats.green)}
-            </div>`;
-        }
-
-        // Simultaneous Red & Green Live Bus Markers mapped onto unified row indices
-        const renderTrackMarkerHtml = (lineKey, sim) => {
-          if (!sim.marker.visible) return '';
-          const uFloat = mapLineFloatIdxToUnified(sim.marker.stopFloatIndex, unifiedRows, lineKey);
-          const isLarge = sim.marker.dep?.busType === 'large';
-          const svgIcon = isLarge ? BUS_ICON_LARGE_SVG : BUS_ICON_NORMAL_SVG;
-          const tip = sim.marker.bannerText || '';
-          return `
-            <div class="bus-live-marker is-${lineKey}${sim.marker.mode === 'running-floating' ? ' is-floating' : ''}${sim.marker.isStandby ? ' is-standby' : ''}${isLarge ? ' is-large' : ''}"
-                 style="top: calc(var(--stop-row-h) * ${uFloat.toFixed(3)} + var(--stop-row-h) / 2);"
-                 title="${esc(tip)}" aria-hidden="true">
-              <div class="bus-live-badge">${svgIcon}</div>
-            </div>`;
-        };
-
-        // Unified Dual-Track Stop Rows
-        const stopRowsHtml = unifiedRows.map((row, uIdx) => {
-          const rState = row.hasRed && row.redIdx >= 0 ? (redSim.stopStates[row.redIdx] || { text: '--', cls: 'is-empty', isActive: false }) : null;
-          const gState = row.hasGreen && row.greenIdx >= 0 ? (greenSim.stopStates[row.greenIdx] || { text: '--', cls: 'is-empty', isActive: false }) : null;
-
-          const etaPills = [];
-          if (rState) {
-            etaPills.push(`<span class="bus-eta-mini is-red ${rState.cls}"><span class="mini-dot" aria-hidden="true"></span><span>${esc(rState.text)}</span></span>`);
-          }
-          if (gState) {
-            etaPills.push(`<span class="bus-eta-mini is-green ${gState.cls}"><span class="mini-dot" aria-hidden="true"></span><span>${esc(gState.text)}</span></span>`);
-          }
-
-          const redNodeHtml = row.hasRed
-            ? `<span class="bus-stop-node is-red${(row.isFirst || row.isLast) ? ' is-endpoint' : ''}${rState?.isActive ? ' is-active' : ''}"></span>`
-            : '';
-          const greenNodeHtml = row.hasGreen
-            ? `<span class="bus-stop-node is-green${(row.isFirst || row.isLast) ? ' is-endpoint' : ''}${gState?.isActive ? ' is-active' : ''}"></span>`
-            : '';
-
-          let tagHtml = '';
-          if (row.isFirst) tagHtml = `<span class="bus-stop-tag is-origin">${esc(t('busOriginTag'))}</span>`;
-          else if (row.isLast) tagHtml = `<span class="bus-stop-tag is-terminal">${esc(t('busTerminalTag'))}</span>`;
-          else if (row.hasRed && !row.hasGreen) tagHtml = `<span class="bus-stop-tag is-red-only">${esc(t('busRedOnlyTag'))}</span>`;
-          else if (row.hasGreen && !row.hasRed) tagHtml = `<span class="bus-stop-tag is-green-only">${esc(t('busGreenOnlyTag'))}</span>`;
-
-          const curOffset = row.redStop?.offsetMin ?? row.greenStop?.offsetMin ?? null;
-          let offsetControlHtml = '';
-          if (uIdx > 0) {
-            if (busEditingOffsetStopIdx === uIdx) {
-              const curVal = curOffset !== null && curOffset !== undefined ? String(curOffset) : '';
-              offsetControlHtml = `
-                <div class="bus-offset-editor">
-                  <input id="busOffsetInlineInput" type="number" min="0" max="240" inputmode="numeric"
-                    class="bus-offset-input" value="${esc(curVal)}" placeholder="分"
-                    onkeydown="if(event.key==='Enter'){event.preventDefault();saveStopOffset(${uIdx}, this.value);}else if(event.key==='Escape'){event.preventDefault();cancelEditStopOffset();}"
-                    onblur="saveStopOffset(${uIdx}, this.value)">
-                  <button type="button" class="bus-offset-save" onmousedown="event.preventDefault()" onclick="saveStopOffset(${uIdx}, $('busOffsetInlineInput')?.value)" title="Save">✓</button>
-                </div>`;
-            } else {
-              const hasVal = curOffset !== null && curOffset !== undefined;
-              offsetControlHtml = `
-                <button type="button" class="bus-offset-btn${hasVal ? ' has-val' : ''}" onclick="startEditStopOffset(${uIdx})">
-                  ${esc(hasVal ? t('busOffsetVal')(curOffset) : t('busFillOffset'))}
-                </button>`;
-            }
-          }
-
-          return `
-            <div class="bus-dual-row">
-              <div class="bus-status-cell">${etaPills.join('')}</div>
-              <div class="bus-node-cell">${redNodeHtml}</div>
-              <div class="bus-node-cell">${greenNodeHtml}</div>
-              <div class="bus-stop-info">
-                <div class="bus-stop-name-wrap">
-                  <span class="bus-stop-name" title="${esc(row.cleanName)}">${esc(row.cleanName)}</span>
-                  ${tagHtml}
-                </div>
-                <div class="bus-stop-right-tools">
-                  ${offsetControlHtml}
-                </div>
-              </div>
-            </div>`;
-        }).join('');
+        const greenColHtml = renderBusLineColumnHtml('green', activeDir, dualStats.green, greenSim);
+        const redColHtml = renderBusLineColumnHtml('red', activeDir, dualStats.red, redSim);
 
         return `
           <div class="bus-tracker-shell">
@@ -14713,49 +14580,19 @@
               <div class="bus-today-meta">
                 <span class="bus-today-chip">
                   <span class="bus-summary-clock-dot" aria-hidden="true"></span>
-                  <span>${esc(todayStatusText)}</span>
+                  <span>${esc(t('busTodayNowStrip')(todayInfo.dowLabel, nowStr))}</span>
                 </span>
-                <span class="bus-today-clock">${esc(nowStr)}</span>
-                ${validBadgeHtml}
               </div>
-              <div class="bus-status-bar-actions">
-                ${routeSelectorHtml}
-                <div class="bus-day-seg" role="group" aria-label="Weekday or Weekend">
-                  <button type="button" class="bus-day-seg-btn ${busDayMode === 'weekday' ? 'active' : ''}" onclick="setBusDayMode('weekday')">${esc(t('busDayWeekday'))}</button>
-                  <button type="button" class="bus-day-seg-btn ${busDayMode === 'weekend' ? 'active' : ''}" onclick="setBusDayMode('weekend')">${esc(t('busDayWeekend'))}</button>
-                </div>
-                <button type="button" class="bus-timetable-open-btn" onclick="openBusTimetableModal()">
-                  <span>${esc(t('busTimetableBtn'))}</span>
-                </button>
+              <div class="bus-status-bar-right">
+                <span class="bus-route-label-muted">${esc(route.routeName)}</span>
+                ${validBadgeHtml}
               </div>
             </div>
 
-            ${liveOverviewHtml}
-
-            <section class="bus-route-card">
-              <div class="bus-route-head">
-                <div class="bus-route-title">
-                  <span>${esc(route.routeName)}</span>
-                  <span style="color:#64748B; font-weight:600; font-size:13px;">· ${esc(activeDir.label)}</span>
-                </div>
-                <span class="bus-route-hint">${esc(t('busOffsetHint'))}</span>
-              </div>
-
-              <div class="bus-dual-header" aria-hidden="true">
-                <div class="bus-dual-header-eta">即時動態</div>
-                <div class="bus-dual-header-track"><span class="bus-track-chip is-red">${esc(t('busRedLine'))}</span></div>
-                <div class="bus-dual-header-track"><span class="bus-track-chip is-green">${esc(t('busGreenLine'))}</span></div>
-                <div class="bus-dual-header-stop">站點路線圖</div>
-              </div>
-
-              <div class="bus-dual-timeline">
-                <div class="bus-dual-track-line is-red" aria-hidden="true"></div>
-                <div class="bus-dual-track-line is-green" aria-hidden="true"></div>
-                ${renderTrackMarkerHtml('red', redSim)}
-                ${renderTrackMarkerHtml('green', greenSim)}
-                ${stopRowsHtml}
-              </div>
-            </section>
+            <div class="bus-dual-columns">
+              ${greenColHtml}
+              ${redColHtml}
+            </div>
           </div>`;
       }
 
@@ -14784,7 +14621,7 @@
 
       function openBusTimetableModal() {
         busTtModalState.dir = busDirection;
-        busTtModalState.dayType = busDayMode;
+        busTtModalState.dayType = getTodayBusDayInfo(new Date()).todayDayMode;
         busTtModalState.line = 'all';
         busTtModalState.editorOpen = false;
         busTtModalState.editOrigKey = null;
@@ -15050,8 +14887,18 @@
             </div>`
           : `<div style="padding:18px; text-align:center; font-size:13px; color:#64748B; border:1px dashed #CBD5E1; border-radius:14px;">尚無符合此篩選條件的發車班次，可點擊「+ 新增班次」或使用 AI 匯入。</div>`;
 
+        const activeRouteList = getActiveBusSchedules();
+        const modalRouteSelectorHtml = activeRouteList.length > 1
+          ? `<div class="bus-tt-filter-row">
+               <select class="bus-route-select" style="width:100%;" onchange="selectBusRoute(this.value); renderBusTimetableModalContent();" aria-label="Select bus route">
+                 ${activeRouteList.map(r => `<option value="${esc(r.id)}" ${r.id === route.id ? 'selected' : ''}>${esc(r.routeName)}</option>`).join('')}
+               </select>
+             </div>`
+          : '';
+
         body.innerHTML = `
           <div class="bus-tt-filters">
+            ${modalRouteSelectorHtml}
             <div class="bus-tt-filter-row">
               <div style="display:inline-flex; gap:5px; flex-wrap:wrap;">
                 <button type="button" class="bus-edit-pill ${busTtModalState.dir === 'uphill' ? 'active' : ''}" onclick="setBusTtFilter({ dir: 'uphill' })">⛰️ ${esc(upDir.label)}</button>
@@ -15065,8 +14912,8 @@
             <div class="bus-tt-filter-row">
               <div style="display:inline-flex; gap:5px; flex-wrap:wrap;">
                 <button type="button" class="bus-edit-pill ${busTtModalState.line === 'all' ? 'active' : ''}" onclick="setBusTtFilter({ line: 'all' })">${esc(t('busFilterAll'))}</button>
-                <button type="button" class="bus-edit-pill is-red ${busTtModalState.line === 'red' ? 'active' : ''}" onclick="setBusTtFilter({ line: 'red' })"><span class="bus-line-dot is-red"></span><span>${esc(t('busRedLine'))}</span></button>
                 <button type="button" class="bus-edit-pill is-green ${busTtModalState.line === 'green' ? 'active' : ''}" onclick="setBusTtFilter({ line: 'green' })"><span class="bus-line-dot is-green"></span><span>${esc(t('busGreenLine'))}</span></button>
+                <button type="button" class="bus-edit-pill is-red ${busTtModalState.line === 'red' ? 'active' : ''}" onclick="setBusTtFilter({ line: 'red' })"><span class="bus-line-dot is-red"></span><span>${esc(t('busRedLine'))}</span></button>
               </div>
               <button type="button" class="btn btn-filled xs" onclick="openBusTtDepEditor(null)">${esc(t('busAddSingleDep'))}</button>
             </div>
@@ -15808,9 +15655,6 @@
           ? `<span class="schedule-tab-dot${hasExpiredBus ? ' is-expired' : ''}" aria-hidden="true"></span>`
           : '';
 
-        const segTimetableSub = t('schedTabTimetableSub') ? `<span class="seg-sub" style="opacity:.68; font-weight:500;">${esc(t('schedTabTimetableSub'))}</span>` : '';
-        const segBusSub = t('schedTabBusSub') ? `<span class="seg-sub" style="opacity:.68; font-weight:500;">${esc(t('schedTabBusSub'))}</span>` : '';
-
         const rightActionsHtml = scheduleSubTab === 'bus'
           ? `
             <button type="button" class="btn btn-outlined sm schedule-action-btn" onclick="openBusTimetableModal()">
@@ -15841,10 +15685,10 @@
           <div class="schedule-topbar">
             <div class="schedule-seg-tabs" role="tablist" aria-label="Schedule Mode">
               <button type="button" class="schedule-seg-btn ${scheduleSubTab === 'timetable' ? 'active' : ''}" onclick="switchScheduleSubTab('timetable')" role="tab" aria-selected="${scheduleSubTab === 'timetable'}">
-                <span>${esc(t('schedTabTimetable'))}</span>${segTimetableSub}
+                <span>${esc(t('schedTabTimetable'))}</span>
               </button>
               <button type="button" class="schedule-seg-btn ${scheduleSubTab === 'bus' ? 'active' : ''}" onclick="switchScheduleSubTab('bus')" role="tab" aria-selected="${scheduleSubTab === 'bus'}">
-                <span>${esc(t('schedTabBus'))}</span>${segBusSub}${busDotHtml}
+                <span>${esc(t('schedTabBus'))}</span>${busDotHtml}
               </button>
             </div>
             <div class="schedule-actions">
