@@ -6541,9 +6541,32 @@
         background: #F8FAFC; border: 1px solid #E2E8F0;
         font-size: 12.5px; font-weight: 700; color: #0F172A;
         font-variant-numeric: tabular-nums;
+        cursor: pointer; font-family: inherit;
+        transition: background-color .14s ease, border-color .14s ease, transform .12s ease, box-shadow .14s ease;
       }
+      .bus-tt-up-chip:hover {
+        background: #F1F5F9; border-color: #94A3B8; transform: translateY(-1px);
+      }
+      .bus-tt-up-chip.is-more { cursor: default; }
+      .bus-tt-up-chip.is-more:hover { background: #F8FAFC; border-color: #E2E8F0; transform: none; }
       .bus-tt-up-chip.is-first {
         background: #0F172A; border-color: #0F172A; color: #FFFFFF;
+      }
+      .bus-tt-up-chip.is-first:hover {
+        background: #1E293B; border-color: #1E293B;
+      }
+      .bus-tt-up-chip.is-editing {
+        border-color: #2563EB !important;
+        box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.22);
+      }
+      .bus-tt-up-origin {
+        display: inline-flex; align-items: center;
+        padding: 1px 6px; border-radius: 999px;
+        font-size: 10.5px; font-weight: 800; line-height: 1.3;
+        background: #DCFCE7; color: #15803D; border: 1px solid #86EFAC;
+      }
+      .bus-tt-up-chip.is-first .bus-tt-up-origin {
+        background: rgba(52, 211, 153, 0.22); color: #A7F3D0; border-color: rgba(110, 231, 183, 0.45);
       }
       .bus-tt-up-chip.is-first .bus-veh-badge {
         background: rgba(255,255,255,0.16); color: #FFFFFF; border-color: rgba(255,255,255,0.24);
@@ -6557,20 +6580,26 @@
         display: flex; align-items: center; justify-content: space-between;
         gap: 10px; padding: 9px 12px;
         border-bottom: 1px solid #F1F5F9;
+        cursor: pointer;
         transition: background-color .14s ease;
       }
       .bus-tt-row:last-child { border-bottom: none; }
       .bus-tt-row:hover { background: #F8FAFC; }
-      .bus-tt-row.is-past { opacity: 0.52; }
+      .bus-tt-row.is-past { opacity: 0.56; }
       .bus-tt-row.is-next { background: #F0F9FF; }
       .bus-tt-row.is-excluded {
         background: #F8FAFC; opacity: 0.62;
+      }
+      .bus-tt-row.is-editing {
+        background: #EFF6FF !important;
+        opacity: 1 !important;
+        border-bottom-color: #BFDBFE;
       }
       .bus-tt-row.is-excluded .bus-tt-time {
         text-decoration: line-through; color: #94A3B8;
       }
       .bus-tt-row-left {
-        display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; flex: 1 1 auto;
+        display: flex; align-items: center; gap: 7px; flex-wrap: wrap; min-width: 0; flex: 1 1 auto;
       }
       .bus-tt-time {
         font-size: 15px; font-weight: 800; color: #0F172A;
@@ -6602,6 +6631,30 @@
         display: flex; flex-direction: column; gap: 10px;
         margin-bottom: 12px;
       }
+      .bus-tt-inline-editor {
+        padding: 11px 12px;
+        background: #F8FAFC;
+        border-bottom: 1.5px solid #CBD5E1;
+        box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.04);
+        display: flex; flex-direction: column; gap: 9px;
+      }
+      .bus-tt-inline-editor:last-child { border-bottom: none; }
+      .bus-tt-inline-head {
+        display: flex; align-items: center; justify-content: space-between; gap: 8px;
+        font-size: 12px; font-weight: 800; color: #1E293B;
+      }
+      .bus-tt-inline-foot {
+        display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+        padding-top: 2px;
+      }
+      .bus-tt-del-btn {
+        height: 30px; padding: 0 11px; border-radius: 9px;
+        border: 1px solid #FECACA; background: #FEF2F2; color: #DC2626;
+        font-size: 12px; font-weight: 700; cursor: pointer;
+        display: inline-flex; align-items: center; gap: 4px;
+        transition: background-color .14s ease, border-color .14s ease;
+      }
+      .bus-tt-del-btn:hover { background: #FEE2E2; border-color: #FCA5A5; }
       .bus-dep-grid {
         display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
       }
@@ -6670,6 +6723,19 @@
         background: #FFFBEB; border: 1px solid #FDE68A; color: #92400E;
         font-size: 12px; line-height: 1.5; font-weight: 500;
       }
+      .ai-bus-warn-box.is-danger {
+        background: #FEF2F2; border-color: #FECACA; color: #991B1B;
+        font-weight: 600;
+      }
+      .bus-tt-clear-line-btn {
+        height: 28px; padding: 0 9px; border-radius: 8px;
+        border: 1px solid #FECACA; background: #FEF2F2; color: #DC2626;
+        font-size: 11.5px; font-weight: 700; cursor: pointer;
+        display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+        transition: background-color .14s ease, border-color .14s ease, opacity .14s ease;
+      }
+      .bus-tt-clear-line-btn:hover:not(:disabled) { background: #FEE2E2; border-color: #FCA5A5; }
+      .bus-tt-clear-line-btn:disabled { opacity: 0.42; cursor: not-allowed; }
       .ai-bus-summary-lines {
         display: flex; flex-direction: column; gap: 3px;
         padding: 7px 10px; border-radius: 10px; margin-bottom: 8px;
@@ -8239,11 +8305,15 @@
           busMergeDupBtn: '⇄ 合併重複系統',
           busMergedToast: n => `已合併為 ${n} 套獨立路線系統`,
           aiBusConfirmBtn: '確認匯入路線',
-          aiBusModeNew: '建立為新路線系統',
-          aiBusModeMerge: name => `合併至「${name}」（推薦）`,
-          aiBusModeReplace: name => `合併至「${name}」`,
+          aiBusModeNew: '建立為全新系統',
+          aiBusModeMerge: name => `覆蓋「${name}」現有班次（推薦）`,
+          aiBusModeReplace: name => `覆蓋「${name}」現有班次`,
+          aiBusWarnMergedLine: names => `偵測到 AI 嘗試合併不同動線（${names}），建議改用單頁高清截圖重新解析，或匯入後手動選擇線別。`,
           aiBusWarnSingleLine: '偵測到此 PDF／圖片僅歸類為單一「主線」，若原表有不同顏色分支（如紅線／綠線），建議改上傳裁切清晰的圖片截圖，或於匯入後點擊 ⚙ 手動微調。',
           aiBusWarnZeroTrips: '部分分支解析出 0 班次，建議檢查原檔清晰度或匯入後點擊時刻表補填。',
+          busClearLineBtn: '🗑 清空此線班次',
+          busClearLineConfirm: (dir, ln, n) => `確定清空「${dir} · ${ln}」的全部 ${n} 筆班次嗎？清空後可重新貼上或以 AI 匯入。`,
+          busClearedLineToast: ln => `已清空「${ln}」所有班次`,
           aiBusFoundSummary: (dN, lN, tN) => `解析完成：${dN} 個方向 · ${lN} 條分支 · 共 ${tN} 班次`,
           aiBusImportedToast: (name, n) => `已寫入「${name}」（共 ${n} 班次）`,
           webSearchQuotaExhausted: '所有可用模型的免費聯網配額暫時已達上限，請稍後再試',
@@ -8622,11 +8692,15 @@
           busMergeDupBtn: '⇄ 合并重复系统',
           busMergedToast: n => `已合并为 ${n} 套独立路线系统`,
           aiBusConfirmBtn: '确认导入路线',
-          aiBusModeNew: '建立为新路线系统',
-          aiBusModeMerge: name => `合并至“${name}”（推荐）`,
-          aiBusModeReplace: name => `合并至“${name}”`,
+          aiBusModeNew: '建立为全新系统',
+          aiBusModeMerge: name => `覆盖“${name}”现有班次（推荐）`,
+          aiBusModeReplace: name => `覆盖“${name}”现有班次`,
+          aiBusWarnMergedLine: names => `检测到 AI 尝试合并不同动线（${names}），建议改用单页高清截图重新解析，或导入后手动选择线别。`,
           aiBusWarnSingleLine: '检测到此 PDF／图片仅归类为单一“主线”，若原表有不同颜色分支（如红线／绿线），建议改上传裁切清晰的图片截图，或于导入后点击 ⚙ 手动微调。',
           aiBusWarnZeroTrips: '部分分支解析出 0 班次，建议检查原档清晰度或导入后点击时刻表补填。',
+          busClearLineBtn: '🗑 清空此线班次',
+          busClearLineConfirm: (dir, ln, n) => `确定清空“${dir} · ${ln}”的全部 ${n} 笔班次吗？清空后可重新粘贴或以 AI 导入。`,
+          busClearedLineToast: ln => `已清空“${ln}”所有班次`,
           aiBusFoundSummary: (dN, lN, tN) => `解析完成：${dN} 个方向 · ${lN} 条分支 · 共 ${tN} 班次`,
           aiBusImportedToast: (name, n) => `已写入“${name}”（共 ${n} 班次）`,
           webSearchQuotaExhausted: '所有可用模型的免费联网配额暂时已达上限，请稍后再试',
@@ -9006,10 +9080,14 @@
           busMergedToast: n => `Merged into ${n} route system(s)`,
           aiBusConfirmBtn: 'Confirm Import',
           aiBusModeNew: 'Create as new system',
-          aiBusModeMerge: name => `Merge into "${name}" (Recommended)`,
-          aiBusModeReplace: name => `Merge into "${name}"`,
+          aiBusModeMerge: name => `Replace "${name}" departures (Recommended)`,
+          aiBusModeReplace: name => `Replace "${name}" departures`,
+          aiBusWarnMergedLine: names => `AI attempted to merge distinct routes (${names}). Try re-scanning with a sharp single-page screenshot or choose lines manually after import.`,
           aiBusWarnSingleLine: 'Only a single generic line was detected from this PDF/image. If the timetable uses colors for multiple lines, try uploading a cropped screenshot or adjust via ⚙ after import.',
           aiBusWarnZeroTrips: 'One or more parsed lines have 0 trips. You can re-scan a clearer crop or add trips manually in Timetable.',
+          busClearLineBtn: '🗑 Clear Line',
+          busClearLineConfirm: (dir, ln, n) => `Clear all ${n} departures from "${dir} · ${ln}"? You can re-paste or re-import with AI afterward.`,
+          busClearedLineToast: ln => `Cleared all departures from "${ln}"`,
           aiBusFoundSummary: (dN, lN, tN) => `Parsed: ${dN} direction(s) · ${lN} line(s) · ${tN} trips`,
           aiBusImportedToast: (name, n) => `Saved "${name}" (${n} trips)`,
           webSearchQuotaExhausted: 'Free web search quota is temporarily exhausted across all available models. Please try again later.',
@@ -15249,7 +15327,7 @@
         }
       }
 
-      function openBusTtDepEditor(lineId = null, depIdx = null) {
+      function openBusTtDepEditor(lineId = null, depIdx = null, scrollToInline = false) {
         const sys = getCurrentBusSystem();
         if (!sys) return;
         const dirObj = sys.directions.find(d => d.id === busTtModalState.dirId) || sys.directions[0];
@@ -15257,15 +15335,28 @@
         busTtModalState.bulkOpen = false;
 
         if (lineId && depIdx !== null && depIdx !== undefined) {
+          const idxNum = Number(depIdx);
+          if (
+            !scrollToInline &&
+            busTtModalState.editorOpen &&
+            busTtModalState.editOrig &&
+            busTtModalState.editOrig.lineId === lineId &&
+            busTtModalState.editOrig.depIdx === idxNum
+          ) {
+            busTtModalState.editorOpen = false;
+            busTtModalState.editOrig = null;
+            renderBusTimetableModalContent();
+            return;
+          }
           const lineObj = dirObj.lines.find(l => l.id === lineId);
-          const found = lineObj?.departures?.[Number(depIdx)];
+          const found = lineObj?.departures?.[idxNum];
           if (found) {
             const stops = Array.isArray(lineObj?.stops) ? lineObj.stops : [];
             const rawOrig = String(found.origin || '').trim();
             const cleanOrig = rawOrig ? formatCleanStopName(rawOrig) : '';
             const matchesKnownStop = !cleanOrig || stops.some(st => formatCleanStopName(st?.name || '').toLowerCase() === cleanOrig.toLowerCase());
             busTtModalState.editorOpen = true;
-            busTtModalState.editOrig = { lineId, depIdx: Number(depIdx) };
+            busTtModalState.editOrig = { lineId, depIdx: idxNum };
             busTtModalState.form = {
               time: found.time,
               lineId,
@@ -15276,6 +15367,11 @@
               note: found.note || ''
             };
             renderBusTimetableModalContent();
+            if (scrollToInline && typeof requestAnimationFrame === 'function') {
+              requestAnimationFrame(() => {
+                $('busTtInlineEditor')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+              });
+            }
             return;
           }
         }
@@ -15390,10 +15486,127 @@
         if (idx >= 0 && idx < lineObj.departures.length) {
           lineObj.departures.splice(idx, 1);
         }
+        if (busTtModalState.editOrig && busTtModalState.editOrig.lineId === lineId) {
+          busTtModalState.editorOpen = false;
+          busTtModalState.editOrig = null;
+        }
         sys.updatedAt = Date.now();
         commitLocalChange();
         renderBusTimetableModalContent();
         playTickChime();
+      }
+
+      async function clearBusTtLineDepartures(lineId) {
+        const sys = getCurrentBusSystem();
+        if (!sys) return;
+        const dirObj = sys.directions.find(d => d.id === busTtModalState.dirId) || sys.directions[0];
+        const lineObj = dirObj?.lines?.find(l => l.id === lineId);
+        if (!lineObj || !Array.isArray(lineObj.departures) || !lineObj.departures.length) return;
+        const count = lineObj.departures.length;
+        const title = t('busClearLineBtn').replace(/^🗑\s*/, '');
+        const msg = t('busClearLineConfirm')(dirObj.label, lineObj.name, count);
+        if (!(await askConfirm(title, msg))) return;
+        lineObj.departures = [];
+        if (busTtModalState.editOrig && busTtModalState.editOrig.lineId === lineId) {
+          busTtModalState.editorOpen = false;
+          busTtModalState.editOrig = null;
+        }
+        sys.updatedAt = Date.now();
+        commitLocalChange();
+        renderBusTimetableModalContent();
+        playTickChime();
+        showToast(`🗑 ${t('busClearedLineToast')(lineObj.name)}`, 'api');
+      }
+
+      function renderBusTtDepEditorInnerHtml(dirObj, lines, dowOrder, dowLabelsMap, isInline) {
+        const edLine = lines.find(l => l.id === busTtModalState.form.lineId) || lines[0];
+        const edStops = Array.isArray(edLine?.stops) ? edLine.stops : [];
+        const firstStopClean = edStops[0]?.name ? formatCleanStopName(edStops[0].name) : '起點站';
+        const curOrigClean = String(busTtModalState.form.origin || '').trim();
+        const matchedStopOpt = edStops.find((st, i) => i > 0 && formatCleanStopName(st?.name || '').toLowerCase() === curOrigClean.toLowerCase());
+        const selectVal = busTtModalState.form.originMode === 'custom'
+          ? '__custom__'
+          : (matchedStopOpt ? formatCleanStopName(matchedStopOpt.name) : '');
+        const editOrig = busTtModalState.editOrig;
+        const delLid = editOrig ? esc(editOrig.lineId).replace(/'/g, '&#39;') : '';
+
+        return `
+          <div class="bus-tt-inline-head">
+            <span>${isInline ? '快速修改班次' : `新增單筆班次（${esc(dirObj.label)}）`}</span>
+            <button type="button" class="bus-tt-icon-btn" onclick="busTtModalState.editorOpen=false; busTtModalState.editOrig=null; renderBusTimetableModalContent();" title="${esc(t('cancel'))}" aria-label="Close">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <div class="bus-dep-grid">
+            <div>
+              <label class="field-lbl" for="busTtDepTimeInput">發車時刻 (24h)</label>
+              <input id="busTtDepTimeInput" type="time" class="modal-input" style="margin-bottom:0;" value="${esc(busTtModalState.form.time)}">
+            </div>
+            <div>
+              <label class="field-lbl" for="busTtDepOriginSelect">出發站（起點／區間車）</label>
+              <select id="busTtDepOriginSelect" class="modal-input" style="margin-bottom:0;" onchange="handleBusTtOriginSelectChange(this.value)">
+                <option value="" ${selectVal === '' ? 'selected' : ''}>預設首站（${esc(firstStopClean)}）</option>
+                ${edStops.slice(1).map(st => {
+                  const nm = formatCleanStopName(st?.name || '');
+                  if (!nm) return '';
+                  return `<option value="${esc(nm)}" ${selectVal === nm ? 'selected' : ''}>${esc(nm)}</option>`;
+                }).join('')}
+                <option value="__custom__" ${selectVal === '__custom__' ? 'selected' : ''}>自訂發車站名…</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-lbl">車型</label>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="bus-edit-pill ${busTtModalState.form.busType !== 'large' ? 'active' : ''}" onclick="updateBusTtFormField('busType','normal')">${BUS_ICON_NORMAL_SVG}<span>${esc(t('busNormalBusTag'))}</span></button>
+                <button type="button" class="bus-edit-pill ${busTtModalState.form.busType === 'large' ? 'active' : ''}" onclick="updateBusTtFormField('busType','large')">${BUS_ICON_LARGE_SVG}<span>${esc(t('busLargeCoachTag'))}</span></button>
+              </div>
+            </div>
+            ${lines.length > 1 ? `
+            <div>
+              <label class="field-lbl">路線分支</label>
+              <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                ${lines.map(ln => {
+                  const c = sanitizeBusHexColor(ln.color, 0);
+                  const lid = esc(ln.id).replace(/'/g, '&#39;');
+                  return `<button type="button" class="bus-edit-pill is-colored ${busTtModalState.form.lineId === ln.id ? 'active' : ''}" style="--line-color:${c};" onclick="updateBusTtFormField('lineId','${lid}')"><span class="bus-line-dot"></span><span>${esc(ln.name)}</span></button>`;
+                }).join('')}
+              </div>
+            </div>` : ''}
+          </div>
+          ${busTtModalState.form.originMode === 'custom' ? `
+            <div>
+              <label class="field-lbl" for="busTtDepOriginCustomInput">自訂發車站名</label>
+              <input id="busTtDepOriginCustomInput" class="modal-input" style="margin-bottom:0;" value="${esc(busTtModalState.form.origin || '')}" placeholder="例：綜二館、行政大樓" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
+            </div>` : ''}
+          <div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-bottom:5px;">
+              <label class="field-lbl" style="margin:0;">行駛星期（可複選）</label>
+              <div class="bus-dow-presets">
+                <button type="button" class="bus-dow-preset-btn" onclick="setBusTtDaysPreset('weekday')">平日 一~五</button>
+                <button type="button" class="bus-dow-preset-btn" onclick="setBusTtDaysPreset('sat')">僅週六</button>
+                <button type="button" class="bus-dow-preset-btn" onclick="setBusTtDaysPreset('weekend')">六日</button>
+                <button type="button" class="bus-dow-preset-btn" onclick="setBusTtDaysPreset('daily')">每日</button>
+              </div>
+            </div>
+            <div class="bus-dow-chips">
+              ${dowOrder.map(dowIdx => `
+                <button type="button" class="bus-dow-chip ${(busTtModalState.form.days || []).includes(dowIdx) ? 'is-day-on' : ''}" onclick="toggleBusTtOperatingDay(${dowIdx})">${esc(dowLabelsMap[dowIdx])}</button>
+              `).join('')}
+            </div>
+          </div>
+          <div>
+            <label class="field-lbl" for="busTtDepNoteInput">備註（選填）</label>
+            <input id="busTtDepNoteInput" class="modal-input" style="margin-bottom:0;" value="${esc(busTtModalState.form.note || '')}" placeholder="例：區間車、寒暑假停駛" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
+          </div>
+          <div class="bus-tt-inline-foot">
+            <div>
+              ${editOrig ? `<button type="button" class="bus-tt-del-btn" onclick="deleteBusTtSingleDep('${delLid}', ${editOrig.depIdx})">🗑 刪除班次</button>` : ''}
+            </div>
+            <div style="display:flex; justify-content:flex-end; gap:8px;">
+              <button type="button" class="btn btn-text sm" onclick="busTtModalState.editorOpen=false; busTtModalState.editOrig=null; renderBusTimetableModalContent();">${esc(t('cancel'))}</button>
+              <button type="button" class="btn btn-filled sm" onclick="saveBusTtSingleDep()">${esc(t('busSaveRouteBtn'))}</button>
+            </div>
+          </div>`;
       }
 
       function renderBusTimetableModalContent() {
@@ -15517,110 +15730,45 @@
                 <label class="field-lbl" for="busTtBulkTimesInput">${esc(t('busTimesLbl'))}</label>
                 <textarea id="busTtBulkTimesInput" class="modal-input" rows="3" style="margin-bottom:0; font-family:ui-monospace,SFMono-Regular,Menlo,monospace;" placeholder="${esc(t('busTimesPh'))}" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">${esc(existingTimes)}</textarea>
               </div>
-              <div style="display:flex; justify-content:flex-end; gap:8px;">
-                <button type="button" class="btn btn-text sm" onclick="busTtModalState.bulkOpen=false; renderBusTimetableModalContent();">${esc(t('cancel'))}</button>
-                <button type="button" class="btn btn-filled sm" onclick="applyBusTtBulkPaste()">${esc(t('busSaveRouteBtn'))}</button>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="bus-tt-clear-line-btn" onclick="clearBusTtLineDepartures('${esc(bLine.id).replace(/'/g, '&#39;')}')" ${(bLine.departures || []).length ? '' : 'disabled'}>${esc(t('busClearLineBtn'))}</button>
+                <div style="display:flex; justify-content:flex-end; gap:8px;">
+                  <button type="button" class="btn btn-text sm" onclick="busTtModalState.bulkOpen=false; renderBusTimetableModalContent();">${esc(t('cancel'))}</button>
+                  <button type="button" class="btn btn-filled sm" onclick="applyBusTtBulkPaste()">${esc(t('busSaveRouteBtn'))}</button>
+                </div>
               </div>
             </div>`;
         }
 
-        // Single Departure Editor (with Origin Stop selector + 7-day operating checkboxes)
-        let editorHtml = '';
-        if (busTtModalState.editorOpen) {
-          const edLine = lines.find(l => l.id === busTtModalState.form.lineId) || lines[0];
-          const edStops = Array.isArray(edLine?.stops) ? edLine.stops : [];
-          const firstStopClean = edStops[0]?.name ? formatCleanStopName(edStops[0].name) : '起點站';
-          const curOrigClean = String(busTtModalState.form.origin || '').trim();
-          const matchedStopOpt = edStops.find((st, i) => i > 0 && formatCleanStopName(st?.name || '').toLowerCase() === curOrigClean.toLowerCase());
-          const selectVal = busTtModalState.form.originMode === 'custom'
-            ? '__custom__'
-            : (matchedStopOpt ? formatCleanStopName(matchedStopOpt.name) : '');
-
-          editorHtml = `
+        // Top-level Single Departure Editor only for "+ Add Trip" (existing trips expand inline right below the clicked row)
+        let topAddEditorHtml = '';
+        if (busTtModalState.editorOpen && !busTtModalState.editOrig) {
+          topAddEditorHtml = `
             <div class="bus-dep-editor">
-              <div style="font-size:12.5px; font-weight:800; color:#0F172A;">
-                ${busTtModalState.editOrig ? '編輯班次' : '新增單筆班次'}（${esc(dirObj.label)}）
-              </div>
-              <div class="bus-dep-grid">
-                <div>
-                  <label class="field-lbl" for="busTtDepTimeInput">發車時刻 (24h)</label>
-                  <input id="busTtDepTimeInput" type="time" class="modal-input" style="margin-bottom:0;" value="${esc(busTtModalState.form.time)}">
-                </div>
-                <div>
-                  <label class="field-lbl">車型</label>
-                  <div style="display:flex; gap:6px;">
-                    <button type="button" class="bus-edit-pill ${busTtModalState.form.busType !== 'large' ? 'active' : ''}" onclick="updateBusTtFormField('busType','normal')">${BUS_ICON_NORMAL_SVG}<span>${esc(t('busNormalBusTag'))}</span></button>
-                    <button type="button" class="bus-edit-pill ${busTtModalState.form.busType === 'large' ? 'active' : ''}" onclick="updateBusTtFormField('busType','large')">${BUS_ICON_LARGE_SVG}<span>${esc(t('busLargeCoachTag'))}</span></button>
-                  </div>
-                </div>
-                ${lines.length > 1 ? `
-                <div>
-                  <label class="field-lbl">路線分支</label>
-                  <div style="display:flex; gap:5px; flex-wrap:wrap;">
-                    ${lines.map(ln => {
-                      const c = sanitizeBusHexColor(ln.color, 0);
-                      const lid = esc(ln.id).replace(/'/g, '&#39;');
-                      return `<button type="button" class="bus-edit-pill is-colored ${busTtModalState.form.lineId === ln.id ? 'active' : ''}" style="--line-color:${c};" onclick="updateBusTtFormField('lineId','${lid}')"><span class="bus-line-dot"></span><span>${esc(ln.name)}</span></button>`;
-                    }).join('')}
-                  </div>
-                </div>` : ''}
-                <div>
-                  <label class="field-lbl" for="busTtDepOriginSelect">發車站（起點／區間車）</label>
-                  <select id="busTtDepOriginSelect" class="modal-input" style="margin-bottom:0;" onchange="handleBusTtOriginSelectChange(this.value)">
-                    <option value="" ${selectVal === '' ? 'selected' : ''}>預設首站（${esc(firstStopClean)}）</option>
-                    ${edStops.slice(1).map(st => {
-                      const nm = formatCleanStopName(st?.name || '');
-                      if (!nm) return '';
-                      return `<option value="${esc(nm)}" ${selectVal === nm ? 'selected' : ''}>${esc(nm)}</option>`;
-                    }).join('')}
-                    <option value="__custom__" ${selectVal === '__custom__' ? 'selected' : ''}>自訂發車站名…</option>
-                  </select>
-                </div>
-              </div>
-              ${busTtModalState.form.originMode === 'custom' ? `
-                <div>
-                  <label class="field-lbl" for="busTtDepOriginCustomInput">自訂發車站名</label>
-                  <input id="busTtDepOriginCustomInput" class="modal-input" style="margin-bottom:0;" value="${esc(busTtModalState.form.origin || '')}" placeholder="例：綜二館、行政大樓" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
-                </div>` : ''}
-              <div>
-                <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-bottom:5px;">
-                  <label class="field-lbl" style="margin:0;">行駛星期（可複選）</label>
-                  <div class="bus-dow-presets">
-                    <button type="button" class="bus-dow-preset-btn" onclick="setBusTtDaysPreset('weekday')">平日 一~五</button>
-                    <button type="button" class="bus-dow-preset-btn" onclick="setBusTtDaysPreset('sat')">僅週六</button>
-                    <button type="button" class="bus-dow-preset-btn" onclick="setBusTtDaysPreset('weekend')">六日</button>
-                    <button type="button" class="bus-dow-preset-btn" onclick="setBusTtDaysPreset('daily')">每日</button>
-                  </div>
-                </div>
-                <div class="bus-dow-chips">
-                  ${dowOrder.map(dowIdx => `
-                    <button type="button" class="bus-dow-chip ${(busTtModalState.form.days || []).includes(dowIdx) ? 'is-day-on' : ''}" onclick="toggleBusTtOperatingDay(${dowIdx})">${esc(dowLabelsMap[dowIdx])}</button>
-                  `).join('')}
-                </div>
-              </div>
-              <div>
-                <label class="field-lbl" for="busTtDepNoteInput">備註（選填）</label>
-                <input id="busTtDepNoteInput" class="modal-input" style="margin-bottom:0;" value="${esc(busTtModalState.form.note || '')}" placeholder="例：區間車、寒暑假停駛" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
-              </div>
-              <div style="display:flex; justify-content:flex-end; gap:8px;">
-                <button type="button" class="btn btn-text sm" onclick="busTtModalState.editorOpen=false; renderBusTimetableModalContent();">${esc(t('cancel'))}</button>
-                <button type="button" class="btn btn-filled sm" onclick="saveBusTtSingleDep()">${esc(t('busSaveRouteBtn'))}</button>
-              </div>
+              ${renderBusTtDepEditorInnerHtml(dirObj, lines, dowOrder, dowLabelsMap, false)}
             </div>`;
         }
+
+        const editingRowKey = (busTtModalState.editorOpen && busTtModalState.editOrig)
+          ? `${busTtModalState.editOrig.lineId}|${busTtModalState.editOrig.depIdx}`
+          : '';
 
         const upcomingHtml = (isViewingToday && isSuspendedToday)
           ? `<div class="bus-suspended-banner" style="padding:8px 11px;"><span>🗓️ ${esc(t('busSuspendedTodayBanner'))}</span></div>`
           : (upcomingDeps.length
             ? `<div class="bus-tt-upcoming-wrap">
-                ${upcomingDeps.slice(0, 12).map((d, i) => `
-                  <span class="bus-tt-up-chip${i === 0 ? ' is-first' : ''}">
-                    <span class="bus-line-dot" style="--line-color:${d.lineColor};"></span>
-                    <span>${esc(d.time)}</span>
-                    ${d.isCustomOrigin ? `<span style="font-size:10.5px; opacity:.85;">@${esc(d.origin)}</span>` : ''}
-                    ${renderBusVehicleBadgeHtml(d.busType)}
-                  </span>`).join('')}
-                ${upcomingDeps.length > 12 ? `<span class="bus-tt-up-chip" style="color:#64748B;">+${upcomingDeps.length - 12}</span>` : ''}
+                ${upcomingDeps.slice(0, 12).map((d, i) => {
+                  const sLid = esc(d.lineId).replace(/'/g, '&#39;');
+                  const isEd = editingRowKey && d.rowId === editingRowKey;
+                  return `
+                    <button type="button" class="bus-tt-up-chip${i === 0 ? ' is-first' : ''}${isEd ? ' is-editing' : ''}" onclick="openBusTtDepEditor('${sLid}', ${d.depIdx}, true)" title="點擊快速修改發車站與班次">
+                      <span class="bus-line-dot" style="--line-color:${d.lineColor};"></span>
+                      <span>${esc(d.time)}</span>
+                      ${d.isCustomOrigin ? `<span class="bus-tt-up-origin">@${esc(d.origin)}</span>` : ''}
+                      ${renderBusVehicleBadgeHtml(d.busType)}
+                    </button>`;
+                }).join('')}
+                ${upcomingDeps.length > 12 ? `<span class="bus-tt-up-chip is-more" style="color:#64748B;">+${upcomingDeps.length - 12}</span>` : ''}
               </div>`
             : `<div style="font-size:12.5px; color:#64748B; padding:6px 2px;">🌙 ${esc(t('busNoRemainingToday'))}</div>`);
 
@@ -15629,35 +15777,44 @@
               ${allDayDeps.map(d => {
                 const isPast = isViewingToday && d.tMins < nowMinsInt && !d.isExcludedToday;
                 const isNext = d.rowId === firstUpcomingId;
+                const isEditingThis = Boolean(editingRowKey && d.rowId === editingRowKey);
                 const daysLabel = formatBusOperatingDaysLabel(d.days, busTtModalState.dayType);
                 const daysBadge = daysLabel ? `<span class="bus-note-pill is-excl">${esc(daysLabel)}</span>` : '';
-                const originBadge = d.isCustomOrigin
-                  ? `<span class="bus-origin-badge">📍 ${esc(t('busOriginFromTag')(d.origin))}</span>`
-                  : (d.origin ? `<span class="bus-tt-origin">${esc(d.origin)}</span>` : '');
+                const customOriginBadge = d.isCustomOrigin
+                  ? `<span class="bus-origin-badge">@${esc(d.origin)}</span>`
+                  : '';
+                const defaultOriginText = (!d.isCustomOrigin && d.origin)
+                  ? `<span class="bus-tt-origin">${esc(d.origin)}</span>`
+                  : '';
                 const noteBadge = d.note && d.note !== daysLabel ? `<span class="bus-note-pill">${esc(d.note)}</span>` : '';
                 const sLid = esc(d.lineId).replace(/'/g, '&#39;');
+                const inlineEditorHtml = isEditingThis
+                  ? `<div id="busTtInlineEditor" class="bus-tt-inline-editor">${renderBusTtDepEditorInnerHtml(dirObj, lines, dowOrder, dowLabelsMap, true)}</div>`
+                  : '';
                 return `
-                  <div class="bus-tt-row${d.isExcludedToday ? ' is-excluded' : (isNext ? ' is-next' : (isPast ? ' is-past' : ''))}">
+                  <div class="bus-tt-row${d.isExcludedToday ? ' is-excluded' : (isNext ? ' is-next' : (isPast ? ' is-past' : ''))}${isEditingThis ? ' is-editing' : ''}" onclick="openBusTtDepEditor('${sLid}', ${d.depIdx})" title="點擊快速修改發車站與班次">
                     <div class="bus-tt-row-left">
                       <span class="bus-tt-time">${esc(d.time)}</span>
+                      ${customOriginBadge}
                       <span class="bus-tt-line-tag" style="--line-color:${d.lineColor};">
                         <span class="bus-line-dot" style="--line-color:${d.lineColor}; width:7px; height:7px; box-shadow:none;"></span>
                         <span>${esc(d.lineName)}</span>
                       </span>
-                      ${originBadge}
+                      ${defaultOriginText}
                       ${renderBusVehicleBadgeHtml(d.busType)}
                       ${daysBadge}
                       ${noteBadge}
                     </div>
                     <div class="bus-tt-row-right">
-                      <button type="button" class="bus-tt-icon-btn" onclick="openBusTtDepEditor('${sLid}', ${d.depIdx})" title="編輯" aria-label="Edit">
+                      <button type="button" class="bus-tt-icon-btn" onclick="event.stopPropagation(); openBusTtDepEditor('${sLid}', ${d.depIdx})" title="編輯" aria-label="Edit">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
                       </button>
-                      <button type="button" class="bus-tt-icon-btn is-del" onclick="deleteBusTtSingleDep('${sLid}', ${d.depIdx})" title="刪除" aria-label="Delete">
+                      <button type="button" class="bus-tt-icon-btn is-del" onclick="event.stopPropagation(); deleteBusTtSingleDep('${sLid}', ${d.depIdx})" title="刪除" aria-label="Delete">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
                       </button>
                     </div>
-                  </div>`;
+                  </div>
+                  ${inlineEditorHtml}`;
               }).join('')}
             </div>`
           : `<div style="padding:18px; text-align:center; font-size:13px; color:#64748B; border:1px dashed #CBD5E1; border-radius:14px;">尚無符合此篩選條件的發車班次，可點擊「+ 新增班次」、「批次貼上」或使用 AI 匯入。</div>`;
@@ -15691,6 +15848,15 @@
             </div>`
           : `<div style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:700; color:#334155;"><span class="bus-line-dot" style="--line-color:${sanitizeBusHexColor(lines[0]?.color, 0)};"></span><span>${esc(lines[0]?.name || '')}</span></div>`;
 
+        const clearTargetLine = busTtModalState.lineId !== 'all'
+          ? lines.find(l => l.id === busTtModalState.lineId)
+          : (lines.length === 1 ? lines[0] : null);
+        const clearLineBtnHtml = clearTargetLine
+          ? `<button type="button" class="bus-tt-clear-line-btn" onclick="clearBusTtLineDepartures('${esc(clearTargetLine.id).replace(/'/g, '&#39;')}')" ${(clearTargetLine.departures || []).length ? '' : 'disabled'}>${esc(t('busClearLineBtn'))}</button>`
+          : '';
+
+        const quickEditHint = currentLang === 'en' ? 'Tap any trip to quick-edit origin' : '點擊任一班次可快速修改出發站';
+
         body.innerHTML = `
           <div class="bus-tt-filters">
             ${modalSysSelectorHtml}
@@ -15704,18 +15870,21 @@
             </div>
             <div class="bus-tt-filter-row">
               ${lineFilterHtml}
-              <button type="button" class="btn btn-filled xs" onclick="openBusTtDepEditor(null)">${esc(t('busAddSingleDep'))}</button>
+              <div style="display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                ${clearLineBtnHtml}
+                <button type="button" class="btn btn-filled xs" onclick="openBusTtDepEditor(null)">${esc(t('busAddSingleDep'))}</button>
+              </div>
             </div>
           </div>
 
           ${bulkHtml}
-          ${editorHtml}
+          ${topAddEditorHtml}
 
           <div class="bus-tt-scroll">
             <div>
               <div class="bus-tt-sec-head">
                 <span>${esc(t('busUpcomingSection'))}（${upcomingDeps.length}）</span>
-                ${sys.sourceNote ? `<span style="font-weight:500; color:#94A3B8;">${esc(sys.sourceNote)}</span>` : ''}
+                <span style="font-weight:500; color:#94A3B8;">${sys.sourceNote ? esc(sys.sourceNote) : esc(quickEditHint)}</span>
               </div>
               ${upcomingHtml}
             </div>
@@ -15723,7 +15892,7 @@
             <div>
               <div class="bus-tt-sec-head">
                 <span>${esc(t('busFullDaySection'))}（共 ${allDayDeps.length} 班）</span>
-                <span style="font-weight:500; color:#94A3B8;">${esc(todayInfo.dowLabel)}${isViewingToday ? ' · 自動標記今日停駛' : ''}</span>
+                <span style="font-weight:500; color:#94A3B8;">${esc(todayInfo.dowLabel)} · ${esc(quickEditHint)}</span>
               </div>
               ${fullListHtml}
             </div>
@@ -15912,7 +16081,8 @@
         return -1;
       }
 
-      function mergeBusDirectionsSmart(baseDirs, incomingDirs) {
+      function mergeBusDirectionsSmart(baseDirs, incomingDirs, opts = {}) {
+        const replaceDepartures = opts?.replaceDepartures !== false;
         const resultDirs = JSON.parse(JSON.stringify(Array.isArray(baseDirs) ? baseDirs : []));
         const inList = JSON.parse(JSON.stringify(Array.isArray(incomingDirs) ? incomingDirs : []));
 
@@ -15989,16 +16159,21 @@
             }
             const inDeps = Array.isArray(inLine.departures) ? inLine.departures : [];
             if (inDeps.length > 0) {
-              const incomingDowSet = new Set();
-              inDeps.forEach(d => getDepartureOperatingDays(d).forEach(dw => incomingDowSet.add(dw)));
-              const keepExistingDeps = [];
-              (targetLine.departures || []).forEach(d => {
-                const remainingDays = getDepartureOperatingDays(d).filter(dw => !incomingDowSet.has(dw));
-                if (remainingDays.length > 0) {
-                  keepExistingDeps.push({ ...d, days: remainingDays });
-                }
-              });
-              targetLine.departures = normalizeBusLineDepartures([...keepExistingDeps, ...inDeps]);
+              if (replaceDepartures) {
+                // Directly replace matched line departures so stale/ghost trips cannot linger
+                targetLine.departures = normalizeBusLineDepartures(inDeps);
+              } else {
+                const incomingDowSet = new Set();
+                inDeps.forEach(d => getDepartureOperatingDays(d).forEach(dw => incomingDowSet.add(dw)));
+                const keepExistingDeps = [];
+                (targetLine.departures || []).forEach(d => {
+                  const remainingDays = getDepartureOperatingDays(d).filter(dw => !incomingDowSet.has(dw));
+                  if (remainingDays.length > 0) {
+                    keepExistingDeps.push({ ...d, days: remainingDays });
+                  }
+                });
+                targetLine.departures = normalizeBusLineDepartures([...keepExistingDeps, ...inDeps]);
+              }
             }
           });
         });
@@ -16041,7 +16216,7 @@
 
           for (let i = 1; i < ordered.length; i++) {
             const dup = ordered[i];
-            mergedDirs = mergeBusDirectionsSmart(mergedDirs, dup.directions || []);
+            mergedDirs = mergeBusDirectionsSmart(mergedDirs, dup.directions || [], { replaceDepartures: false });
             if (!bestValidUntil && dup.validUntil) bestValidUntil = dup.validUntil;
             if (!bestSourceNote && dup.sourceNote) bestSourceNote = dup.sourceNote;
             if (Array.isArray(dup.suspendedDates)) mergedSuspended.push(...dup.suspendedDates);
@@ -16555,7 +16730,7 @@
         const preferredClean = String(preferredModel || '').replace(/^models\//, '').trim();
         const chatStored = typeof getStoredModel === 'function' ? String(getStoredModel('chat') || '').replace(/^models\//, '').trim() : '';
 
-        const highTierOrder = ['gemini-3.5-flash', 'gemini-3.5-pro', 'gemini-2.5-pro', 'gemini-2.5-flash', 'gemini-2.0-flash'];
+        const highTierOrder = ['gemini-3.5-pro', 'gemini-3.5-flash', 'gemini-2.5-pro', 'gemini-2.5-flash', 'gemini-2.0-flash'];
         const nonLiteOut = [];
         const liteOut = [];
         const pushModel = (m) => {
@@ -16585,15 +16760,18 @@
           selectable.forEach(pushModel);
         }
 
-        // 2. Lite models strictly last as emergency fallback
-        if (preferredClean && isLite(preferredClean)) pushModel(preferredClean);
-        if (chatStored && isLite(chatStored)) pushModel(chatStored);
+        // 2. Strictly exclude lite models for multimodal vision parsing whenever ANY non-lite model is available
         if (typeof getWebSearchCandidateModels === 'function') {
           getWebSearchCandidateModels().forEach(pushModel);
         }
-        const combined = [...nonLiteOut, ...liteOut];
-        if (!combined.length) combined.push('gemini-2.5-flash', 'gemini-2.5-flash-lite');
-        return combined;
+        if (nonLiteOut.length > 0) {
+          return nonLiteOut;
+        }
+        // Only fall back to lite models if the API key has zero non-lite models
+        if (preferredClean && isLite(preferredClean)) pushModel(preferredClean);
+        if (chatStored && isLite(chatStored)) pushModel(chatStored);
+        if (liteOut.length > 0) return liteOut;
+        return ['gemini-2.5-flash'];
       }
 
       async function fetchGeminiStructuredImportWithFallback({
@@ -17015,11 +17193,15 @@
 {"name":"系統名稱","validUntil":"YYYY-MM-DD或空字串","suspended":["2026-12-25","2026-12-26"],"dirs":[{"label":"方向名稱","lines":[{"name":"路線名","color":"#10B981","stops":["起點站","中途站","折返終點站"],"wd":["07:20","08:35|@綜二館","08:40|L","08:50|x5|週五停駛"],"sat":["08:40|L","12:10"],"sun":[],"dy":[]}]}]}
 核心讀表與壓縮規則（請務必逐條遵守）：
 1. 【核心系統名稱規則】name 欄位只能填寫核心公車系統名稱（例：「清大校園公車」、「236 路公車」），嚴禁將方向字眼（如「上山」、「下山」、「去程」、「返程」、「回程」、「往○○」）附加在 name 尾端；所有方向資訊只能放在 dirs[].label。
-2. 【方向單程站點切割規則（重要）】若原表將班次分為「去程／返程」、「上山／下山」等兩個方向，每個方向的 stops 陣列只能包含「該方向從起點到折返終點站」的單程站點，切勿將「去程＋返程」整圈循環站點重複塞進同一個方向的 stops 中！
-3. 【多發車站／區間車規則（重要）】請仔細檢查時刻表的「發車地點／起點」欄位（常在左側或列首）：若某些班次並非從該方向第一站發車，而是從中途站點出發（例如「綜二館」、「行政大樓」等區間車），絕對不可漏掉或誤認為第一站，務必在時間後方加上 "|@站名"（例如 "08:35|@綜二館"）。
-4. 【多線共用班次與圖例細辨規則（重要）】若輸入為 PDF 或圖片，請務必仔細辨識表格中的「文字顏色」、「儲存格底色」、「標記符號（如 *、#、▲、●、★、紅字、綠字、黑字、藍字）」以及表頭／表尾圖例說明：
-   - 將不同顏色或符號代表的分支路線確實拆分為對應的 lines[]（例：紅線 "#EF4444"、綠線 "#10B981"）。絕不可忽略顏色而把多線混成單一「主線」！
-   - 若圖例註明某種顏色或標記（例如「黑字」或共用欄）代表「兩條以上路線同時發車（例如紅線與綠線皆有該班次）」，必須將該時間同時寫入每一條對應路線的陣列中！
+2. 【方向單程站點切割與「不停靠」排除規則（重要）】若原表將班次分為「去程／返程」、「上山／下山」等兩個方向，每個方向的 stops 陣列只能包含「該方向從起點到折返終點站」的單程站點，切勿將「去程＋返程」整圈循環站點重複塞進同一個方向的 stops 中！此外，請務必嚴格遵守「不停靠」備註：若文件底部或備註註明某方向不停靠特定站點（例如「下山不停靠女舍／楓林小徑」），該方向的 stops 陣列必須確實排除該站點。
+3. 【嚴格逐列綁定發車站規則（Row-by-Row，極重要，嚴禁跨列借用）】當時刻表將「同一小時區塊」拆成多列不同發車地點（例如上列「校門」、下列「綜二」等合併儲存格多列表格）時，必須嚴格遵守以下三條鐵則：
+   - (a) 禁止跨列借用發車站：每一個發車分鐘數字的發車地點（origin）嚴格且僅能取決於「該數字所在同一水平列最左側」的發車地點文字，絕不可跨列套用上一列或下一列的發車站。
+   - (b) 嚴格區分「文字顏色」與「整列底色」：若上列（例：校門、白底）出現綠色字體的分鐘數（如 10:20、10:55），那代表從「上列起點（校門）」出發的綠線班次，絕不可因文字為綠色就誤歸入下面綠底的「綜二」列（這類班次不得加 "|@綜二館"）；唯有物理位置確實印在下列水平列（例：「綜二」那一整橫列）內的數字，才可加上 "|@站名"（例如 "10:00|@綜二館"）。若該橫列右側格子為空白，代表該時段沒有從該中途站發車。
+   - (c) 強制逐列掃描順序：處理每一個小時區塊時，必須先完整掃描完第一列（主起點）的所有數字，再換行獨立掃描第二列（中途發車站）的非空白格子，確保每筆時間的發車站 100% 精準對應其所在水平列。
+4. 【嚴禁自創共用／合併路線 ＋ 彩字與純黑字嚴格分流規則（極重要）】若輸入為 PDF 或圖片，請務必高解析度仔細辨識表格中的「文字顏色」、「儲存格底色」、「標記符號（如 *、#、▲、●、★、紅字、綠字、黑字、藍字）」以及表頭／表尾圖例說明：
+   - (a) 嚴禁自創「共用路線」或「合併路線」：當時刻表有兩條以上不同分支動線（例如紅線、綠線、A線、B線）時，嚴格禁止自創名為「紅綠共用路線」、「共用路線」、「合併路線」、「主線」的路線，也絕不可將兩條不同動線的站點混塞在同一條路線內！
+   - (b) 多線同時發車必須分別寫入：若圖例註明某種標記或純黑字代表「兩條以上路線同時發車（如紅線與綠線皆有該班次）」，請直接將該時間分別寫入「每一條對應路線」的陣列中，切勿另開共用路線！
+   - (c) 嚴格區分「彩字」與「純黑字」：只有明確為「純黑色」的時間才屬於雙線／多線同時發車；凡是帶有明顯色相（如綠色、紅色、洋紅色、藍色、橘色）的數字，嚴格只歸屬對應顏色的那一條線，絕不可重複寫入其他路線！
 5. 【星期六日細分與特定停駛日規則（重要）】請仔細閱讀表尾／備註與國定假日公告：
    - 班次壓縮陣列（每條線只放屬於該線的班次，嚴禁展開為物件）：
      * wd：週一至週五平日班次（days: 1~5）
@@ -17082,7 +17264,7 @@
             || null;
 
           if (mergeTarget) {
-            aiBusState.importAction = 'merge';
+            aiBusState.importAction = 'replace';
             aiBusState.replaceBusId = mergeTarget.id;
           } else {
             aiBusState.importAction = 'new';
@@ -17090,19 +17272,19 @@
           }
 
           const targetSelectHtml = (mergeTarget && activeList.length > 1)
-            ? `<select id="aiBusMergeTargetSelect" class="bus-route-select" onchange="aiBusState.replaceBusId=this.value; aiBusState.importAction='merge'; $('aiBusActMerge')?.classList.add('active'); $('aiBusActNew')?.classList.remove('active');" aria-label="Merge target system">
+            ? `<select id="aiBusMergeTargetSelect" class="bus-route-select" onchange="aiBusState.replaceBusId=this.value; aiBusState.importAction='replace'; $('aiBusActMerge')?.classList.add('active'); $('aiBusActNew')?.classList.remove('active');" aria-label="Target system to update">
                 ${activeList.map(s => `<option value="${esc(s.id)}" ${s.id === mergeTarget.id ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}
               </select>`
             : '';
 
           const targetModeHtml = mergeTarget ? `
             <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
-              <button type="button" class="bus-edit-pill ${aiBusState.importAction === 'merge' ? 'active' : ''}" id="aiBusActMerge" onclick="aiBusState.importAction='merge'; aiBusState.replaceBusId=$('aiBusMergeTargetSelect')?.value || '${esc(mergeTarget.id).replace(/'/g, '&#39;')}'; $('aiBusActMerge')?.classList.add('active'); $('aiBusActNew')?.classList.remove('active');">${esc(t('aiBusModeMerge')(mergeTarget.name))}</button>
+              <button type="button" class="bus-edit-pill ${aiBusState.importAction === 'replace' || aiBusState.importAction === 'merge' ? 'active' : ''}" id="aiBusActMerge" onclick="aiBusState.importAction='replace'; aiBusState.replaceBusId=$('aiBusMergeTargetSelect')?.value || '${esc(mergeTarget.id).replace(/'/g, '&#39;')}'; $('aiBusActMerge')?.classList.add('active'); $('aiBusActNew')?.classList.remove('active');">${esc(t('aiBusModeMerge')(mergeTarget.name))}</button>
               ${targetSelectHtml}
               <button type="button" class="bus-edit-pill ${aiBusState.importAction === 'new' ? 'active' : ''}" id="aiBusActNew" onclick="aiBusState.importAction='new'; $('aiBusActNew')?.classList.add('active'); $('aiBusActMerge')?.classList.remove('active');">${esc(t('aiBusModeNew'))}</button>
             </div>` : '';
 
-          // Structured direction/line count summary + pale-amber accuracy warnings
+          // Structured direction/line count summary + red/amber accuracy warnings
           const dirSummaryLinesHtml = `
             <div class="ai-bus-summary-lines">
               ${normalized.directions.map(dr => {
@@ -17111,6 +17293,19 @@
               }).join('')}
             </div>`;
 
+          const mergedLineNames = [];
+          normalized.directions.forEach(dr => {
+            (dr.lines || []).forEach(ln => {
+              const nm = String(ln?.name || '').trim();
+              if (/(共用|合併|合并|shared|merged|combined)/i.test(nm) && !mergedLineNames.includes(nm)) {
+                mergedLineNames.push(nm);
+              }
+            });
+          });
+          const dangerWarnHtml = mergedLineNames.length
+            ? `<div class="ai-bus-warn-box is-danger" role="alert"><span aria-hidden="true">🚨</span><div>${esc(t('aiBusWarnMergedLine')(mergedLineNames.join('、')))}</div></div>`
+            : '';
+
           const hasZeroTripLine = normalized.directions.some(dr => (dr.lines || []).some(ln => !(ln.departures || []).length));
           const isSingleGenericMainLine = mode === 'file'
             && normalized.directions.length > 0
@@ -17118,9 +17313,9 @@
           const warnMsgs = [];
           if (isSingleGenericMainLine) warnMsgs.push(t('aiBusWarnSingleLine'));
           if (hasZeroTripLine) warnMsgs.push(t('aiBusWarnZeroTrips'));
-          const warnBoxHtml = warnMsgs.length
+          const warnBoxHtml = dangerWarnHtml + (warnMsgs.length
             ? `<div class="ai-bus-warn-box"><span aria-hidden="true">⚠️</span><div>${warnMsgs.map(m => `<div>${esc(m)}</div>`).join('')}</div></div>`
-            : '';
+            : '');
 
           const dirsPreviewHtml = normalized.directions.map((dr, dIdx) => {
             const linesSummaryHtml = (dr.lines || []).map(ln => {
@@ -17204,7 +17399,7 @@
           const existingIdx = busSystems.findIndex(s => s.id === aiBusState.replaceBusId && !s.deleted);
           if (existingIdx !== -1) {
             const existing = busSystems[existingIdx];
-            const mergedDirs = mergeBusDirectionsSmart(existing.directions || [], selectedDirs);
+            const mergedDirs = mergeBusDirectionsSmart(existing.directions || [], selectedDirs, { replaceDepartures: true });
             const cleanExistingName = normalizeBusSystemBaseName(existing.name) || existing.name;
             const mergedSuspended = normalizeBusSuspendedDates([
               ...(existing.suspendedDates || []),
