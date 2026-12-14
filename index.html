@@ -6269,6 +6269,22 @@
       .bus-note-pill.is-excl {
         background: #FEE2E2; color: #B91C1C; border-color: #FECACA;
       }
+      .bus-origin-badge {
+        display: inline-flex; align-items: center; gap: 3px;
+        padding: 2px 7px; border-radius: 7px;
+        font-size: 11px; font-weight: 700; line-height: 1.2;
+        background: #F0FDF4; color: #15803D; border: 1px solid #BBF7D0;
+        white-space: nowrap; flex-shrink: 0;
+      }
+      .bus-suspended-banner {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 8px; padding: 9px 13px; border-radius: 13px;
+        background: #FFF7ED; border: 1px solid #FED7AA; color: #9A3412;
+        font-size: 12.5px; font-weight: 700; line-height: 1.35;
+      }
+      .bus-col-status-pill.is-suspended {
+        background: #FFF7ED; color: #C2410C; border: 1px solid #FDBA74;
+      }
 
       /* Adaptive Multi-Line Grid (1 / 2 / 3+ Lines) with Dynamic CSS Variable Color Engine */
       .bus-lines-grid {
@@ -6600,6 +6616,19 @@
       .bus-dow-chip.active {
         background: #DC2626; border-color: #DC2626; color: #FFFFFF;
       }
+      .bus-dow-chip.is-day-on {
+        background: #0F172A; border-color: #0F172A; color: #FFFFFF;
+      }
+      .bus-dow-presets {
+        display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap;
+        margin-left: 4px;
+      }
+      .bus-dow-preset-btn {
+        height: 26px; padding: 0 8px; border-radius: 7px;
+        border: 1px solid #E2E8F0; background: #F8FAFC; color: #475569;
+        font-size: 11px; font-weight: 700; cursor: pointer;
+      }
+      .bus-dow-preset-btn:hover { background: #E2E8F0; color: #0F172A; }
 
       /* Manual Universal Bus System Editor Modal */
       .bus-ed-modal-box {
@@ -8140,6 +8169,15 @@
           busDeparted: '已發車',
           busInMins: m => `約 ${m} 分`,
           busDepartAt: tm => `${tm} 發車`,
+          busNextOriginSoon: (tm, m) => `下班 ${tm} (~${m}m)`,
+          busNextOriginAt: tm => `下班 ${tm}`,
+          busSuspendedTodayBanner: '今日停駛（連假／公告停駛）',
+          busSuspendedShort: '今日停駛',
+          busOriginFromTag: st => `${st}發車`,
+          busDaySat: '週六',
+          busDaySun: '週日',
+          busSuspendedLbl: '特定停駛日（選填，YYYY-MM-DD 逗號分隔）',
+          busSuspendedPh: '例：2026-12-25, 2026-12-26',
           busStandbyCaption: (tm, mins) => mins <= 2 ? `🚌 ${tm} 班次即將發車` : `🚌 ${tm} 班次待發車 · 倒數 ${mins} 分`,
           busEnRouteCaption: (tm, orig) => `🚌 已於 ${tm} 從「${orig}」出發`,
           busSlotHint: '切換上方方向／線別／平假日分頁可分別填寫，最後按「儲存」一次寫入。',
@@ -8514,6 +8552,15 @@
           busDeparted: '已发车',
           busInMins: m => `约 ${m} 分`,
           busDepartAt: tm => `${tm} 发车`,
+          busNextOriginSoon: (tm, m) => `下班 ${tm} (~${m}m)`,
+          busNextOriginAt: tm => `下班 ${tm}`,
+          busSuspendedTodayBanner: '今日停驶（连假／公告停驶）',
+          busSuspendedShort: '今日停驶',
+          busOriginFromTag: st => `${st}发车`,
+          busDaySat: '周六',
+          busDaySun: '周日',
+          busSuspendedLbl: '特定停驶日（选填，YYYY-MM-DD 逗号分隔）',
+          busSuspendedPh: '例：2026-12-25, 2026-12-26',
           busStandbyCaption: (tm, mins) => mins <= 2 ? `🚌 ${tm} 班次即将发车` : `🚌 ${tm} 班次待发车 · 倒数 ${mins} 分`,
           busEnRouteCaption: (tm, orig) => `🚌 已于 ${tm} 从“${orig}”出发`,
           busSlotHint: '切换上方方向／线别／平假日分页可分别填写，最后按“保存”一次写入。',
@@ -8888,6 +8935,15 @@
           busDeparted: 'Departed',
           busInMins: m => `~${m} min`,
           busDepartAt: tm => `Dep ${tm}`,
+          busNextOriginSoon: (tm, m) => `Next ${tm} (~${m}m)`,
+          busNextOriginAt: tm => `Next ${tm}`,
+          busSuspendedTodayBanner: 'Suspended today (Holiday / Notice)',
+          busSuspendedShort: 'Suspended',
+          busOriginFromTag: st => `From ${st}`,
+          busDaySat: 'Sat',
+          busDaySun: 'Sun',
+          busSuspendedLbl: 'Suspended Dates (optional, YYYY-MM-DD comma-separated)',
+          busSuspendedPh: 'e.g., 2026-12-25, 2026-12-26',
           busStandbyCaption: (tm, mins) => mins <= 2 ? `🚌 ${tm} departing soon` : `🚌 ${tm} standby · in ${mins}m`,
           busEnRouteCaption: (tm, orig) => `🚌 Departed ${tm} from "${orig}"`,
           busSlotHint: 'Switch direction / line / day tabs above to fill each schedule, then click Save once.',
@@ -9588,6 +9644,144 @@
         });
       }
 
+      function normalizeBusSuspendedDates(raw) {
+        const out = new Set();
+        const addSingle = (str) => {
+          const clean = String(str || '').trim().replace(/\//g, '-');
+          const m = clean.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+          if (!m) return;
+          const y = parseInt(m[1], 10);
+          const mo = parseInt(m[2], 10);
+          const d = parseInt(m[3], 10);
+          if (y < 2000 || y > 2100 || mo < 1 || mo > 12 || d < 1 || d > 31) return;
+          out.add(`${y}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`);
+        };
+        const addItem = (entry) => {
+          const s = String(entry || '').trim();
+          if (!s) return;
+          const rangeMatch = s.match(/^(\d{4}[-/]\d{1,2}[-/]\d{1,2})\s*[~～\-–—至到]\s*(\d{4}[-/]\d{1,2}[-/]\d{1,2})$/);
+          if (rangeMatch) {
+            const p1 = rangeMatch[1].replace(/\//g, '-').split('-').map(Number);
+            const p2 = rangeMatch[2].replace(/\//g, '-').split('-').map(Number);
+            const dt1 = new Date(p1[0], p1[1] - 1, p1[2]);
+            const dt2 = new Date(p2[0], p2[1] - 1, p2[2]);
+            if (!Number.isNaN(dt1.getTime()) && !Number.isNaN(dt2.getTime()) && dt2 >= dt1) {
+              const cur = new Date(dt1.getTime());
+              let guard = 0;
+              while (cur <= dt2 && guard < 62) {
+                addSingle(`${cur.getFullYear()}-${cur.getMonth() + 1}-${cur.getDate()}`);
+                cur.setDate(cur.getDate() + 1);
+                guard++;
+              }
+              return;
+            }
+          }
+          addSingle(s);
+        };
+        if (Array.isArray(raw)) {
+          raw.forEach(addItem);
+        } else if (typeof raw === 'string' && raw.trim()) {
+          raw.split(/[\n\r,，、;；]+/).forEach(addItem);
+        }
+        return [...out].sort();
+      }
+
+      function isBusSystemSuspendedOnDate(sys, dateStr = todayStr()) {
+        if (!sys || !Array.isArray(sys.suspendedDates) || !sys.suspendedDates.length) return false;
+        return sys.suspendedDates.includes(String(dateStr || '').trim());
+      }
+
+      function normalizeBusDays(rawDays, fallbackDayType = 'weekday', fallbackExcludeDays = []) {
+        const parsed = normalizeBusExcludeDays(rawDays);
+        if (parsed.length) return parsed;
+        const rawDt = String(fallbackDayType || 'weekday').trim().toLowerCase();
+        let base;
+        if (rawDt === 'sat' || rawDt === 'saturday' || rawDt === '週六' || rawDt === '周六') {
+          base = [6];
+        } else if (rawDt === 'sun' || rawDt === 'sunday' || rawDt === '週日' || rawDt === '周日') {
+          base = [0];
+        } else {
+          const dt = normalizeBusDayType(rawDt);
+          base = dt === 'daily' ? [0, 1, 2, 3, 4, 5, 6] : (dt === 'weekend' ? [0, 6] : [1, 2, 3, 4, 5]);
+        }
+        const excl = new Set(normalizeBusExcludeDays(fallbackExcludeDays));
+        const filtered = base.filter(d => !excl.has(d));
+        return filtered.length ? filtered : base;
+      }
+
+      function daysToLegacyDayTypeAndExclude(days) {
+        const list = normalizeBusDays(days);
+        const set = new Set(list);
+        const hasWd = [1, 2, 3, 4, 5].some(d => set.has(d));
+        const hasWe = [0, 6].some(d => set.has(d));
+        if (hasWd && !hasWe) {
+          return { dayType: 'weekday', excludeDays: [1, 2, 3, 4, 5].filter(d => !set.has(d)) };
+        }
+        if (hasWe && !hasWd) {
+          return { dayType: 'weekend', excludeDays: [0, 6].filter(d => !set.has(d)) };
+        }
+        return { dayType: 'daily', excludeDays: [0, 1, 2, 3, 4, 5, 6].filter(d => !set.has(d)) };
+      }
+
+      function getDepartureOperatingDays(dep) {
+        if (!dep) return [1, 2, 3, 4, 5];
+        if (Array.isArray(dep.days) && dep.days.length) return normalizeBusDays(dep.days);
+        return normalizeBusDays(null, dep.dayType || 'weekday', dep.excludeDays || []);
+      }
+
+      function isDepartureOperatingOnDow(dep, dow) {
+        return getDepartureOperatingDays(dep).includes(dow);
+      }
+
+      function formatBusOperatingDaysLabel(days, filterContext = null) {
+        const list = normalizeBusDays(days);
+        const set = new Set(list);
+        const isAll7 = list.length === 7;
+        const isMonFri = list.length === 5 && [1, 2, 3, 4, 5].every(d => set.has(d));
+        const isSatSun = list.length === 2 && set.has(0) && set.has(6);
+        const isSatOnly = list.length === 1 && set.has(6);
+        const isSunOnly = list.length === 1 && set.has(0);
+
+        if (filterContext === 'weekday') {
+          if (isMonFri || isAll7 || [1, 2, 3, 4, 5].every(d => set.has(d))) return '';
+          const missingWd = [1, 2, 3, 4, 5].filter(d => !set.has(d));
+          if (missingWd.length <= 2) return formatBusExcludeDaysLabel(missingWd);
+          const presentWd = [1, 2, 3, 4, 5].filter(d => set.has(d));
+          if (currentLang === 'en') {
+            const en = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            return presentWd.map(d => en[d]).join('/');
+          }
+          const zh = ['日', '一', '二', '三', '四', '五', '六'];
+          const pre = currentLang === 'zh-CN' ? '仅周' : '僅週';
+          return `${pre}${presentWd.map(d => zh[d]).join('、')}`;
+        }
+        if (filterContext === 'sat') {
+          return '';
+        }
+        if (filterContext === 'sun') {
+          return '';
+        }
+        if (filterContext === 'weekend') {
+          if (isSatSun || isAll7) return '';
+          if (isSatOnly) return currentLang === 'en' ? 'Sat only' : (currentLang === 'zh-CN' ? '仅周六' : '僅週六');
+          if (isSunOnly) return currentLang === 'en' ? 'Sun only' : (currentLang === 'zh-CN' ? '仅周日' : '僅週日');
+        }
+
+        if (isAll7) return t('busDayDaily');
+        if (isMonFri) return t('busDayWeekday');
+        if (isSatSun) return t('busDayWeekend');
+        if (isSatOnly) return currentLang === 'en' ? 'Sat only' : (currentLang === 'zh-CN' ? '仅周六' : '僅週六');
+        if (isSunOnly) return currentLang === 'en' ? 'Sun only' : (currentLang === 'zh-CN' ? '仅周日' : '僅週日');
+
+        if (currentLang === 'en') {
+          const en = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+          return list.map(d => en[d]).join('/');
+        }
+        const zh = ['日', '一', '二', '三', '四', '五', '六'];
+        const pre = currentLang === 'zh-CN' ? '周' : '週';
+        return `${pre}${list.map(d => zh[d]).join('、')}`;
+      }
+
       function normalizeBusLineDepartures(rawDeps) {
         const list = Array.isArray(rawDeps) ? rawDeps : [];
         const seen = new Map();
@@ -9596,23 +9790,42 @@
           const isObj = typeof item === 'object';
           const time = normalizeBusTimeStr(isObj ? item.time : item);
           if (!time) continue;
-          const dayType = normalizeBusDayType(isObj ? item.dayType : 'weekday');
           const note = String((isObj ? item.note : '') || '').trim();
           const busType = normalizeBusType(isObj ? item.busType : 'normal', note);
-          const excludeDays = normalizeBusExcludeDays(isObj ? item.excludeDays : []);
-          const key = `${time}|${dayType}`;
+          const origin = String((isObj ? item.origin : '') || '').trim();
+          const days = isObj
+            ? normalizeBusDays(item.days, item.dayType || 'weekday', item.excludeDays || [])
+            : [1, 2, 3, 4, 5];
+          const originKey = origin.replace(/（起點）|\(起點\)|（終點）|\(終點\)|（起点）|（终点）/g, '').trim().toLowerCase();
+          const key = `${time}|${originKey}|${busType}|${note.toLowerCase()}`;
           const prev = seen.get(key);
           if (!prev) {
-            seen.set(key, { time, dayType, busType, excludeDays, note });
+            const legacy = daysToLegacyDayTypeAndExclude(days);
+            seen.set(key, {
+              time,
+              days,
+              origin,
+              busType,
+              note,
+              dayType: legacy.dayType,
+              excludeDays: legacy.excludeDays
+            });
           } else {
-            if (busType === 'large') prev.busType = 'large';
-            if (excludeDays.length) prev.excludeDays = [...new Set([...prev.excludeDays, ...excludeDays])].sort((a, b) => a - b);
+            const mergedDays = [...new Set([...prev.days, ...days])].sort((a, b) => a - b);
+            const legacy = daysToLegacyDayTypeAndExclude(mergedDays);
+            prev.days = mergedDays;
+            prev.dayType = legacy.dayType;
+            prev.excludeDays = legacy.excludeDays;
+            if (origin && !prev.origin) prev.origin = origin;
             if (note && !prev.note) prev.note = note;
           }
         }
         return [...seen.values()].sort((a, b) => {
           if (a.time !== b.time) return a.time.localeCompare(b.time);
-          return a.dayType.localeCompare(b.dayType);
+          const aOrig = a.origin || '';
+          const bOrig = b.origin || '';
+          if (aOrig !== bOrig) return aOrig.localeCompare(bOrig);
+          return a.days.join(',').localeCompare(b.days.join(','));
         });
       }
 
@@ -9628,7 +9841,11 @@
       }
 
       function isDepartureExcludedOnDow(dep, dow) {
-        return Boolean(dep && Array.isArray(dep.excludeDays) && dep.excludeDays.includes(dow));
+        if (!dep) return false;
+        if (Array.isArray(dep.days) && dep.days.length) {
+          return !dep.days.includes(dow);
+        }
+        return Array.isArray(dep.excludeDays) && dep.excludeDays.includes(dow);
       }
 
       function formatBusExcludeDaysLabel(excludeDays) {
@@ -9682,6 +9899,7 @@
         const validUntil = validMatch
           ? `${validMatch[1]}-${String(parseInt(validMatch[2], 10)).padStart(2, '0')}-${String(parseInt(validMatch[3], 10)).padStart(2, '0')}`
           : '';
+        const suspendedDates = normalizeBusSuspendedDates(raw?.suspendedDates || raw?.suspended || []);
         const ts = Number(raw?.updatedAt);
         const name = String(raw?.name || raw?.routeName || '').trim() || `Route ${idx + 1}`;
 
@@ -9707,6 +9925,7 @@
           id: safeId,
           name,
           validUntil,
+          suspendedDates,
           sourceNote: String(raw?.sourceNote || '').trim(),
           updatedAt: Number.isFinite(ts) && ts > 0 ? ts : Date.now(),
           deleted: Boolean(raw?.deleted),
@@ -14320,89 +14539,181 @@
         return String(rawName || '').replace(/（起點）|\(起點\)|（終點）|\(終點\)|（起点）|（终点）/g, '').trim() || rawName;
       }
 
-      function analyzeBusLineDepartures(lineObj, dayMode, nowDate = new Date()) {
+      function findStopIndexForOrigin(stops, originName) {
+        const list = Array.isArray(stops) ? stops : [];
+        if (!list.length) return 0;
+        const cleanOrig = formatCleanStopName(String(originName || '').trim());
+        if (!cleanOrig) return 0;
+        const lowerOrig = cleanOrig.toLowerCase();
+        // 1. Exact clean stop name match
+        for (let i = 0; i < list.length; i++) {
+          const sName = formatCleanStopName(list[i]?.name || '').toLowerCase();
+          if (sName && sName === lowerOrig) return i;
+        }
+        // 2. Fuzzy substring match (e.g. "綜二" matches "綜二館")
+        let bestIdx = -1;
+        let bestScore = -1;
+        for (let i = 0; i < list.length; i++) {
+          const sName = formatCleanStopName(list[i]?.name || '').toLowerCase();
+          if (!sName) continue;
+          if (sName.includes(lowerOrig) || lowerOrig.includes(sName)) {
+            const score = Math.min(sName.length, lowerOrig.length);
+            if (score > bestScore) {
+              bestScore = score;
+              bestIdx = i;
+            }
+          }
+        }
+        return bestIdx !== -1 ? bestIdx : 0;
+      }
+
+      function getBusStopOffsetMin(stops, idx) {
+        if (!Array.isArray(stops) || idx < 0 || idx >= stops.length) return null;
+        if (idx === 0) return 0;
+        const st = stops[idx];
+        if (st && st.offsetMin !== null && st.offsetMin !== undefined && Number.isFinite(Number(st.offsetMin))) {
+          return Number(st.offsetMin);
+        }
+        return null;
+      }
+
+      function getTripDurationFromOrigin(stops, originIdx) {
+        const list = Array.isArray(stops) ? stops : [];
+        const baseDur = getRouteDurationForLine(list);
+        if (originIdx <= 0) return baseDur;
+        const baseOff = getBusStopOffsetMin(list, originIdx);
+        if (baseOff === null) return baseDur;
+        const laterOffsets = [];
+        for (let i = originIdx + 1; i < list.length; i++) {
+          const off = getBusStopOffsetMin(list, i);
+          if (off !== null && off >= baseOff) laterOffsets.push(off - baseOff);
+        }
+        if (!laterOffsets.length) return Math.max(6, Math.round(baseDur * 0.65));
+        return Math.max(6, Math.max(...laterOffsets) + 2);
+      }
+
+      function analyzeBusLineDepartures(lineObj, dayMode, nowDate = new Date(), opts = {}) {
+        if (opts && opts.isSuspendedToday) {
+          return {
+            isSuspendedToday: true,
+            total: 0,
+            allDayCount: 0,
+            remaining: [],
+            next: null,
+            running: null,
+            firstBus: null
+          };
+        }
         const nowMinsInt = nowDate.getHours() * 60 + nowDate.getMinutes();
         const nowMinsFloat = nowMinsInt + nowDate.getSeconds() / 60;
         const todayInfo = getTodayBusDayInfo(nowDate);
-        const isViewingToday = dayMode === todayInfo.todayDayMode;
+        const useExactTodayDow = opts?.useExactTodayDow !== undefined ? Boolean(opts.useExactTodayDow) : (dayMode === todayInfo.todayDayMode);
         const stops = Array.isArray(lineObj?.stops) ? lineObj.stops : [];
-        const originName = stops[0]?.name ? formatCleanStopName(stops[0].name) : '';
-        const dur = getRouteDurationForLine(stops);
+        const defaultOriginName = stops[0]?.name ? formatCleanStopName(stops[0].name) : '';
 
         const allDeps = (Array.isArray(lineObj?.departures) ? lineObj.departures : [])
-          .filter(d => d && (d.dayType === 'daily' || d.dayType === dayMode))
-          .map(d => ({
-            ...d,
-            origin: originName,
-            tMins: busTimeToMins(d.time),
-            minsUntil: busTimeToMins(d.time) - nowMinsInt,
-            elapsed: nowMinsFloat - busTimeToMins(d.time),
-            isExcludedToday: isViewingToday && isDepartureExcludedOnDow(d, todayInfo.dow)
-          }))
-          .sort((a, b) => a.tMins - b.tMins);
+          .filter(d => {
+            if (!d) return false;
+            if (useExactTodayDow) {
+              return isDepartureOperatingOnDow(d, todayInfo.dow);
+            }
+            const days = getDepartureOperatingDays(d);
+            if (dayMode === 'sat') return days.includes(6);
+            if (dayMode === 'sun') return days.includes(0);
+            if (dayMode === 'weekend') return days.includes(0) || days.includes(6);
+            return days.some(dw => dw >= 1 && dw <= 5);
+          })
+          .map(d => {
+            const customOriginRaw = String(d.origin || '').trim();
+            const cleanCustomOrigin = customOriginRaw ? formatCleanStopName(customOriginRaw) : '';
+            const originIdx = cleanCustomOrigin ? findStopIndexForOrigin(stops, cleanCustomOrigin) : 0;
+            const resolvedOrigin = cleanCustomOrigin || defaultOriginName;
+            const isCustomOrigin = Boolean(
+              originIdx > 0 || (cleanCustomOrigin && defaultOriginName && cleanCustomOrigin.toLowerCase() !== defaultOriginName.toLowerCase())
+            );
+            const tripDur = getTripDurationFromOrigin(stops, originIdx);
+            return {
+              ...d,
+              days: getDepartureOperatingDays(d),
+              origin: resolvedOrigin,
+              customOrigin: cleanCustomOrigin,
+              originIdx,
+              isCustomOrigin,
+              tripDur,
+              tMins: busTimeToMins(d.time),
+              minsUntil: busTimeToMins(d.time) - nowMinsInt,
+              elapsed: nowMinsFloat - busTimeToMins(d.time),
+              isExcludedToday: false
+            };
+          })
+          .sort((a, b) => a.tMins - b.tMins || a.originIdx - b.originIdx);
 
-        const activeDeps = allDeps.filter(d => !d.isExcludedToday);
-        const remaining = activeDeps.filter(d => d.tMins >= nowMinsInt);
+        const remaining = allDeps.filter(d => d.tMins >= nowMinsInt);
         const next = remaining.length ? remaining[0] : null;
         let running = null;
-        for (let i = activeDeps.length - 1; i >= 0; i--) {
-          const d = activeDeps[i];
-          if (d.tMins < nowMinsInt && d.elapsed > 0 && d.elapsed <= dur) {
-            running = { ...d, routeDuration: dur };
+        for (let i = allDeps.length - 1; i >= 0; i--) {
+          const d = allDeps[i];
+          if (d.tMins < nowMinsInt && d.elapsed > 0 && d.elapsed <= d.tripDur) {
+            running = { ...d, routeDuration: d.tripDur };
             break;
           }
         }
         return {
-          total: activeDeps.length,
+          isSuspendedToday: false,
+          total: allDeps.length,
           allDayCount: allDeps.length,
           remaining,
           next,
           running,
-          firstBus: activeDeps.length ? activeDeps[0] : null
+          firstBus: allDeps.length ? allDeps[0] : null
         };
       }
 
-      function computeLiveStopStates(stops, runningDep, nextDep, originFallback = '') {
+      function computeLiveStopStates(stops, runningDep, nextDep, originFallback = '', opts = {}) {
         const list = Array.isArray(stops) ? stops : [];
+        if (opts && opts.isSuspendedToday) {
+          return {
+            stopStates: list.map(() => ({ text: '--', cls: 'is-empty', isActive: false })),
+            marker: { visible: false, mode: 'hidden', stopFloatIndex: 0, bannerText: '', isStandby: false, dep: null },
+            hasIntermediateOffsets: false
+          };
+        }
+
         const filledAnchors = list
-          .map((st, idx) => ({
-            idx,
-            off: idx === 0
-              ? 0
-              : (st && st.offsetMin !== null && st.offsetMin !== undefined && Number.isFinite(Number(st.offsetMin)) ? Number(st.offsetMin) : null)
-          }))
+          .map((st, idx) => ({ idx, off: getBusStopOffsetMin(list, idx) }))
           .filter(a => a.off !== null);
         const hasIntermediateOffsets = filledAnchors.length >= 2;
 
+        const runOrigIdx = runningDep
+          ? (Number.isInteger(runningDep.originIdx) ? Math.min(list.length - 1, Math.max(0, runningDep.originIdx)) : findStopIndexForOrigin(list, runningDep.customOrigin || runningDep.origin))
+          : -1;
+        const nextOrigIdx = nextDep
+          ? (Number.isInteger(nextDep.originIdx) ? Math.min(list.length - 1, Math.max(0, nextDep.originIdx)) : findStopIndexForOrigin(list, nextDep.customOrigin || nextDep.origin))
+          : -1;
+        const runBaseOff = runOrigIdx >= 0 ? getBusStopOffsetMin(list, runOrigIdx) : null;
+        const nextBaseOff = nextOrigIdx >= 0 ? getBusStopOffsetMin(list, nextOrigIdx) : null;
+
         const stopStates = list.map((st, idx) => {
-          if (idx === 0) {
-            if (nextDep && nextDep.minsUntil >= 0 && nextDep.minsUntil <= 2) {
-              return { text: t('busDepartingSoon'), cls: 'is-departing', isActive: true };
-            }
-            if (runningDep && runningDep.elapsed > 0 && runningDep.elapsed <= 3.5) {
-              return { text: t('busDeparted'), cls: 'is-departed', isActive: false };
-            }
-            if (nextDep) {
-              if (nextDep.minsUntil <= 30) {
-                return { text: t('busInMins')(nextDep.minsUntil), cls: 'is-soon', isActive: false };
+          const off = getBusStopOffsetMin(list, idx);
+
+          // Case 1: Stop is the origin of the currently running bus (eliminate contradictory bare countdown)
+          if (runningDep && idx === runOrigIdx) {
+            if (nextDep && nextOrigIdx === idx) {
+              if (nextDep.minsUntil >= 0 && nextDep.minsUntil <= 2) {
+                return { text: t('busDepartingSoon'), cls: 'is-departing', isActive: true };
               }
-              return { text: t('busDepartAt')(nextDep.time), cls: 'is-scheduled', isActive: false };
+              if (nextDep.minsUntil <= 30) {
+                return { text: t('busNextOriginSoon')(nextDep.time, nextDep.minsUntil), cls: 'is-soon', isActive: false };
+              }
+              return { text: t('busNextOriginAt')(nextDep.time), cls: 'is-scheduled', isActive: false };
             }
-            if (runningDep) {
-              return { text: t('busDeparted'), cls: 'is-departed', isActive: false };
-            }
-            return { text: '--', cls: 'is-empty', isActive: false };
+            return { text: t('busDeparted'), cls: 'is-departed', isActive: false };
           }
 
-          const off = (st && st.offsetMin !== null && st.offsetMin !== undefined && Number.isFinite(Number(st.offsetMin)))
-            ? Number(st.offsetMin)
-            : null;
-          if (off === null) {
-            return { text: '--', cls: 'is-empty', isActive: false };
-          }
-
-          if (runningDep) {
-            const rem = off - runningDep.elapsed;
+          // Case 2: Stop is downstream of the running bus and has known relative travel offset
+          if (runningDep && idx > runOrigIdx && off !== null && runBaseOff !== null && off >= runBaseOff) {
+            const relOff = off - runBaseOff;
+            const rem = relOff - runningDep.elapsed;
             if (rem >= -0.8 && rem <= 0.8) {
               return { text: t('busArrivingNow'), cls: 'is-arriving', isActive: true };
             }
@@ -14411,16 +14722,35 @@
               if (ceilMins <= 30) {
                 return { text: t('busInMins')(ceilMins), cls: 'is-soon', isActive: false };
               }
-              return { text: formatBusMinsToHHmm(runningDep.tMins + off), cls: 'is-scheduled', isActive: false };
+              return { text: formatBusMinsToHHmm(runningDep.tMins + relOff), cls: 'is-scheduled', isActive: false };
             }
           }
 
-          if (nextDep) {
-            const etaMins = nextDep.minsUntil + off;
+          // Case 3: Stop is the origin of the upcoming next bus (including mid-route short-turn origin)
+          if (nextDep && idx === nextOrigIdx) {
+            if (nextDep.minsUntil >= 0 && nextDep.minsUntil <= 2) {
+              return { text: t('busDepartingSoon'), cls: 'is-departing', isActive: true };
+            }
+            if (runningDep) {
+              if (nextDep.minsUntil <= 30) {
+                return { text: t('busNextOriginSoon')(nextDep.time, nextDep.minsUntil), cls: 'is-soon', isActive: false };
+              }
+              return { text: t('busNextOriginAt')(nextDep.time), cls: 'is-scheduled', isActive: false };
+            }
+            if (nextDep.minsUntil <= 30) {
+              return { text: t('busInMins')(nextDep.minsUntil), cls: 'is-soon', isActive: false };
+            }
+            return { text: t('busDepartAt')(nextDep.time), cls: 'is-scheduled', isActive: false };
+          }
+
+          // Case 4: Stop is downstream of the upcoming next bus and has known relative travel offset
+          if (nextDep && idx > nextOrigIdx && off !== null && nextBaseOff !== null && off >= nextBaseOff) {
+            const relOff = off - nextBaseOff;
+            const etaMins = nextDep.minsUntil + relOff;
             if (etaMins <= 30) {
               return { text: t('busInMins')(Math.max(1, Math.round(etaMins))), cls: 'is-soon', isActive: false };
             }
-            return { text: formatBusMinsToHHmm(nextDep.tMins + off), cls: 'is-scheduled', isActive: false };
+            return { text: formatBusMinsToHHmm(nextDep.tMins + relOff), cls: 'is-scheduled', isActive: false };
           }
 
           return { text: '--', cls: 'is-empty', isActive: false };
@@ -14428,20 +14758,23 @@
 
         let marker = { visible: false, mode: 'hidden', stopFloatIndex: 0, bannerText: '', isStandby: false, dep: null };
         if (runningDep && list.length >= 2) {
-          const origName = runningDep.origin || originFallback || list[0].name;
-          if (hasIntermediateOffsets) {
-            let floatIdx = 0;
+          const origName = runningDep.origin || originFallback || list[runOrigIdx]?.name || list[0].name;
+          const runAnchors = (runBaseOff !== null)
+            ? filledAnchors.filter(a => a.idx >= runOrigIdx && a.off >= runBaseOff).map(a => ({ idx: a.idx, relOff: a.off - runBaseOff }))
+            : [];
+          if (runAnchors.length >= 2) {
+            let floatIdx = runOrigIdx;
             const elapsed = Math.max(0, runningDep.elapsed);
-            const lastAnchor = filledAnchors[filledAnchors.length - 1];
-            if (elapsed >= lastAnchor.off) {
+            const lastAnchor = runAnchors[runAnchors.length - 1];
+            if (elapsed >= lastAnchor.relOff) {
               floatIdx = lastAnchor.idx;
             } else {
-              for (let i = 0; i < filledAnchors.length - 1; i++) {
-                const a = filledAnchors[i];
-                const b = filledAnchors[i + 1];
-                if (elapsed >= a.off && elapsed <= b.off) {
-                  const span = Math.max(0.1, b.off - a.off);
-                  const ratio = (elapsed - a.off) / span;
+              for (let i = 0; i < runAnchors.length - 1; i++) {
+                const a = runAnchors[i];
+                const b = runAnchors[i + 1];
+                if (elapsed >= a.relOff && elapsed <= b.relOff) {
+                  const span = Math.max(0.1, b.relOff - a.relOff);
+                  const ratio = (elapsed - a.relOff) / span;
                   floatIdx = a.idx + ratio * (b.idx - a.idx);
                   break;
                 }
@@ -14450,7 +14783,7 @@
             marker = {
               visible: true,
               mode: 'running-interpolated',
-              stopFloatIndex: Math.min(list.length - 1, Math.max(0, floatIdx)),
+              stopFloatIndex: Math.min(list.length - 1, Math.max(runOrigIdx, floatIdx)),
               bannerText: t('busEnRouteCaption')(runningDep.time, origName),
               isStandby: false,
               dep: runningDep
@@ -14459,7 +14792,7 @@
             marker = {
               visible: true,
               mode: 'running-floating',
-              stopFloatIndex: 0.48,
+              stopFloatIndex: Math.min(list.length - 1, runOrigIdx + 0.48),
               bannerText: t('busEnRouteCaption')(runningDep.time, origName),
               isStandby: false,
               dep: runningDep
@@ -14469,7 +14802,7 @@
           marker = {
             visible: true,
             mode: 'standby',
-            stopFloatIndex: 0,
+            stopFloatIndex: Math.min(list.length - 1, Math.max(0, nextOrigIdx)),
             bannerText: t('busStandbyCaption')(nextDep.time, nextDep.minsUntil),
             isStandby: true,
             dep: nextDep
@@ -14531,24 +14864,35 @@
         let statusPillHtml = '';
         let subLineHtml = '';
 
-        if (lineData.running) {
+        if (lineData.isSuspendedToday) {
+          statusPillHtml = `<span class="bus-col-status-pill is-suspended">${esc(t('busSuspendedShort'))}</span>`;
+        } else if (lineData.running) {
           statusPillHtml = `<span class="bus-col-status-pill is-running">🚌 ${esc(t('busRunningShort'))}</span>`;
-          const nextTxt = lineData.next ? ` · ${t('busNextHeroPrefix')} ${lineData.next.time}` : '';
+          const nextOriginPart = (lineData.next && lineData.next.isCustomOrigin) ? ` (${lineData.next.origin})` : '';
+          const nextTxt = lineData.next ? ` · ${t('busNextHeroPrefix')} ${lineData.next.time}${nextOriginPart}` : '';
+          const originBadgeHtml = lineData.running.isCustomOrigin
+            ? `<span class="bus-origin-badge">📍 ${esc(t('busOriginFromTag')(lineData.running.origin))}</span>`
+            : '';
           const noteHtml = lineData.running.note ? `<span class="bus-note-pill">${esc(lineData.running.note)}</span>` : '';
           subLineHtml = `
             <div class="bus-col-sub">
               <span class="bus-col-sub-time">${esc(lineData.running.time)}</span>
               ${renderBusVehicleBadgeHtml(lineData.running.busType)}
+              ${originBadgeHtml}
               ${noteHtml}
               ${nextTxt ? `<span>${esc(nextTxt)}</span>` : ''}
             </div>`;
         } else if (lineData.next) {
           const isSoon = lineData.next.minsUntil <= 15;
           statusPillHtml = `<span class="bus-col-status-pill ${isSoon ? 'is-soon' : 'is-next'}">${esc(t('busNextShort')(lineData.next.time, lineData.next.minsUntil))}</span>`;
+          const originBadgeHtml = lineData.next.isCustomOrigin
+            ? `<span class="bus-origin-badge">📍 ${esc(t('busOriginFromTag')(lineData.next.origin))}</span>`
+            : '';
           const noteHtml = lineData.next.note ? `<span class="bus-note-pill">${esc(lineData.next.note)}</span>` : '';
           subLineHtml = `
             <div class="bus-col-sub">
               ${renderBusVehicleBadgeHtml(lineData.next.busType)}
+              ${originBadgeHtml}
               ${noteHtml}
             </div>`;
         } else if (lineData.total === 0) {
@@ -14722,9 +15066,17 @@
             </div>`;
         }
 
-        // Pure Today Live Tracking
+        // Pure Today Live Tracking (check suspendedDates first, then exact weekday `days`)
         const todayInfo = getTodayBusDayInfo(now);
         const todayMode = todayInfo.todayDayMode;
+        const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+        const isSuspendedToday = isBusSystemSuspendedOnDate(sys, todayIso);
+
+        const suspendedBannerHtml = isSuspendedToday ? `
+          <div class="bus-suspended-banner" role="status">
+            <span>🗓️ ${esc(t('busSuspendedTodayBanner'))}</span>
+            <span style="font-size:11.5px; opacity:.8;">${esc(todayIso)}</span>
+          </div>` : '';
 
         let validBadgeHtml = '';
         if (sys.validUntil) {
@@ -14736,9 +15088,9 @@
         const lines = Array.isArray(activeDir?.lines) ? activeDir.lines : [];
         const gridCls = lines.length <= 1 ? 'cols-1' : (lines.length === 2 ? 'cols-2' : 'cols-multi');
         const colsHtml = lines.map(ln => {
-          const stats = analyzeBusLineDepartures(ln, todayMode, now);
+          const stats = analyzeBusLineDepartures(ln, todayMode, now, { isSuspendedToday, useExactTodayDow: true });
           const originFallback = ln.stops?.[0]?.name ? formatCleanStopName(ln.stops[0].name) : '';
-          const sim = computeLiveStopStates(ln.stops || [], stats.running, stats.next, originFallback);
+          const sim = computeLiveStopStates(ln.stops || [], stats.running, stats.next, originFallback, { isSuspendedToday });
           return renderBusLineColumnHtml(ln, stats, sim);
         }).join('');
 
@@ -14765,6 +15117,8 @@
               </div>
             </div>
 
+            ${suspendedBannerHtml}
+
             <div class="bus-lines-grid ${gridCls}">
               ${colsHtml}
             </div>
@@ -14776,19 +15130,20 @@
       // ==========================================
       let busTtModalState = {
         dirId: '',
-        dayType: 'weekday',
+        dayType: 'weekday', // 'weekday' | 'sat' | 'sun'
         lineId: 'all', // 'all' | line.id
         editorOpen: false,
         bulkOpen: false,
         bulkLineId: '',
-        bulkDayType: 'weekday',
-        editOrig: null, // { lineId, time, dayType } | null
+        bulkDayType: 'weekday', // 'weekday' | 'sat' | 'sun' | 'weekend' | 'daily'
+        editOrig: null, // { lineId, depIdx } | null
         form: {
           time: '08:00',
           lineId: '',
-          dayType: 'weekday',
+          days: [1, 2, 3, 4, 5],
+          origin: '',
+          originMode: 'stop', // 'stop' | 'custom'
           busType: 'normal',
-          excludeDays: [],
           note: ''
         }
       };
@@ -14800,8 +15155,9 @@
           return;
         }
         const curDir = getCurrentBusDirection(sys);
+        const todayDow = getTodayBusDayInfo(new Date()).dow;
         busTtModalState.dirId = curDir?.id || sys.directions[0]?.id || '';
-        busTtModalState.dayType = getTodayBusDayInfo(new Date()).todayDayMode;
+        busTtModalState.dayType = todayDow === 6 ? 'sat' : (todayDow === 0 ? 'sun' : 'weekday');
         busTtModalState.lineId = 'all';
         busTtModalState.editorOpen = false;
         busTtModalState.bulkOpen = false;
@@ -14815,7 +15171,9 @@
           busTtModalState.dirId = patch.dirId;
           busTtModalState.lineId = 'all';
         }
-        if (patch.dayType) busTtModalState.dayType = patch.dayType === 'weekend' ? 'weekend' : 'weekday';
+        if (patch.dayType) {
+          busTtModalState.dayType = ['weekday', 'sat', 'sun'].includes(patch.dayType) ? patch.dayType : 'weekday';
+        }
         if (patch.lineId !== undefined) busTtModalState.lineId = patch.lineId || 'all';
         busTtModalState.editorOpen = false;
         busTtModalState.bulkOpen = false;
@@ -14841,6 +15199,14 @@
         if (busTtModalState.bulkOpen) setTimeout(() => $('busTtBulkTimesInput')?.focus(), 40);
       }
 
+      function getBusBulkTargetDays(bulkDayType) {
+        if (bulkDayType === 'sat') return [6];
+        if (bulkDayType === 'sun') return [0];
+        if (bulkDayType === 'weekend') return [0, 6];
+        if (bulkDayType === 'daily') return [0, 1, 2, 3, 4, 5, 6];
+        return [1, 2, 3, 4, 5];
+      }
+
       function applyBusTtBulkPaste() {
         const sys = getCurrentBusSystem();
         if (!sys) return;
@@ -14848,12 +15214,20 @@
         const lineObj = dirObj?.lines?.find(l => l.id === busTtModalState.bulkLineId) || dirObj?.lines?.[0];
         if (!lineObj) return;
         const times = parseBusTimesInput($('busTtBulkTimesInput')?.value || '');
-        const targetDayType = normalizeBusDayType(busTtModalState.bulkDayType);
-        const keepOthers = (lineObj.departures || []).filter(d => d.dayType !== targetDayType);
-        const prevMap = new Map((lineObj.departures || []).filter(d => d.dayType === targetDayType).map(d => [d.time, d]));
+        const targetDays = getBusBulkTargetDays(busTtModalState.bulkDayType);
+        const targetKey = targetDays.join(',');
+        const keepOthers = (lineObj.departures || []).filter(d => {
+          const dKey = getDepartureOperatingDays(d).join(',');
+          return dKey !== targetKey || Boolean(String(d.origin || '').trim());
+        });
+        const prevMap = new Map(
+          (lineObj.departures || [])
+            .filter(d => getDepartureOperatingDays(d).join(',') === targetKey && !String(d.origin || '').trim())
+            .map(d => [d.time, d])
+        );
         const nextForDay = times.map(tm => {
           const prev = prevMap.get(tm);
-          return prev ? prev : { time: tm, dayType: targetDayType, busType: 'normal', excludeDays: [], note: '' };
+          return prev ? prev : { time: tm, days: [...targetDays], origin: '', busType: 'normal', note: '' };
         });
         lineObj.departures = normalizeBusLineDepartures([...keepOthers, ...nextForDay]);
         sys.updatedAt = Date.now();
@@ -14864,25 +15238,41 @@
         showToast(`✅ ${t('busSavedToast')}`, 'api');
       }
 
-      function openBusTtDepEditor(lineId = null, time = null, dayType = null) {
+      function flushBusTtDepFormInputs() {
+        const tInp = $('busTtDepTimeInput');
+        const nInp = $('busTtDepNoteInput');
+        const cOrigInp = $('busTtDepOriginCustomInput');
+        if (tInp) busTtModalState.form.time = tInp.value;
+        if (nInp) busTtModalState.form.note = nInp.value;
+        if (cOrigInp && busTtModalState.form.originMode === 'custom') {
+          busTtModalState.form.origin = cOrigInp.value;
+        }
+      }
+
+      function openBusTtDepEditor(lineId = null, depIdx = null) {
         const sys = getCurrentBusSystem();
         if (!sys) return;
         const dirObj = sys.directions.find(d => d.id === busTtModalState.dirId) || sys.directions[0];
         if (!dirObj || !dirObj.lines.length) return;
         busTtModalState.bulkOpen = false;
 
-        if (lineId && time && dayType) {
+        if (lineId && depIdx !== null && depIdx !== undefined) {
           const lineObj = dirObj.lines.find(l => l.id === lineId);
-          const found = lineObj?.departures?.find(d => d.time === time && d.dayType === dayType);
+          const found = lineObj?.departures?.[Number(depIdx)];
           if (found) {
+            const stops = Array.isArray(lineObj?.stops) ? lineObj.stops : [];
+            const rawOrig = String(found.origin || '').trim();
+            const cleanOrig = rawOrig ? formatCleanStopName(rawOrig) : '';
+            const matchesKnownStop = !cleanOrig || stops.some(st => formatCleanStopName(st?.name || '').toLowerCase() === cleanOrig.toLowerCase());
             busTtModalState.editorOpen = true;
-            busTtModalState.editOrig = { lineId, time: found.time, dayType: found.dayType };
+            busTtModalState.editOrig = { lineId, depIdx: Number(depIdx) };
             busTtModalState.form = {
               time: found.time,
               lineId,
-              dayType: normalizeBusDayType(found.dayType),
+              days: [...getDepartureOperatingDays(found)],
+              origin: cleanOrig,
+              originMode: matchesKnownStop ? 'stop' : 'custom',
               busType: found.busType === 'large' ? 'large' : 'normal',
-              excludeDays: [...(found.excludeDays || [])],
               note: found.note || ''
             };
             renderBusTimetableModalContent();
@@ -14892,39 +15282,57 @@
         const defaultLineId = (busTtModalState.lineId !== 'all' && dirObj.lines.some(l => l.id === busTtModalState.lineId))
           ? busTtModalState.lineId
           : dirObj.lines[0].id;
+        const defaultDays = busTtModalState.dayType === 'sat'
+          ? [6]
+          : (busTtModalState.dayType === 'sun' ? [0] : [1, 2, 3, 4, 5]);
         busTtModalState.editorOpen = true;
         busTtModalState.editOrig = null;
         busTtModalState.form = {
           time: '08:00',
           lineId: defaultLineId,
-          dayType: busTtModalState.dayType,
+          days: defaultDays,
+          origin: '',
+          originMode: 'stop',
           busType: 'normal',
-          excludeDays: [],
           note: ''
         };
         renderBusTimetableModalContent();
         setTimeout(() => $('busTtDepTimeInput')?.focus(), 40);
       }
 
-      function toggleBusTtExcludeDay(dow) {
-        const arr = busTtModalState.form.excludeDays || [];
-        const idx = arr.indexOf(dow);
-        if (idx !== -1) arr.splice(idx, 1);
-        else arr.push(dow);
-        arr.sort((a, b) => a - b);
-        busTtModalState.form.excludeDays = arr;
-        const tInp = $('busTtDepTimeInput');
-        const nInp = $('busTtDepNoteInput');
-        if (tInp) busTtModalState.form.time = tInp.value;
-        if (nInp) busTtModalState.form.note = nInp.value;
+      function toggleBusTtOperatingDay(dow) {
+        flushBusTtDepFormInputs();
+        const set = new Set(busTtModalState.form.days || []);
+        if (set.has(dow)) {
+          if (set.size > 1) set.delete(dow);
+        } else {
+          set.add(dow);
+        }
+        busTtModalState.form.days = [...set].sort((a, b) => a - b);
         renderBusTimetableModalContent();
       }
 
+      function setBusTtDaysPreset(preset) {
+        flushBusTtDepFormInputs();
+        busTtModalState.form.days = getBusBulkTargetDays(preset);
+        renderBusTimetableModalContent();
+      }
+
+      function handleBusTtOriginSelectChange(val) {
+        flushBusTtDepFormInputs();
+        if (val === '__custom__') {
+          busTtModalState.form.originMode = 'custom';
+          renderBusTimetableModalContent();
+          setTimeout(() => $('busTtDepOriginCustomInput')?.focus(), 30);
+        } else {
+          busTtModalState.form.originMode = 'stop';
+          busTtModalState.form.origin = val || '';
+          renderBusTimetableModalContent();
+        }
+      }
+
       function updateBusTtFormField(field, val) {
-        const tInp = $('busTtDepTimeInput');
-        const nInp = $('busTtDepNoteInput');
-        if (tInp) busTtModalState.form.time = tInp.value;
-        if (nInp) busTtModalState.form.note = nInp.value;
+        flushBusTtDepFormInputs();
         busTtModalState.form[field] = val;
         renderBusTimetableModalContent();
       }
@@ -14934,7 +15342,8 @@
         if (!sys) return;
         const dirObj = sys.directions.find(d => d.id === busTtModalState.dirId) || sys.directions[0];
         if (!dirObj) return;
-        const rawTime = String($('busTtDepTimeInput')?.value || busTtModalState.form.time || '').trim();
+        flushBusTtDepFormInputs();
+        const rawTime = String(busTtModalState.form.time || '').trim();
         const normTime = normalizeBusTimeStr(rawTime);
         if (!normTime) {
           $('busTtDepTimeInput')?.focus();
@@ -14942,20 +15351,24 @@
         }
         const targetLine = dirObj.lines.find(l => l.id === busTtModalState.form.lineId) || dirObj.lines[0];
         if (!targetLine) return;
-        const note = String($('busTtDepNoteInput')?.value || '').trim();
+        const defaultStopName = formatCleanStopName(targetLine.stops?.[0]?.name || '');
+        let finalOrigin = String(busTtModalState.form.origin || '').trim();
+        if (finalOrigin && defaultStopName && formatCleanStopName(finalOrigin).toLowerCase() === defaultStopName.toLowerCase()) {
+          finalOrigin = '';
+        }
+        const days = normalizeBusDays(busTtModalState.form.days);
+        const note = String(busTtModalState.form.note || '').trim();
         const newDep = {
           time: normTime,
-          dayType: normalizeBusDayType(busTtModalState.form.dayType),
+          days,
+          origin: finalOrigin,
           busType: busTtModalState.form.busType === 'large' ? 'large' : 'normal',
-          excludeDays: normalizeBusExcludeDays(busTtModalState.form.excludeDays || []),
           note
         };
         if (busTtModalState.editOrig) {
           const origLine = dirObj.lines.find(l => l.id === busTtModalState.editOrig.lineId);
-          if (origLine) {
-            origLine.departures = (origLine.departures || []).filter(
-              d => !(d.time === busTtModalState.editOrig.time && d.dayType === busTtModalState.editOrig.dayType)
-            );
+          if (origLine && Array.isArray(origLine.departures)) {
+            origLine.departures.splice(busTtModalState.editOrig.depIdx, 1);
           }
         }
         targetLine.departures = normalizeBusLineDepartures([...(targetLine.departures || []), newDep]);
@@ -14967,13 +15380,16 @@
         playTickChime();
       }
 
-      function deleteBusTtSingleDep(lineId, time, dayType) {
+      function deleteBusTtSingleDep(lineId, depIdx) {
         const sys = getCurrentBusSystem();
         if (!sys) return;
         const dirObj = sys.directions.find(d => d.id === busTtModalState.dirId) || sys.directions[0];
         const lineObj = dirObj?.lines?.find(l => l.id === lineId);
-        if (!lineObj) return;
-        lineObj.departures = (lineObj.departures || []).filter(d => !(d.time === time && d.dayType === dayType));
+        if (!lineObj || !Array.isArray(lineObj.departures)) return;
+        const idx = Number(depIdx);
+        if (idx >= 0 && idx < lineObj.departures.length) {
+          lineObj.departures.splice(idx, 1);
+        }
         sys.updatedAt = Date.now();
         commitLocalChange();
         renderBusTimetableModalContent();
@@ -14998,7 +15414,11 @@
         const now = new Date();
         const nowMinsInt = now.getHours() * 60 + now.getMinutes();
         const todayInfo = getTodayBusDayInfo(now);
-        const isViewingToday = busTtModalState.dayType === todayInfo.todayDayMode;
+        const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+        const isSuspendedToday = isBusSystemSuspendedOnDate(sys, todayIso);
+        const isViewingToday = (busTtModalState.dayType === 'weekday' && todayInfo.dow >= 1 && todayInfo.dow <= 5)
+          || (busTtModalState.dayType === 'sat' && todayInfo.dow === 6)
+          || (busTtModalState.dayType === 'sun' && todayInfo.dow === 0);
 
         if ($('busTtModalHeading')) {
           $('busTtModalHeading').textContent = `${t('busTimetableBtn')} · ${sys.name}`;
@@ -15015,18 +15435,34 @@
         const allDayDeps = [];
         lines.forEach(ln => {
           if (busTtModalState.lineId !== 'all' && ln.id !== busTtModalState.lineId) return;
-          const originName = ln.stops?.[0]?.name ? formatCleanStopName(ln.stops[0].name) : '';
-          (ln.departures || []).forEach(d => {
-            if (!d || (d.dayType !== 'daily' && d.dayType !== busTtModalState.dayType)) return;
+          const defaultOriginName = ln.stops?.[0]?.name ? formatCleanStopName(ln.stops[0].name) : '';
+          (ln.departures || []).forEach((d, depIdx) => {
+            if (!d) return;
+            const days = getDepartureOperatingDays(d);
+            const matchesFilter = busTtModalState.dayType === 'sat'
+              ? days.includes(6)
+              : (busTtModalState.dayType === 'sun'
+                ? days.includes(0)
+                : days.some(dw => dw >= 1 && dw <= 5));
+            if (!matchesFilter) return;
+            const customOrigin = String(d.origin || '').trim();
+            const cleanCustomOrig = customOrigin ? formatCleanStopName(customOrigin) : '';
+            const resolvedOrigin = cleanCustomOrig || defaultOriginName;
+            const isCustomOrigin = Boolean(
+              cleanCustomOrig && (!defaultOriginName || cleanCustomOrig.toLowerCase() !== defaultOriginName.toLowerCase())
+            );
             allDayDeps.push({
               ...d,
+              days,
+              depIdx,
               lineId: ln.id,
               lineName: ln.name,
               lineColor: sanitizeBusHexColor(ln.color, 0),
-              origin: originName,
+              origin: resolvedOrigin,
+              isCustomOrigin,
               tMins: busTimeToMins(d.time),
-              rowId: `${ln.id}|${d.time}|${d.dayType}`,
-              isExcludedToday: isViewingToday && isDepartureExcludedOnDow(d, todayInfo.dow)
+              rowId: `${ln.id}|${depIdx}`,
+              isExcludedToday: isViewingToday && (isSuspendedToday || !days.includes(todayInfo.dow))
             });
           });
         });
@@ -15035,7 +15471,8 @@
         const upcomingDeps = allDayDeps.filter(d => !d.isExcludedToday && d.tMins >= nowMinsInt);
         const firstUpcomingId = upcomingDeps.length ? upcomingDeps[0].rowId : '';
 
-        const dowLabels = currentLang === 'en'
+        const dowOrder = [1, 2, 3, 4, 5, 6, 0];
+        const dowLabelsMap = currentLang === 'en'
           ? ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa']
           : ['日', '一', '二', '三', '四', '五', '六'];
 
@@ -15044,10 +15481,18 @@
         if (busTtModalState.bulkOpen && lines.length) {
           const bLine = lines.find(l => l.id === busTtModalState.bulkLineId) || lines[0];
           busTtModalState.bulkLineId = bLine.id;
+          const targetBulkKey = getBusBulkTargetDays(busTtModalState.bulkDayType).join(',');
           const existingTimes = (bLine.departures || [])
-            .filter(d => d.dayType === busTtModalState.bulkDayType)
+            .filter(d => getDepartureOperatingDays(d).join(',') === targetBulkKey && !String(d.origin || '').trim())
             .map(d => d.time)
             .join(', ');
+          const bulkChoices = [
+            { id: 'weekday', lbl: t('busDayWeekday') },
+            { id: 'sat', lbl: t('busDaySat') },
+            { id: 'sun', lbl: t('busDaySun') },
+            { id: 'weekend', lbl: t('busDayWeekend') },
+            { id: 'daily', lbl: t('busDayDaily') }
+          ];
           bulkHtml = `
             <div class="bus-dep-editor">
               <div style="font-size:12.5px; font-weight:800; color:#0F172A;">
@@ -15062,11 +15507,10 @@
                       return `<button type="button" class="bus-edit-pill is-colored ${bLine.id === ln.id ? 'active' : ''}" style="--line-color:${c};" onclick="busTtModalState.bulkLineId='${lid}'; renderBusTimetableModalContent();"><span class="bus-line-dot"></span><span>${esc(ln.name)}</span></button>`;
                     }).join('')}
                   </div>` : `<span style="font-size:12px; font-weight:700; color:#475569;">${esc(bLine.name)}</span>`}
-                <div style="display:flex; gap:4px;">
-                  ${['weekday', 'weekend', 'daily'].map(dt => {
-                    const lbl = dt === 'weekday' ? t('busDayWeekday') : (dt === 'weekend' ? t('busDayWeekend') : t('busDayDaily'));
-                    return `<button type="button" class="bus-edit-pill ${busTtModalState.bulkDayType === dt ? 'active' : ''}" onclick="busTtModalState.bulkDayType='${dt}'; renderBusTimetableModalContent();">${esc(lbl)}</button>`;
-                  }).join('')}
+                <div style="display:flex; gap:4px; flex-wrap:wrap;">
+                  ${bulkChoices.map(ch => `
+                    <button type="button" class="bus-edit-pill ${busTtModalState.bulkDayType === ch.id ? 'active' : ''}" onclick="busTtModalState.bulkDayType='${ch.id}'; renderBusTimetableModalContent();">${esc(ch.lbl)}</button>
+                  `).join('')}
                 </div>
               </div>
               <div>
@@ -15080,85 +15524,118 @@
             </div>`;
         }
 
-        // Single Departure Editor
-        const editorHtml = busTtModalState.editorOpen ? `
-          <div class="bus-dep-editor">
-            <div style="font-size:12.5px; font-weight:800; color:#0F172A;">
-              ${busTtModalState.editOrig ? '編輯班次' : '新增單筆班次'}（${esc(dirObj.label)}）
-            </div>
-            <div class="bus-dep-grid">
-              <div>
-                <label class="field-lbl" for="busTtDepTimeInput">發車時刻 (24h)</label>
-                <input id="busTtDepTimeInput" type="time" class="modal-input" style="margin-bottom:0;" value="${esc(busTtModalState.form.time)}">
-              </div>
-              <div>
-                <label class="field-lbl">車型</label>
-                <div style="display:flex; gap:6px;">
-                  <button type="button" class="bus-edit-pill ${busTtModalState.form.busType !== 'large' ? 'active' : ''}" onclick="updateBusTtFormField('busType','normal')">${BUS_ICON_NORMAL_SVG}<span>${esc(t('busNormalBusTag'))}</span></button>
-                  <button type="button" class="bus-edit-pill ${busTtModalState.form.busType === 'large' ? 'active' : ''}" onclick="updateBusTtFormField('busType','large')">${BUS_ICON_LARGE_SVG}<span>${esc(t('busLargeCoachTag'))}</span></button>
-                </div>
-              </div>
-              ${lines.length > 1 ? `
-              <div>
-                <label class="field-lbl">路線分支</label>
-                <div style="display:flex; gap:5px; flex-wrap:wrap;">
-                  ${lines.map(ln => {
-                    const c = sanitizeBusHexColor(ln.color, 0);
-                    const lid = esc(ln.id).replace(/'/g, '&#39;');
-                    return `<button type="button" class="bus-edit-pill is-colored ${busTtModalState.form.lineId === ln.id ? 'active' : ''}" style="--line-color:${c};" onclick="updateBusTtFormField('lineId','${lid}')"><span class="bus-line-dot"></span><span>${esc(ln.name)}</span></button>`;
-                  }).join('')}
-                </div>
-              </div>` : ''}
-              <div>
-                <label class="field-lbl">平假日</label>
-                <div style="display:flex; gap:4px; flex-wrap:wrap;">
-                  <button type="button" class="bus-edit-pill ${busTtModalState.form.dayType === 'weekday' ? 'active' : ''}" onclick="updateBusTtFormField('dayType','weekday')">${esc(t('busDayWeekday'))}</button>
-                  <button type="button" class="bus-edit-pill ${busTtModalState.form.dayType === 'weekend' ? 'active' : ''}" onclick="updateBusTtFormField('dayType','weekend')">${esc(t('busDayWeekend'))}</button>
-                  <button type="button" class="bus-edit-pill ${busTtModalState.form.dayType === 'daily' ? 'active' : ''}" onclick="updateBusTtFormField('dayType','daily')">${esc(t('busDayDaily'))}</button>
-                </div>
-              </div>
-            </div>
-            <div>
-              <label class="field-lbl">不發車星期（停駛日，可複選）</label>
-              <div class="bus-dow-chips">
-                ${dowLabels.map((lbl, idx) => `
-                  <button type="button" class="bus-dow-chip ${(busTtModalState.form.excludeDays || []).includes(idx) ? 'active' : ''}" onclick="toggleBusTtExcludeDay(${idx})">${esc(lbl)}</button>
-                `).join('')}
-              </div>
-            </div>
-            <div>
-              <label class="field-lbl" for="busTtDepNoteInput">備註（選填）</label>
-              <input id="busTtDepNoteInput" class="modal-input" style="margin-bottom:0;" value="${esc(busTtModalState.form.note || '')}" placeholder="例：週五停駛、寒暑假停駛" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
-            </div>
-            <div style="display:flex; justify-content:flex-end; gap:8px;">
-              <button type="button" class="btn btn-text sm" onclick="busTtModalState.editorOpen=false; renderBusTimetableModalContent();">${esc(t('cancel'))}</button>
-              <button type="button" class="btn btn-filled sm" onclick="saveBusTtSingleDep()">${esc(t('busSaveRouteBtn'))}</button>
-            </div>
-          </div>` : '';
+        // Single Departure Editor (with Origin Stop selector + 7-day operating checkboxes)
+        let editorHtml = '';
+        if (busTtModalState.editorOpen) {
+          const edLine = lines.find(l => l.id === busTtModalState.form.lineId) || lines[0];
+          const edStops = Array.isArray(edLine?.stops) ? edLine.stops : [];
+          const firstStopClean = edStops[0]?.name ? formatCleanStopName(edStops[0].name) : '起點站';
+          const curOrigClean = String(busTtModalState.form.origin || '').trim();
+          const matchedStopOpt = edStops.find((st, i) => i > 0 && formatCleanStopName(st?.name || '').toLowerCase() === curOrigClean.toLowerCase());
+          const selectVal = busTtModalState.form.originMode === 'custom'
+            ? '__custom__'
+            : (matchedStopOpt ? formatCleanStopName(matchedStopOpt.name) : '');
 
-        const upcomingHtml = upcomingDeps.length
-          ? `<div class="bus-tt-upcoming-wrap">
-              ${upcomingDeps.slice(0, 12).map((d, i) => `
-                <span class="bus-tt-up-chip${i === 0 ? ' is-first' : ''}">
-                  <span class="bus-line-dot" style="--line-color:${d.lineColor};"></span>
-                  <span>${esc(d.time)}</span>
-                  ${renderBusVehicleBadgeHtml(d.busType)}
-                </span>`).join('')}
-              ${upcomingDeps.length > 12 ? `<span class="bus-tt-up-chip" style="color:#64748B;">+${upcomingDeps.length - 12}</span>` : ''}
-            </div>`
-          : `<div style="font-size:12.5px; color:#64748B; padding:6px 2px;">🌙 ${esc(t('busNoRemainingToday'))}</div>`;
+          editorHtml = `
+            <div class="bus-dep-editor">
+              <div style="font-size:12.5px; font-weight:800; color:#0F172A;">
+                ${busTtModalState.editOrig ? '編輯班次' : '新增單筆班次'}（${esc(dirObj.label)}）
+              </div>
+              <div class="bus-dep-grid">
+                <div>
+                  <label class="field-lbl" for="busTtDepTimeInput">發車時刻 (24h)</label>
+                  <input id="busTtDepTimeInput" type="time" class="modal-input" style="margin-bottom:0;" value="${esc(busTtModalState.form.time)}">
+                </div>
+                <div>
+                  <label class="field-lbl">車型</label>
+                  <div style="display:flex; gap:6px;">
+                    <button type="button" class="bus-edit-pill ${busTtModalState.form.busType !== 'large' ? 'active' : ''}" onclick="updateBusTtFormField('busType','normal')">${BUS_ICON_NORMAL_SVG}<span>${esc(t('busNormalBusTag'))}</span></button>
+                    <button type="button" class="bus-edit-pill ${busTtModalState.form.busType === 'large' ? 'active' : ''}" onclick="updateBusTtFormField('busType','large')">${BUS_ICON_LARGE_SVG}<span>${esc(t('busLargeCoachTag'))}</span></button>
+                  </div>
+                </div>
+                ${lines.length > 1 ? `
+                <div>
+                  <label class="field-lbl">路線分支</label>
+                  <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                    ${lines.map(ln => {
+                      const c = sanitizeBusHexColor(ln.color, 0);
+                      const lid = esc(ln.id).replace(/'/g, '&#39;');
+                      return `<button type="button" class="bus-edit-pill is-colored ${busTtModalState.form.lineId === ln.id ? 'active' : ''}" style="--line-color:${c};" onclick="updateBusTtFormField('lineId','${lid}')"><span class="bus-line-dot"></span><span>${esc(ln.name)}</span></button>`;
+                    }).join('')}
+                  </div>
+                </div>` : ''}
+                <div>
+                  <label class="field-lbl" for="busTtDepOriginSelect">發車站（起點／區間車）</label>
+                  <select id="busTtDepOriginSelect" class="modal-input" style="margin-bottom:0;" onchange="handleBusTtOriginSelectChange(this.value)">
+                    <option value="" ${selectVal === '' ? 'selected' : ''}>預設首站（${esc(firstStopClean)}）</option>
+                    ${edStops.slice(1).map(st => {
+                      const nm = formatCleanStopName(st?.name || '');
+                      if (!nm) return '';
+                      return `<option value="${esc(nm)}" ${selectVal === nm ? 'selected' : ''}>${esc(nm)}</option>`;
+                    }).join('')}
+                    <option value="__custom__" ${selectVal === '__custom__' ? 'selected' : ''}>自訂發車站名…</option>
+                  </select>
+                </div>
+              </div>
+              ${busTtModalState.form.originMode === 'custom' ? `
+                <div>
+                  <label class="field-lbl" for="busTtDepOriginCustomInput">自訂發車站名</label>
+                  <input id="busTtDepOriginCustomInput" class="modal-input" style="margin-bottom:0;" value="${esc(busTtModalState.form.origin || '')}" placeholder="例：綜二館、行政大樓" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
+                </div>` : ''}
+              <div>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-bottom:5px;">
+                  <label class="field-lbl" style="margin:0;">行駛星期（可複選）</label>
+                  <div class="bus-dow-presets">
+                    <button type="button" class="bus-dow-preset-btn" onclick="setBusTtDaysPreset('weekday')">平日 一~五</button>
+                    <button type="button" class="bus-dow-preset-btn" onclick="setBusTtDaysPreset('sat')">僅週六</button>
+                    <button type="button" class="bus-dow-preset-btn" onclick="setBusTtDaysPreset('weekend')">六日</button>
+                    <button type="button" class="bus-dow-preset-btn" onclick="setBusTtDaysPreset('daily')">每日</button>
+                  </div>
+                </div>
+                <div class="bus-dow-chips">
+                  ${dowOrder.map(dowIdx => `
+                    <button type="button" class="bus-dow-chip ${(busTtModalState.form.days || []).includes(dowIdx) ? 'is-day-on' : ''}" onclick="toggleBusTtOperatingDay(${dowIdx})">${esc(dowLabelsMap[dowIdx])}</button>
+                  `).join('')}
+                </div>
+              </div>
+              <div>
+                <label class="field-lbl" for="busTtDepNoteInput">備註（選填）</label>
+                <input id="busTtDepNoteInput" class="modal-input" style="margin-bottom:0;" value="${esc(busTtModalState.form.note || '')}" placeholder="例：區間車、寒暑假停駛" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
+              </div>
+              <div style="display:flex; justify-content:flex-end; gap:8px;">
+                <button type="button" class="btn btn-text sm" onclick="busTtModalState.editorOpen=false; renderBusTimetableModalContent();">${esc(t('cancel'))}</button>
+                <button type="button" class="btn btn-filled sm" onclick="saveBusTtSingleDep()">${esc(t('busSaveRouteBtn'))}</button>
+              </div>
+            </div>`;
+        }
+
+        const upcomingHtml = (isViewingToday && isSuspendedToday)
+          ? `<div class="bus-suspended-banner" style="padding:8px 11px;"><span>🗓️ ${esc(t('busSuspendedTodayBanner'))}</span></div>`
+          : (upcomingDeps.length
+            ? `<div class="bus-tt-upcoming-wrap">
+                ${upcomingDeps.slice(0, 12).map((d, i) => `
+                  <span class="bus-tt-up-chip${i === 0 ? ' is-first' : ''}">
+                    <span class="bus-line-dot" style="--line-color:${d.lineColor};"></span>
+                    <span>${esc(d.time)}</span>
+                    ${d.isCustomOrigin ? `<span style="font-size:10.5px; opacity:.85;">@${esc(d.origin)}</span>` : ''}
+                    ${renderBusVehicleBadgeHtml(d.busType)}
+                  </span>`).join('')}
+                ${upcomingDeps.length > 12 ? `<span class="bus-tt-up-chip" style="color:#64748B;">+${upcomingDeps.length - 12}</span>` : ''}
+              </div>`
+            : `<div style="font-size:12.5px; color:#64748B; padding:6px 2px;">🌙 ${esc(t('busNoRemainingToday'))}</div>`);
 
         const fullListHtml = allDayDeps.length
           ? `<div class="bus-tt-list">
               ${allDayDeps.map(d => {
                 const isPast = isViewingToday && d.tMins < nowMinsInt && !d.isExcludedToday;
                 const isNext = d.rowId === firstUpcomingId;
-                const exclLabel = formatBusExcludeDaysLabel(d.excludeDays);
-                const exclBadge = exclLabel ? `<span class="bus-note-pill is-excl">${esc(exclLabel)}</span>` : '';
-                const noteBadge = d.note && d.note !== exclLabel ? `<span class="bus-note-pill">${esc(d.note)}</span>` : '';
+                const daysLabel = formatBusOperatingDaysLabel(d.days, busTtModalState.dayType);
+                const daysBadge = daysLabel ? `<span class="bus-note-pill is-excl">${esc(daysLabel)}</span>` : '';
+                const originBadge = d.isCustomOrigin
+                  ? `<span class="bus-origin-badge">📍 ${esc(t('busOriginFromTag')(d.origin))}</span>`
+                  : (d.origin ? `<span class="bus-tt-origin">${esc(d.origin)}</span>` : '');
+                const noteBadge = d.note && d.note !== daysLabel ? `<span class="bus-note-pill">${esc(d.note)}</span>` : '';
                 const sLid = esc(d.lineId).replace(/'/g, '&#39;');
-                const sTm = esc(d.time).replace(/'/g, '&#39;');
-                const sDt = esc(d.dayType).replace(/'/g, '&#39;');
                 return `
                   <div class="bus-tt-row${d.isExcludedToday ? ' is-excluded' : (isNext ? ' is-next' : (isPast ? ' is-past' : ''))}">
                     <div class="bus-tt-row-left">
@@ -15167,16 +15644,16 @@
                         <span class="bus-line-dot" style="--line-color:${d.lineColor}; width:7px; height:7px; box-shadow:none;"></span>
                         <span>${esc(d.lineName)}</span>
                       </span>
-                      ${d.origin ? `<span class="bus-tt-origin">${esc(d.origin)}</span>` : ''}
+                      ${originBadge}
                       ${renderBusVehicleBadgeHtml(d.busType)}
-                      ${exclBadge}
+                      ${daysBadge}
                       ${noteBadge}
                     </div>
                     <div class="bus-tt-row-right">
-                      <button type="button" class="bus-tt-icon-btn" onclick="openBusTtDepEditor('${sLid}','${sTm}','${sDt}')" title="編輯" aria-label="Edit">
+                      <button type="button" class="bus-tt-icon-btn" onclick="openBusTtDepEditor('${sLid}', ${d.depIdx})" title="編輯" aria-label="Edit">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
                       </button>
-                      <button type="button" class="bus-tt-icon-btn is-del" onclick="deleteBusTtSingleDep('${sLid}','${sTm}','${sDt}')" title="刪除" aria-label="Delete">
+                      <button type="button" class="bus-tt-icon-btn is-del" onclick="deleteBusTtSingleDep('${sLid}', ${d.depIdx})" title="刪除" aria-label="Delete">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
                       </button>
                     </div>
@@ -15221,7 +15698,8 @@
               ${dirButtonsHtml}
               <div class="bus-day-seg">
                 <button type="button" class="bus-day-seg-btn ${busTtModalState.dayType === 'weekday' ? 'active' : ''}" onclick="setBusTtFilter({ dayType: 'weekday' })">${esc(t('busDayWeekday'))}</button>
-                <button type="button" class="bus-day-seg-btn ${busTtModalState.dayType === 'weekend' ? 'active' : ''}" onclick="setBusTtFilter({ dayType: 'weekend' })">${esc(t('busDayWeekend'))}</button>
+                <button type="button" class="bus-day-seg-btn ${busTtModalState.dayType === 'sat' ? 'active' : ''}" onclick="setBusTtFilter({ dayType: 'sat' })">${esc(t('busDaySat'))}</button>
+                <button type="button" class="bus-day-seg-btn ${busTtModalState.dayType === 'sun' ? 'active' : ''}" onclick="setBusTtFilter({ dayType: 'sun' })">${esc(t('busDaySun'))}</button>
               </div>
             </div>
             <div class="bus-tt-filter-row">
@@ -15263,6 +15741,7 @@
           id: `sys_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
           name: '',
           validUntil: '',
+          suspendedDatesText: '',
           sourceNote: '',
           activeDirIdx: 0,
           activeLineIdx: 0,
@@ -15296,6 +15775,7 @@
             id: cloned.id,
             name: cloned.name || '',
             validUntil: cloned.validUntil || '',
+            suspendedDatesText: Array.isArray(cloned.suspendedDates) ? cloned.suspendedDates.join(', ') : '',
             sourceNote: cloned.sourceNote || '',
             activeDirIdx: Math.max(0, cloned.directions.findIndex(d => d.id === busActiveDirectionId)),
             activeLineIdx: 0,
@@ -15317,9 +15797,11 @@
         if (!busSysEditorDraft) return;
         const nameEl = $('busSysNameInput');
         const validEl = $('busSysValidInput');
+        const suspEl = $('busSysSuspendedInput');
         const noteEl = $('busSysNoteInput');
         if (nameEl) busSysEditorDraft.name = nameEl.value;
         if (validEl) busSysEditorDraft.validUntil = validEl.value;
+        if (suspEl) busSysEditorDraft.suspendedDatesText = suspEl.value;
         if (noteEl) busSysEditorDraft.sourceNote = noteEl.value;
 
         const dir = busSysEditorDraft.directions[busSysEditorDraft.activeDirIdx];
@@ -15507,8 +15989,15 @@
             }
             const inDeps = Array.isArray(inLine.departures) ? inLine.departures : [];
             if (inDeps.length > 0) {
-              const incomingDayTypes = new Set(inDeps.map(d => normalizeBusDayType(d.dayType)));
-              const keepExistingDeps = (targetLine.departures || []).filter(d => !incomingDayTypes.has(normalizeBusDayType(d.dayType)));
+              const incomingDowSet = new Set();
+              inDeps.forEach(d => getDepartureOperatingDays(d).forEach(dw => incomingDowSet.add(dw)));
+              const keepExistingDeps = [];
+              (targetLine.departures || []).forEach(d => {
+                const remainingDays = getDepartureOperatingDays(d).filter(dw => !incomingDowSet.has(dw));
+                if (remainingDays.length > 0) {
+                  keepExistingDeps.push({ ...d, days: remainingDays });
+                }
+              });
               targetLine.departures = normalizeBusLineDepartures([...keepExistingDeps, ...inDeps]);
             }
           });
@@ -15548,12 +16037,14 @@
           let mergedDirs = JSON.parse(JSON.stringify(primary.directions || []));
           let bestValidUntil = primary.validUntil || '';
           let bestSourceNote = primary.sourceNote || '';
+          let mergedSuspended = [...(primary.suspendedDates || [])];
 
           for (let i = 1; i < ordered.length; i++) {
             const dup = ordered[i];
             mergedDirs = mergeBusDirectionsSmart(mergedDirs, dup.directions || []);
             if (!bestValidUntil && dup.validUntil) bestValidUntil = dup.validUntil;
             if (!bestSourceNote && dup.sourceNote) bestSourceNote = dup.sourceNote;
+            if (Array.isArray(dup.suspendedDates)) mergedSuspended.push(...dup.suspendedDates);
             removedIds.add(dup.id);
           }
 
@@ -15561,6 +16052,7 @@
             ...primary,
             name: cleanName,
             validUntil: bestValidUntil,
+            suspendedDates: normalizeBusSuspendedDates(mergedSuspended),
             sourceNote: bestSourceNote,
             directions: mergedDirs,
             updatedAt: now,
@@ -15625,6 +16117,7 @@
               id: cloned.id,
               name: cloned.name || '',
               validUntil: cloned.validUntil || '',
+              suspendedDatesText: Array.isArray(cloned.suspendedDates) ? cloned.suspendedDates.join(', ') : '',
               sourceNote: cloned.sourceNote || '',
               activeDirIdx: 0,
               activeLineIdx: 0,
@@ -15765,6 +16258,11 @@
               </div>
             </div>
 
+            <div>
+              <label class="field-lbl" for="busSysSuspendedInput">${esc(t('busSuspendedLbl'))}</label>
+              <input id="busSysSuspendedInput" class="modal-input" style="margin-bottom:0;" value="${esc(d.suspendedDatesText || '')}" placeholder="${esc(t('busSuspendedPh'))}" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
+            </div>
+
             <div class="bus-ed-card">
               <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
                 <span class="field-lbl" style="margin:0;">${esc(t('busSysDirsLbl'))}</span>
@@ -15872,6 +16370,7 @@
           id: busSysEditorDraft.id,
           name,
           validUntil: String(busSysEditorDraft.validUntil || '').trim(),
+          suspendedDates: normalizeBusSuspendedDates(busSysEditorDraft.suspendedDatesText || ''),
           sourceNote: String(busSysEditorDraft.sourceNote || '').trim(),
           updatedAt: Date.now(),
           deleted: false,
@@ -16274,7 +16773,11 @@
         }
       }
 
-      function parseCompactDeparture(entry, dayType) {
+      function parseCompactDeparture(entry, defaultDaysOrType = 'weekday') {
+        const baseDays = Array.isArray(defaultDaysOrType)
+          ? normalizeBusDays(defaultDaysOrType)
+          : normalizeBusDays(null, defaultDaysOrType);
+
         if (entry && typeof entry === 'object') {
           const rawTime = String(entry.time || '').trim();
           const mObj = rawTime.match(/^(\d{1,2}):(\d{2})$/);
@@ -16282,14 +16785,21 @@
           const hh = parseInt(mObj[1], 10);
           const mm = parseInt(mObj[2], 10);
           if (hh < 0 || hh > 23 || mm < 0 || mm > 59) return null;
+          const objDays = Array.isArray(entry.days) && entry.days.length
+            ? normalizeBusDays(entry.days)
+            : (entry.dayType
+              ? normalizeBusDays(null, entry.dayType, entry.excludeDays || [])
+              : normalizeBusDays(baseDays.filter(d => !normalizeBusExcludeDays(entry.excludeDays).includes(d))));
+          const note = String(entry.note || '').trim();
           return {
             time: `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`,
-            dayType: normalizeBusDayType(entry.dayType || dayType),
-            busType: normalizeBusType(entry.busType || 'normal', entry.note || ''),
-            excludeDays: normalizeBusExcludeDays(entry.excludeDays),
-            note: String(entry.note || '').trim()
+            days: objDays.length ? objDays : baseDays,
+            origin: String(entry.origin || '').trim(),
+            busType: normalizeBusType(entry.busType || 'normal', note),
+            note
           };
         }
+
         const parts = String(entry || '').split('|').map(s => s.trim()).filter(Boolean);
         const time = parts[0] || '';
         const tmMatch = time.match(/^(\d{1,2}):(\d{2})$/);
@@ -16297,26 +16807,37 @@
         const hh = parseInt(tmMatch[1], 10);
         const mm = parseInt(tmMatch[2], 10);
         if (hh < 0 || hh > 23 || mm < 0 || mm > 59) return null;
-        const normalizedTime = time.padStart(5, '0');
+        const normalizedTime = `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
+
         let busType = 'normal';
-        let excludeDays = [];
+        let origin = '';
+        let days = [...baseDays];
         const notes = [];
+
         for (let i = 1; i < parts.length; i++) {
           const token = parts[i];
           if (token.toUpperCase() === 'L') {
             busType = 'large';
           } else if (/^x[0-6](,[0-6])*$/i.test(token)) {
-            excludeDays = Array.from(new Set(token.slice(1).split(',').map(Number))).sort((a, b) => a - b);
+            const excluded = new Set(token.slice(1).split(',').map(Number));
+            const filtered = days.filter(d => !excluded.has(d));
+            if (filtered.length) days = filtered;
+          } else if (token.startsWith('@') && token.length > 1) {
+            origin = token.slice(1).trim();
           } else {
             notes.push(token);
           }
         }
+        const finalNote = notes.join(' · ');
+        if (busType === 'normal' && finalNote) {
+          busType = normalizeBusType('normal', finalNote);
+        }
         return {
           time: normalizedTime,
-          dayType,
+          days,
+          origin,
           busType,
-          excludeDays,
-          note: notes.join(' · ')
+          note: finalNote
         };
       }
 
@@ -16336,31 +16857,23 @@
         if (rawDirs) {
           const expandLineDepartures = (ln) => {
             const expanded = [];
-            if (Array.isArray(ln?.wd)) {
-              ln.wd.forEach(entry => {
-                const dep = parseCompactDeparture(entry, 'weekday');
+            const pushBucket = (arr, bucketDays) => {
+              if (!Array.isArray(arr)) return;
+              arr.forEach(entry => {
+                const dep = parseCompactDeparture(entry, bucketDays);
                 if (dep) expanded.push(dep);
               });
-            }
-            if (Array.isArray(ln?.we)) {
-              ln.we.forEach(entry => {
-                const dep = parseCompactDeparture(entry, 'weekend');
-                if (dep) expanded.push(dep);
-              });
-            }
-            if (Array.isArray(ln?.dy)) {
-              ln.dy.forEach(entry => {
-                const dep = parseCompactDeparture(entry, 'daily');
-                if (dep) expanded.push(dep);
-              });
-            }
+            };
+            pushBucket(ln?.wd, [1, 2, 3, 4, 5]);
+            pushBucket(ln?.sat, [6]);
+            pushBucket(ln?.sun, [0]);
+            pushBucket(ln?.we, [0, 6]);
+            pushBucket(ln?.dy, [0, 1, 2, 3, 4, 5, 6]);
+
             if (Array.isArray(ln?.departures) && ln.departures.length) {
               expanded.push(...normalizeBusLineDepartures(ln.departures));
             } else if (!expanded.length && Array.isArray(ln?.times) && ln.times.length) {
-              ln.times.forEach(entry => {
-                const dep = parseCompactDeparture(entry, normalizeBusDayType(ln?.dayType || 'weekday'));
-                if (dep) expanded.push(dep);
-              });
+              pushBucket(ln.times, normalizeBusDays(null, ln?.dayType || 'weekday'));
             }
             return normalizeBusLineDepartures(expanded);
           };
@@ -16373,6 +16886,8 @@
                   color: d?.color || d?.lineName,
                   stops: d?.stops,
                   wd: d?.wd,
+                  sat: d?.sat,
+                  sun: d?.sun,
                   we: d?.we,
                   dy: d?.dy,
                   departures: d?.departures,
@@ -16395,6 +16910,7 @@
             id: `sys_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
             name: String(obj.name || obj.routeName || '').trim() || '公車路線',
             validUntil: obj.validUntil || '',
+            suspendedDates: normalizeBusSuspendedDates(obj.suspended || obj.suspendedDates || []),
             sourceNote: String(obj.sourceNote || fallbackNote || '').trim(),
             directions
           });
@@ -16496,24 +17012,32 @@
           const prompt = `你是通用型公車、大學校車與接駁車時刻表解析引擎，適用於全球任何學校校車、市區公車與客運。今天日期是 ${todayStr()}。
 請將輸入資料完整萃取為「極致壓縮單行 JSON（Compact Wire Format）」。
 嚴格禁止任何 Markdown 圍欄、任何縮排、換行、多餘空白與額外說明文字，必須只輸出單行純 JSON，格式如下：
-{"name":"系統名稱","validUntil":"YYYY-MM-DD或空字串","dirs":[{"label":"方向名稱","lines":[{"name":"路線名","color":"#10B981","stops":["起點站","站2","終點站"],"wd":["07:30","07:50|L","08:10|x5|週五停駛"],"we":["09:00","10:00"],"dy":[]}]}]}
-解析與壓縮規則：
+{"name":"系統名稱","validUntil":"YYYY-MM-DD或空字串","suspended":["2026-12-25","2026-12-26"],"dirs":[{"label":"方向名稱","lines":[{"name":"路線名","color":"#10B981","stops":["起點站","中途站","折返終點站"],"wd":["07:20","08:35|@綜二館","08:40|L","08:50|x5|週五停駛"],"sat":["08:40|L","12:10"],"sun":[],"dy":[]}]}]}
+核心讀表與壓縮規則（請務必逐條遵守）：
 1. 【核心系統名稱規則】name 欄位只能填寫核心公車系統名稱（例：「清大校園公車」、「236 路公車」），嚴禁將方向字眼（如「上山」、「下山」、「去程」、「返程」、「回程」、「往○○」）附加在 name 尾端；所有方向資訊只能放在 dirs[].label。
-2. 【視覺顏色與圖例細辨規則（重要）】若輸入為 PDF 或圖片，請務必仔細辨識表格中的「文字顏色」、「儲存格底色」、「標記符號（如 *、▲、●、★、紅字、綠字、藍字）」以及表頭／表尾圖例說明，將不同顏色或符號代表的分支路線確實拆分為對應的 lines[]（例如紅字班次歸入紅線 "#EF4444"、綠字班次歸入綠線 "#10B981"）。絕不可忽略視覺顏色而把多條線的班次全部混成單一藍色的「主線」！唯有原表真的只有單一路線時，line.name 才填「主線」。
-3. 請完全依據輸入資料的真實名稱填寫 name、label、lines[].name 與 stops，切勿編造不存在的學校或站名；單向／環狀線則 dirs 只放 1 項。
-4. color：依線別語意給高對比 HEX 色碼（紅線 "#EF4444"、綠線 "#10B981"、藍線 "#3B82F6"、橘／黃線 "#F59E0B"、紫線 "#8B5CF6"）；無特定顏色依序配發高對比 HEX。
-5. stops：只需輸出依行駛順序排列的站名純字串陣列（如 ["起點站","站2","終點站"]），無需任何物件或分鐘欄位；若資料未列中途站，至少填起點與終點站名。
-6. 班次壓縮陣列（每條線只放屬於該線的班次，嚴禁展開為物件）：
-   - wd：平日（weekday）班次字串陣列
-   - we：假日／週六日（weekend）班次字串陣列
-   - dy：每日（daily）班次字串陣列（無則填 []）
-   - 一般普通車直接寫 4 碼 24 小時制 "HH:mm"（例如 "08:10"）；若原文為固定班距區間（如 08:00-10:00 每20分一班），請展開為具體 "HH:mm"。
-   - 僅在有特殊屬性時於時間後方用 "|" 附加極簡標記：
+2. 【方向單程站點切割規則（重要）】若原表將班次分為「去程／返程」、「上山／下山」等兩個方向，每個方向的 stops 陣列只能包含「該方向從起點到折返終點站」的單程站點，切勿將「去程＋返程」整圈循環站點重複塞進同一個方向的 stops 中！
+3. 【多發車站／區間車規則（重要）】請仔細檢查時刻表的「發車地點／起點」欄位（常在左側或列首）：若某些班次並非從該方向第一站發車，而是從中途站點出發（例如「綜二館」、「行政大樓」等區間車），絕對不可漏掉或誤認為第一站，務必在時間後方加上 "|@站名"（例如 "08:35|@綜二館"）。
+4. 【多線共用班次與圖例細辨規則（重要）】若輸入為 PDF 或圖片，請務必仔細辨識表格中的「文字顏色」、「儲存格底色」、「標記符號（如 *、#、▲、●、★、紅字、綠字、黑字、藍字）」以及表頭／表尾圖例說明：
+   - 將不同顏色或符號代表的分支路線確實拆分為對應的 lines[]（例：紅線 "#EF4444"、綠線 "#10B981"）。絕不可忽略顏色而把多線混成單一「主線」！
+   - 若圖例註明某種顏色或標記（例如「黑字」或共用欄）代表「兩條以上路線同時發車（例如紅線與綠線皆有該班次）」，必須將該時間同時寫入每一條對應路線的陣列中！
+5. 【星期六日細分與特定停駛日規則（重要）】請仔細閱讀表尾／備註與國定假日公告：
+   - 班次壓縮陣列（每條線只放屬於該線的班次，嚴禁展開為物件）：
+     * wd：週一至週五平日班次（days: 1~5）
+     * sat：週六班次（days: 6）
+     * sun：週日班次（days: 0）
+     * dy：每日皆開的班次（days: 0~6；若週日停駛則絕不可放 dy！）
+   - 若備註標示週六行駛（如標記 # 為週六班次）、週日停駛，請精確放入 sat 陣列並將 sun 留空 []（切勿籠統放入 we 或 dy）。
+   - 若公告列出特定停駛日期或連假停駛區間（如「12/25–12/27 連假停駛」），請依適用年份展開為標準 "YYYY-MM-DD" 陣列填入根層級 "suspended"（無則填 []）。
+6. 時間與管道符號 "|" 壓縮語法：
+   - 一般普通車直接寫 4 碼 24 小時制 "HH:mm"（例 "08:10"）；固定班距請展開為具體 "HH:mm"。
+   - 僅在有特殊屬性時於時間後方用 "|" 附加極簡標記（可組合如 "08:35|L|@綜二館"）：
      * "|L"：代表大巴士／遊覽車／大型車
+     * "|@站名"：代表從非首站的中途發車站出發（如 "|@綜二館"）
      * "|x5"：代表特定星期停駛（數字 0=日、1=一、2=二、3=三、4=四、5=五、6=六，可多選如 "|x5,6"）
      * 其餘文字（如 "|週五停駛"、"|寒暑假停駛"）：直接作為該班次備註
-7. validUntil：有註明適用期限或學期結束日轉為 "YYYY-MM-DD"，否則 ""。
-8. 嚴格遵守標準 JSON 語法（所有鍵名與字串一律使用雙引號，不可出現結尾逗號），禁止換行縮排與任何說明文字。${existingRefBlock}`;
+7. color：依線別語意給高對比 HEX 色碼（紅線 "#EF4444"、綠線 "#10B981"、藍線 "#3B82F6"、橘／黃線 "#F59E0B"、紫線 "#8B5CF6"）。
+8. validUntil：有註明適用期限或學期結束日轉為 "YYYY-MM-DD"，否則 ""。
+9. 嚴格遵守標準 JSON 語法（所有鍵名與字串一律使用雙引號，不可出現結尾逗號），禁止換行縮排與任何說明文字。${existingRefBlock}`;
 
           const parts = [{ text: prompt }];
           if (mode === 'file' && aiBusState.fileBase64) {
@@ -16602,7 +17126,11 @@
             const linesSummaryHtml = (dr.lines || []).map(ln => {
               const c = sanitizeBusHexColor(ln.color, 0);
               const deps = ln.departures || [];
-              const samples = deps.slice(0, 8).map(x => `${x.time}${x.busType === 'large' ? '(大巴)' : ''}`).join(' ');
+              const samples = deps.slice(0, 8).map(x => {
+                const origTag = x.origin ? `@${formatCleanStopName(x.origin)}` : '';
+                const dayTag = (Array.isArray(x.days) && x.days.length === 1 && x.days[0] === 6) ? '[六]' : '';
+                return `${x.time}${x.busType === 'large' ? '(大巴)' : ''}${origTag}${dayTag}`;
+              }).join(' ');
               const stopsPreview = (ln.stops || []).map(s => formatCleanStopName(s.name)).join(' → ');
               return `
                 <div style="margin-top:5px; padding:6px 8px; border-radius:9px; background:#F8FAFC; border-left:3px solid ${c};">
@@ -16627,6 +17155,10 @@
               </label>`;
           }).join('');
 
+          const suspendedPreviewHtml = (Array.isArray(normalized.suspendedDates) && normalized.suspendedDates.length)
+            ? `<div style="font-size:11.5px; color:#9A3412; background:#FFF7ED; border:1px solid #FED7AA; border-radius:8px; padding:5px 8px; margin-bottom:8px;">🗓️ 公告停駛日：${esc(normalized.suspendedDates.join('、'))}</div>`
+            : '';
+
           if (preview) {
             preview.innerHTML = `
               <div class="ai-preview-box">
@@ -16636,6 +17168,7 @@
                 <div style="font-size:12px; color:#475569; margin-bottom:6px;">
                   ${esc(t('aiBusFoundSummary')(totals.dirCount, totals.lineCount, totals.depCount))}
                 </div>
+                ${suspendedPreviewHtml}
                 ${dirSummaryLinesHtml}
                 ${warnBoxHtml}
                 ${targetModeHtml}
@@ -16673,10 +17206,15 @@
             const existing = busSystems[existingIdx];
             const mergedDirs = mergeBusDirectionsSmart(existing.directions || [], selectedDirs);
             const cleanExistingName = normalizeBusSystemBaseName(existing.name) || existing.name;
+            const mergedSuspended = normalizeBusSuspendedDates([
+              ...(existing.suspendedDates || []),
+              ...(p.suspendedDates || [])
+            ]);
             savedSys = normalizeBusSystem({
               ...existing,
               name: cleanExistingName || normalizeBusSystemBaseName(p.name) || p.name,
               validUntil: p.validUntil || existing.validUntil,
+              suspendedDates: mergedSuspended,
               sourceNote: p.sourceNote || existing.sourceNote,
               updatedAt: now,
               deleted: false,
@@ -16693,6 +17231,7 @@
             id: `sys_${now}_${Math.random().toString(36).slice(2, 6)}`,
             name: normalizeBusSystemBaseName(p.name) || p.name,
             validUntil: p.validUntil,
+            suspendedDates: normalizeBusSuspendedDates(p.suspendedDates || []),
             sourceNote: p.sourceNote,
             updatedAt: now,
             deleted: false,
