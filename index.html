@@ -3014,11 +3014,67 @@
         background: #0F172A;
         border-color: #0F172A;
         color: #FFFFFF;
+        font-variant-numeric: tabular-nums;
+        transition: background-color .18s ease, border-color .18s ease, color .18s ease, box-shadow .22s ease, transform .18s ease;
       }
       .doc-act-btn.sprint:hover {
         background: #1E293B;
         border-color: #1E293B;
         color: #FFFFFF;
+      }
+      .doc-act-btn.sprint.is-sprint-live {
+        background: linear-gradient(135deg, #1E1B4B 0%, #312E81 100%);
+        border-color: #4F46E5;
+        color: #FFFFFF;
+        box-shadow: 0 4px 14px rgba(79, 70, 229, 0.28);
+      }
+      .doc-act-btn.sprint.is-sprint-live:hover {
+        background: linear-gradient(135deg, #312E81 0%, #3730A3 100%);
+        border-color: #6366F1;
+      }
+      .doc-act-btn.sprint.is-sprint-paused {
+        background: #F8FAFC;
+        border-color: #CBD5E1;
+        color: #1E293B;
+      }
+      .doc-act-btn.sprint.is-sprint-paused:hover {
+        background: #F1F5F9;
+        border-color: #94A3B8;
+        color: #0F172A;
+      }
+      .sprint-live-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #34D399;
+        box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55);
+        flex-shrink: 0;
+        animation: sprintDotPulse 1.6s ease-in-out infinite;
+      }
+      .sprint-live-dot.is-paused {
+        background: #F59E0B;
+        animation: none;
+        box-shadow: none;
+      }
+      .sprint-btn-time {
+        font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+        font-weight: 700;
+        font-size: 12.5px;
+        letter-spacing: 0.02em;
+        font-variant-numeric: tabular-nums;
+      }
+      @keyframes sprintDotPulse {
+        0%, 100% { transform: scale(1); opacity: 1; box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55); }
+        50% { transform: scale(1.18); opacity: 0.85; box-shadow: 0 0 0 5px rgba(52, 211, 153, 0); }
+      }
+      @keyframes sprintAbsorb {
+        0% { transform: scale(1); }
+        40% { transform: scale(1.12); box-shadow: 0 0 0 6px rgba(99, 102, 241, 0.28), 0 4px 16px rgba(79, 70, 229, 0.24); }
+        75% { transform: scale(0.96); box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.14); }
+        100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(99, 102, 241, 0); }
+      }
+      .sprint-absorbing {
+        animation: sprintAbsorb 0.44s cubic-bezier(0.34, 1.56, 0.64, 1);
       }
       .doc-act-btn.ai {
         border-color: #DBEAFE;
@@ -3351,11 +3407,36 @@
       .ring { width: 100%; height: 100%; transform: rotate(-90deg); }
       .ring circle { fill: none; stroke-width: 12; }
       .ring-track { stroke: var(--surface-container); }
-      .ring-bar { stroke-linecap: round; stroke-dasharray: 552.92; transition: stroke-dashoffset 1s linear; }
+      .ring-bar { stroke-linecap: round; stroke-dasharray: 552.92; transition: stroke-dashoffset 0.25s linear; }
       .ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
       .timer-num { font-family: "Google Sans Flex", "Roboto", sans-serif; font-size: 48px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
-      .timer-sub { font-size: 12px; color: var(--muted); }
+      .timer-sub { font-size: 12px; color: var(--muted); font-weight: 600; letter-spacing: 0.02em; }
       .ring-wrap.running .ring-bar { filter: drop-shadow(0 0 6px rgba(155,114,203,.4)); }
+      .sprint-controls-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .sprint-adj-btn {
+        min-width: 52px;
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+        font-variant-numeric: tabular-nums;
+      }
+      #sprintModal.is-flying-out {
+        background: rgba(15, 23, 42, 0) !important;
+        backdrop-filter: blur(0px) !important;
+        -webkit-backdrop-filter: blur(0px) !important;
+        pointer-events: none !important;
+        transition: background 0.36s ease, backdrop-filter 0.36s ease;
+      }
+      #sprintModalBox.is-flying-card {
+        will-change: transform, opacity, border-radius;
+        overflow: hidden !important;
+        pointer-events: none !important;
+      }
 
       #appToast {
         position: fixed; bottom: 24px; left: 50%;
@@ -3499,6 +3580,45 @@
       .api-key-hero-input:focus {
         border-color: #4F46E5 !important;
         box-shadow: 0 0 0 3px rgba(79, 70, 229, .14) !important;
+      }
+      .secret-input-wrap {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 100%;
+      }
+      .secret-input-wrap input {
+        width: 100%;
+        padding-right: 40px !important;
+        margin-bottom: 0 !important;
+      }
+      .secret-input-masked {
+        -webkit-text-security: disc;
+        text-security: disc;
+      }
+      .secret-eye-btn {
+        position: absolute;
+        right: 8px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: none;
+        color: #64748B;
+        cursor: pointer;
+        padding: 6px;
+        border-radius: 8px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 2;
+        transition: color .15s ease, background-color .15s ease;
+      }
+      .secret-eye-btn:hover {
+        color: #0F172A;
+        background: rgba(15, 23, 42, 0.06);
+      }
+      .secret-eye-btn:active {
+        transform: translateY(-50%) scale(0.94);
       }
       .api-key-hero-actions {
         display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
@@ -4050,6 +4170,52 @@
       }
       .live-mini-bar.visible {
         display: inline-flex;
+      }
+
+      /* Floating Sprint Countdown Capsule (when Sprint runs outside Note Document View) */
+      .sprint-floating-pill {
+        position: fixed;
+        top: 16px;
+        right: 24px;
+        z-index: 48;
+        display: none;
+        align-items: center;
+        gap: 8px;
+        height: 36px;
+        padding: 0 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(129, 140, 248, 0.45);
+        background: rgba(15, 23, 42, 0.92);
+        color: #FFFFFF;
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        box-shadow: 0 10px 26px rgba(15, 23, 42, 0.24), 0 0 0 1px rgba(255, 255, 255, 0.1);
+        cursor: pointer;
+        font-family: inherit;
+        max-width: 240px;
+        transition: background-color .18s ease, border-color .18s ease, box-shadow .2s ease;
+      }
+      .sprint-floating-pill.visible {
+        display: inline-flex;
+      }
+      .sprint-floating-pill:hover {
+        background: rgba(30, 27, 75, 0.96);
+        border-color: rgba(165, 180, 252, 0.65);
+      }
+      .sprint-floating-pill.is-paused {
+        background: rgba(255, 255, 255, 0.96);
+        color: #0F172A;
+        border-color: #CBD5E1;
+        box-shadow: 0 8px 22px rgba(15, 23, 42, 0.12);
+      }
+      .sprint-floating-pill-title {
+        font-size: 12px;
+        font-weight: 500;
+        opacity: 0.78;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        max-width: 118px;
       }
       .live-mini-body {
         display: inline-flex;
@@ -5470,6 +5636,19 @@
         }
         body.prompt-expanded .live-mini-bar {
           bottom: calc(284px + env(safe-area-inset-bottom)) !important;
+        }
+        .sprint-floating-pill {
+          top: calc(10px + env(safe-area-inset-top));
+          left: 0;
+          right: 0;
+          margin: 0 auto;
+          width: fit-content;
+          height: 32px;
+          padding: 0 12px;
+          max-width: 196px;
+        }
+        .sprint-floating-pill-title {
+          max-width: 82px;
         }
         #syncCloudMobileBtn { display: inline-flex; }
         .chat-resize-handle { display: none !important; }
@@ -7700,11 +7879,11 @@
 
     <!-- ================= 15-min Sprint Modal ================= -->
     <div id="sprintModal" class="modal-overlay" onclick="if(event.target===this) closeSprintModal()">
-      <div class="modal-box" style="text-align:center; max-width:420px;" onclick="event.stopPropagation()">
+      <div id="sprintModalBox" class="modal-box" style="text-align:center; max-width:420px;" onclick="event.stopPropagation()">
         <div class="sheet-handle"></div>
         <div class="modal-head">
           <span class="chip cat-memo" id="sprintBadge"></span>
-          <button class="icon-btn sm" onclick="closeSprintModal()">
+          <button type="button" class="icon-btn sm" onclick="closeSprintModal()">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
           </button>
         </div>
@@ -7720,10 +7899,11 @@
           </div>
         </div>
         <p id="sprintHint" style="font-size:13px; color:var(--on-surface-variant); margin-bottom:20px;"></p>
-        <div class="row gap8" style="justify-content:center;">
-          <button class="btn btn-outlined" onclick="resetSprintTimer()" id="sprintResetBtn"></button>
-          <button id="sprintToggleBtn" class="btn btn-filled" onclick="toggleSprintTimer()"></button>
-          <button class="btn btn-tonal" onclick="add5MinSprint()">+5m</button>
+        <div class="sprint-controls-row">
+          <button type="button" class="btn btn-outlined sm" onclick="resetSprintTimer()" id="sprintResetBtn"></button>
+          <button type="button" class="btn btn-tonal sm sprint-adj-btn" onclick="adjustSprintMinutes(-5)" id="sprintSub5Btn">-5m</button>
+          <button type="button" id="sprintToggleBtn" class="btn btn-filled" onclick="toggleSprintTimer()"></button>
+          <button type="button" class="btn btn-tonal sm sprint-adj-btn" onclick="adjustSprintMinutes(5)" id="sprintAdd5Btn">+5m</button>
         </div>
       </div>
     </div>
@@ -8022,6 +8202,9 @@
       </button>
     </div>
 
+    <!-- Floating Sprint Countdown Capsule (shown when Sprint runs outside Note Document View) -->
+    <button type="button" id="sprintFloatingPill" class="sprint-floating-pill" onclick="reopenSprintFromPill()" aria-label="Sprint Timer"></button>
+
     <!-- ================= Floating Gemini Chat Drawer ================= -->
     <button id="chatFabBtn" class="chat-fab rp" onclick="toggleChatDrawer()" title="Gemini Chat" aria-label="Gemini Chat">
       <svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2c.6 4.9 4.1 9 9 10-4.9.6-9 4.1-10 9-.6-4.9-4.1-9-9-10 4.9-.6 9-4.1 10-9z"/></svg>
@@ -8181,8 +8364,9 @@
           formAiStepsNeedKey: '請先至「設定」填入 Gemini API Key',
           formAiStepsDone: '已為這項任務生成專屬步驟',
           formDueLbl: '目標日期', formDueTimeLbl: '目標時間（選填）', formTagsLbl: '標籤（空格分隔）',
-          sprintSubRun: '專注中', sprintSubPause: '已暫停', sprintSubDone: '衝刺完成',
-          sprintHint: '不追求完美，只求動起來。撐過前幾分鐘就會進入狀態。', sprintReset: '重設', sprintStart: '開始衝刺', sprintPause: '暫停', sprintResume: '繼續', sprintMarkDone: '標記任務完成',
+          sprintSubReady: '待機中', sprintSubRun: '專注中', sprintSubPause: '已暫停', sprintSubDone: '衝刺完成',
+          sprintHint: '不追求完美，只求動起來。撐過前幾分鐘就會進入狀態。', sprintReset: '重設', sprintStart: '開始專注', sprintPause: '暫停', sprintResume: '繼續', sprintMarkDone: '標記任務完成',
+          secretShow: '顯示內容', secretHide: '隱藏內容',
           catAcademicDesc: '考試、作業、論文與研究。', catMemoDesc: '日常雜事、運動、聯絡與提醒。',
           emptyFlow: '這個篩選範圍內沒有待辦了，可切換排序查看全部。', emptyNotes: '目前沒有筆記，從上方輸入框新增吧。',
           calTitle: '日曆視圖', calSub: '把截止日攤開來看，告別時間盲區。', today: '今天', addOnDay: '＋ 在這天新增', emptyDay: '這天沒有安排，留白也很好。',
@@ -8577,8 +8761,9 @@
           formAiStepsNeedKey: '请先到「设置」填入 Gemini API Key',
           formAiStepsDone: '已为这项任务生成专属步骤',
           formDueLbl: '目标日期', formDueTimeLbl: '目标时间（选填）', formTagsLbl: '标签（空格分隔）',
-          sprintSubRun: '专注中', sprintSubPause: '已暂停', sprintSubDone: '冲刺完成',
-          sprintHint: '不追求完美，只求动起来。撑过前几分钟就会进入状态。', sprintReset: '重设', sprintStart: '开始冲刺', sprintPause: '暂停', sprintResume: '继续', sprintMarkDone: '标记任务完成',
+          sprintSubReady: '待机中', sprintSubRun: '专注中', sprintSubPause: '已暂停', sprintSubDone: '冲刺完成',
+          sprintHint: '不追求完美，只求动起来。撑过前几分钟就会进入状态。', sprintReset: '重设', sprintStart: '开始专注', sprintPause: '暂停', sprintResume: '继续', sprintMarkDone: '标记任务完成',
+          secretShow: '显示内容', secretHide: '隐藏内容',
           catAcademicDesc: '考试、作业、论文与研究。', catMemoDesc: '日常杂事、运动、联络与提醒。',
           emptyFlow: '这个筛选范围内没有待办了，可切换排序查看全部。', emptyNotes: '目前没有笔记，从上方输入框新增吧。',
           calTitle: '日历视图', calSub: '把截止日摊开来看，告别时间盲区。', today: '今天', addOnDay: '＋ 在这天新增', emptyDay: '这天没有安排，留白也很好。',
@@ -8973,8 +9158,9 @@
           formAiStepsNeedKey: 'Add a Gemini API Key in Settings first',
           formAiStepsDone: 'Action steps generated for this task',
           formDueLbl: 'Due Date', formDueTimeLbl: 'Due Time (optional)', formTagsLbl: 'Tags (space separated)',
-          sprintSubRun: 'Focusing', sprintSubPause: 'Paused', sprintSubDone: 'Sprint Done',
+          sprintSubReady: 'Ready', sprintSubRun: 'Focusing', sprintSubPause: 'Paused', sprintSubDone: 'Sprint Done',
           sprintHint: 'Progress over perfection. Just get past the first 2 minutes.', sprintReset: 'Reset', sprintStart: 'Start', sprintPause: 'Pause', sprintResume: 'Resume', sprintMarkDone: 'Complete Task',
+          secretShow: 'Show secret', secretHide: 'Hide secret',
           catAcademicDesc: 'Exams, assignments, papers & research.', catMemoDesc: 'Errands, workouts, emails & reminders.',
           emptyFlow: 'Clear for this filter. Switch sort to view all active tasks.', emptyNotes: 'No notes yet. Add one above.',
           calTitle: 'Calendar', calSub: 'See deadlines clearly to beat time blindness.', today: 'Today', addOnDay: '+ Add on day', emptyDay: 'Nothing scheduled. Enjoy the space.',
@@ -13573,6 +13759,7 @@
               updateDocLiveHeaderMeta(activeNoteDocId);
               updateLightboxStepsHeader(activeNoteDocId);
               updateNavCounts();
+              if (typeof syncSprintCapsulesUi === 'function') syncSprintCapsulesUi();
               return;
             }
             forceDocShellRerender = false;
@@ -13580,6 +13767,7 @@
             animateNext = false;
             renderNoteDocumentView(c, activeNoteDocId);
             updateNavCounts();
+            if (typeof syncSprintCapsulesUi === 'function') syncSprintCapsulesUi();
             return;
           }
         }
@@ -13594,6 +13782,7 @@
         };
         (views[currentTab] || views.home)();
         updateNavCounts();
+        if (typeof syncSprintCapsulesUi === 'function') syncSprintCapsulesUi();
       }
 
       function greeting() {
@@ -20593,9 +20782,12 @@
                   </div>
                   <span class="api-key-status-badge ${currentKey ? 'ok' : 'unset'}">${esc(keyBadgeText)}</span>
                 </div>
-                <input type="text" id="mnCfgFieldA" name="mn_cfg_a" value="${esc(currentKey)}" class="modal-input api-key-hero-input" placeholder="AIza…"
-                      autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false"
-                      data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
+                <div class="secret-input-wrap" style="margin-bottom:10px;">
+                  <input type="${getSecretInputType('mnCfgFieldA')}" id="mnCfgFieldA" name="mn_cfg_a" value="${esc(currentKey)}" class="modal-input api-key-hero-input ${getSecretMaskedClass('mnCfgFieldA')}" placeholder="AIza…"
+                        autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false"
+                        data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
+                  ${renderSecretToggleBtnHtml('mnCfgFieldA')}
+                </div>
                 <div class="api-key-hero-actions">
                   <button class="btn btn-filled sm" onclick="saveGeminiApiKey()">${t('saveSettings')}</button>
                   ${currentKey ? `<button class="btn btn-danger-text sm" onclick="localStorage.removeItem('mindnote_gemini_api_key'); settingsApiStatus=null; renderCurrentView(); renderChatDrawer();">${t('clearKey')}</button>` : ''}
@@ -20728,10 +20920,12 @@
             </div>
 
             <label class="field-label">${esc(t('syncTokenLabel'))}</label>
-            <input type="text" id="mnCfgFieldB" name="mn_cfg_b" value="${esc(ghToken)}" class="modal-input" placeholder="ghp_… / github_pat_…"
-                  autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false"
-                  data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other"
-                  style="margin-bottom:8px;">
+            <div class="secret-input-wrap" style="margin-bottom:8px;">
+              <input type="${getSecretInputType('mnCfgFieldB')}" id="mnCfgFieldB" name="mn_cfg_b" value="${esc(ghToken)}" class="modal-input ${getSecretMaskedClass('mnCfgFieldB')}" placeholder="ghp_… / github_pat_…"
+                    autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false"
+                    data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
+              ${renderSecretToggleBtnHtml('mnCfgFieldB')}
+            </div>
 
             <a class="sync-link-chip" href="https://github.com/settings/tokens/new?scopes=gist&description=MindNote_Sync" target="_blank" rel="noopener noreferrer">
               <span>↗</span><span>${esc(t('syncTokenLink'))}</span>
@@ -20779,6 +20973,60 @@
               <button class="btn btn-danger-text sm" onclick="resetToDefaults()">${t('resetDemo')}</button>
             </div>
           </section>`;
+      }
+
+      const secretFieldVisible = { mnCfgFieldA: false, mnCfgFieldB: false };
+      const SECRET_EYE_OPEN_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>`;
+      const SECRET_EYE_OFF_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg>`;
+
+      function supportsCssTextSecurity() {
+        try {
+          return typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && (
+            CSS.supports('-webkit-text-security', 'disc') || CSS.supports('text-security', 'disc')
+          );
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function getSecretInputType(inputId) {
+        const isVisible = Boolean(secretFieldVisible[inputId]);
+        if (supportsCssTextSecurity()) return 'text';
+        return isVisible ? 'text' : 'password';
+      }
+
+      function getSecretMaskedClass(inputId) {
+        const isVisible = Boolean(secretFieldVisible[inputId]);
+        return (!isVisible && supportsCssTextSecurity()) ? 'secret-input-masked' : '';
+      }
+
+      function renderSecretToggleBtnHtml(inputId) {
+        const isVisible = Boolean(secretFieldVisible[inputId]);
+        const label = isVisible ? t('secretHide') : t('secretShow');
+        return `<button type="button" id="${esc(inputId)}EyeBtn" class="secret-eye-btn" onclick="toggleSecretFieldVisibility('${esc(inputId)}')" aria-pressed="${isVisible ? 'true' : 'false'}" aria-label="${esc(label)}" title="${esc(label)}">${isVisible ? SECRET_EYE_OPEN_SVG : SECRET_EYE_OFF_SVG}</button>`;
+      }
+
+      function toggleSecretFieldVisibility(inputId) {
+        const nextVisible = !Boolean(secretFieldVisible[inputId]);
+        secretFieldVisible[inputId] = nextVisible;
+        const input = $(inputId);
+        const btn = $(`${inputId}EyeBtn`);
+        if (input) {
+          if (supportsCssTextSecurity()) {
+            input.type = 'text';
+            input.classList.toggle('secret-input-masked', !nextVisible);
+          } else {
+            input.classList.remove('secret-input-masked');
+            input.type = nextVisible ? 'text' : 'password';
+          }
+        }
+        if (btn) {
+          const label = nextVisible ? t('secretHide') : t('secretShow');
+          btn.innerHTML = nextVisible ? SECRET_EYE_OPEN_SVG : SECRET_EYE_OFF_SVG;
+          btn.setAttribute('aria-pressed', nextVisible ? 'true' : 'false');
+          btn.setAttribute('aria-label', label);
+          btn.setAttribute('title', label);
+        }
       }
 
       function saveGeminiApiKey() {
@@ -23535,7 +23783,7 @@
                 ${renderDocBreadcrumbHtml(note)}
               </nav>
               <div class="doc-actions">
-                <button type="button" class="doc-act-btn sprint" onclick="openSprintModal('${nid}')" title="${esc(t('sprint15'))}">
+                <button type="button" id="docSprintBtn" class="doc-act-btn sprint" onclick="openSprintModal('${nid}')" title="${esc(t('sprint15'))}">
                   ${ICON.timer}<span class="doc-act-lbl-hide-sm">${esc(t('sprint15'))}</span>
                 </button>
                 <button type="button" id="lightboxAiStepBtn" class="doc-act-btn ai" ${isAiBusy ? 'disabled' : ''} onclick="generateAiWorkflowSteps('${nid}')" title="${esc(t('aiStepsBtn'))}">
@@ -23886,38 +24134,335 @@
       }
       function toggleStar(id) { const nowIso = new Date().toISOString(); notes = notes.map(n => n.id === id ? { ...n, starred: !n.starred, updatedAt: nowIso } : n); haptic(6); commitLocalChange(); }
 
-      // 15-Minute Sprint Timer
+      // 15-Minute Sprint Timer (Timestamp-Based + Ready Standby + FLIP Shrink-Fly Absorb)
       const RING_C = 552.92;
-      let sprintSeconds = 900, sprintTotal = 900, sprintTimerInterval = null, sprintRunning = false, currentSprintNoteId = null;
-      function openSprintModal(id, skipHistory = false) {
-        const n = notes.find(x => x.id === id); currentSprintNoteId = id;
-        $('sprintTaskTitle').textContent = n ? n.title : t('sprint15');
-        sprintSeconds = sprintTotal = 900; updateSprintDisplay(); openModal('sprintModal', skipHistory); startSprintTimer();
+      const SPRINT_DEFAULT_MS = 15 * 60 * 1000;
+      const SPRINT_MIN_MS = 60 * 1000;
+      const ORIGINAL_DOC_TITLE = document.title;
+      let sprintStatus = 'idle'; // 'idle' | 'running' | 'paused' | 'done'
+      let sprintEndTime = 0;
+      let sprintRemainingMs = SPRINT_DEFAULT_MS;
+      let sprintTotalMs = SPRINT_DEFAULT_MS;
+      let sprintTickInterval = null;
+      let sprintFlying = false;
+      let sprintFlyTimers = [];
+      let currentSprintNoteId = null;
+
+      function getSprintLeftMs() {
+        if (sprintStatus === 'running') return Math.max(0, sprintEndTime - Date.now());
+        if (sprintStatus === 'done') return 0;
+        return Math.max(0, sprintRemainingMs);
       }
-      function closeSprintModal(fromPopstate = false) { clearInterval(sprintTimerInterval); sprintRunning = false; $('sprintRingWrap').classList.remove('running'); closeModal('sprintModal', fromPopstate); }
-      function updateSprintDisplay() {
-        $('sprintTimerDisplay').textContent = `${pad(Math.floor(sprintSeconds / 60))}:${pad(sprintSeconds % 60)}`;
-        $('sprintRing').style.strokeDashoffset = RING_C * (1 - sprintSeconds / sprintTotal);
-        $('sprintSub').textContent = sprintSeconds === 0 ? t('sprintSubDone') : sprintRunning ? t('sprintSubRun') : t('sprintSubPause');
+
+      function formatSprintClock(ms) {
+        const sec = Math.ceil(Math.max(0, ms) / 1000);
+        return `${pad(Math.floor(sec / 60))}:${pad(sec % 60)}`;
       }
-      function toggleSprintTimer() {
-        if (sprintSeconds === 0) { const n = notes.find(x => x.id === currentSprintNoteId); if (n && !n.completed) toggleNoteComplete(currentSprintNoteId); closeSprintModal(); return; }
-        if (sprintRunning) { clearInterval(sprintTimerInterval); sprintRunning = false; $('sprintRingWrap').classList.remove('running'); $('sprintToggleBtn').textContent = t('sprintResume'); updateSprintDisplay(); }
-        else startSprintTimer();
+
+      function clearSprintFlyAnimation() {
+        sprintFlyTimers.forEach(id => clearTimeout(id));
+        sprintFlyTimers = [];
+        sprintFlying = false;
+        const modal = $('sprintModal');
+        const box = $('sprintModalBox');
+        if (modal) modal.classList.remove('is-flying-out');
+        if (box) {
+          box.classList.remove('is-flying-card');
+          box.style.transition = '';
+          box.style.transform = '';
+          box.style.opacity = '';
+          box.style.borderRadius = '';
+        }
       }
-      function startSprintTimer() {
-        clearInterval(sprintTimerInterval); sprintRunning = true;
-        $('sprintRingWrap').classList.add('running'); $('sprintToggleBtn').textContent = t('sprintPause'); updateSprintDisplay();
-        sprintTimerInterval = setInterval(() => {
-          if (sprintSeconds > 0) { sprintSeconds--; updateSprintDisplay(); }
-          if (sprintSeconds === 0) {
-            clearInterval(sprintTimerInterval); sprintRunning = false; $('sprintRingWrap').classList.remove('running');
-            playSuccessChime(); burst(); $('sprintToggleBtn').textContent = t('sprintMarkDone'); updateSprintDisplay();
+
+      function isVisibleSprintTarget(el) {
+        if (!el || !el.isConnected) return false;
+        const rect = el.getBoundingClientRect();
+        return rect.width > 8 && rect.height > 8 && rect.bottom > 0 && rect.top < window.innerHeight;
+      }
+
+      function getSprintDestinationEl() {
+        const docBtn = $('docSprintBtn');
+        if (isVisibleSprintTarget(docBtn)) return docBtn;
+        const pill = $('sprintFloatingPill');
+        if (pill && pill.classList.contains('visible') && isVisibleSprintTarget(pill)) return pill;
+        return docBtn || pill || null;
+      }
+
+      function syncSprintCapsulesUi() {
+        const isLive = sprintStatus === 'running';
+        const isPaused = sprintStatus === 'paused';
+        const isActive = isLive || isPaused;
+        const clock = formatSprintClock(getSprintLeftMs());
+        const note = notes.find(x => x.id === currentSprintNoteId);
+        const noteTitle = note ? note.title : t('sprint15');
+
+        const docBtn = $('docSprintBtn');
+        const hasVisibleDocBtn = Boolean(docBtn && docBtn.isConnected);
+        if (docBtn) {
+          docBtn.classList.toggle('is-sprint-live', isLive);
+          docBtn.classList.toggle('is-sprint-paused', isPaused);
+          if (isLive) {
+            docBtn.innerHTML = `<span class="sprint-live-dot" aria-hidden="true"></span><span class="sprint-btn-time">${clock}</span>`;
+            docBtn.title = `${t('sprintSubRun')} · ${clock}`;
+          } else if (isPaused) {
+            docBtn.innerHTML = `<span class="sprint-live-dot is-paused" aria-hidden="true"></span><span class="sprint-btn-time">${clock}</span>`;
+            docBtn.title = `${t('sprintSubPause')} · ${clock}`;
+          } else {
+            docBtn.innerHTML = `${ICON.timer}<span class="doc-act-lbl-hide-sm">${esc(t('sprint15'))}</span>`;
+            docBtn.title = t('sprint15');
           }
-        }, 1000);
+        }
+
+        const pill = $('sprintFloatingPill');
+        if (pill) {
+          const shouldShowPill = isActive && !hasVisibleDocBtn;
+          pill.classList.toggle('visible', shouldShowPill);
+          pill.classList.toggle('is-paused', isPaused);
+          if (shouldShowPill) {
+            pill.innerHTML = `
+              <span class="sprint-live-dot ${isPaused ? 'is-paused' : ''}" aria-hidden="true"></span>
+              <span class="sprint-btn-time">${clock}</span>
+              <span class="sprint-floating-pill-title">${esc(noteTitle)}</span>
+            `;
+            pill.title = `${isLive ? t('sprintSubRun') : t('sprintSubPause')} · ${clock} · ${noteTitle}`;
+          }
+        }
+
+        if (isLive) {
+          document.title = `⏱ ${clock} · ${ORIGINAL_DOC_TITLE}`;
+        } else if (isPaused) {
+          document.title = `⏸ ${clock} · ${ORIGINAL_DOC_TITLE}`;
+        } else {
+          document.title = ORIGINAL_DOC_TITLE;
+        }
       }
-      function resetSprintTimer() { clearInterval(sprintTimerInterval); sprintRunning = false; $('sprintRingWrap').classList.remove('running'); sprintSeconds = sprintTotal = 900; updateSprintDisplay(); $('sprintToggleBtn').textContent = t('sprintStart'); }
-      function add5MinSprint() { sprintSeconds += 300; sprintTotal += 300; updateSprintDisplay(); }
+
+      function updateSprintDisplay() {
+        const leftMs = getSprintLeftMs();
+        const clock = formatSprintClock(leftMs);
+        const ratio = sprintTotalMs > 0 ? Math.max(0, Math.min(1, leftMs / sprintTotalMs)) : 0;
+        if ($('sprintTimerDisplay')) $('sprintTimerDisplay').textContent = clock;
+        if ($('sprintRing')) $('sprintRing').style.strokeDashoffset = (RING_C * (1 - ratio)).toFixed(2);
+        if ($('sprintRingWrap')) $('sprintRingWrap').classList.toggle('running', sprintStatus === 'running');
+        if ($('sprintSub')) {
+          $('sprintSub').textContent =
+            sprintStatus === 'done' ? t('sprintSubDone') :
+            sprintStatus === 'running' ? t('sprintSubRun') :
+            sprintStatus === 'paused' ? t('sprintSubPause') :
+            t('sprintSubReady');
+        }
+        if ($('sprintToggleBtn')) {
+          $('sprintToggleBtn').textContent =
+            sprintStatus === 'done' ? t('sprintMarkDone') :
+            sprintStatus === 'running' ? t('sprintPause') :
+            sprintStatus === 'paused' ? t('sprintResume') :
+            t('sprintStart');
+        }
+        if ($('sprintSub5Btn')) {
+          $('sprintSub5Btn').disabled = sprintStatus === 'done' || leftMs <= SPRINT_MIN_MS;
+        }
+      }
+
+      function tickSprint() {
+        if (sprintStatus === 'running') {
+          const leftMs = Math.max(0, sprintEndTime - Date.now());
+          sprintRemainingMs = leftMs;
+          if (leftMs <= 0) {
+            clearInterval(sprintTickInterval);
+            sprintTickInterval = null;
+            sprintStatus = 'done';
+            sprintEndTime = 0;
+            sprintRemainingMs = 0;
+            clearSprintFlyAnimation();
+            updateSprintDisplay();
+            syncSprintCapsulesUi();
+            playSuccessChime();
+            burst();
+            const n = notes.find(x => x.id === currentSprintNoteId);
+            if ($('sprintTaskTitle')) $('sprintTaskTitle').textContent = n ? n.title : t('sprint15');
+            if (!isModalOpen('sprintModal')) openModal('sprintModal', false);
+            return;
+          }
+        }
+        updateSprintDisplay();
+        syncSprintCapsulesUi();
+      }
+
+      function openSprintModal(id, skipHistory = false) {
+        clearSprintFlyAnimation();
+        if (sprintStatus === 'idle' || sprintStatus === 'done') {
+          currentSprintNoteId = id || currentSprintNoteId || null;
+          sprintStatus = 'idle';
+          sprintEndTime = 0;
+          sprintRemainingMs = SPRINT_DEFAULT_MS;
+          sprintTotalMs = SPRINT_DEFAULT_MS;
+        } else if (id && !currentSprintNoteId) {
+          currentSprintNoteId = id;
+        }
+        const n = notes.find(x => x.id === currentSprintNoteId);
+        if ($('sprintTaskTitle')) $('sprintTaskTitle').textContent = n ? n.title : t('sprint15');
+        updateSprintDisplay();
+        syncSprintCapsulesUi();
+        openModal('sprintModal', skipHistory);
+      }
+
+      function reopenSprintFromPill() {
+        openSprintModal(currentSprintNoteId, false);
+      }
+
+      function flySprintModalToCapsule() {
+        const modal = $('sprintModal');
+        const box = $('sprintModalBox');
+        syncSprintCapsulesUi();
+        if (!modal || !box || !modal.classList.contains('open')) return;
+        const targetEl = getSprintDestinationEl();
+        if (!targetEl || !isVisibleSprintTarget(targetEl)) {
+          closeModal('sprintModal', false);
+          syncSprintCapsulesUi();
+          return;
+        }
+
+        clearSprintFlyAnimation();
+        const cardRect = box.getBoundingClientRect();
+        const targetRect = targetEl.getBoundingClientRect();
+        if (cardRect.width <= 0 || cardRect.height <= 0) {
+          closeModal('sprintModal', false);
+          syncSprintCapsulesUi();
+          return;
+        }
+
+        const dx = (targetRect.left + targetRect.width / 2) - (cardRect.left + cardRect.width / 2);
+        const dy = (targetRect.top + targetRect.height / 2) - (cardRect.top + cardRect.height / 2);
+        const sx = Math.max(0.14, Math.min(0.24, targetRect.width / cardRect.width));
+        const sy = Math.max(0.12, Math.min(0.22, targetRect.height / cardRect.height));
+
+        sprintFlying = true;
+        box.classList.add('is-flying-card');
+        box.style.transition = 'none';
+        box.style.transform = 'translate3d(0px, 0px, 0px) scale(1, 1)';
+        box.style.opacity = '1';
+        box.style.borderRadius = '28px';
+        void box.offsetWidth;
+
+        modal.classList.add('is-flying-out');
+        box.style.transition = 'transform 0.46s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.38s ease, border-radius 0.42s ease';
+        box.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
+        box.style.borderRadius = '999px';
+        box.style.opacity = '0.12';
+
+        const absorbTimer = setTimeout(() => {
+          const dest = getSprintDestinationEl() || targetEl;
+          if (dest && dest.isConnected) {
+            dest.classList.remove('sprint-absorbing');
+            void dest.offsetWidth;
+            dest.classList.add('sprint-absorbing');
+            const cleanAbsorb = setTimeout(() => dest.classList.remove('sprint-absorbing'), 480);
+            sprintFlyTimers.push(cleanAbsorb);
+          }
+        }, 340);
+
+        const doneTimer = setTimeout(() => {
+          closeModal('sprintModal', false);
+          clearSprintFlyAnimation();
+          syncSprintCapsulesUi();
+        }, 460);
+
+        sprintFlyTimers.push(absorbTimer, doneTimer);
+      }
+
+      function startSprintTimer({ flyToCapsule = false } = {}) {
+        clearInterval(sprintTickInterval);
+        if (sprintRemainingMs <= 0) {
+          sprintRemainingMs = SPRINT_DEFAULT_MS;
+          sprintTotalMs = SPRINT_DEFAULT_MS;
+        }
+        sprintEndTime = Date.now() + sprintRemainingMs;
+        sprintStatus = 'running';
+        tickSprint();
+        sprintTickInterval = setInterval(tickSprint, 250);
+        if (flyToCapsule && isModalOpen('sprintModal')) {
+          flySprintModalToCapsule();
+        }
+      }
+
+      function toggleSprintTimer() {
+        if (sprintStatus === 'done') {
+          const n = notes.find(x => x.id === currentSprintNoteId);
+          if (n && !n.completed) toggleNoteComplete(currentSprintNoteId);
+          resetSprintTimer();
+          closeModal('sprintModal', false);
+          return;
+        }
+        if (sprintStatus === 'running') {
+          sprintRemainingMs = Math.max(0, sprintEndTime - Date.now());
+          sprintEndTime = 0;
+          sprintStatus = 'paused';
+          clearInterval(sprintTickInterval);
+          sprintTickInterval = null;
+          updateSprintDisplay();
+          syncSprintCapsulesUi();
+          return;
+        }
+        startSprintTimer({ flyToCapsule: true });
+      }
+
+      function closeSprintModal(fromPopstate = false) {
+        if (sprintStatus === 'done') {
+          resetSprintTimer();
+          closeModal('sprintModal', fromPopstate);
+          return;
+        }
+        if (!fromPopstate && sprintStatus === 'running' && !sprintFlying && isModalOpen('sprintModal')) {
+          flySprintModalToCapsule();
+          return;
+        }
+        clearSprintFlyAnimation();
+        closeModal('sprintModal', fromPopstate);
+        syncSprintCapsulesUi();
+      }
+
+      function resetSprintTimer() {
+        clearInterval(sprintTickInterval);
+        sprintTickInterval = null;
+        clearSprintFlyAnimation();
+        sprintStatus = 'idle';
+        sprintEndTime = 0;
+        sprintRemainingMs = SPRINT_DEFAULT_MS;
+        sprintTotalMs = SPRINT_DEFAULT_MS;
+        updateSprintDisplay();
+        syncSprintCapsulesUi();
+      }
+
+      function adjustSprintMinutes(deltaMin) {
+        const deltaMs = Number(deltaMin) * 60 * 1000;
+        if (!Number.isFinite(deltaMs) || deltaMs === 0) return;
+        if (sprintStatus === 'done') {
+          if (deltaMs > 0) {
+            sprintStatus = 'paused';
+            sprintRemainingMs = Math.max(SPRINT_MIN_MS, deltaMs);
+            sprintTotalMs = sprintRemainingMs;
+          }
+        } else if (sprintStatus === 'running') {
+          const curLeft = Math.max(0, sprintEndTime - Date.now());
+          const nextLeft = Math.max(SPRINT_MIN_MS, curLeft + deltaMs);
+          const actualDelta = nextLeft - curLeft;
+          sprintEndTime = Date.now() + nextLeft;
+          sprintRemainingMs = nextLeft;
+          sprintTotalMs = Math.max(nextLeft, sprintTotalMs + actualDelta);
+        } else {
+          const nextLeft = Math.max(SPRINT_MIN_MS, sprintRemainingMs + deltaMs);
+          const actualDelta = nextLeft - sprintRemainingMs;
+          sprintRemainingMs = nextLeft;
+          sprintTotalMs = sprintStatus === 'idle' ? nextLeft : Math.max(nextLeft, sprintTotalMs + actualDelta);
+        }
+        updateSprintDisplay();
+        syncSprintCapsulesUi();
+      }
+
+      function add5MinSprint() {
+        adjustSprintMinutes(5);
+      }
 
       // ==========================================
       // 9.5 Floating Gemini Chat Drawer (Multi-Turn + Task Context)
@@ -27177,6 +27722,7 @@
 
         document.addEventListener('visibilitychange', () => {
           if (document.visibilityState === 'visible') {
+            if (typeof tickSprint === 'function') tickSprint();
             triggerAutoPullSync('visibility');
             if (typeof liveSession !== 'undefined' && liveSession.active) {
               if (liveSession.playCtx && liveSession.playCtx.state === 'suspended') {
@@ -27194,7 +27740,11 @@
           }
         });
         window.addEventListener('focus', () => {
+          if (typeof tickSprint === 'function') tickSprint();
           triggerAutoPullSync('focus');
+        });
+        window.addEventListener('pageshow', () => {
+          if (typeof tickSprint === 'function') tickSprint();
         });
         window.addEventListener('online', () => {
           updateSyncCloudButtons();
