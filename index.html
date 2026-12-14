@@ -3425,13 +3425,15 @@
         padding-right: 12px !important;
         font-variant-numeric: tabular-nums;
       }
+      #sprintModal.sprint-minimizing,
       #sprintModal.is-flying-out {
         background: rgba(15, 23, 42, 0) !important;
         backdrop-filter: blur(0px) !important;
         -webkit-backdrop-filter: blur(0px) !important;
         pointer-events: none !important;
-        transition: background 0.36s ease, backdrop-filter 0.36s ease;
+        transition: background 0.36s ease, backdrop-filter 0.36s ease, -webkit-backdrop-filter 0.36s ease !important;
       }
+      #sprintModal.sprint-minimizing #sprintModalBox,
       #sprintModalBox.is-flying-card {
         will-change: transform, opacity, border-radius;
         overflow: hidden !important;
@@ -24144,8 +24146,11 @@
       let sprintRemainingMs = SPRINT_DEFAULT_MS;
       let sprintTotalMs = SPRINT_DEFAULT_MS;
       let sprintTickInterval = null;
-      let sprintFlying = false;
-      let sprintFlyTimers = [];
+      let sprintAnimTimer = null;
+      let sprintAbsorbTimer = null;
+      let sprintAbsorbCleanTimer = null;
+      let isSprintAnimatingClose = false;
+      let pendingSprintDoneOpen = false;
       let currentSprintNoteId = null;
 
       function getSprintLeftMs() {
@@ -24159,20 +24164,67 @@
         return `${pad(Math.floor(sec / 60))}:${pad(sec % 60)}`;
       }
 
-      function clearSprintFlyAnimation() {
-        sprintFlyTimers.forEach(id => clearTimeout(id));
-        sprintFlyTimers = [];
-        sprintFlying = false;
-        const modal = $('sprintModal');
-        const box = $('sprintModalBox');
-        if (modal) modal.classList.remove('is-flying-out');
-        if (box) {
-          box.classList.remove('is-flying-card');
-          box.style.transition = '';
-          box.style.transform = '';
-          box.style.opacity = '';
-          box.style.borderRadius = '';
+      function clearSprintAnimTimers() {
+        if (sprintAnimTimer !== null) {
+          clearTimeout(sprintAnimTimer);
+          sprintAnimTimer = null;
         }
+        if (sprintAbsorbTimer !== null) {
+          clearTimeout(sprintAbsorbTimer);
+          sprintAbsorbTimer = null;
+        }
+        if (sprintAbsorbCleanTimer !== null) {
+          clearTimeout(sprintAbsorbCleanTimer);
+          sprintAbsorbCleanTimer = null;
+        }
+      }
+
+      function resetSprintCardInlineStyles(card, { restoreOpacity = false } = {}) {
+        if (!card) return;
+        card.classList.remove('is-flying-card');
+        card.style.transition = 'none';
+        card.style.transform = '';
+        card.style.opacity = restoreOpacity ? '1' : '';
+        card.style.borderRadius = '';
+        card.style.pointerEvents = '';
+        card.style.willChange = '';
+      }
+
+      function hideSprintModalImmediate({ fromPopstate = false } = {}) {
+        const modal = $('sprintModal');
+        if (!modal) return;
+        const wasOpen = modal.classList.contains('open');
+        modal.classList.remove('open', 'active', 'show', 'sprint-minimizing', 'is-flying-out');
+        modal.style.display = 'none';
+        modal.style.visibility = 'hidden';
+        if (!document.querySelector('.modal-overlay.open')) document.body.style.overflow = '';
+        if (wasOpen && !fromPopstate) popOverlayHistoryIfNeeded();
+      }
+
+      function prepareSprintModalForOpen() {
+        clearSprintAnimTimers();
+        isSprintAnimatingClose = false;
+        pendingSprintDoneOpen = false;
+        const modal = $('sprintModal');
+        const card = $('sprintModalBox');
+        if (modal) {
+          modal.classList.remove('sprint-minimizing', 'is-flying-out');
+          modal.style.display = 'flex';
+          modal.style.visibility = 'visible';
+        }
+        if (card) {
+          resetSprintCardInlineStyles(card, { restoreOpacity: true });
+          void card.offsetWidth;
+        }
+      }
+
+      function releaseSprintCardOpenTransition() {
+        requestAnimationFrame(() => {
+          const card = $('sprintModalBox');
+          if (!card || isSprintAnimatingClose) return;
+          card.style.transition = '';
+          card.style.opacity = '';
+        });
       }
 
       function isVisibleSprintTarget(el) {
@@ -24264,6 +24316,16 @@
         }
       }
 
+      function openSprintDoneModal() {
+        const n = notes.find(x => x.id === currentSprintNoteId);
+        if ($('sprintTaskTitle')) $('sprintTaskTitle').textContent = n ? n.title : t('sprint15');
+        prepareSprintModalForOpen();
+        updateSprintDisplay();
+        syncSprintCapsulesUi();
+        openModal('sprintModal', false);
+        releaseSprintCardOpenTransition();
+      }
+
       function tickSprint() {
         if (sprintStatus === 'running') {
           const leftMs = Math.max(0, sprintEndTime - Date.now());
@@ -24274,23 +24336,27 @@
             sprintStatus = 'done';
             sprintEndTime = 0;
             sprintRemainingMs = 0;
-            clearSprintFlyAnimation();
-            updateSprintDisplay();
             syncSprintCapsulesUi();
             playSuccessChime();
             burst();
-            const n = notes.find(x => x.id === currentSprintNoteId);
-            if ($('sprintTaskTitle')) $('sprintTaskTitle').textContent = n ? n.title : t('sprint15');
-            if (!isModalOpen('sprintModal')) openModal('sprintModal', false);
+            if (isSprintAnimatingClose) {
+              pendingSprintDoneOpen = true;
+              return;
+            }
+            openSprintDoneModal();
             return;
           }
+        }
+        if (isSprintAnimatingClose) {
+          syncSprintCapsulesUi();
+          return;
         }
         updateSprintDisplay();
         syncSprintCapsulesUi();
       }
 
       function openSprintModal(id, skipHistory = false) {
-        clearSprintFlyAnimation();
+        prepareSprintModalForOpen();
         if (sprintStatus === 'idle' || sprintStatus === 'done') {
           currentSprintNoteId = id || currentSprintNoteId || null;
           sprintStatus = 'idle';
@@ -24305,71 +24371,89 @@
         updateSprintDisplay();
         syncSprintCapsulesUi();
         openModal('sprintModal', skipHistory);
+        releaseSprintCardOpenTransition();
       }
 
       function reopenSprintFromPill() {
         openSprintModal(currentSprintNoteId, false);
       }
 
-      function flySprintModalToCapsule() {
+      function minimizeSprintToPill() {
+        if (isSprintAnimatingClose) return;
         const modal = $('sprintModal');
-        const box = $('sprintModalBox');
+        const card = $('sprintModalBox');
         syncSprintCapsulesUi();
-        if (!modal || !box || !modal.classList.contains('open')) return;
+        if (!modal || !card || !modal.classList.contains('open')) return;
+
+        clearSprintAnimTimers();
         const targetEl = getSprintDestinationEl();
-        if (!targetEl || !isVisibleSprintTarget(targetEl)) {
-          closeModal('sprintModal', false);
-          syncSprintCapsulesUi();
+        const cardRect = card.getBoundingClientRect();
+        if (!targetEl || !isVisibleSprintTarget(targetEl) || cardRect.width <= 0 || cardRect.height <= 0) {
+          hideSprintModalImmediate({ fromPopstate: false });
+          requestAnimationFrame(() => {
+            resetSprintCardInlineStyles(card);
+            isSprintAnimatingClose = false;
+            syncSprintCapsulesUi();
+          });
           return;
         }
 
-        clearSprintFlyAnimation();
-        const cardRect = box.getBoundingClientRect();
         const targetRect = targetEl.getBoundingClientRect();
-        if (cardRect.width <= 0 || cardRect.height <= 0) {
-          closeModal('sprintModal', false);
-          syncSprintCapsulesUi();
-          return;
-        }
-
         const dx = (targetRect.left + targetRect.width / 2) - (cardRect.left + cardRect.width / 2);
         const dy = (targetRect.top + targetRect.height / 2) - (cardRect.top + cardRect.height / 2);
         const sx = Math.max(0.14, Math.min(0.24, targetRect.width / cardRect.width));
         const sy = Math.max(0.12, Math.min(0.22, targetRect.height / cardRect.height));
 
-        sprintFlying = true;
-        box.classList.add('is-flying-card');
-        box.style.transition = 'none';
-        box.style.transform = 'translate3d(0px, 0px, 0px) scale(1, 1)';
-        box.style.opacity = '1';
-        box.style.borderRadius = '28px';
-        void box.offsetWidth;
+        isSprintAnimatingClose = true;
+        card.classList.add('is-flying-card');
+        card.style.pointerEvents = 'none';
+        card.style.willChange = 'transform, opacity';
+        card.style.transition = 'none';
+        card.style.transform = 'translate3d(0px, 0px, 0px) scale(1, 1)';
+        card.style.opacity = '1';
+        card.style.borderRadius = '28px';
+        void card.offsetWidth;
 
-        modal.classList.add('is-flying-out');
-        box.style.transition = 'transform 0.46s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.38s ease, border-radius 0.42s ease';
-        box.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
-        box.style.borderRadius = '999px';
-        box.style.opacity = '0.12';
+        modal.classList.add('sprint-minimizing');
+        card.style.transition = 'transform 0.46s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.38s ease, border-radius 0.42s ease';
+        card.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
+        card.style.borderRadius = '999px';
+        card.style.opacity = '0';
 
-        const absorbTimer = setTimeout(() => {
+        sprintAbsorbTimer = setTimeout(() => {
+          sprintAbsorbTimer = null;
           const dest = getSprintDestinationEl() || targetEl;
           if (dest && dest.isConnected) {
             dest.classList.remove('sprint-absorbing');
             void dest.offsetWidth;
             dest.classList.add('sprint-absorbing');
-            const cleanAbsorb = setTimeout(() => dest.classList.remove('sprint-absorbing'), 480);
-            sprintFlyTimers.push(cleanAbsorb);
+            sprintAbsorbCleanTimer = setTimeout(() => {
+              sprintAbsorbCleanTimer = null;
+              dest.classList.remove('sprint-absorbing');
+            }, 480);
           }
         }, 340);
 
-        const doneTimer = setTimeout(() => {
-          closeModal('sprintModal', false);
-          clearSprintFlyAnimation();
-          syncSprintCapsulesUi();
-        }, 460);
+        sprintAnimTimer = setTimeout(() => {
+          sprintAnimTimer = null;
+          // 步驟一：立刻徹底隱藏整個彈窗（絕對不在這之前清空 card.style.transform）
+          hideSprintModalImmediate({ fromPopstate: false });
 
-        sprintFlyTimers.push(absorbTimer, doneTimer);
+          // 步驟二：待瀏覽器繪製隱藏狀態後，才在下一幀安全重設卡片內聯樣式
+          requestAnimationFrame(() => {
+            resetSprintCardInlineStyles(card);
+            isSprintAnimatingClose = false;
+            if (pendingSprintDoneOpen && sprintStatus === 'done') {
+              pendingSprintDoneOpen = false;
+              openSprintDoneModal();
+              return;
+            }
+            syncSprintCapsulesUi();
+          });
+        }, 460);
       }
+
+      const flySprintModalToCapsule = minimizeSprintToPill;
 
       function startSprintTimer({ flyToCapsule = false } = {}) {
         clearInterval(sprintTickInterval);
@@ -24382,16 +24466,17 @@
         tickSprint();
         sprintTickInterval = setInterval(tickSprint, 250);
         if (flyToCapsule && isModalOpen('sprintModal')) {
-          flySprintModalToCapsule();
+          minimizeSprintToPill();
         }
       }
 
       function toggleSprintTimer() {
+        if (isSprintAnimatingClose) return;
         if (sprintStatus === 'done') {
           const n = notes.find(x => x.id === currentSprintNoteId);
           if (n && !n.completed) toggleNoteComplete(currentSprintNoteId);
           resetSprintTimer();
-          closeModal('sprintModal', false);
+          closeSprintModal(false);
           return;
         }
         if (sprintStatus === 'running') {
@@ -24408,16 +24493,31 @@
       }
 
       function closeSprintModal(fromPopstate = false) {
+        if (isSprintAnimatingClose) {
+          if (fromPopstate) {
+            clearSprintAnimTimers();
+            hideSprintModalImmediate({ fromPopstate: true });
+            requestAnimationFrame(() => {
+              resetSprintCardInlineStyles($('sprintModalBox'));
+              isSprintAnimatingClose = false;
+              syncSprintCapsulesUi();
+            });
+          }
+          return;
+        }
         if (sprintStatus === 'done') {
           resetSprintTimer();
-          closeModal('sprintModal', fromPopstate);
+          hideSprintModalImmediate({ fromPopstate });
+          requestAnimationFrame(() => {
+            resetSprintCardInlineStyles($('sprintModalBox'));
+          });
           return;
         }
-        if (!fromPopstate && sprintStatus === 'running' && !sprintFlying && isModalOpen('sprintModal')) {
-          flySprintModalToCapsule();
+        if (!fromPopstate && sprintStatus === 'running' && isModalOpen('sprintModal')) {
+          minimizeSprintToPill();
           return;
         }
-        clearSprintFlyAnimation();
+        clearSprintAnimTimers();
         closeModal('sprintModal', fromPopstate);
         syncSprintCapsulesUi();
       }
@@ -24425,7 +24525,9 @@
       function resetSprintTimer() {
         clearInterval(sprintTickInterval);
         sprintTickInterval = null;
-        clearSprintFlyAnimation();
+        clearSprintAnimTimers();
+        isSprintAnimatingClose = false;
+        pendingSprintDoneOpen = false;
         sprintStatus = 'idle';
         sprintEndTime = 0;
         sprintRemainingMs = SPRINT_DEFAULT_MS;
