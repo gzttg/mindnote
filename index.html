@@ -6819,6 +6819,43 @@
         display: inline-flex; align-items: center; gap: 4px;
         font-weight: 700; color: #B45309;
       }
+      .ai-bus-logic-details {
+        margin-bottom: 8px; border-radius: 11px;
+        border: 1px solid #DBEAFE; background: #F8FAFF;
+        overflow: hidden;
+      }
+      .ai-bus-logic-summary {
+        list-style: none; cursor: pointer;
+        display: flex; align-items: center; justify-content: space-between; gap: 8px;
+        padding: 7px 10px; font-size: 12px; font-weight: 700; color: #1E40AF;
+        user-select: none; -webkit-user-select: none;
+      }
+      .ai-bus-logic-summary::-webkit-details-marker { display: none; }
+      .ai-bus-logic-caret {
+        display: inline-block; font-size: 11px; color: #3B82F6;
+        transition: transform .16s ease;
+      }
+      .ai-bus-logic-details[open] .ai-bus-logic-caret { transform: rotate(90deg); }
+      .ai-bus-logic-body {
+        display: flex; flex-direction: column; gap: 6px;
+        padding: 8px 10px 9px; border-top: 1px solid #DBEAFE;
+        background: #FFFFFF; font-size: 11.5px; line-height: 1.48;
+      }
+      .ai-bus-logic-row {
+        display: grid; grid-template-columns: 74px 1fr; gap: 6px; align-items: start;
+      }
+      .ai-bus-logic-lbl {
+        font-weight: 700; color: #475569; white-space: nowrap;
+      }
+      .ai-bus-logic-val {
+        color: #0F172A; word-break: break-word;
+      }
+      .ai-bus-autofix-note {
+        font-size: 11.5px; font-weight: 600; color: #065F46;
+        background: #ECFDF5; border: 1px solid #A7F3D0;
+        border-radius: 9px; padding: 6px 9px; margin-bottom: 8px;
+        line-height: 1.45;
+      }
       .bus-ed-tabs {
         display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
       }
@@ -8391,6 +8428,12 @@
           aiBusWarnHourlyGap: (dirLbl, hrs) => `偵測到「${dirLbl}」在 ${hrs} 所有線別皆為 0 班，請展開下方逐小時檢查表核對是否漏讀整列。`,
           aiBusHourlyToggle: (minH, maxH, gapN) => `逐小時班次檢查表（${minH}–${maxH}時${gapN ? ` · ⚠️ ${gapN} 個空白時段` : ''}）`,
           aiBusHourlyGapBadge: '0 班（空白時段，請核對原表是否漏讀）',
+          aiBusLogicToggle: '🧠 AI 邏輯判讀（檢視顏色與路線規則）',
+          aiBusLogicTopology: '路線拓撲',
+          aiBusLogicColor: '顏色與圖例',
+          aiBusLogicSkip: '不停靠備註',
+          aiBusLogicCheck: '前 3 筆核對',
+          aiBusLoopAutoFixed: n => `🧭 系統已自動校驗並修正 ${n} 處環狀線站點切分／返程順序`,
           busClearLineBtn: '🗑 清空此線班次',
           busClearLineConfirm: (dir, ln, n) => `確定清空「${dir} · ${ln}」的全部 ${n} 筆班次嗎？清空後可重新貼上或以 AI 匯入。`,
           busClearedLineToast: ln => `已清空「${ln}」所有班次`,
@@ -8781,6 +8824,12 @@
           aiBusWarnHourlyGap: (dirLbl, hrs) => `检测到“${dirLbl}”在 ${hrs} 所有线别皆为 0 班，请展开下方逐小时检查表核对是否漏读整行。`,
           aiBusHourlyToggle: (minH, maxH, gapN) => `逐小时班次检查表（${minH}–${maxH}时${gapN ? ` · ⚠️ ${gapN} 个空白时段` : ''}）`,
           aiBusHourlyGapBadge: '0 班（空白时段，请核对原表是否漏读）',
+          aiBusLogicToggle: '🧠 AI 逻辑判读（查看颜色与路线规则）',
+          aiBusLogicTopology: '路线拓扑',
+          aiBusLogicColor: '颜色与图例',
+          aiBusLogicSkip: '不停靠备注',
+          aiBusLogicCheck: '前 3 笔核对',
+          aiBusLoopAutoFixed: n => `🧭 系统已自动校验并修正 ${n} 处环状线站点切分／返程顺序`,
           busClearLineBtn: '🗑 清空此线班次',
           busClearLineConfirm: (dir, ln, n) => `确定清空“${dir} · ${ln}”的全部 ${n} 笔班次吗？清空后可重新粘贴或以 AI 导入。`,
           busClearedLineToast: ln => `已清空“${ln}”所有班次`,
@@ -9171,6 +9220,12 @@
           aiBusWarnHourlyGap: (dirLbl, hrs) => `"${dirLbl}" has 0 trips across all lines during ${hrs}. Expand the hourly checklist below to verify no row was skipped.`,
           aiBusHourlyToggle: (minH, maxH, gapN) => `Hourly Checklist (${minH}:00–${maxH}:00${gapN ? ` · ⚠️ ${gapN} blank hour${gapN > 1 ? 's' : ''}` : ''})`,
           aiBusHourlyGapBadge: '0 trips (blank hour — verify row was not skipped)',
+          aiBusLogicToggle: '🧠 AI Reasoning (Check Color & Route Rules)',
+          aiBusLogicTopology: 'Topology',
+          aiBusLogicColor: 'Color & Legend',
+          aiBusLogicSkip: 'Skipped Stops',
+          aiBusLogicCheck: 'Sample Check',
+          aiBusLoopAutoFixed: n => `🧭 Auto-validated and fixed ${n} circular-route stop split/order issue(s)`,
           busClearLineBtn: '🗑 Clear Line',
           busClearLineConfirm: (dir, ln, n) => `Clear all ${n} departures from "${dir} · ${ln}"? You can re-paste or re-import with AI afterward.`,
           busClearedLineToast: ln => `Cleared all departures from "${ln}"`,
@@ -17262,7 +17317,175 @@
         return { hasHours: true, minHour, maxHour, rows, gapHours };
       }
 
-      function expandCompactBusPayload(raw, fallbackNote = '') {
+      function normalizeBusStopFuzzyKey(rawName) {
+        return formatCleanStopName(rawName)
+          .replace(/[（(][^）)]*[）)]/g, '')
+          .replace(/[\s\-—–/:：·・,，.。]+/g, '')
+          .toLowerCase()
+          .trim();
+      }
+
+      function busStopsFuzzyMatch(a, b) {
+        const ka = normalizeBusStopFuzzyKey(a);
+        const kb = normalizeBusStopFuzzyKey(b);
+        if (!ka || !kb) return false;
+        if (ka === kb) return true;
+        return ka.length >= 2 && kb.length >= 2 && (ka.includes(kb) || kb.includes(ka));
+      }
+
+      function normalizeLoopDirections(sys, logicObj = null) {
+        const report = { system: sys, fixedCount: 0, notes: [] };
+        if (!sys || !Array.isArray(sys.directions) || sys.directions.length !== 2) return report;
+
+        const skipNotesKey = normalizeBusStopFuzzyKey(logicObj?.skipStopNotes || '');
+
+        const countInteriorOverlap = (stopsA, stopsB) => {
+          const intA = Array.isArray(stopsA) && stopsA.length > 2 ? stopsA.slice(1, -1) : [];
+          const intB = Array.isArray(stopsB) && stopsB.length > 2 ? stopsB.slice(1, -1) : [];
+          if (!intA.length || !intB.length) return 0;
+          let hits = 0;
+          intA.forEach(sa => {
+            if (intB.some(sb => busStopsFuzzyMatch(sa?.name, sb?.name))) hits += 1;
+          });
+          return hits;
+        };
+
+        const processPair = (primaryDir, secondaryDir) => {
+          const pLines = Array.isArray(primaryDir?.lines) ? primaryDir.lines : [];
+          const sLines = Array.isArray(secondaryDir?.lines) ? secondaryDir.lines : [];
+          if (!pLines.length || !sLines.length) return 0;
+
+          // Snapshot secondaryDir stops BEFORE edits so intentionally omitted skip-stops are preserved
+          const allSecStopNames = [];
+          const allSecInteriorNames = [];
+          sLines.forEach(sl => {
+            const stList = Array.isArray(sl?.stops) ? sl.stops : [];
+            stList.forEach((st, idx) => {
+              if (!st?.name) return;
+              allSecStopNames.push(st.name);
+              if (idx > 0 && idx < stList.length - 1) allSecInteriorNames.push(st.name);
+            });
+          });
+
+          let localFixes = 0;
+          const derived = [];
+
+          // Step 1: Detect unsplit full-loop stop lists in primaryDir and split at secondaryDir's pivot start stop
+          pLines.forEach((lnP, pIdx) => {
+            const stops = Array.isArray(lnP?.stops) ? lnP.stops : [];
+            if (stops.length < 3) return;
+
+            const matchIdx = findMatchingBusLineIndex(sLines, lnP.name);
+            const lnS = matchIdx >= 0 ? sLines[matchIdx] : (pLines.length === sLines.length ? sLines[pIdx] : null);
+            const pivotName = lnS?.stops?.[0]?.name || sLines[0]?.stops?.[0]?.name || '';
+            if (!pivotName) return;
+
+            let pivotIdx = -1;
+            for (let k = 1; k < stops.length - 1; k++) {
+              if (busStopsFuzzyMatch(stops[k]?.name, pivotName)) {
+                pivotIdx = k;
+                break;
+              }
+            }
+            if (pivotIdx < 1 || pivotIdx >= stops.length - 1) return;
+
+            const isClosedLoop = busStopsFuzzyMatch(stops[0]?.name, stops[stops.length - 1]?.name);
+            const secReturnsToStart = sLines.some(sl =>
+              Array.isArray(sl?.stops) && sl.stops.length >= 2
+              && busStopsFuzzyMatch(sl.stops[sl.stops.length - 1]?.name, stops[0]?.name)
+            );
+            if (!isClosedLoop && !secReturnsToStart) return;
+
+            const firstHalf = stops.slice(0, pivotIdx + 1).map((st, idx) => ({
+              name: formatCleanStopName(st?.name || ''),
+              offsetMin: idx === 0 ? 0 : (st?.offsetMin ?? null)
+            })).filter(st => st.name);
+
+            const secondHalfRaw = stops.slice(pivotIdx).map((st, idx) => ({
+              name: formatCleanStopName(st?.name || ''),
+              offsetMin: idx === 0 ? 0 : null
+            })).filter(st => st.name);
+
+            if (!isClosedLoop && secondHalfRaw.length >= 1 && !busStopsFuzzyMatch(secondHalfRaw[secondHalfRaw.length - 1].name, stops[0].name)) {
+              secondHalfRaw.push({ name: formatCleanStopName(stops[0].name), offsetMin: null });
+            }
+
+            if (firstHalf.length >= 2 && secondHalfRaw.length >= 2) {
+              lnP.stops = firstHalf;
+              localFixes += 1;
+              report.notes.push(`split:${primaryDir.label}/${lnP.name}`);
+              derived.push({ pIdx, lineName: lnP.name, lnS, firstHalf, secondHalf: secondHalfRaw });
+            }
+          });
+
+          if (!derived.length) return localFixes;
+
+          const buildFilteredSecondHalf = (rawSecondHalf, curSecLine) => {
+            if (!Array.isArray(rawSecondHalf) || rawSecondHalf.length < 2) return rawSecondHalf || [];
+            const curSecStops = Array.isArray(curSecLine?.stops) ? curSecLine.stops : [];
+            return rawSecondHalf.filter((st, idx) => {
+              if (idx === 0 || idx === rawSecondHalf.length - 1) return true;
+              // If secondaryDir already has interior stops across its lines and NONE of them include this stop,
+              // treat it as an intentionally omitted skip-stop for the return direction.
+              if (allSecInteriorNames.length > 0 && !allSecStopNames.some(sn => busStopsFuzzyMatch(sn, st.name))) {
+                return false;
+              }
+              // Also honor skipStopNotes if this stop is named there and absent from curSecLine
+              const sk = normalizeBusStopFuzzyKey(st.name);
+              if (skipNotesKey && sk.length >= 2 && skipNotesKey.includes(sk) && !curSecStops.some(cs => busStopsFuzzyMatch(cs?.name, st.name))) {
+                return false;
+              }
+              return true;
+            }).map((st, idx) => ({ name: st.name, offsetMin: idx === 0 ? 0 : null }));
+          };
+
+          // Step 2: Detect swapped or erroneously reversed return stops in secondaryDir and auto-correct
+          derived.forEach(entry => {
+            if (!entry.lnS) return;
+            const curStops = Array.isArray(entry.lnS.stops) ? entry.lnS.stops : [];
+            const expectedStops = buildFilteredSecondHalf(entry.secondHalf, entry.lnS);
+            if (expectedStops.length < 2) return;
+
+            if (curStops.length < 2) {
+              entry.lnS.stops = expectedStops;
+              localFixes += 1;
+              report.notes.push(`fill:${secondaryDir.label}/${entry.lnS.name}`);
+              return;
+            }
+
+            const ownOverlap = countInteriorOverlap(curStops, expectedStops);
+            let bestOtherOverlap = 0;
+            derived.forEach(other => {
+              if (other === entry) return;
+              const otherExpected = buildFilteredSecondHalf(other.secondHalf, other.lnS);
+              const ov = countInteriorOverlap(curStops, otherExpected);
+              if (ov > bestOtherOverlap) bestOtherOverlap = ov;
+            });
+
+            const revFirst = [...entry.firstHalf].reverse();
+            const revFirstOverlap = countInteriorOverlap(curStops, revFirst);
+            const expectedVsRevOverlap = countInteriorOverlap(expectedStops, revFirst);
+            const isWronglyReversed = curStops.length >= 3 && ownOverlap === 0 && revFirstOverlap > 0 && expectedVsRevOverlap === 0;
+
+            if ((bestOtherOverlap > ownOverlap && bestOtherOverlap > 0) || isWronglyReversed) {
+              entry.lnS.stops = expectedStops;
+              localFixes += 1;
+              report.notes.push(`fixReturn:${secondaryDir.label}/${entry.lnS.name}`);
+            }
+          });
+
+          return localFixes;
+        };
+
+        let fixes = processPair(sys.directions[0], sys.directions[1]);
+        if (fixes === 0) {
+          fixes = processPair(sys.directions[1], sys.directions[0]);
+        }
+        report.fixedCount = fixes;
+        return report;
+      }
+
+      function expandCompactBusPayload(raw, fallbackNote = '', outMeta = null) {
         let obj = raw;
         if (Array.isArray(raw)) {
           obj = raw[0] && typeof raw[0] === 'object' && (Array.isArray(raw[0].dirs) || Array.isArray(raw[0].directions))
@@ -17270,6 +17493,8 @@
             : { name: raw[0]?.name || raw[0]?.routeName || '公車路線', dirs: raw };
         }
         if (!obj || typeof obj !== 'object') return null;
+
+        const rawLogic = (obj._logic && typeof obj._logic === 'object' && !Array.isArray(obj._logic)) ? obj._logic : null;
 
         const rawDirs = Array.isArray(obj.dirs) && obj.dirs.length
           ? obj.dirs
@@ -17342,7 +17567,7 @@
             };
           });
 
-          return normalizeBusSystem({
+          const normalizedSys = normalizeBusSystem({
             id: `sys_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
             name: String(obj.name || obj.routeName || '').trim() || '公車路線',
             validUntil: obj.validUntil || '',
@@ -17350,16 +17575,29 @@
             sourceNote: String(obj.sourceNote || fallbackNote || '').trim(),
             directions
           });
+          const loopReport = normalizeLoopDirections(normalizedSys, rawLogic);
+          if (outMeta && typeof outMeta === 'object') {
+            outMeta.logic = rawLogic;
+            outMeta.loopFix = loopReport;
+          }
+          return normalizedSys;
         }
 
         // Fallback if AI returned a flat/legacy structure
         const migrated = migrateLegacyBusSchedulesToSystems([{ ...obj, sourceNote: obj.sourceNote || fallbackNote }]);
-        if (migrated.length) return migrated[0];
+        if (migrated.length) {
+          const loopReport = normalizeLoopDirections(migrated[0], rawLogic);
+          if (outMeta && typeof outMeta === 'object') {
+            outMeta.logic = rawLogic;
+            outMeta.loopFix = loopReport;
+          }
+          return migrated[0];
+        }
         return null;
       }
 
-      function normalizeParsedUniversalBusSystem(parsed, fallbackNote = '') {
-        return expandCompactBusPayload(parsed, fallbackNote);
+      function normalizeParsedUniversalBusSystem(parsed, fallbackNote = '', outMeta = null) {
+        return expandCompactBusPayload(parsed, fallbackNote, outMeta);
       }
 
       function countBusSystemTotals(sys) {
@@ -17446,18 +17684,22 @@
           }
 
           const prompt = `你是通用型公車、大學校車與接駁車時刻表解析引擎，適用於全球任何學校校車、市區公車與客運。今天日期是 ${todayStr()}。
-請將輸入資料完整萃取為「按小時錨定（Hour-Keyed）極致壓縮單行 JSON」。
+請先在 JSON 最頂部第一個欄位 "_logic" 完成視覺與路線邏輯推導，再依推導結果將班次完整萃取為「按小時錨定（Hour-Keyed）極致壓縮單行 JSON」。
 嚴格禁止任何 Markdown 圍欄、任何縮排、換行、多餘空白與額外說明文字，必須只輸出單行純 JSON，格式如下：
-{"name":"系統名稱","validUntil":"YYYY-MM-DD或空字串","suspended":["2026-12-25"],"dirs":[{"label":"方向名稱","lines":[{"name":"路線名","color":"#10B981","stops":["起點站","中途站","折返終點站"],"wdByHour":{"7":[],"8":["42","52|L","57|@中途站"],"11":["02","42"],"12":["02|x5|週五停駛"]},"sat":["08:40|L","16:27"],"sun":[],"dy":[]}]}]}
+{"_logic":{"routeTopology":"判斷為單向／雙向往返／環狀線分兩半（並列出每條線的完整環狀站序，與兩個方向各自的折返起始站）","colorAndLegendRule":"逐一寫出圖片中每種字體顏色與符號代表什麼（例：洋紅/紅字=僅紅線、綠字=僅綠線、純黑字=紅綠同時發車、實心圓點=大巴）","skipStopNotes":"列出備註中提及某方向不停靠的站名（若無則空字串）","firstThreeTimesCheck":"舉例核對表格前 3 個時間點的字色與歸屬（例：返程 07:27 為紅字→僅歸紅線，絕不放入綠線）"},"name":"系統名稱","validUntil":"YYYY-MM-DD或空字串","suspended":["2026-12-25"],"dirs":[{"label":"方向名稱","lines":[{"name":"路線名","color":"#10B981","stops":["起點站","中途站","折返終點站"],"wdByHour":{"7":[],"8":["42","52|L","57|@中途站"],"11":["02","42"],"12":["02|x5|週五停駛"]},"sat":["08:40|L","16:27"],"sun":[],"dy":[]}]}]}
 核心讀表與防錯規則（請務必逐條遵守）：
+0. 【先推導、後填空（Chain-of-Thought，最高優先原則）】
+   - 必須將 "_logic" 作為輸出 JSON 的最頂部第一個欄位，先完成 4 項關鍵判讀：routeTopology（單向／雙向往返／環狀線與各線完整站序及折返站）、colorAndLegendRule（字色與圓點圖例對應）、skipStopNotes（備註中不停靠站點）、firstThreeTimesCheck（抽查表格前 3 個時間點的實際字體顏色與歸屬線別）。
+   - 後續填入 dirs 中的所有 stops 與每一筆發車分鐘，必須 100% 嚴格遵守你在 "_logic" 中寫下的規則，絕不可前後矛盾！
+   - 嚴禁將彩色字體誤判為多線共發：請在 firstThreeTimesCheck 中先確認哪些時間點是彩色字（僅歸該單一線別）、哪些是純黑字（才同時寫入多條線），絕不可把彩色字班次（例如紅字／洋紅字 07:27、07:52 等）複製塞進另一條路線（如綠線）！
 1. 【核心系統名稱規則】name 欄位只能填寫核心公車系統名稱（例：「大學校園公車」、「236 路公車」），嚴禁將方向字眼（如「上山」、「下山」、「去程」、「返程」、「回程」、「往○○」）附加在 name 尾端；所有方向資訊只能放在 dirs[].label。
 2. 【按小時錨定、逐小時清點不可跳行（極重要）】
    - 平日班次請使用 wdByHour 物件格式（以小時數字字串 "7"、"8"…"22" 為 Key，值為該小時內所有分鐘數的陣列，例如 "8":["42","52|L","57|@中途站"]）。若週六、週日或每日班次較多，亦可使用 satByHour、sunByHour、dyByHour（或少量時直接用 sat、sun、dy 陣列）。
    - **逐小時清點不可跳行**：時刻表左側時間欄列出的**每一個小時（例如 7 到 22）都必須逐一作為 Key 寫入 wdByHour**（若該小時確實無班次則填 []），絕不可因為某個小時只有 1～3 班或欄位較空而跳過整列（例如讀完 10 點直接跳到 12 點漏掉 11 點）！
 3. 【環狀線站點依真實行駛順序切分 ＋「不停靠」排除規則（極重要）】
    - 若原表為環狀線或循環線，表頭路線順序寫為「A → B → C → 折返點 → D → E → A」時：
-     * 去程／前半段（例：上山方向）的 stops 取前半段 ["A","B","C","折返點"]。
-     * 返程／後半段（例：下山方向）的 stops **必須嚴格依照原表後半段的真實停靠順序**取 ["折返點","D","E","A"]，**嚴禁直接將前半段站點倒序反轉**（例如誤寫成 折返點 → C → B → A）！
+     * 去程／前半段（例：第一方向）的 stops 取前半段 ["A","B","C","折返點"]。
+     * 返程／後半段（例：第二方向）的 stops **必須嚴格依照原表後半段的真實停靠順序**取 ["折返點","D","E","A"]，**嚴禁直接將前半段站點倒序反轉**（例如誤寫成 折返點 → C → B → A），也嚴禁把兩條不同環狀線的後半段互相貼反！
    - 若為往返對開路線，每個方向的 stops 只放該方向單程站點，不可將去程＋返程整圈重複塞進同一方向。
    - 若文件底部或備註註明某方向「不停靠」特定站點，該方向的 stops 陣列必須確實排除該站點。
 4. 【嚴格逐列綁定發車站規則（Row-by-Row，極重要，嚴禁跨列借用）】當時刻表將「同一小時區塊」拆成多列不同發車地點（例如上列主起點、下列中途起點等合併儲存格多列表格）時，必須嚴格遵守：
@@ -17465,9 +17707,9 @@
    - (b) 嚴格區分「文字顏色」與「整列底色」：若上列（主起點、白底）出現某路線顏色的字體（例如綠字 20、55），代表從「上列主起點」出發的該路線班次，絕不可因字體顏色相同就誤歸入下面有底色的中途站列（不得加 "|@中途站"）；唯有物理位置確實印在下列中途站水平列內的數字，才可加上 "|@站名"。若下列右側空白，代表該小時沒有中途站發車。
    - (c) 強制逐列掃描順序：處理每一個小時區塊時，必須先完整掃描完第一列（主起點）的所有數字，再換行獨立掃描第二列（中途站）的非空白格子。
 5. 【嚴禁自創共用路線 ＋ 嚴格區分「數字顏色」與「旁邊圓點／符號顏色」（極重要）】若輸入為 PDF 或圖片，請高解析度仔細辨識「分鐘數字本身的字體顏色」與「旁邊輔助圓點／符號」以及圖例說明：
-   - (a) 嚴禁自創「共用路線」或「合併路線」：當時刻表有兩條以上不同分支動線（如紅線、綠線、A線、B線）時，嚴格禁止自創名為「紅綠共用路線」、「共用路線」、「合併路線」、「主線」的路線，也絕不可將兩條不同動線的站點混塞在同一條路線內。
+   - (a) 嚴禁自創「共用路線」或「合併路線」：當時刻表有兩條以上不同分支動線（如紅線、綠線、A線、B線）時，嚴格禁止自創名為「共用路線」、「合併路線」、「主線」的路線，也絕不可將兩條不同動線的站點混塞在同一條路線內。
    - (b) **嚴格區分「數字顏色」與「旁邊圓點顏色」**：判斷某班次屬於哪一條線，**唯一依據是該分鐘數字本身的字體顏色**！若分鐘數字本身是**純黑色**（如黑字 07），而旁邊附帶一個彩色圓點（如粉紅點／紅點 ● 代表某條路線派大型巴士），該班次依然屬於**所有對應線別共同發車**，必須同時寫入各對應路線（其中對應圓點顏色的那條線標記 "07|L"，另一條線仍必須保留 "07"，絕不可因為旁邊有彩色圓點就從另一條線漏掉該班次）！
-   - (c) 唯有分鐘數字「本身字體」帶有明顯彩色（如綠字、紅字、藍字）時，才只歸屬於對應顏色的那一條線，不重複寫入其他路線。
+   - (c) 唯有分鐘數字「本身字體」帶有明顯彩色（如洋紅／紅字、綠字、藍字）時，才只歸屬於對應顏色的那一條線，絕不重複寫入其他路線。
 6. 【星期六日細分與特定停駛日規則（重要）】請仔細閱讀表尾／備註與國定假日公告：
    - wdByHour／wd：週一至週五平日班次（days: 1~5）
    - satByHour／sat：週六班次（days: 6）
@@ -17510,7 +17752,8 @@
 
           const parsed = safeParseAIJson(rawOutput);
           const rawHourKeysByDir = collectRawBusHourKeysByDir(parsed);
-          const normalized = expandCompactBusPayload(parsed, webSourceHint || aiBusState.fileName || '');
+          const parseMeta = {};
+          const normalized = expandCompactBusPayload(parsed, webSourceHint || aiBusState.fileName || '', parseMeta);
           const totals = countBusSystemTotals(normalized);
 
           if (!normalized || (totals.depCount === 0 && totals.lineCount === 0)) {
@@ -17676,9 +17919,42 @@
             ? `<div style="font-size:11.5px; color:#9A3412; background:#FFF7ED; border:1px solid #FED7AA; border-radius:8px; padding:5px 8px; margin-bottom:8px;">🗓️ 公告停駛日：${esc(normalized.suspendedDates.join('、'))}</div>`
             : '';
 
+          const aiLogic = parseMeta.logic && typeof parseMeta.logic === 'object' ? parseMeta.logic : null;
+          const logicRows = [];
+          if (aiLogic) {
+            const topologyVal = String(aiLogic.routeTopology || '').trim();
+            const colorVal = String(aiLogic.colorAndLegendRule || '').trim();
+            const skipVal = String(aiLogic.skipStopNotes || '').trim();
+            const checkVal = String(aiLogic.firstThreeTimesCheck || '').trim();
+            if (topologyVal) logicRows.push({ lbl: t('aiBusLogicTopology'), val: topologyVal });
+            if (colorVal) logicRows.push({ lbl: t('aiBusLogicColor'), val: colorVal });
+            if (skipVal) logicRows.push({ lbl: t('aiBusLogicSkip'), val: skipVal });
+            if (checkVal) logicRows.push({ lbl: t('aiBusLogicCheck'), val: checkVal });
+          }
+          const aiLogicDetailsHtml = logicRows.length ? `
+            <details class="ai-bus-logic-details">
+              <summary class="ai-bus-logic-summary">
+                <span>${esc(t('aiBusLogicToggle'))}</span>
+                <span class="ai-bus-logic-caret" aria-hidden="true">▸</span>
+              </summary>
+              <div class="ai-bus-logic-body">
+                ${logicRows.map(r => `
+                  <div class="ai-bus-logic-row">
+                    <span class="ai-bus-logic-lbl">${esc(r.lbl)}</span>
+                    <span class="ai-bus-logic-val">${esc(r.val)}</span>
+                  </div>`).join('')}
+              </div>
+            </details>` : '';
+
+          const loopAutoFixHtml = (parseMeta.loopFix && parseMeta.loopFix.fixedCount > 0)
+            ? `<div class="ai-bus-autofix-note">${esc(t('aiBusLoopAutoFixed')(parseMeta.loopFix.fixedCount))}</div>`
+            : '';
+
           if (preview) {
             preview.innerHTML = `
               <div class="ai-preview-box ai-bus-preview-box">
+                ${aiLogicDetailsHtml}
+                ${loopAutoFixHtml}
                 <div style="font-size:13px; font-weight:800; color:#0F172A; margin-bottom:4px;">
                   ${esc(normalized.name)}${normalized.validUntil ? ` · ${esc(t('busValidUntil')(normalized.validUntil.replace(/-/g, '/')))}` : ''}
                 </div>
