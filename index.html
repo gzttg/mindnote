@@ -9611,6 +9611,12 @@
       const getRelativeDateStr = offset => { const d = new Date(); d.setDate(d.getDate() + offset); return ymd(d); };
       const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
       const uid = (p = 'id') => `${p}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
+      function generateUniqueStepId(prefix = 'step') {
+        if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+          return `${prefix}_${crypto.randomUUID()}`;
+        }
+        return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+      }
       const haptic = (ms = 10) => { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} };
       function daysUntil(due) {
         if (!due || typeof due !== 'string') return null;
@@ -9774,7 +9780,7 @@
       }
 
       function normalizeOutlineNode(node) {
-        const safeId = String(node?.id || `b-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`).replace(/[^a-zA-Z0-9_-]/g, '') || uid('b');
+        const safeId = String(node?.id || generateUniqueStepId('b')).replace(/[^a-zA-Z0-9_-]/g, '') || generateUniqueStepId('b');
         const indentNum = Number(node?.indent);
         return {
           id: safeId,
@@ -9865,7 +9871,7 @@
       function normalizeStepNode(s, fallbackStyle = 'checkbox') {
         if (typeof s === 'string') {
           return {
-            id: uid('step'),
+            id: generateUniqueStepId('step'),
             text: s,
             html: '',
             fontSize: 17,
@@ -9879,7 +9885,7 @@
             collapsed: false
           };
         }
-        const safeId = String(s?.id || uid('step')).replace(/[^a-zA-Z0-9_-]/g, '') || uid('step');
+        const safeId = String(s?.id || generateUniqueStepId('step')).replace(/[^a-zA-Z0-9_-]/g, '') || generateUniqueStepId('step');
         const indentNum = Number(s?.indent);
         const indent = Number.isFinite(indentNum) ? Math.max(0, Math.min(3, Math.round(indentNum))) : 0;
         const rawStyle = String(s?.style || '').trim().toLowerCase();
@@ -10581,6 +10587,18 @@
       let ghDashAnimTimer = null;
       let ghSyncLastError = '';
       let lastAutoPullAt = 0;
+      let ghSyncDeferredAfterEdit = false;
+
+      function isOutlinerEditingActive() {
+        const ae = document.activeElement;
+        if (!ae || typeof ae.closest !== 'function') return false;
+        return Boolean(
+          ae.closest('.outliner-row')
+          || ae.closest('.wf-node-row')
+          || ae.closest('.outline-node-row')
+          || ae.id === 'docTitleInput'
+        );
+      }
 
       const sanitizeGhToken = k => String(k || '').trim().replace(/\s+/g, '');
       const getGhToken = () => sanitizeGhToken(localStorage.getItem(GH_TOKEN_KEY));
@@ -10857,6 +10875,10 @@
         clearTimeout(ghAutoSyncTimer);
         ghAutoSyncTimer = setTimeout(() => {
           ghAutoSyncTimer = null;
+          if (isOutlinerEditingActive()) {
+            ghSyncDeferredAfterEdit = true;
+            return;
+          }
           syncWithGitHubGist({ manual: false });
         }, 2000);
       }
@@ -10864,6 +10886,10 @@
       function triggerAutoPullSync(source = '') {
         if (!getGhToken() || !isGhAutoSyncEnabled()) return false;
         if (!navigator.onLine || ghSyncInFlight) return false;
+        if (isOutlinerEditingActive()) {
+          ghSyncDeferredAfterEdit = true;
+          return false;
+        }
         const now = Date.now();
         if (source !== 'boot' && (now - lastAutoPullAt) < GH_AUTO_PULL_COOLDOWN_MS) return false;
         lastAutoPullAt = now;
@@ -10898,6 +10924,13 @@
           return { ok: false, reason: 'offline' };
         }
         if (ghSyncInFlight) return { ok: false, reason: 'busy' };
+        if (!manual && isOutlinerEditingActive()) {
+          ghSyncDeferredAfterEdit = true;
+          return { ok: false, reason: 'editing_locked' };
+        }
+        if (typeof activeNoteDocId !== 'undefined' && activeNoteDocId && typeof flushAllOutlinerDomToState === 'function') {
+          flushAllOutlinerDomToState(activeNoteDocId);
+        }
 
         ghSyncInFlight = true;
         ghSyncStatus = 'syncing';
@@ -11021,6 +11054,14 @@
           const localSig = buildSyncSignature(localReal, localDel, localCourses, localTt, localBus);
           const remoteSig = buildSyncSignature(remoteNotes, remoteDeleted, remoteCourses, remoteTt, remoteBus);
           const mergedSig = buildSyncSignature(merged.notes, merged.deletedIds, mergedCourses, mergedTt, mergedBus);
+
+          // Edit protection lock: if user entered an outliner row while network fetch was in flight,
+          // abort background overwrite and defer sync until editing ends & local state is saved.
+          if (!manual && isOutlinerEditingActive()) {
+            ghSyncDeferredAfterEdit = true;
+            ghSyncStatus = getGhLastSyncIso() ? 'synced' : 'unconfigured';
+            return { ok: false, reason: 'editing_locked' };
+          }
 
           // Update local state silently if changed
           if (mergedSig !== localSig) {
@@ -12661,7 +12702,7 @@
                 ? (safeIndent === 0 ? 'bullet' : safeIndent === 1 ? 'checkbox' : 'none')
                 : defaultStyle);
           normalized.push({
-            id: uid('step'),
+            id: generateUniqueStepId('step'),
             text,
             html: '',
             fontSize: 17,
@@ -12969,6 +13010,7 @@
         if (!getStoredGeminiKey()) { showToast(t('formAiStepsNeedKey'), 'api'); return; }
         if (wfAiGeneratingNoteId) return;
 
+        if (typeof flushAllOutlinerDomToState === 'function') flushAllOutlinerDomToState(noteId);
         wfAiGeneratingNoteId = noteId;
         const btn = $('lightboxAiStepBtn');
         if (btn) {
@@ -14347,7 +14389,7 @@
         course.syllabus.push({
           week: nextWeek,
           topic: '',
-          outline: [{ id: `b-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`, text: '', indent: 0, collapsed: false }]
+          outline: [{ id: generateUniqueStepId('b'), text: '', indent: 0, collapsed: false }]
         });
         expandedSyllabusWeeks[`${courseId}:${nextWeek}`] = true;
         course.updatedAt = Date.now();
@@ -14389,7 +14431,7 @@
       }
 
       function handleOutlineKeydown(e, courseId, weekNum, nodeIndex) {
-        if (e.isComposing) return;
+        if (e.isComposing || e.keyCode === 229) return;
         const course = getCourseById(courseId);
         const outline = getWeekOutline(courseId, weekNum);
         if (!course || !outline || !outline[nodeIndex]) return;
@@ -14398,7 +14440,7 @@
 
         if (e.key === 'Enter') {
           e.preventDefault();
-          const newNode = { id: `b-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`, text: '', indent: node.indent, collapsed: false };
+          const newNode = { id: generateUniqueStepId('b'), text: '', indent: node.indent, collapsed: false };
           outline.splice(nodeIndex + 1, 0, newNode);
           course.updatedAt = Date.now();
           commitLocalChange({ skipRender: true });
@@ -19551,8 +19593,8 @@
           if (Array.isArray(w.outline) && w.outline.length) {
             const newNodes = w.outline
               .filter(o => o && String(o.text || '').trim())
-              .map((o, idx) => normalizeOutlineNode({
-                id: `b-${Date.now()}-${wkNum}-${idx}-${Math.random().toString(36).slice(2, 5)}`,
+              .map((o) => normalizeOutlineNode({
+                id: generateUniqueStepId('b'),
                 text: String(o.text).trim(),
                 indent: Number(o.indent) || 0,
                 collapsed: false
@@ -21270,11 +21312,12 @@
         return raw.endsWith('\n') ? raw.slice(0, -1) : raw;
       }
 
-      function wfSyncStepFromDom(step, el) {
+      function wfSyncStepFromDom(step, el, opts = {}) {
         if (!step || !el) return;
+        const preserveDom = Boolean(opts?.preserveDom);
         const plain = wfGetPlainText(el);
         if (!plain) {
-          if (el.innerHTML !== '') el.innerHTML = '';
+          if (!preserveDom && el.innerHTML !== '') el.innerHTML = '';
           step.text = '';
           step.html = '';
           return;
@@ -21282,6 +21325,50 @@
         const sanitized = wfSanitizeInlineHtml(el.innerHTML);
         step.text = plain;
         step.html = (sanitized && sanitized !== esc(plain)) ? sanitized : '';
+      }
+
+      // Full-canvas DOM -> State flush: guarantees every rendered .outliner-row
+      // writes its latest text/HTML back into memory before any mutation or re-render.
+      function flushAllOutlinerDomToState(noteId = (activeNoteDocId || activeLightboxNoteId)) {
+        if (!noteId) return false;
+        const box = $('lightboxStepsBox');
+        const wrap = $('wfOutlineWrap');
+        if (!box || (wrap && wrap.dataset.noteId && wrap.dataset.noteId !== noteId)) return false;
+        const note = notes.find(n => n.id === noteId);
+        if (!note) return false;
+        if (!Array.isArray(note.steps)) note.steps = [];
+        const rows = box.querySelectorAll('.outliner-row, .wf-node-row');
+        let changed = false;
+        rows.forEach(row => {
+          const el = row.querySelector('.wf-node-input[data-step-id]');
+          if (!el) return;
+          const stepId = el.dataset.stepId;
+          const isElComposing = (el === wfComposingEl);
+          const plain = wfGetPlainText(el);
+          if (stepId === '__draft__') {
+            if (!plain) return;
+            const ctx = wfEnsureStep(noteId, '__draft__');
+            if (!ctx) return;
+            el.dataset.stepId = ctx.step.id;
+            row.dataset.stepRowId = ctx.step.id;
+            if (wfActiveStepId === '__draft__') wfActiveStepId = ctx.step.id;
+            const prevText = ctx.step.text;
+            const prevHtml = ctx.step.html;
+            wfSyncStepFromDom(ctx.step, el, { preserveDom: isElComposing });
+            if (ctx.step.text !== prevText || ctx.step.html !== prevHtml) changed = true;
+            return;
+          }
+          const step = note.steps.find(s => s.id === stepId);
+          if (!step) return;
+          const prevText = step.text;
+          const prevHtml = step.html;
+          wfSyncStepFromDom(step, el, { preserveDom: isElComposing });
+          if (step.text !== prevText || step.html !== prevHtml) changed = true;
+        });
+        if (changed) {
+          note.updatedAt = new Date().toISOString();
+        }
+        return changed;
       }
 
       function wfGetCaretCharOffset(el) {
@@ -21446,8 +21533,8 @@
       }
 
       function wfHandleCompositionEnd(e, noteId, el) {
-        wfComposingEl = null;
-        wfHandleInput(e, noteId, el);
+        if (wfComposingEl === el) wfComposingEl = null;
+        wfHandleInput({ isComposing: false, _fromCompositionEnd: true }, noteId, el);
       }
 
       function computeWorkflowMeta(steps) {
@@ -21505,10 +21592,12 @@
           clearTimeout(wfSaveTimer);
           wfSaveTimer = null;
         }
-        if (wfPendingSaveNoteId) {
-          const targetId = wfPendingSaveNoteId;
+        const targetId = wfPendingSaveNoteId || activeNoteDocId || activeLightboxNoteId;
+        const domChanged = targetId ? flushAllOutlinerDomToState(targetId) : false;
+        if (wfPendingSaveNoteId || domChanged) {
+          const saveId = wfPendingSaveNoteId || targetId;
           wfPendingSaveNoteId = null;
-          commitLocalChange({ noteId: targetId, skipRender: true });
+          if (saveId) commitLocalChange({ noteId: saveId, skipRender: true });
         }
       }
 
@@ -22039,6 +22128,7 @@
       function docFormatBold() {
         const noteId = activeNoteDocId || activeLightboxNoteId;
         if (!noteId) return;
+        flushAllOutlinerDomToState(noteId);
 
         // Multi-node batch bold toggle
         const selPack = wfGetSelectedSteps(noteId);
@@ -22105,6 +22195,7 @@
       function docFormatColor(hex, opts = {}) {
         const noteId = activeNoteDocId || activeLightboxNoteId;
         if (!noteId) return;
+        flushAllOutlinerDomToState(noteId);
         const cleanHex = wfNormalizeColorHex(hex) || '#111827';
         if (opts.fromExtended) recordDocRecentColor(cleanHex);
 
@@ -22180,6 +22271,7 @@
       function docFormatFontFamily(fontKey) {
         const noteId = activeNoteDocId || activeLightboxNoteId;
         if (!noteId) return;
+        flushAllOutlinerDomToState(noteId);
         const meta = wfGetFontFamilyMeta(fontKey);
 
         // Multi-node batch font family
@@ -22233,6 +22325,7 @@
       function docFormatFontSize(sizePx) {
         const noteId = activeNoteDocId || activeLightboxNoteId;
         if (!noteId) return;
+        flushAllOutlinerDomToState(noteId);
         const safeSize = wfNormalizeFontSize(sizePx);
 
         // Multi-node batch font size (100% independent of bold)
@@ -22287,6 +22380,7 @@
         const noteId = activeNoteDocId || activeLightboxNoteId;
         if (!noteId) return;
         if (style !== 'bullet' && style !== 'checkbox' && style !== 'none') return;
+        flushAllOutlinerDomToState(noteId);
 
         // Multi-node batch list marker switch
         const selPack = wfGetSelectedSteps(noteId);
@@ -22331,6 +22425,7 @@
 
       // Batch Multi-Selection Operations (Tab / Shift+Tab / Ctrl+Enter / Alt+O / Copy / Delete)
       function wfBatchIndent(noteId, delta) {
+        flushAllOutlinerDomToState(noteId);
         const selPack = wfGetSelectedSteps(noteId);
         if (!selPack) return false;
         const { note, steps } = selPack;
@@ -22363,6 +22458,7 @@
       }
 
       function wfBatchToggleCheckbox(noteId) {
+        flushAllOutlinerDomToState(noteId);
         const selPack = wfGetSelectedSteps(noteId);
         if (!selPack) return false;
         const { note, steps } = selPack;
@@ -22394,6 +22490,7 @@
       }
 
       function wfBatchCycleStyle(noteId) {
+        flushAllOutlinerDomToState(noteId);
         const selPack = wfGetSelectedSteps(noteId);
         if (!selPack) return false;
         const order = ['bullet', 'checkbox', 'none'];
@@ -22416,6 +22513,7 @@
       }
 
       function wfBatchCopySelected(noteId, clipboardEvent = null) {
+        flushAllOutlinerDomToState(noteId);
         const selPack = wfGetSelectedSteps(noteId);
         if (!selPack) return false;
         const text = wfFormatStepsForClipboard(selPack.steps);
@@ -22430,6 +22528,7 @@
       }
 
       function wfBatchDeleteSelected(noteId) {
+        flushAllOutlinerDomToState(noteId);
         const selPack = wfGetSelectedSteps(noteId);
         if (!selPack) return false;
         const { note } = selPack;
@@ -22509,7 +22608,7 @@
           const rowStyleAttr = `--indent:${indent}; --node-fs:${fontSizePx}px;${fontMeta.css ? ` --node-ff:${fontMeta.css};` : ''}`;
 
           return `
-            <div class="wf-node-row ${isDone ? 'is-done' : ''} ${isStageDone ? 'is-stage-done' : ''} ${isBold ? 'is-bold' : ''} ${isMultiSelected ? 'is-multi-selected' : ''} ${s.collapsed && m.hasChildren ? 'is-collapsed' : ''}"
+            <div class="wf-node-row outliner-row ${isDone ? 'is-done' : ''} ${isStageDone ? 'is-stage-done' : ''} ${isBold ? 'is-bold' : ''} ${isMultiSelected ? 'is-multi-selected' : ''} ${s.collapsed && m.hasChildren ? 'is-collapsed' : ''}"
                  style="${rowStyleAttr}" data-indent="${indent}" data-style="${style}" data-size="${fontSizePx}" data-step-row-id="${esc(s.id)}">
               ${guidesHtml}
               ${collapseSlotHtml}
@@ -22521,7 +22620,7 @@
                   spellcheck="false"
                   ${nodeColor ? `style="color:${nodeColor};"` : ''}
                   onfocus="wfHandleFocus('${esc(noteId)}', this)"
-                  onblur="wfHandleBlur()"
+                  onblur="wfHandleBlur('${esc(noteId)}', this)"
                   oncompositionstart="wfHandleCompositionStart(this)"
                   oncompositionend="wfHandleCompositionEnd(event, '${esc(noteId)}', this)"
                   oninput="wfHandleInput(event, '${esc(noteId)}', this)"
@@ -22536,6 +22635,7 @@
         }).join('');
 
         const isAllDone = Boolean(stats.hasCheckboxes && stats.total > 0 && stats.done === stats.total);
+        wfComposingEl = null;
 
         if (canPatchInPlace) {
           existingWrap.className = `wf-outline-wrap cat-${note.type} ${isEditing ? 'is-editing' : ''}`;
@@ -22595,7 +22695,7 @@
         if (stepId === '__draft__') {
           if (note.steps.length === 0) {
             const fresh = {
-              id: uid('step'),
+              id: generateUniqueStepId('step'),
               text: '',
               html: '',
               fontSize: 17,
@@ -22645,7 +22745,35 @@
         updateDocFormatToolbarState(noteId);
       }
 
-      function wfHandleBlur() {
+      function wfHandleBlur(noteId = (activeNoteDocId || activeLightboxNoteId), el = null) {
+        // Clear any stuck IME flag on the blurred row and immediately (0ms) flush DOM -> memory
+        if (el && wfComposingEl === el) wfComposingEl = null;
+        const targetNoteId = noteId || activeNoteDocId || activeLightboxNoteId;
+        if (targetNoteId) {
+          if (el && el.dataset) {
+            const plain = wfGetPlainText(el);
+            if (el.dataset.stepId !== '__draft__' || plain) {
+              const ctx = wfEnsureStep(targetNoteId, el.dataset.stepId);
+              if (ctx) {
+                if (ctx.created) {
+                  el.dataset.stepId = ctx.step.id;
+                  const row = el.closest('.wf-node-row');
+                  if (row) row.dataset.stepRowId = ctx.step.id;
+                }
+                const prevText = ctx.step.text;
+                const prevHtml = ctx.step.html;
+                wfSyncStepFromDom(ctx.step, el);
+                if (ctx.step.text !== prevText || ctx.step.html !== prevHtml) {
+                  ctx.note.updatedAt = new Date().toISOString();
+                  scheduleWfSave(targetNoteId);
+                }
+              }
+            }
+          }
+          if (flushAllOutlinerDomToState(targetNoteId)) {
+            scheduleWfSave(targetNoteId);
+          }
+        }
         if (wfBlurTimer) clearTimeout(wfBlurTimer);
         wfBlurTimer = setTimeout(() => {
           wfBlurTimer = null;
@@ -22654,14 +22782,36 @@
           if (wrap.contains(document.activeElement)) return;
           wrap.classList.remove('is-editing');
           flushWfSave();
+          if (ghSyncDeferredAfterEdit && !isOutlinerEditingActive()) {
+            ghSyncDeferredAfterEdit = false;
+            syncWithGitHubGist({ manual: false });
+          }
         }, 120);
       }
 
       function wfHandleInput(e, noteId, el) {
-        if (wfComposingEl === el || e?.isComposing) return;
+        const isComposing = Boolean(e?.isComposing || (wfComposingEl === el && !e?._fromCompositionEnd));
         const stepId = el.dataset.stepId;
         const plain = wfGetPlainText(el);
         const normalized = plain.replace(/\u00A0/g, ' ');
+
+        // During IME composition: still sync latest DOM text into memory immediately (0ms)
+        // WITHOUT mutating el.innerHTML or running quick-triggers so IME stays unbroken.
+        if (isComposing) {
+          if (stepId === '__draft__' && !plain) return;
+          const ctx = wfEnsureStep(noteId, stepId);
+          if (!ctx) return;
+          if (ctx.created) {
+            el.dataset.stepId = ctx.step.id;
+            const row = el.closest('.wf-node-row');
+            if (row) row.dataset.stepRowId = ctx.step.id;
+            wfActiveStepId = ctx.step.id;
+          }
+          wfSyncStepFromDom(ctx.step, el, { preserveDom: true });
+          ctx.note.updatedAt = new Date().toISOString();
+          scheduleWfSave(noteId);
+          return;
+        }
 
         if (!plain && el.innerHTML !== '') {
           el.innerHTML = '';
@@ -22681,6 +22831,7 @@
         // Line-start quick trigger 1: "[] " or "o " -> checkbox (○)
         const checkMatch = normalized.match(/^(?:\[\]|o) /);
         if (checkMatch && ctx.step.style !== 'checkbox') {
+          flushAllOutlinerDomToState(noteId);
           const prefixLen = checkMatch[0].length;
           const nextCaret = Math.max(0, wfGetCaretCharOffset(el) - prefixLen);
           wfStripLeadingCharsFromEl(el, prefixLen);
@@ -22698,6 +22849,7 @@
         // Line-start quick trigger 2: "- " or "* " -> bullet (•)
         const bulletMatch = normalized.match(/^[-*] /);
         if (bulletMatch && ctx.step.style !== 'bullet') {
+          flushAllOutlinerDomToState(noteId);
           const prefixLen = bulletMatch[0].length;
           const nextCaret = Math.max(0, wfGetCaretCharOffset(el) - prefixLen);
           wfStripLeadingCharsFromEl(el, prefixLen);
@@ -22728,6 +22880,7 @@
         if (e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
           if (stepId && stepId !== '__draft__') {
             e.preventDefault();
+            flushAllOutlinerDomToState(noteId);
             const ctx = wfEnsureStep(noteId, stepId);
             if (ctx) wfSyncStepFromDom(ctx.step, el);
             wfStepMultiSelectionByArrow(noteId, e.key === 'ArrowUp' ? -1 : 1, stepId);
@@ -22753,8 +22906,9 @@
         if ((e.altKey && !e.ctrlKey && !e.metaKey && (e.code === 'KeyO' || e.key.toLowerCase() === 'o'))
           || ((e.ctrlKey || e.metaKey) && !e.altKey && (e.code === 'Period' || e.key === '.'))) {
           e.preventDefault();
+          flushAllOutlinerDomToState(noteId);
           const caret = wfGetCaretCharOffset(el);
-          const ctx = wfEnsureStep(noteId, stepId);
+          const ctx = wfEnsureStep(noteId, el.dataset.stepId);
           if (!ctx) return;
           wfSyncStepFromDom(ctx.step, el);
           const order = ['bullet', 'checkbox', 'none'];
@@ -22776,8 +22930,9 @@
         // Ctrl+Enter / Cmd+Enter -> convert to checkbox (○) or toggle done
         if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
           e.preventDefault();
+          flushAllOutlinerDomToState(noteId);
           const caret = wfGetCaretCharOffset(el);
-          const ctx = wfEnsureStep(noteId, stepId);
+          const ctx = wfEnsureStep(noteId, el.dataset.stepId);
           if (!ctx) return;
           wfSyncStepFromDom(ctx.step, el);
           let celebrate = false;
@@ -22802,10 +22957,11 @@
           return;
         }
 
-        // Enter -> split rich text cleanly at cursor and inherit current node's prefix style & indent
+        // Enter -> flush ALL rows first, then split rich text cleanly at cursor and inherit style & indent
         if (e.key === 'Enter' && !e.shiftKey && !e.altKey) {
           e.preventDefault();
-          const ctx = wfEnsureStep(noteId, stepId);
+          flushAllOutlinerDomToState(noteId);
+          const ctx = wfEnsureStep(noteId, el.dataset.stepId);
           if (!ctx) return;
           const { beforeText, beforeHtml, afterText, afterHtml } = wfSplitContentEditableAtCaret(el);
           ctx.step.text = beforeText;
@@ -22821,7 +22977,7 @@
             ? ctx.step.style
             : 'bullet';
           const newStep = {
-            id: uid('step'),
+            id: generateUniqueStepId('step'),
             text: afterText,
             html: afterHtml,
             fontSize: wfNormalizeFontSize(ctx.step.fontSize),
@@ -22845,8 +23001,9 @@
         // Tab / Shift+Tab -> Indent / Outdent
         if (e.key === 'Tab') {
           e.preventDefault();
+          flushAllOutlinerDomToState(noteId);
           const caret = wfGetCaretCharOffset(el);
-          const ctx = wfEnsureStep(noteId, stepId);
+          const ctx = wfEnsureStep(noteId, el.dataset.stepId);
           if (!ctx) return;
           wfSyncStepFromDom(ctx.step, el);
           if (e.shiftKey) {
@@ -22873,7 +23030,8 @@
 
         // Backspace at line start -> checkbox -> bullet -> none -> outdent -> delete empty line
         if (e.key === 'Backspace' && wfIsSelectionCollapsedInEl(el) && wfGetCaretCharOffset(el) === 0) {
-          const ctx = wfEnsureStep(noteId, stepId);
+          flushAllOutlinerDomToState(noteId);
+          const ctx = wfEnsureStep(noteId, el.dataset.stepId);
           if (!ctx) return;
           wfSyncStepFromDom(ctx.step, el);
           const style = ctx.step.style || 'checkbox';
@@ -22963,6 +23121,7 @@
 
       function wfToggleCollapse(noteId, stepId) {
         if (Date.now() < wfSuppressMarkerClickUntil) return;
+        flushAllOutlinerDomToState(noteId);
         const note = notes.find(n => n.id === noteId);
         if (!note || !Array.isArray(note.steps)) return;
         const step = note.steps.find(s => s.id === stepId);
@@ -22976,6 +23135,7 @@
 
       function wfToggleCheckbox(noteId, stepId) {
         if (Date.now() < wfSuppressMarkerClickUntil) return;
+        flushAllOutlinerDomToState(noteId);
         const note = notes.find(n => n.id === noteId);
         if (!note || !Array.isArray(note.steps)) return;
         const step = note.steps.find(s => s.id === stepId);
@@ -22992,6 +23152,7 @@
       }
 
       function wfCycleStyle(noteId, stepId) {
+        flushAllOutlinerDomToState(noteId);
         const ctx = wfEnsureStep(noteId, stepId);
         if (!ctx) return;
         const order = ['bullet', 'checkbox', 'none'];
@@ -23010,6 +23171,7 @@
 
       function wfDeleteNode(noteId, stepId) {
         if (stepId === '__draft__') return;
+        flushAllOutlinerDomToState(noteId);
         const note = notes.find(n => n.id === noteId);
         if (!note || !Array.isArray(note.steps)) return;
         const idx = note.steps.findIndex(s => s.id === stepId);
@@ -23025,6 +23187,7 @@
       function wfMobileAction(action, value = '') {
         const noteId = activeNoteDocId || activeLightboxNoteId;
         if (!noteId) return;
+        flushAllOutlinerDomToState(noteId);
 
         // Multi-node batch support on mobile micro-toolbar
         if (selectedStepIds.size > 0) {
@@ -23154,6 +23317,7 @@
         wfReorderDrag.dragBlockIds = blockIds;
         wfClearMultiSelection(wfReorderDrag.noteId);
         window.getSelection()?.removeAllRanges();
+        flushAllOutlinerDomToState(wfReorderDrag.noteId);
         if (document.activeElement?.closest?.('.wf-node-input')) {
           const curEl = document.activeElement;
           const curCtx = wfEnsureStep(wfReorderDrag.noteId, curEl.dataset.stepId);
@@ -23254,6 +23418,7 @@
         }
         wfSuppressMarkerClickUntil = Date.now() + 280;
         const { noteId, dragBlockIds, targetStepId, position } = wfReorderDrag;
+        if (noteId) flushAllOutlinerDomToState(noteId);
         if (commit && noteId && targetStepId && position && dragBlockIds.length > 0) {
           const note = notes.find(n => n.id === noteId);
           if (note && Array.isArray(note.steps)) {
@@ -23421,6 +23586,10 @@
           commitLocalChange({ noteId: id, skipRender: true });
           updateNavCounts();
         }
+        if (ghSyncDeferredAfterEdit && !isOutlinerEditingActive()) {
+          ghSyncDeferredAfterEdit = false;
+          syncWithGitHubGist({ manual: false });
+        }
       }
 
       function scheduleDocFieldSave(noteId) {
@@ -23447,6 +23616,7 @@
       }
 
       function exitNoteDocumentViewState(fromPopstate = false) {
+        if (activeNoteDocId) flushAllOutlinerDomToState(activeNoteDocId);
         flushWfSave();
         flushDocFieldSave();
         cleanupEmptyDocSteps(activeNoteDocId);
@@ -23468,6 +23638,10 @@
         forceDocShellRerender = false;
         document.body.classList.remove('is-note-doc-view');
         if (!fromPopstate) popOverlayHistoryIfNeeded();
+        if (ghSyncDeferredAfterEdit && !isOutlinerEditingActive()) {
+          ghSyncDeferredAfterEdit = false;
+          syncWithGitHubGist({ manual: false });
+        }
       }
 
       function openNoteDocumentView(id) {
@@ -23476,6 +23650,7 @@
         if (copilotState?.noteId !== id) copilotState = null;
 
         if (activeNoteDocId && activeNoteDocId !== id) {
+          flushAllOutlinerDomToState(activeNoteDocId);
           flushWfSave();
           flushDocFieldSave();
           cleanupEmptyDocSteps(activeNoteDocId);
@@ -23860,9 +24035,10 @@
           wfSetCaretCharOffset(lastInput, 'end');
           return;
         }
+        flushAllOutlinerDomToState(noteId);
         if (!Array.isArray(note.steps)) note.steps = [];
         const newStep = {
-          id: uid('step'),
+          id: generateUniqueStepId('step'),
           text: '',
           html: '',
           fontSize: 17,
@@ -27319,7 +27495,7 @@
           .map(l => l.replace(/^\s*(?:[-*•]|\d+[.)、])\s+/, '').replace(/\*\*/g, '').trim())
           .filter(Boolean)
           .slice(0, 6)
-          .map(text => ({ id: uid('s'), text, completed: false }));
+          .map(text => ({ id: generateUniqueStepId('step'), text, completed: false }));
 
         const nowIso = new Date().toISOString();
         notes.unshift({
