@@ -1100,9 +1100,19 @@
       .home-unified-head {
         display: flex; align-items: center; justify-content: space-between;
         gap: 10px; flex-wrap: wrap; margin-bottom: 14px;
+        max-width: 100%; box-sizing: border-box;
       }
       .home-unified-controls {
         display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+        max-width: 100%; box-sizing: border-box;
+      }
+      .home-unified-controls.is-batch-active {
+        flex: 1 1 100%;
+        width: 100%;
+        flex-wrap: nowrap;
+      }
+      .home-unified-controls.is-batch-active > :not(.global-batch-bar) {
+        display: none !important;
       }
       .view-mode-switcher {
         display: inline-flex;
@@ -3499,11 +3509,79 @@
         width: 10px; height: 10px; border-radius: 50%; background: transparent; flex-shrink: 0;
         border: 2px solid #94A3B8;
       }
-      .status-ring.ok    { border-color: #16A34A; }
-      .status-ring.error { border-color: #E11D48; }
+      .status-ring.ok          { border-color: #16A34A; background: #16A34A; }
+      .status-ring.rate_limit  { border-color: #D97706; background: #F59E0B; }
+      .status-ring.idle        { border-color: #CBD5E1; background: #F1F5F9; }
+      .status-ring.unavailable,
+      .status-ring.error       { border-color: #E11D48; background: #E11D48; }
       .status-code-tag {
         font-size: 10.5px; font-weight: 700; color: #E11D48;
         letter-spacing: .01em; font-variant-numeric: tabular-nums;
+      }
+      .status-pill {
+        display: inline-flex; align-items: center; gap: 4px;
+        padding: 2px 7px; border-radius: 999px;
+        font-size: 10.5px; font-weight: 700; line-height: 1.3;
+        white-space: nowrap; font-variant-numeric: tabular-nums;
+      }
+      .status-pill.ok          { background: #DCFCE7; color: #15803D; }
+      .status-pill.rate_limit  { background: #FEF3C7; color: #B45309; }
+      .status-pill.idle        { background: #F1F5F9; color: #64748B; }
+      .status-pill.unavailable { background: #FFE4E6; color: #BE123C; }
+      .model-exp-badge {
+        display: inline-flex; align-items: center;
+        margin-left: 6px; padding: 1px 6px; border-radius: 999px;
+        background: #FEF3C7; color: #92400E;
+        font-size: 10px; font-weight: 700; vertical-align: middle; flex-shrink: 0;
+      }
+      .model-hide-btn {
+        border: 1px solid rgba(225, 29, 72, .24); background: #FFF1F2; color: #BE123C;
+        border-radius: 999px; padding: 1px 7px; font-size: 10px; font-weight: 700;
+        cursor: pointer; transition: background-color .15s ease, transform .15s ease;
+        flex-shrink: 0;
+      }
+      .model-hide-btn:hover { background: #FFE4E6; }
+      .model-hide-btn:active { transform: scale(.94); }
+      .model-filter-bar {
+        display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+        padding: 10px 12px; margin-bottom: 12px; border-radius: 13px;
+        background: #F8FAFC; border: 1px solid rgba(15, 23, 42, .07);
+      }
+      .model-filter-toggles {
+        display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+      }
+      .model-status-legend {
+        display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+        font-size: 11px; color: #64748B; font-weight: 600;
+      }
+      .model-status-legend span {
+        display: inline-flex; align-items: center; gap: 4px;
+      }
+      .manual-model-box {
+        margin-top: 12px; padding: 12px; border-radius: 14px;
+        background: #F8FAFC; border: 1px dashed rgba(99, 102, 241, .28);
+      }
+      .manual-model-head {
+        display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+        margin-bottom: 8px; font-size: 12px; font-weight: 700; color: #334155;
+      }
+      .manual-model-row {
+        display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      }
+      .manual-model-role-select {
+        height: 36px; border-radius: 10px; border: 1px solid var(--outline);
+        background: #FFFFFF; color: var(--on-surface); font-size: 12.5px; font-weight: 600;
+        padding: 0 10px; cursor: pointer;
+      }
+      .manual-model-input {
+        flex: 1; min-width: 170px; height: 36px !important; padding: 0 11px !important;
+        font-size: 12.5px !important; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      .live-quick-model-select {
+        max-width: 128px;
+        border-color: rgba(124, 58, 237, 0.28) !important;
+        background-color: rgba(124, 58, 237, 0.08) !important;
+        color: #5B21B6 !important;
       }
       .model-actions-row {
         display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;
@@ -5896,7 +5974,7 @@
         height: 36px; padding: 0 11px;
         background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 999px;
         color: #64748B; transition: border-color .18s var(--ease), box-shadow .18s var(--ease);
-        min-width: 150px; max-width: 240px;
+        flex: 1 1 120px; min-width: 0; max-width: 240px; box-sizing: border-box;
       }
       .cat-mini-search:focus-within {
         border-color: #93C5FD; box-shadow: 0 0 0 3px rgba(59,130,246,.10); color: #1E293B;
@@ -5913,15 +5991,111 @@
       }
       .cat-mini-search-clear:hover { color: #334155; }
 
-      /* Category Toolbar (Search + Sort + Batch + Add) */
+      /* Category Toolbar (Search + Sort + Semester + Icon Batch + Icon Add) */
       .cat-toolbar-wrap {
-        display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+        display: flex; align-items: center; gap: 8px; flex-wrap: nowrap;
+        min-width: 0; max-width: 100%; box-sizing: border-box;
+      }
+      .cat-toolbar-wrap.is-batch-active {
+        flex: 1 1 100%;
+        width: 100%;
+      }
+      .cat-toolbar-wrap.is-batch-active .cat-mini-search {
+        display: none !important;
       }
       .cat-toolbar-actions {
         display: flex; align-items: center; gap: 8px; flex-wrap: nowrap;
+        min-width: 0; max-width: 100%; box-sizing: border-box;
+      }
+      .cat-toolbar-actions.is-batch-active {
+        flex: 1 1 100%;
+        width: 100%;
+      }
+      .cat-toolbar-actions.is-batch-active > :not(.global-batch-bar) {
+        display: none !important;
       }
       .cat-toolbar-actions .btn {
         white-space: nowrap; flex-shrink: 0;
+      }
+
+      /* Compact Icon-Only Toolbar Buttons (Batch Edit & Add) */
+      .toolbar-icon-btn {
+        width: 36px; height: 36px; padding: 0;
+        border-radius: 999px;
+        display: inline-flex; align-items: center; justify-content: center;
+        cursor: pointer; flex-shrink: 0; box-sizing: border-box;
+        transition: background .16s var(--ease), border-color .16s var(--ease), color .16s var(--ease), transform .12s var(--ease), box-shadow .16s var(--ease);
+      }
+      .toolbar-icon-btn:active { transform: scale(.94); }
+      .toolbar-icon-btn.batch-edit-btn {
+        border: 1px solid #E2E8F0;
+        background: #FFFFFF;
+        color: #475569;
+      }
+      .toolbar-icon-btn.batch-edit-btn:hover {
+        background: #F8FAFC;
+        border-color: #CBD5E1;
+        color: #0F172A;
+      }
+      .toolbar-icon-btn.toolbar-add-icon-btn {
+        border: 1px solid var(--primary);
+        background: var(--primary);
+        color: #FFFFFF;
+        box-shadow: 0 2px 8px rgba(37, 99, 235, 0.22);
+      }
+      .toolbar-icon-btn.toolbar-add-icon-btn:hover {
+        background: var(--primary-strong, #1D4ED8);
+        border-color: var(--primary-strong, #1D4ED8);
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+      }
+
+      /* Global Unified Batch Edit Bar (Active Across All Views) */
+      .global-batch-bar {
+        display: flex; align-items: center; gap: 8px;
+        width: 100%; max-width: 100%; box-sizing: border-box;
+        flex-wrap: nowrap;
+        padding: 4px 6px;
+        border-radius: 14px;
+        background: #F8FAFC;
+        border: 1px solid #E2E8F0;
+      }
+      .batch-select-all-btn {
+        flex-shrink: 0;
+        white-space: nowrap;
+        font-weight: 600;
+        color: #334155;
+      }
+      .batch-mid-actions {
+        display: inline-flex; align-items: center; gap: 6px;
+        min-width: 0; flex-shrink: 1;
+      }
+      .batch-action-btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+        white-space: nowrap; flex-shrink: 0;
+        transition: opacity .15s ease, background .15s ease;
+      }
+      .batch-action-btn:disabled {
+        opacity: 0.42;
+        cursor: not-allowed;
+        filter: grayscale(0.25);
+      }
+      .batch-label-full { display: inline; }
+      .batch-label-compact { display: none; font-variant-numeric: tabular-nums; font-weight: 600; }
+      .batch-exit-btn {
+        margin-left: auto !important;
+        flex-shrink: 0 !important;
+        white-space: nowrap;
+        background: #2563EB !important;
+        border-color: #2563EB !important;
+        color: #FFFFFF !important;
+        font-weight: 600;
+        padding: 0 14px !important;
+        height: 34px;
+        box-shadow: 0 2px 6px rgba(37, 99, 235, 0.22);
+      }
+      .batch-exit-btn:hover {
+        background: #1D4ED8 !important;
+        border-color: #1D4ED8 !important;
       }
 
       /* Course micro-metadata on cards */
@@ -6034,35 +6208,38 @@
       .sem-label-mobile, .add-label-mobile { display: none; }
       .sem-label-desktop, .add-label-desktop { display: inline; }
 
-      /* Course Subtabs Row & Inline Course Meta / Ghost Edit Action */
+      /* Course Subtabs Row & Inline Course Meta / Icon-Only Edit Action */
       .course-subtabs-row {
         display: flex; align-items: center; justify-content: space-between;
         flex-wrap: wrap; gap: 10px; margin-bottom: 16px;
+        max-width: 100%; box-sizing: border-box;
       }
       .course-subtabs {
         display: inline-flex; align-items: center; gap: 4px;
         padding: 4px; background: #F1F5F9; border-radius: 12px; margin-bottom: 0;
-        max-width: 100%;
+        max-width: 100%; flex-shrink: 0;
       }
       .course-subtabs-right {
-        display: inline-flex; align-items: center; gap: 10px;
-        margin-left: auto; min-width: 0; flex-shrink: 0;
+        display: inline-flex; align-items: center; justify-content: flex-end; gap: 8px;
+        margin-left: auto; min-width: 0; max-width: 100%; flex: 1 1 160px;
+        overflow: hidden; box-sizing: border-box;
       }
       .course-inline-meta {
         font-size: 12px; color: #94A3B8; font-variant-numeric: tabular-nums;
         white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-        max-width: 340px;
+        min-width: 0; flex: 0 1 auto;
       }
       .course-edit-ghost-btn {
-        border: none; background: transparent; color: #64748B;
-        padding: 6px 10px; border-radius: 9px; font-size: 13px; font-weight: 500;
+        width: 34px; height: 34px; padding: 0;
+        border: 1px solid #E2E8F0; background: #FFFFFF; color: #64748B;
+        border-radius: 999px; font-size: 13px; font-weight: 500;
         font-family: inherit; cursor: pointer;
-        display: inline-flex; align-items: center; gap: 4px;
+        display: inline-flex; align-items: center; justify-content: center;
         white-space: nowrap; flex-shrink: 0;
-        transition: background .15s var(--ease), color .15s var(--ease);
+        transition: background .15s var(--ease), border-color .15s var(--ease), color .15s var(--ease);
       }
       .course-edit-ghost-btn:hover {
-        background: #F1F5F9; color: #0F172A;
+        background: #F1F5F9; border-color: #CBD5E1; color: #0F172A;
       }
       .course-subtab-btn {
         border: none; background: transparent; color: #64748B;
@@ -7462,12 +7639,12 @@
         }
         .cat-toolbar-actions.is-batch-active,
         .academic-toolbar-controls.is-batch-active {
-          flex-wrap: wrap !important;
+          flex-wrap: nowrap !important;
         }
         .cat-toolbar-actions .cat-sort-select,
         .academic-sort-select {
-          flex: 1 1 120px !important;
-          min-width: 112px !important;
+          flex: 1 1 100px !important;
+          min-width: 96px !important;
           max-width: none !important;
           height: 36px !important;
           padding: 0 26px 0 10px !important;
@@ -7476,15 +7653,14 @@
         .cat-toolbar-actions .btn {
           white-space: nowrap; flex-shrink: 0;
         }
-        .batch-edit-btn {
+        .toolbar-icon-btn,
+        .batch-edit-btn,
+        .academic-add-btn {
           width: 36px !important;
           height: 36px !important;
           padding: 0 !important;
           justify-content: center !important;
           flex-shrink: 0 !important;
-        }
-        .batch-edit-btn .btn-label {
-          display: none !important;
         }
         .tt-semester-input { font-size: 21px; }
         #academicSemesterBtn,
@@ -7503,19 +7679,15 @@
         .add-label-mobile {
           display: inline !important;
         }
-        .academic-add-btn {
-          height: 36px !important;
-          padding: 0 12px !important;
-          font-size: 13px !important;
-          flex-shrink: 0 !important;
-          white-space: nowrap !important;
-        }
         .course-subtabs-row {
-          gap: 8px; margin-bottom: 14px;
+          gap: 8px; margin-bottom: 14px; flex-wrap: nowrap;
+        }
+        .course-subtabs-right {
+          flex: 0 1 auto; min-width: 0;
         }
         .course-inline-meta { display: none; }
         .course-subtabs {
-          max-width: 100%; overflow-x: auto; scrollbar-width: none;
+          max-width: calc(100% - 44px); overflow-x: auto; scrollbar-width: none;
         }
         .course-subtabs::-webkit-scrollbar { display: none; }
         .syllabus-week-header {
@@ -7532,6 +7704,16 @@
         .semester-settings-grid { grid-template-columns: 1fr 100px; }
         .slot-editor-row { grid-template-columns: 52px 1fr 1fr 32px; gap: 6px; }
         .chat-user-actions { justify-content: flex-end; gap: 4px; }
+      }
+
+      @media (max-width: 479px) {
+        .global-batch-bar { gap: 6px; padding: 4px 5px; }
+        .batch-select-all-btn { padding: 0 8px !important; font-size: 12.5px !important; }
+        .batch-mid-actions { gap: 5px; }
+        .batch-action-btn { padding: 0 9px !important; height: 32px !important; font-size: 12.5px !important; }
+        .batch-label-full { display: none !important; }
+        .batch-label-compact { display: inline !important; }
+        .batch-exit-btn { padding: 0 12px !important; height: 32px !important; font-size: 12.5px !important; }
       }
 
       /* =========================================================
@@ -8281,6 +8463,10 @@
         </div>
         <div class="chat-head-actions">
           <div class="live-quick-voice-wrap">
+            <select id="liveQuickModelSelect" class="live-quick-voice-select live-quick-model-select" onchange="onLiveQuickModelSelectChange(this.value)" title="切換 Live 模型" aria-label="Switch Live Model">
+              <option value="gemini-live-1">gemini-live-1</option>
+              <option value="gemini-4-live">gemini-4-live</option>
+            </select>
             <select id="liveQuickVoiceSelect" class="live-quick-voice-select" onchange="switchLiveVoiceHot(this.value)" title="即時切換語音音色" aria-label="Switch Live Voice">
               <option value="Aoede">Aoede</option>
               <option value="Puck">Puck</option>
@@ -8445,14 +8631,14 @@
           searchTitle: '搜尋與標籤', searchPh: '搜尋標題、內容或 #標籤…', searchRes: '搜尋結果', searchEmpty: '找不到相符的筆記',
           settingsTitle: '系統設定與 API', settingsSub: '配置 Gemini 免費 API Key、語系與本地備份。',
           langLabel: '介面語言', saveSettings: '儲存設定', clearKey: '清除 Key',
-          testSyncModels: '檢測並自動優選', testingSyncModels: '檢測與優選中…',
-          refreshModelsList: '↻ 刷新清單', refreshingModels: '刷新中…',
-          autoSwitchedModel: (oldM, newM) => `${oldM} 異常，已自動切換為 ${newM}`,
-          liteModelLabel: '快速工具模型（語音轉錄 / 快速建卡 / 拆解步驟）',
-          chatModelLabel: '深度智慧模型（AI 對話 / 科學化日程規劃 / 任務推薦）',
+          testSyncModels: '檢測已選模型', testingSyncModels: '檢測中…',
+          refreshModelsList: '↻ 重新整理模型清單', refreshingModels: '重新整理中…',
+          autoSwitchedModel: (oldM, newM) => `${oldM} 暫不可用，已自動輪替為 ${newM}`,
+          liteModelLabel: '快速工具模型（快速建卡 / 拆解步驟 / 搜尋代理）',
+          chatModelLabel: '一般文字與 PDF 對話模型（AI 對話 / 課表 / 公車解析）',
           localSendTitle: '快速記錄（0 Token）',
           generatedByModel: m => `已使用 ${m} 生成`,
-          modelsSynced: n => `已同步 ${n} 個可用 Gemini 模型`,
+          modelsSynced: n => `已重整快取並同步 ${n} 個有效模型`,
           connSuccess: m => `✅ 連線成功（${m}）`,
           needApiKeyToast: '請先前往「設定」填入 Gemini API Key，已改用本地快速建立',
           aiActive: 'AI 已啟用（短句自動 0 Token）', aiOffline: '離線規則引擎',
@@ -8518,11 +8704,29 @@
           apiKeyConfigured: '已設定',
           apiKeyUnset: '未設定',
           liteModelTitle: '快速工具模型',
-          liteModelDesc: '語音轉錄 / 快速建卡 / 拆解步驟',
-          chatModelTitle: '深度智慧模型',
-          chatModelDesc: 'AI 對話 / 科學化日程規劃 / 任務推薦',
-          liveModelTitle: '即時語音模型',
-          liveModelDesc: 'Gemini Live 端對端雙向語音與畫面共享',
+          liteModelDesc: '快速建卡 / 拆解步驟 / 背景聯網代理',
+          chatModelTitle: '一般文字與 PDF 對話',
+          chatModelDesc: 'AI 對話 / PDF 解析 / 課表與公車匯入',
+          liveModelTitle: 'Live 即時語音模型',
+          liveModelDesc: '預設優先 gemini-live-1（備援 gemini-4-live）',
+          transcribeModelTitle: '語音轉錄模型',
+          transcribeModelDesc: '獨立供音檔／即時聽寫使用（不混入聊天選單）',
+          flagshipOnlyToggle: '只顯示最新主力模型',
+          hideExperimentalToggle: '隱藏實驗／僅英文模型',
+          modelExpEnglishBadge: '實驗版 · 偏重英文',
+          statusOkLabel: '可用',
+          statusRateLimitLabel: sec => sec > 0 ? `限速 ${sec}s` : '限速 / 配額滿',
+          statusIdleLabel: '未測試 / 待命',
+          statusUnavailableLabel: '不可用',
+          hideModelBtn: '隱藏',
+          restoreHiddenModels: n => `恢復已隱藏模型 (${n})`,
+          manualModelTitle: '手動指定 Model ID',
+          manualModelPh: '例：gemini-live-1、gemini-4-carbon、gemini-transcribe-1',
+          manualModelApply: '套用',
+          injectLive1Btn: '+ 補入 gemini-live-1',
+          manualModelAppliedToast: (role, id) => `✅ 已手動指定 ${role} 模型：${id}`,
+          liveModelSwitchTitle: '即時切換 Live 語音模型',
+          liveModelSwitchedToast: m => `🎙️ 已切換 Live 模型為 ${m}`,
           livePrefDesc: '音色選擇（女聲 / 男聲 / 搜尋試聽）與語速',
           liveVoicePaceLabel: '語音音色與語速',
           voiceFilterAll: '全部',
@@ -8846,14 +9050,14 @@
           searchTitle: '搜索与标签', searchPh: '搜索标题、内容或 #标签…', searchRes: '搜索结果', searchEmpty: '找不到相符的笔记',
           settingsTitle: '系统设置与 API', settingsSub: '配置 Gemini 免费 API Key、语言与本地备份。',
           langLabel: '界面语言', saveSettings: '保存设置', clearKey: '清除 Key',
-          testSyncModels: '检测并自动优选', testingSyncModels: '检测与优选中…',
-          refreshModelsList: '↻ 刷新清单', refreshingModels: '刷新中…',
-          autoSwitchedModel: (oldM, newM) => `${oldM} 异常，已自动切换为 ${newM}`,
-          liteModelLabel: '快速工具模型（语音转录 / 快速建卡 / 拆解步骤）',
-          chatModelLabel: '深度智慧模型（AI 对话 / 科学化日程规划 / 任务推荐）',
+          testSyncModels: '检测已选模型', testingSyncModels: '检测中…',
+          refreshModelsList: '↻ 重新整理模型清单', refreshingModels: '重新整理中…',
+          autoSwitchedModel: (oldM, newM) => `${oldM} 暂不可用，已自动轮替为 ${newM}`,
+          liteModelLabel: '快速工具模型（快速建卡 / 拆解步骤 / 搜索代理）',
+          chatModelLabel: '一般文字与 PDF 对话模型（AI 对话 / 课表 / 公交解析）',
           localSendTitle: '快速记录（0 Token）',
           generatedByModel: m => `已使用 ${m} 生成`,
-          modelsSynced: n => `已同步 ${n} 个可用 Gemini 模型`,
+          modelsSynced: n => `已重整缓存并同步 ${n} 个有效模型`,
           connSuccess: m => `✅ 连接成功（${m}）`,
           needApiKeyToast: '请先前往「设置」填入 Gemini API Key，已改用本地快速创建',
           aiActive: 'AI 已启用（短句自动 0 Token）', aiOffline: '离线规则引擎',
@@ -8919,11 +9123,29 @@
           apiKeyConfigured: '已设置',
           apiKeyUnset: '未设置',
           liteModelTitle: '快速工具模型',
-          liteModelDesc: '语音转录 / 快速建卡 / 拆解步骤',
-          chatModelTitle: '深度智慧模型',
-          chatModelDesc: 'AI 对话 / 科学化日程规划 / 任务推荐',
-          liveModelTitle: '实时语音模型',
-          liveModelDesc: 'Gemini Live 端到端双向语音与画面共享',
+          liteModelDesc: '快速建卡 / 拆解步骤 / 后台联网代理',
+          chatModelTitle: '一般文字与 PDF 对话',
+          chatModelDesc: 'AI 对话 / PDF 解析 / 课表与公交导入',
+          liveModelTitle: 'Live 实时语音模型',
+          liveModelDesc: '默认优先 gemini-live-1（备用 gemini-4-live）',
+          transcribeModelTitle: '语音转录模型',
+          transcribeModelDesc: '独立供音频／实时听写使用（不混入聊天选单）',
+          flagshipOnlyToggle: '只显示最新主力模型',
+          hideExperimentalToggle: '隐藏实验／仅英文模型',
+          modelExpEnglishBadge: '实验版 · 偏重英文',
+          statusOkLabel: '可用',
+          statusRateLimitLabel: sec => sec > 0 ? `限速 ${sec}s` : '限速 / 配额满',
+          statusIdleLabel: '未测试 / 待命',
+          statusUnavailableLabel: '不可用',
+          hideModelBtn: '隐藏',
+          restoreHiddenModels: n => `恢复已隐藏模型 (${n})`,
+          manualModelTitle: '手动指定 Model ID',
+          manualModelPh: '例：gemini-live-1、gemini-4-carbon、gemini-transcribe-1',
+          manualModelApply: '应用',
+          injectLive1Btn: '+ 补入 gemini-live-1',
+          manualModelAppliedToast: (role, id) => `✅ 已手动指定 ${role} 模型：${id}`,
+          liveModelSwitchTitle: '实时切换 Live 语音模型',
+          liveModelSwitchedToast: m => `🎙️ 已切换 Live 模型为 ${m}`,
           livePrefDesc: '音色选择（女声 / 男声 / 搜索试听）与语速',
           liveVoicePaceLabel: '语音音色与语速',
           voiceFilterAll: '全部',
@@ -9203,7 +9425,7 @@
           sort7d: 'Next 7 Days', sortAll: 'All Active', sortToday: 'Today & Overdue', sortDue: 'Soonest Due', sortStar: 'Starred First', sortNew: 'Newest', sortCategory: 'By Category',
           colAuto: 'Auto', col2: '2 Col', col3: '3 Col', col4: '4 Col',
           allNotes: 'All Notes', clickHint: 'Click a card to view & edit steps', batchEdit: 'Batch Edit',
-          selectAll: 'Select All', unselectAll: 'Clear', deleteSel: 'Delete', done: 'Done', completed: 'Completed',
+          selectAll: 'Select All', unselectAll: 'Deselect All', deleteSel: 'Delete', done: 'Done', completed: 'Completed',
           sprint: 'Sprint', sprint15: '15m Sprint', aiStepsBtn: 'AI Steps',
           edit: 'Edit', del: 'Delete', cancel: 'Cancel', save: 'Save Note', ok: 'Confirm',
           dueOver: d => `-${d}D`, dueToday: 'Today', dueTmr: '1D', dueLater: d => `${d}D`,
@@ -9247,14 +9469,14 @@
           searchTitle: 'Search & Tags', searchPh: 'Search title, content, or #tags…', searchRes: 'Results', searchEmpty: 'No matching notes found',
           settingsTitle: 'Settings & API', settingsSub: 'Configure free Gemini API Key, language & local backup.',
           langLabel: 'Language', saveSettings: 'Save Settings', clearKey: 'Clear Key',
-          testSyncModels: 'Verify & Auto-Select', testingSyncModels: 'Verifying & Selecting…',
-          refreshModelsList: '↻ Refresh List', refreshingModels: 'Refreshing…',
-          autoSwitchedModel: (oldM, newM) => `${oldM} failed — auto-switched to ${newM}`,
-          liteModelLabel: 'Fast Utility Model (Voice Calibration / Quick Capture / Steps)',
-          chatModelLabel: 'Deep Intelligence Model (AI Chat / Scientific Planning / Task Picks)',
+          testSyncModels: 'Check Active Models', testingSyncModels: 'Checking…',
+          refreshModelsList: '↻ Refresh Model List', refreshingModels: 'Refreshing…',
+          autoSwitchedModel: (oldM, newM) => `${oldM} unavailable — rotated to ${newM}`,
+          liteModelLabel: 'Fast Utility Model (Quick Capture / Steps / Search Proxy)',
+          chatModelLabel: 'General Text & PDF Chat Model (AI Chat / Schedule / Bus PDF)',
           localSendTitle: 'Quick Save (0 Token)',
           generatedByModel: m => `Generated with ${m}`,
-          modelsSynced: n => `Synced ${n} available Gemini models`,
+          modelsSynced: n => `Cache cleared & synced ${n} valid models`,
           connSuccess: m => `✅ Connected (${m})`,
           needApiKeyToast: 'Add a Gemini API Key in Settings first — saved locally instead',
           aiActive: 'AI Active (0-Token for short tasks)', aiOffline: 'Offline Rule Engine',
@@ -9320,11 +9542,29 @@
           apiKeyConfigured: 'Configured',
           apiKeyUnset: 'Not Set',
           liteModelTitle: 'Fast Utility Model',
-          liteModelDesc: 'Voice Calibration / Quick Capture / Steps',
-          chatModelTitle: 'Deep Intelligence Model',
-          chatModelDesc: 'AI Chat / Scientific Planning / Task Picks',
+          liteModelDesc: 'Quick Capture / Steps / Search Proxy',
+          chatModelTitle: 'Text & PDF Chat Model',
+          chatModelDesc: 'AI Chat / PDF Parsing / Schedule & Bus Import',
           liveModelTitle: 'Live Voice Model',
-          liveModelDesc: 'Gemini Live Real-Time Audio & Screen Share',
+          liveModelDesc: 'Defaults to gemini-live-1 (fallback: gemini-4-live)',
+          transcribeModelTitle: 'Transcribe Model',
+          transcribeModelDesc: 'Dedicated audio & live dictation (kept separate from chat)',
+          flagshipOnlyToggle: 'Latest flagship models only',
+          hideExperimentalToggle: 'Hide experimental / English-only',
+          modelExpEnglishBadge: 'Experimental · English-focused',
+          statusOkLabel: 'Ready',
+          statusRateLimitLabel: sec => sec > 0 ? `Rate Limit ${sec}s` : 'Rate Limit / 429',
+          statusIdleLabel: 'Untested / Standby',
+          statusUnavailableLabel: 'Unavailable',
+          hideModelBtn: 'Hide',
+          restoreHiddenModels: n => `Restore hidden (${n})`,
+          manualModelTitle: 'Manual Model ID',
+          manualModelPh: 'e.g. gemini-live-1, gemini-4-carbon, gemini-transcribe-1',
+          manualModelApply: 'Apply',
+          injectLive1Btn: '+ Add gemini-live-1',
+          manualModelAppliedToast: (role, id) => `✅ Set ${role} model to ${id}`,
+          liveModelSwitchTitle: 'Switch Live Model',
+          liveModelSwitchedToast: m => `🎙️ Switched Live model to ${m}`,
           livePrefDesc: 'Voice selection (Female / Male / Search) & speaking pace',
           liveVoicePaceLabel: 'Voice & Speaking Pace',
           voiceFilterAll: 'All',
@@ -9719,7 +9959,8 @@
         statPin: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M7.5 4h9l-1.2 5.2 2.4 2.8a1 1 0 0 1-.76 1.65H7.06a1 1 0 0 1-.76-1.65l2.4-2.8L7.5 4Z"/></svg>',
         statDone: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 1 1-4.2-7.05"/><path d="m8.8 12.2 2.4 2.4 6.3-6.6"/><path d="M19.5 3.5v2M18.5 4.5h2"/></svg>',
         timer: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9.5 2h5"/></svg>',
-        edit: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+        edit: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+        plus: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>',
         trash: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>',
         wand: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 4 5 5-11 11H4v-5L15 4Z"/><path d="m12 7 5 5"/></svg>',
         bulb: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V18h6v-1.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2Z"/></svg>',
@@ -11918,18 +12159,208 @@
       }
 
       // ==========================================
-      // 4. Dual-Model Gemini API Engine (Status Tracking + Quality-Ranked Auto-Downgrade)
+      // 4. Multi-Tier Gemini API Engine (Strict 4-Tier Classification + 4-State Health + 429 Rotation)
       // ==========================================
-      const DEFAULT_LITE_MODEL = 'gemini-2.5-flash-lite';
-      const DEFAULT_CHAT_MODEL = 'gemini-2.5-pro';
-      const DEFAULT_LIVE_MODEL = 'gemini-2.5-flash-native-audio-preview-12-2025';
-      const DEFAULT_MODEL_LIST = ['gemini-2.5-pro', 'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
-      const EXCLUDED_MODEL_RE = /(embedding|imagen|veo|aqa)/i;
+      const DEFAULT_LITE_MODEL = 'gemini-3.8-flash';
+      const DEFAULT_CHAT_MODEL = 'gemini-4-hydrogen';
+      const DEFAULT_LIVE_MODEL = 'gemini-live-1';
+      const DEFAULT_LIVE_FALLBACK_MODELS = ['gemini-live-1', 'gemini-4-live', 'gemini-3.8-live'];
+      const DEFAULT_TRANSCRIBE_MODEL = 'gemini-transcribe-1';
+      const DEFAULT_TRANSCRIBE_FALLBACK_MODELS = ['gemini-transcribe-1', 'gemini-transcribe-live-1'];
+      const DEFAULT_MODEL_LIST = [
+        'gemini-4-carbon',
+        'gemini-4-neon',
+        'gemini-4-hydrogen',
+        'gemini-3.8-flash',
+        'gemini-3.6-flash',
+        'gemini-3-flash-preview'
+      ];
+
+      // Tier 1 Blacklist: specialized non-chat & deprecated/superseded models hidden from ALL dropdowns
+      const BLACKLIST_MODEL_KEYWORDS_RE = /(robotics|embedding|imagen|nano-banana|flash-image|veo|lyria|tts|decision|aqa|gemma|antigravity|computer-use|deep-research)/i;
+      const DEPRECATED_EXACT_OR_PREFIX_RE = /^(lyria-realtime-exp|gemini-robotics-er-1\.6-preview|gemini-4-argon(?:$|[-_.])|imagen-4(?:$|[-_.])|gemini-3\.5-transcribe(?:$|[-_.])|gemini-1\.0(?:$|[-_.])|gemini-1\.5(?:$|[-_.])|gemini-pro(?:$|[-_.])|gemini-2\.0-flash-thinking(?:$|[-_.]))/i;
+      const EXPERIMENTAL_LIVE_DUPLEX_RE = /duplex/i;
+
       const MODEL_STATUS_STORAGE_KEY = 'mindnote_model_status';
       const MODEL_META_STORAGE_KEY = 'mindnote_cached_model_meta';
+      const MODEL_HIDDEN_STORAGE_KEY = 'mindnote_hidden_models';
+      const MODEL_CUSTOM_STORAGE_KEY = 'mindnote_custom_models';
+      const MODEL_FLAGSHIP_ONLY_KEY = 'mindnote_filter_flagship_only';
+      const MODEL_HIDE_EXP_KEY = 'mindnote_hide_experimental_models';
+      const MODEL_TRANSCRIBE_KEY = 'mindnote_model_transcribe';
       const sanitizeApiKey = k => String(k || '').replace(/\s+/g, '');
       const getStoredGeminiKey = () => sanitizeApiKey(localStorage.getItem('mindnote_gemini_api_key'));
 
+      function isFlagshipOnlyEnabled() {
+        const raw = localStorage.getItem(MODEL_FLAGSHIP_ONLY_KEY);
+        return raw === null ? true : raw !== '0';
+      }
+      function setFlagshipOnlyEnabled(val) {
+        try { localStorage.setItem(MODEL_FLAGSHIP_ONLY_KEY, val ? '1' : '0'); } catch (e) {}
+        if (currentTab === 'settings') renderCurrentView();
+      }
+
+      function isHideExperimentalEnabled() {
+        const raw = localStorage.getItem(MODEL_HIDE_EXP_KEY);
+        return raw === null ? true : raw !== '0';
+      }
+      function setHideExperimentalEnabled(val) {
+        try { localStorage.setItem(MODEL_HIDE_EXP_KEY, val ? '1' : '0'); } catch (e) {}
+        if (typeof syncLiveQuickModelSelect === 'function') syncLiveQuickModelSelect();
+        if (currentTab === 'settings') renderCurrentView();
+      }
+
+      function loadHiddenModelsSet() {
+        try {
+          const raw = localStorage.getItem(MODEL_HIDDEN_STORAGE_KEY);
+          const arr = raw ? JSON.parse(raw) : [];
+          return new Set(Array.isArray(arr) ? arr.map(s => String(s || '').replace(/^models\//i, '').trim()).filter(Boolean) : []);
+        } catch (e) {
+          return new Set();
+        }
+      }
+
+      function saveHiddenModelsSet(setObj) {
+        try { localStorage.setItem(MODEL_HIDDEN_STORAGE_KEY, JSON.stringify([...setObj])); } catch (e) {}
+      }
+
+      function hideGeminiModel(modelId, e) {
+        if (e) { e.preventDefault(); e.stopPropagation(); }
+        const clean = String(modelId || '').replace(/^models\//i, '').trim();
+        if (!clean) return;
+        const hidden = loadHiddenModelsSet();
+        hidden.add(clean);
+        saveHiddenModelsSet(hidden);
+        // If hidden model was currently selected for a role, smoothly rotate to the best remaining model
+        if (localStorage.getItem('mindnote_model_lite') === clean) {
+          const next = pickDefaultLiteModel(getSelectableModels());
+          if (next && next !== clean) saveStoredModelForRole('lite', next);
+        }
+        if (localStorage.getItem('mindnote_model_chat') === clean) {
+          const next = pickDefaultChatModel(getSelectableModels());
+          if (next && next !== clean) saveStoredModelForRole('chat', next);
+        }
+        if (localStorage.getItem('mindnote_model_live') === clean) {
+          const next = pickDefaultLiveModel(getLiveSelectableModels());
+          if (next && next !== clean) saveStoredModelForRole('live', next);
+        }
+        if (localStorage.getItem(MODEL_TRANSCRIBE_KEY) === clean) {
+          const next = pickDefaultTranscribeModel(getTranscribeSelectableModels());
+          if (next && next !== clean) saveStoredModelForRole('transcribe', next);
+        }
+        if (typeof syncLiveQuickModelSelect === 'function') syncLiveQuickModelSelect();
+        if (activeMobileSubpage) openMobileSettingsSubpage(activeMobileSubpage);
+        if (currentTab === 'settings') renderCurrentView();
+      }
+
+      function restoreHiddenGeminiModels() {
+        try { localStorage.removeItem(MODEL_HIDDEN_STORAGE_KEY); } catch (e) {}
+        if (typeof syncLiveQuickModelSelect === 'function') syncLiveQuickModelSelect();
+        if (currentTab === 'settings') renderCurrentView();
+      }
+
+      function loadCustomModelsMap() {
+        try {
+          const raw = localStorage.getItem(MODEL_CUSTOM_STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : {};
+          return {
+            chat: Array.isArray(parsed?.chat) ? parsed.chat.filter(Boolean) : [],
+            lite: Array.isArray(parsed?.lite) ? parsed.lite.filter(Boolean) : [],
+            live: Array.isArray(parsed?.live) ? parsed.live.filter(Boolean) : [],
+            transcribe: Array.isArray(parsed?.transcribe) ? parsed.transcribe.filter(Boolean) : []
+          };
+        } catch (e) {
+          return { chat: [], lite: [], live: [], transcribe: [] };
+        }
+      }
+
+      function saveCustomModelForRole(role, modelId) {
+        const clean = String(modelId || '').replace(/^models\//i, '').trim();
+        if (!/^[a-zA-Z0-9._-]{3,120}$/.test(clean)) return false;
+        const map = loadCustomModelsMap();
+        const bucket = (role === 'live' || role === 'transcribe' || role === 'lite') ? role : 'chat';
+        if (!map[bucket].includes(clean)) map[bucket].unshift(clean);
+        if (bucket === 'chat' && !map.lite.includes(clean)) map.lite.unshift(clean);
+        if (bucket === 'lite' && !map.chat.includes(clean)) map.chat.unshift(clean);
+        try { localStorage.setItem(MODEL_CUSTOM_STORAGE_KEY, JSON.stringify(map)); } catch (e) {}
+        const hidden = loadHiddenModelsSet();
+        if (hidden.has(clean)) {
+          hidden.delete(clean);
+          saveHiddenModelsSet(hidden);
+        }
+        // Clear any stale unavailable mark so manually specified model starts clean in standby
+        clearSingleModelStatus(clean);
+        return true;
+      }
+
+      // ==========================================
+      // Strict 4-Tier Model Classifier: classifyGeminiModel(modelObj)
+      // Returns: { id, category: 'ignore'|'live'|'transcribe'|'chat', methods, isExperimental, experimentalNote, reason }
+      // ==========================================
+      function classifyGeminiModel(modelObj) {
+        const isObj = Boolean(modelObj && typeof modelObj === 'object');
+        const rawId = isObj ? (modelObj.name || modelObj.id || '') : String(modelObj || '');
+        const id = String(rawId || '').replace(/^models\//i, '').trim();
+        const methods = isObj && Array.isArray(modelObj.supportedGenerationMethods)
+          ? modelObj.supportedGenerationMethods
+          : (isObj && Array.isArray(modelObj.methods) ? modelObj.methods : null);
+
+        if (!/^[a-zA-Z0-9._-]{3,120}$/.test(id)) {
+          return { id, category: 'ignore', methods: methods || [], isExperimental: false, experimentalNote: '', reason: 'invalid_id' };
+        }
+
+        // Tier 1: Hard Blacklist — non-chat specialized models & deprecated/superseded IDs
+        if (BLACKLIST_MODEL_KEYWORDS_RE.test(id) || DEPRECATED_EXACT_OR_PREFIX_RE.test(id)) {
+          return { id, category: 'ignore', methods: methods || [], isExperimental: false, experimentalNote: '', reason: 'blacklisted_or_deprecated' };
+        }
+
+        const lower = id.toLowerCase();
+
+        // Tier 3: Dedicated Transcribe models (never mixed into Chat/Lite/Live)
+        if (lower.includes('transcribe')) {
+          return {
+            id,
+            category: 'transcribe',
+            methods: methods || ['generateContent'],
+            isExperimental: /exp/i.test(lower),
+            experimentalNote: '',
+            reason: 'transcribe'
+          };
+        }
+
+        // Tier 2: Dedicated Live Voice models (contains 'live' without 'transcribe', or native-audio bidi-only)
+        const hasBidi = Array.isArray(methods) && methods.includes('bidiGenerateContent');
+        const hasRest = Array.isArray(methods) && methods.includes('generateContent');
+        if (lower.includes('live') || /native-audio/i.test(lower) || (hasBidi && !hasRest)) {
+          const isDuplex = EXPERIMENTAL_LIVE_DUPLEX_RE.test(lower);
+          const isExp = isDuplex || /(?:^|[-_.])exp(?:$|[-_.])/i.test(lower) || /live-translate/i.test(lower);
+          return {
+            id,
+            category: 'live',
+            methods: methods || ['bidiGenerateContent'],
+            isExperimental: isExp,
+            experimentalNote: isDuplex ? 'experimental_english' : '',
+            reason: 'live'
+          };
+        }
+
+        // Tier 4: General Text & PDF Chat models (must support generateContent when methods metadata is available)
+        if (Array.isArray(methods) && !hasRest) {
+          return { id, category: 'ignore', methods, isExperimental: false, experimentalNote: '', reason: 'no_generate_content' };
+        }
+
+        return {
+          id,
+          category: 'chat',
+          methods: methods || ['generateContent'],
+          isExperimental: /(?:^|[-_.])exp(?:$|[-_.])/i.test(lower),
+          experimentalNote: '',
+          reason: 'chat'
+        };
+      }
+
+      // 4-State Model Health Store:
+      // 'ok' (🟢 200) | 'rate_limit' (🟡 429 + cooldown retryAt) | 'idle' (⚪ untested/standby) | 'unavailable' (🔴 404/403/deprecated)
       function loadModelStatusMap() {
         try {
           const raw = localStorage.getItem(MODEL_STATUS_STORAGE_KEY);
@@ -11940,19 +12371,135 @@
         }
       }
 
-      function getModelStatus(modelId) {
-        const map = loadModelStatusMap();
-        const entry = map[modelId];
-        if (!entry || typeof entry !== 'object') return { status: 'unknown', code: '' };
-        return { status: entry.status === 'ok' ? 'ok' : entry.status === 'error' ? 'error' : 'unknown', code: String(entry.code || '') };
-      }
-
-      function recordModelStatus(modelId, status, code = '') {
+      function clearSingleModelStatus(modelId) {
         if (!modelId) return;
         try {
           const map = loadModelStatusMap();
-          map[modelId] = { status, code: status === 'error' ? String(code || '') : '', updatedAt: Date.now() };
+          if (map[modelId]) {
+            delete map[modelId];
+            localStorage.setItem(MODEL_STATUS_STORAGE_KEY, JSON.stringify(map));
+          }
+        } catch (e) {}
+      }
+
+      function parseRetryCooldownSec(errMsg = '', defaultSec = 60) {
+        const s = String(errMsg || '');
+        const m = s.match(/retry\s*(?:in|after)?\s*(\d+(?:\.\d+)?)\s*s/i) || s.match(/(\d+)\s*seconds?/i);
+        if (m) {
+          const n = Math.ceil(parseFloat(m[1]));
+          if (Number.isFinite(n) && n >= 5 && n <= 600) return n;
+        }
+        return defaultSec;
+      }
+
+      function getModelStatus(modelId) {
+        const map = loadModelStatusMap();
+        const entry = map[modelId];
+        if (!entry || typeof entry !== 'object') {
+          return { status: 'idle', code: '', retryAt: 0, cooldownSec: 0 };
+        }
+        const rawStatus = entry.status;
+        if (rawStatus === 'ok') {
+          return { status: 'ok', code: '200', retryAt: 0, cooldownSec: 0 };
+        }
+        if (rawStatus === 'rate_limit') {
+          const retryAt = Number(entry.retryAt) || 0;
+          const remainMs = retryAt - Date.now();
+          if (retryAt > 0 && remainMs <= 0) {
+            return { status: 'idle', code: '', retryAt: 0, cooldownSec: 0 };
+          }
+          return {
+            status: 'rate_limit',
+            code: String(entry.code || '429'),
+            retryAt,
+            cooldownSec: remainMs > 0 ? Math.ceil(remainMs / 1000) : 0
+          };
+        }
+        if (rawStatus === 'unavailable' || rawStatus === 'error') {
+          // Migrate legacy 'error' with code 429 cleanly to rate_limit / idle
+          if (String(entry.code || '') === '429') {
+            return { status: 'idle', code: '', retryAt: 0, cooldownSec: 0 };
+          }
+          return { status: 'unavailable', code: String(entry.code || '404'), retryAt: 0, cooldownSec: 0 };
+        }
+        return { status: 'idle', code: '', retryAt: 0, cooldownSec: 0 };
+      }
+
+      let modelCooldownTickTimer = 0;
+      function scheduleModelCooldownTicker() {
+        if (modelCooldownTickTimer) return;
+        modelCooldownTickTimer = setInterval(() => {
+          const map = loadModelStatusMap();
+          const now = Date.now();
+          let hasActiveCooldown = false;
+          for (const k of Object.keys(map)) {
+            if (map[k]?.status === 'rate_limit' && Number(map[k]?.retryAt) > now) {
+              hasActiveCooldown = true;
+              break;
+            }
+          }
+          if (!hasActiveCooldown) {
+            clearInterval(modelCooldownTickTimer);
+            modelCooldownTickTimer = 0;
+          }
+          if (currentTab === 'settings') {
+            document.querySelectorAll('[data-model-cooldown-id]').forEach(el => {
+              const mid = el.dataset.modelCooldownId;
+              const st = getModelStatus(mid);
+              if (st.status === 'rate_limit') {
+                el.textContent = t('statusRateLimitLabel')(st.cooldownSec);
+              } else {
+                el.className = 'status-pill idle';
+                el.textContent = t('statusIdleLabel');
+                delete el.dataset.modelCooldownId;
+              }
+            });
+          }
+        }, 1000);
+      }
+
+      function recordModelStatus(modelId, statusOrHttp, code = '', errMsg = '') {
+        if (!modelId) return;
+        let normalized = 'idle';
+        let finalCode = String(code || '').trim();
+        let retryAt = 0;
+
+        if (statusOrHttp === 'ok' || statusOrHttp === 200) {
+          normalized = 'ok';
+          finalCode = '200';
+        } else if (statusOrHttp === 'rate_limit' || statusOrHttp === 429 || finalCode === '429') {
+          normalized = 'rate_limit';
+          finalCode = '429';
+          retryAt = Date.now() + parseRetryCooldownSec(errMsg, 60) * 1000;
+        } else if (statusOrHttp === 'unavailable' || [403, 404, 410].includes(Number(statusOrHttp)) || ['403', '404', '410'].includes(finalCode)) {
+          normalized = 'unavailable';
+          finalCode = finalCode || String(statusOrHttp || '404');
+        } else if (statusOrHttp === 'error') {
+          const numCode = Number(finalCode);
+          if (numCode === 429) {
+            normalized = 'rate_limit';
+            retryAt = Date.now() + parseRetryCooldownSec(errMsg, 60) * 1000;
+          } else if ([403, 404, 410].includes(numCode) || /not found|deprecated|permission|disabled/i.test(errMsg)) {
+            normalized = 'unavailable';
+            finalCode = finalCode || '404';
+          } else if ([500, 503].includes(numCode) || /timeout|net|overloaded|quota/i.test(finalCode + ' ' + errMsg)) {
+            normalized = 'rate_limit';
+            finalCode = finalCode || '503';
+            retryAt = Date.now() + 30 * 1000;
+          } else {
+            normalized = 'unavailable';
+            finalCode = finalCode || 'ERR';
+          }
+        } else {
+          normalized = 'idle';
+          finalCode = '';
+        }
+
+        try {
+          const map = loadModelStatusMap();
+          map[modelId] = { status: normalized, code: finalCode, retryAt, updatedAt: Date.now() };
           localStorage.setItem(MODEL_STATUS_STORAGE_KEY, JSON.stringify(map));
+          if (normalized === 'rate_limit') scheduleModelCooldownTicker();
         } catch (e) {}
       }
 
@@ -11970,60 +12517,80 @@
         try { localStorage.setItem(MODEL_META_STORAGE_KEY, JSON.stringify(metaMap || {})); } catch (e) {}
       }
 
-      function isCleanGeminiModel(name) {
-        const n = String(name || '').replace(/^models\//, '').trim();
-        if (!/^[a-zA-Z0-9._-]{4,100}$/.test(n)) return false;
-        if (EXCLUDED_MODEL_RE.test(n)) return false;
-        return true;
+      function isCleanGeminiModel(name, metaMap = null) {
+        const id = String(name || '').replace(/^models\//i, '').trim();
+        if (!id) return false;
+        const meta = metaMap ? metaMap[id] : null;
+        const cls = classifyGeminiModel(meta ? { name: id, supportedGenerationMethods: meta.methods } : id);
+        return cls.category !== 'ignore';
       }
 
       function modelSupportsMethod(modelId, method, metaMap = loadModelMetaMap()) {
         const meta = metaMap[modelId];
-        if (meta && Array.isArray(meta.methods)) return meta.methods.includes(method);
-        if (method === 'bidiGenerateContent') return /(live|native-audio)/i.test(String(modelId || ''));
-        return !/(live|native-audio)/i.test(String(modelId || ''));
+        if (meta && Array.isArray(meta.methods) && meta.methods.length) return meta.methods.includes(method);
+        const cls = classifyGeminiModel(modelId);
+        if (method === 'bidiGenerateContent') return cls.category === 'live' || /transcribe-live/i.test(String(modelId || ''));
+        return cls.category === 'chat' || (cls.category === 'transcribe' && !/live/i.test(String(modelId || '')));
       }
 
       function isNativeLiveModel(modelId, metaMap = loadModelMetaMap()) {
-        return modelSupportsMethod(modelId, 'bidiGenerateContent', metaMap);
+        return modelSupportsMethod(modelId, 'bidiGenerateContent', metaMap) || classifyGeminiModel(modelId).category === 'live';
       }
 
       function rankModelQuality(modelId, mode = 'lite', metaMap = loadModelMetaMap()) {
         const s = String(modelId || '').toLowerCase();
-        const verMatch = s.match(/(?:gemini|gemma)-(\d+(?:\.\d+)?)/i);
+        const verMatch = s.match(/gemini-(\d+(?:\.\d+)?)/i);
         const ver = verMatch ? parseFloat(verMatch[1]) : 0;
-        const stableBonus = /preview|rc|exp/i.test(s) ? 0 : 15;
-        const isGemini = /^gemini-/i.test(s) ? 500 : 0;
+        const stableBonus = /preview|rc|exp/i.test(s) ? 0 : 20;
 
         if (mode === 'live') {
+          if (s === 'gemini-live-1') return 12000;
+          if (s === 'gemini-4-live') return 11000;
+          if (s === 'gemini-3.8-live') return 10200;
+          if (/duplex/i.test(s)) return 4000;
+          if (/live-translate/i.test(s)) return 3500;
           const hasBidi = modelSupportsMethod(modelId, 'bidiGenerateContent', metaMap);
-          let tier = 1000;
-          if (hasBidi && /native-audio|live/i.test(s)) tier = 7000;
-          else if (hasBidi) tier = 6000;
-          else if (/native-audio|live/i.test(s)) tier = 5500;
-          else if (/flash/i.test(s) && !/lite/i.test(s)) tier = 3000;
-          else if (/lite/i.test(s)) tier = 2000;
-          return tier + isGemini + ver * 100 + stableBonus;
+          let tier = hasBidi ? 7500 : 6000;
+          if (/live/i.test(s)) tier += 1200;
+          if (/native-audio/i.test(s)) tier += 600;
+          return tier + ver * 120 + stableBonus;
+        }
+
+        if (mode === 'transcribe') {
+          if (s === 'gemini-transcribe-1') return 12000;
+          if (s === 'gemini-transcribe-live-1') return 11000;
+          return 7000 + ver * 120 + stableBonus;
         }
 
         if (mode === 'chat') {
-          let tier = 1500;
-          if (/ultra/i.test(s)) tier = 6000;
-          else if (/(?:^|[-_.])pro(?:$|[-_.])/i.test(s)) tier = 5000;
-          else if (/hydrogen|neon/i.test(s)) tier = 4000;
-          else if (/flash/i.test(s) && !/lite/i.test(s)) tier = 2500;
-          else if (/lite/i.test(s)) tier = 1200;
-          if (/tts|audio|live|translate/i.test(s)) tier -= 1200;
-          return tier + isGemini + ver * 100 + stableBonus;
+          if (s === 'gemini-4-carbon') return 12000;
+          if (s === 'gemini-4-neon') return 11500;
+          if (s === 'gemini-4-hydrogen') return 11000;
+          if (s === 'gemini-3.8-flash') return 10200;
+          if (s === 'gemini-3.6-flash') return 9800;
+          if (s === 'gemini-3-flash-preview') return 9400;
+          let tier = 2500;
+          if (/carbon|ultra/i.test(s)) tier = 8000;
+          else if (/neon|(?:^|[-_.])pro(?:$|[-_.])/i.test(s)) tier = 7000;
+          else if (/hydrogen/i.test(s)) tier = 6500;
+          else if (/flash/i.test(s) && !/lite/i.test(s)) tier = 5000;
+          else if (/lite/i.test(s)) tier = 3500;
+          return tier + ver * 250 + stableBonus;
         }
 
-        // mode === 'lite': flash-lite > lite > flash (newer version first) > others
-        let tier = 1000;
-        if (/flash-lite/i.test(s)) tier = 5000;
-        else if (/lite/i.test(s)) tier = 4000;
-        else if (/flash/i.test(s)) tier = 3000;
-        if (/tts|audio|live|translate/i.test(s)) tier -= 1200;
-        return tier + isGemini + ver * 100 + stableBonus;
+        // mode === 'lite'
+        if (s === 'gemini-3.5-flash-lite') return 11500;
+        if (s === 'gemini-4-hydrogen') return 11000;
+        if (s === 'gemini-3.8-flash') return 10600;
+        if (s === 'gemini-3.6-flash') return 10100;
+        if (s === 'gemini-3-flash-preview') return 9700;
+        let tier = 2000;
+        if (/flash-lite/i.test(s)) tier = 7000;
+        else if (/hydrogen/i.test(s)) tier = 6500;
+        else if (/lite/i.test(s)) tier = 6000;
+        else if (/flash/i.test(s)) tier = 5200;
+        else if (/neon|(?:^|[-_.])pro(?:$|[-_.])/i.test(s)) tier = 3800;
+        return tier + ver * 220 + stableBonus;
       }
 
       function sortModelsForRole(list, mode = 'chat', metaMap = loadModelMetaMap()) {
@@ -12042,8 +12609,13 @@
         try {
           const raw = localStorage.getItem('mindnote_cached_models');
           const parsed = raw ? JSON.parse(raw) : [];
+          const meta = loadModelMetaMap();
           if (Array.isArray(parsed) && parsed.length) {
-            return sortCleanModels(parsed.map(m => String(m || '').replace(/^models\//, '').trim()).filter(isCleanGeminiModel));
+            return sortCleanModels(
+              parsed
+                .map(m => String(m || '').replace(/^models\//i, '').trim())
+                .filter(id => isCleanGeminiModel(id, meta))
+            );
           }
         } catch (e) {}
         return [];
@@ -12051,23 +12623,126 @@
 
       function getAllCachedModels() {
         const cached = getCachedGeminiModels();
-        return cached.length ? cached : [...DEFAULT_MODEL_LIST];
+        return cached.length ? cached : [...DEFAULT_MODEL_LIST, ...DEFAULT_LIVE_FALLBACK_MODELS, ...DEFAULT_TRANSCRIBE_FALLBACK_MODELS];
       }
 
-      function getSelectableModels() {
-        const all = getAllCachedModels();
-        const meta = loadModelMetaMap();
-        const rest = all.filter(m => modelSupportsMethod(m, 'generateContent', meta));
-        return rest.length ? rest : all;
+      // Collapse older 2.x models and duplicate -latest / -001 / dated preview aliases when Flagship-Only toggle is ON
+      function filterFlagshipChatModels(list, pinnedIds = []) {
+        if (!Array.isArray(list) || !list.length) return [];
+        const pinnedSet = new Set(pinnedIds.filter(Boolean));
+        const hasGen3Or4 = list.some(m => /^gemini-[3-9](?:\.\d+)?-/i.test(m));
+
+        // 1. Remove older 2.x/1.x when 3.x/4.x models exist (unless pinned/currently selected)
+        let working = hasGen3Or4
+          ? list.filter(m => pinnedSet.has(m) || !/^gemini-[12](?:\.\d+)?-/i.test(m))
+          : [...list];
+
+        // 2. Collapse redundant aliases (-latest, -001, -002, dated -preview-XX-XXXX) if canonical base or newer sibling exists
+        const lowerSet = new Set(working.map(m => m.toLowerCase()));
+        working = working.filter(m => {
+          if (pinnedSet.has(m)) return true;
+          const lower = m.toLowerCase();
+          if (/-latest$/i.test(lower)) {
+            const base = lower.replace(/-latest$/i, '');
+            if (lowerSet.has(base) || working.some(x => x.toLowerCase().startsWith(base + '-'))) return false;
+          }
+          if (/-(?:001|002|003)$/i.test(lower)) {
+            const base = lower.replace(/-(?:001|002|003)$/i, '');
+            if (lowerSet.has(base)) return false;
+          }
+          if (/-preview-\d{2}-\d{2,4}$/i.test(lower)) {
+            const basePreview = lower.replace(/-\d{2}-\d{2,4}$/i, '');
+            const baseStable = basePreview.replace(/-preview$/i, '');
+            if (lowerSet.has(baseStable) || lowerSet.has(basePreview)) return false;
+          }
+          return true;
+        });
+
+        // 3. Keep crisp flagship set (up to 6 top-ranked models, always preserving pinned IDs)
+        const ranked = sortModelsForRole(working, 'chat');
+        const out = [];
+        for (const m of ranked) {
+          if (out.length < 6 || pinnedSet.has(m)) out.push(m);
+        }
+        return out.length ? out : list.slice(0, 6);
       }
 
-      function getLiveSelectableModels() {
+      function getSelectableModels(opts = {}) {
         const all = getAllCachedModels();
         const meta = loadModelMetaMap();
-        const nativeLive = all.filter(m => modelSupportsMethod(m, 'bidiGenerateContent', meta) || /(live|native-audio)/i.test(m));
-        const fastRest = all.filter(m => modelSupportsMethod(m, 'generateContent', meta) && !nativeLive.includes(m));
-        const combined = [...nativeLive, ...fastRest];
-        return sortModelsForRole(combined.length ? combined : all, 'live', meta);
+        const hidden = loadHiddenModelsSet();
+        const custom = loadCustomModelsMap();
+        const includeHidden = Boolean(opts?.includeHidden);
+        const rawOnly = Boolean(opts?.ignoreFlagshipFilter);
+
+        const chatFromCache = all.filter(m => {
+          const cls = classifyGeminiModel(meta[m] ? { name: m, supportedGenerationMethods: meta[m].methods } : m);
+          if (cls.category !== 'chat') return false;
+          if (!includeHidden && hidden.has(m)) return false;
+          if (isHideExperimentalEnabled() && cls.isExperimental) return false;
+          return true;
+        });
+
+        const customChat = [...custom.chat, ...custom.lite].filter(m => {
+          const cls = classifyGeminiModel(m);
+          return cls.category === 'chat' && (includeHidden || !hidden.has(m));
+        });
+
+        const merged = sortModelsForRole([...chatFromCache, ...customChat], 'chat', meta);
+        const base = merged.length ? merged : DEFAULT_MODEL_LIST.filter(m => includeHidden || !hidden.has(m));
+        if (!rawOnly && isFlagshipOnlyEnabled()) {
+          const pinned = [
+            localStorage.getItem('mindnote_model_chat') || '',
+            localStorage.getItem('mindnote_model_lite') || '',
+            ...customChat
+          ].filter(Boolean);
+          return filterFlagshipChatModels(base, pinned);
+        }
+        return base;
+      }
+
+      function getLiveSelectableModels(opts = {}) {
+        const all = getAllCachedModels();
+        const meta = loadModelMetaMap();
+        const hidden = loadHiddenModelsSet();
+        const custom = loadCustomModelsMap();
+        const includeHidden = Boolean(opts?.includeHidden);
+        const hideExp = !opts?.includeExperimental && isHideExperimentalEnabled();
+
+        const liveFromCache = all.filter(m => {
+          const cls = classifyGeminiModel(meta[m] ? { name: m, supportedGenerationMethods: meta[m].methods } : m);
+          if (cls.category !== 'live') return false;
+          if (!includeHidden && hidden.has(m)) return false;
+          if (hideExp && cls.isExperimental) return false;
+          return true;
+        });
+
+        // Always keep gemini-live-1 (default) and gemini-4-live (fallback) selectable unless explicitly hidden by user
+        const guaranteedDefaults = ['gemini-live-1', 'gemini-4-live'].filter(m => includeHidden || !hidden.has(m));
+        const customLive = custom.live.filter(m => includeHidden || !hidden.has(m));
+
+        const combined = [...guaranteedDefaults, ...liveFromCache, ...customLive];
+        return sortModelsForRole(combined.length ? combined : DEFAULT_LIVE_FALLBACK_MODELS, 'live', meta);
+      }
+
+      function getTranscribeSelectableModels(opts = {}) {
+        const all = getAllCachedModels();
+        const meta = loadModelMetaMap();
+        const hidden = loadHiddenModelsSet();
+        const custom = loadCustomModelsMap();
+        const includeHidden = Boolean(opts?.includeHidden);
+
+        const fromCache = all.filter(m => {
+          const cls = classifyGeminiModel(meta[m] ? { name: m, supportedGenerationMethods: meta[m].methods } : m);
+          if (cls.category !== 'transcribe') return false;
+          if (!includeHidden && hidden.has(m)) return false;
+          return true;
+        });
+
+        const guaranteed = DEFAULT_TRANSCRIBE_FALLBACK_MODELS.filter(m => includeHidden || !hidden.has(m));
+        const customTr = custom.transcribe.filter(m => includeHidden || !hidden.has(m));
+        const combined = [...guaranteed, ...fromCache, ...customTr];
+        return sortModelsForRole(combined.length ? combined : DEFAULT_TRANSCRIBE_FALLBACK_MODELS, 'transcribe', meta);
       }
 
       function pickDefaultLiteModel(list) {
@@ -12081,37 +12756,55 @@
       }
 
       function pickDefaultLiveModel(list, metaMap = loadModelMetaMap()) {
-        if (!Array.isArray(list) || !list.length) return DEFAULT_MODEL_LIST[1] || DEFAULT_LIVE_MODEL;
-        return sortModelsForRole(list, 'live', metaMap)[0] || list[0];
+        if (!Array.isArray(list) || !list.length) return DEFAULT_LIVE_MODEL;
+        return sortModelsForRole(list, 'live', metaMap)[0] || DEFAULT_LIVE_MODEL;
+      }
+
+      function pickDefaultTranscribeModel(list, metaMap = loadModelMetaMap()) {
+        if (!Array.isArray(list) || !list.length) return DEFAULT_TRANSCRIBE_MODEL;
+        return sortModelsForRole(list, 'transcribe', metaMap)[0] || DEFAULT_TRANSCRIBE_MODEL;
       }
 
       function getStoredLiteModel() {
-        const raw = (localStorage.getItem('mindnote_model_lite') || '').replace(/^models\//, '').trim();
-        if (isCleanGeminiModel(raw)) return raw;
+        const raw = (localStorage.getItem('mindnote_model_lite') || '').replace(/^models\//i, '').trim();
+        const cls = classifyGeminiModel(raw);
+        if (raw && cls.category === 'chat') return raw;
         const fallback = pickDefaultLiteModel(getSelectableModels());
         localStorage.setItem('mindnote_model_lite', fallback);
         return fallback;
       }
 
       function getStoredChatModel() {
-        const raw = (localStorage.getItem('mindnote_model_chat') || '').replace(/^models\//, '').trim();
-        if (isCleanGeminiModel(raw)) return raw;
+        const raw = (localStorage.getItem('mindnote_model_chat') || '').replace(/^models\//i, '').trim();
+        const cls = classifyGeminiModel(raw);
+        if (raw && cls.category === 'chat') return raw;
         const fallback = pickDefaultChatModel(getSelectableModels());
         localStorage.setItem('mindnote_model_chat', fallback);
         return fallback;
       }
 
       function getStoredLiveModel() {
-        const raw = (localStorage.getItem('mindnote_model_live') || '').replace(/^models\//, '').trim();
-        if (isCleanGeminiModel(raw)) return raw;
+        const raw = (localStorage.getItem('mindnote_model_live') || '').replace(/^models\//i, '').trim();
+        const cls = classifyGeminiModel(raw);
+        if (raw && cls.category === 'live') return raw;
         const fallback = pickDefaultLiveModel(getLiveSelectableModels());
         localStorage.setItem('mindnote_model_live', fallback);
+        return fallback;
+      }
+
+      function getStoredTranscribeModel() {
+        const raw = (localStorage.getItem(MODEL_TRANSCRIBE_KEY) || '').replace(/^models\//i, '').trim();
+        const cls = classifyGeminiModel(raw);
+        if (raw && cls.category === 'transcribe') return raw;
+        const fallback = pickDefaultTranscribeModel(getTranscribeSelectableModels());
+        localStorage.setItem(MODEL_TRANSCRIBE_KEY, fallback);
         return fallback;
       }
 
       function getStoredModel(role = 'lite') {
         if (role === 'chat') return getStoredChatModel();
         if (role === 'live') return getStoredLiveModel();
+        if (role === 'transcribe') return getStoredTranscribeModel();
         return getStoredLiteModel();
       }
 
@@ -12124,7 +12817,7 @@
           .trim();
         if (!clean) return '';
         clean = clean.replace(/\b([a-z])/g, (m) => m.toUpperCase());
-        if (!/^Gemini\b/i.test(clean) && !/^Gemma\b/i.test(clean)) {
+        if (!/^Gemini\b/i.test(clean)) {
           clean = 'Gemini ' + clean;
         }
         return clean;
@@ -12155,23 +12848,42 @@
         badge.title = rawModel;
       }
 
-      function saveStoredModelForRole(role, modelId) {
-        if (!isCleanGeminiModel(modelId)) return;
-        const key = role === 'chat' ? 'mindnote_model_chat' : role === 'live' ? 'mindnote_model_live' : 'mindnote_model_lite';
-        localStorage.setItem(key, modelId);
+      function saveStoredModelForRole(role, modelId, allowCustom = false) {
+        const clean = String(modelId || '').replace(/^models\//i, '').trim();
+        if (!clean) return;
+        const cls = classifyGeminiModel(clean);
+        if (!allowCustom && cls.category === 'ignore') return;
+        const key = role === 'chat'
+          ? 'mindnote_model_chat'
+          : role === 'live'
+            ? 'mindnote_model_live'
+            : role === 'transcribe'
+              ? MODEL_TRANSCRIBE_KEY
+              : 'mindnote_model_lite';
+        localStorage.setItem(key, clean);
         if (role === 'chat') {
-          updateChatHeaderModelLabel(modelId);
+          updateChatHeaderModelLabel(clean);
         }
-        if (role === 'live' && $('geminiLiveModelInput')) {
-          $('geminiLiveModelInput').value = modelId;
+        if (role === 'live') {
+          if ($('geminiLiveModelInput')) $('geminiLiveModelInput').value = clean;
+          if (typeof syncLiveQuickModelSelect === 'function') syncLiveQuickModelSelect();
         }
       }
 
-      async function fetchCleanGeminiModels(apiKey, { silent = true, preferredLite = '', preferredChat = '', preferredLive = '' } = {}) {
+      async function fetchCleanGeminiModels(apiKey, { silent = true, preferredLite = '', preferredChat = '', preferredLive = '', preferredTranscribe = '', forceClearCache = false } = {}) {
         const key = sanitizeApiKey(apiKey);
         if (!key) return { ok: false, error: 'Missing API Key', models: [] };
 
-        const collected = [];
+        if (forceClearCache) {
+          try {
+            localStorage.removeItem('mindnote_cached_models');
+            localStorage.removeItem(MODEL_META_STORAGE_KEY);
+          } catch (e) {}
+        }
+
+        const collectedChat = [];
+        const collectedLive = [];
+        const collectedTranscribe = [];
         const metaMap = {};
         let pageToken = '';
         let pageCount = 0;
@@ -12203,20 +12915,47 @@
 
             const rawModels = Array.isArray(data.models) ? data.models : [];
             for (const m of rawModels) {
-              const methods = Array.isArray(m.supportedGenerationMethods) ? m.supportedGenerationMethods : [];
-              const hasRest = methods.includes('generateContent');
-              const hasBidi = methods.includes('bidiGenerateContent');
-              if (!hasRest && !hasBidi) continue;
-              const id = String(m.name || '').replace(/^models\//, '').trim();
-              if (!isCleanGeminiModel(id)) continue;
-              collected.push(id);
-              metaMap[id] = { methods };
+              const cls = classifyGeminiModel(m);
+              if (cls.category === 'ignore') continue;
+              metaMap[cls.id] = {
+                methods: cls.methods,
+                category: cls.category,
+                isExperimental: cls.isExperimental,
+                experimentalNote: cls.experimentalNote,
+                displayName: String(m.displayName || '')
+              };
+              if (cls.category === 'live') collectedLive.push(cls.id);
+              else if (cls.category === 'transcribe') collectedTranscribe.push(cls.id);
+              else if (cls.category === 'chat') collectedChat.push(cls.id);
             }
             pageToken = typeof data.nextPageToken === 'string' ? data.nextPageToken : '';
           } while (pageToken && pageCount < 12);
 
-          const allClean = sortModelsForRole(collected, 'chat', metaMap);
-          if (!allClean.length) {
+          // Ensure default next-gen Live & Transcribe entries have metadata even if v1beta/models rollout lags
+          for (const defLive of ['gemini-live-1', 'gemini-4-live']) {
+            if (!metaMap[defLive]) {
+              metaMap[defLive] = { methods: ['bidiGenerateContent'], category: 'live', isExperimental: false, experimentalNote: '', displayName: defLive };
+            }
+          }
+          for (const defTr of DEFAULT_TRANSCRIBE_FALLBACK_MODELS) {
+            if (!metaMap[defTr]) {
+              metaMap[defTr] = {
+                methods: defTr.includes('live') ? ['bidiGenerateContent'] : ['generateContent'],
+                category: 'transcribe',
+                isExperimental: false,
+                experimentalNote: '',
+                displayName: defTr
+              };
+            }
+          }
+
+          const allClean = [...new Set([
+            ...sortModelsForRole(collectedChat, 'chat', metaMap),
+            ...sortModelsForRole([...collectedLive, 'gemini-live-1', 'gemini-4-live'], 'live', metaMap),
+            ...sortModelsForRole([...collectedTranscribe, ...DEFAULT_TRANSCRIBE_FALLBACK_MODELS], 'transcribe', metaMap)
+          ])];
+
+          if (!collectedChat.length && !collectedLive.length) {
             const errMsg = 'No compatible Gemini models found';
             if (!silent) showToast('⚠️ Gemini API 提示: ' + errMsg, 'api');
             return { ok: false, error: errMsg, models: [] };
@@ -12225,25 +12964,44 @@
           localStorage.setItem('mindnote_cached_models', JSON.stringify(allClean));
           saveModelMetaMap(metaMap);
 
-          const restList = allClean.filter(m => modelSupportsMethod(m, 'generateContent', metaMap));
-          const usableRest = restList.length ? restList : allClean;
+          const restList = getSelectableModels({ ignoreFlagshipFilter: true });
           const liveList = getLiveSelectableModels();
+          const transcribeList = getTranscribeSelectableModels();
 
-          const savedLite = String(preferredLite || localStorage.getItem('mindnote_model_lite') || '').replace(/^models\//, '').trim();
-          const savedChat = String(preferredChat || localStorage.getItem('mindnote_model_chat') || '').replace(/^models\//, '').trim();
-          const savedLive = String(preferredLive || localStorage.getItem('mindnote_model_live') || '').replace(/^models\//, '').trim();
+          const savedLite = String(preferredLite || localStorage.getItem('mindnote_model_lite') || '').replace(/^models\//i, '').trim();
+          const savedChat = String(preferredChat || localStorage.getItem('mindnote_model_chat') || '').replace(/^models\//i, '').trim();
+          const savedLive = String(preferredLive || localStorage.getItem('mindnote_model_live') || '').replace(/^models\//i, '').trim();
+          const savedTranscribe = String(preferredTranscribe || localStorage.getItem(MODEL_TRANSCRIBE_KEY) || '').replace(/^models\//i, '').trim();
 
-          const liteModel = usableRest.includes(savedLite) ? savedLite : pickDefaultLiteModel(usableRest);
-          const chatModel = usableRest.includes(savedChat) ? savedChat : pickDefaultChatModel(usableRest);
-          const liveModel = liveList.includes(savedLive) ? savedLive : pickDefaultLiveModel(liveList, metaMap);
+          const liteModel = (savedLite && classifyGeminiModel(savedLite).category === 'chat' && restList.includes(savedLite))
+            ? savedLite : pickDefaultLiteModel(restList);
+          const chatModel = (savedChat && classifyGeminiModel(savedChat).category === 'chat' && restList.includes(savedChat))
+            ? savedChat : pickDefaultChatModel(restList);
+          const liveModel = (savedLive && classifyGeminiModel(savedLive).category === 'live' && liveList.includes(savedLive))
+            ? savedLive : pickDefaultLiveModel(liveList, metaMap);
+          const transcribeModel = (savedTranscribe && classifyGeminiModel(savedTranscribe).category === 'transcribe' && transcribeList.includes(savedTranscribe))
+            ? savedTranscribe : pickDefaultTranscribeModel(transcribeList, metaMap);
 
           localStorage.setItem('mindnote_model_lite', liteModel);
           localStorage.setItem('mindnote_model_chat', chatModel);
           localStorage.setItem('mindnote_model_live', liveModel);
+          localStorage.setItem(MODEL_TRANSCRIBE_KEY, transcribeModel);
 
+          if (typeof syncLiveQuickModelSelect === 'function') syncLiveQuickModelSelect();
           if (currentTab === 'settings') renderCurrentView();
           renderChatDrawer();
-          return { ok: true, models: allClean, restModels: usableRest, liveModels: liveList, metaMap, liteModel, chatModel, liveModel };
+          return {
+            ok: true,
+            models: allClean,
+            restModels: restList,
+            liveModels: liveList,
+            transcribeModels: transcribeList,
+            metaMap,
+            liteModel,
+            chatModel,
+            liveModel,
+            transcribeModel
+          };
         } catch (e) {
           const msg = e?.name === 'AbortError' ? 'Request timed out' : (e?.message || 'Network error');
           if (!silent) showToast('⚠️ Gemini API 提示: ' + msg, 'api');
@@ -12273,7 +13031,7 @@
           if (!res.ok) {
             const msg = data?.error?.message || res.statusText || `HTTP ${res.status}`;
             const isBadKey = /API_KEY_INVALID|API key not valid/i.test(msg);
-            if (!isBadKey) recordModelStatus(model, 'error', String(res.status));
+            if (!isBadKey) recordModelStatus(model, res.status, String(res.status), msg);
             return {
               ok: false,
               status: res.status,
@@ -12324,8 +13082,12 @@
         }
       }
 
-      // Minimal-token REST probe for batch model verification (accepts HTTP 200 even if maxOutputTokens=1 returns MAX_TOKENS)
+      // Minimal-token REST probe ONLY for general generateContent models (never used on Live/TTS/Embedding/Robotics)
       async function probeGeminiRestModel(model, apiKey, timeoutMs = 10000) {
+        const cls = classifyGeminiModel(model);
+        if (cls.category !== 'chat') {
+          return { ok: false, skipped: true, status: 0, model, error: `${model}: skipped non-chat REST probe` };
+        }
         const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
         const payload = {
           contents: [{ parts: [{ text: '1' }] }],
@@ -12344,36 +13106,46 @@
           if (!res.ok) {
             const msg = data?.error?.message || res.statusText || `HTTP ${res.status}`;
             const isBadKey = /API_KEY_INVALID|API key not valid/i.test(msg);
-            if (!isBadKey) recordModelStatus(model, 'error', String(res.status));
-            return { ok: false, status: res.status, error: `${model} (${res.status}): ${msg}`, isBadKey };
+            if (!isBadKey) recordModelStatus(model, res.status, String(res.status), msg);
+            return { ok: false, status: res.status, model, error: `${model} (${res.status}): ${msg}`, isBadKey };
           }
           if (data?.error) {
-            recordModelStatus(model, 'error', String(data.error.code || 'ERR'));
-            return { ok: false, status: Number(data.error.code) || 400, error: `${model}: ${data.error.message || 'Error'}` };
+            const code = Number(data.error.code) || 400;
+            recordModelStatus(model, code, String(code), data.error.message || '');
+            return { ok: false, status: code, model, error: `${model}: ${data.error.message || 'Error'}` };
           }
           recordModelStatus(model, 'ok');
-          return { ok: true, model };
+          return { ok: true, status: 200, model };
         } catch (e) {
           const code = e?.name === 'AbortError' ? 'TIMEOUT' : 'NET';
-          recordModelStatus(model, 'error', code);
-          return { ok: false, status: 0, error: `${model}: ${code}` };
+          recordModelStatus(model, 'rate_limit', code, e?.message || '');
+          return { ok: false, status: 0, model, error: `${model}: ${code}` };
         } finally {
           clearTimeout(timer);
         }
       }
 
-      // Fast WebSocket handshake probe for bidiGenerateContent-only Live models
+      // Fast WebSocket handshake probe ONLY for BidiGenerateContent Live models
       function probeGeminiLiveWsModel(model, apiKey, timeoutMs = 2600) {
         return new Promise(resolve => {
           let settled = false;
           let ws = null;
-          const finish = (ok, code = '') => {
+          const finish = (ok, statusCode = '', msg = '') => {
             if (settled) return;
             settled = true;
             clearTimeout(timer);
             try { if (ws && ws.readyState < 2) ws.close(); } catch (e) {}
-            recordModelStatus(model, ok ? 'ok' : 'error', ok ? '' : (code || 'WS'));
-            resolve({ ok, model, status: ok ? 200 : 400, error: ok ? '' : `${model} (${code || 'WS'})` });
+            if (ok) {
+              recordModelStatus(model, 'ok');
+            } else if (String(statusCode) === '429' || /quota|rate|resource_exhausted/i.test(msg)) {
+              recordModelStatus(model, 'rate_limit', '429', msg);
+            } else if (['403', '404', '410', '1008'].includes(String(statusCode)) || /not found|unsupported|permission/i.test(msg)) {
+              recordModelStatus(model, 'unavailable', String(statusCode || '404'), msg);
+            } else {
+              // Network/timeout: don't falsely paint permanent red
+              recordModelStatus(model, 'idle');
+            }
+            resolve({ ok, model, status: ok ? 200 : (Number(statusCode) || 400), error: ok ? '' : `${model} (${statusCode || 'WS'})` });
           };
           const timer = setTimeout(() => finish(false, 'TIMEOUT'), timeoutMs);
           try {
@@ -12396,19 +13168,36 @@
                 const raw = ev.data instanceof Blob ? await ev.data.text() : String(ev.data || '');
                 const msg = JSON.parse(raw);
                 if (msg.setupComplete) finish(true);
-                else if (msg.error) finish(false, String(msg.error.code || 'ERR'));
+                else if (msg.error) finish(false, String(msg.error.code || '404'), String(msg.error.message || ''));
               } catch (e) {
                 finish(true);
               }
             };
             ws.onerror = () => finish(false, 'WS');
             ws.onclose = ev => {
-              if (!settled) finish(false, ev?.code && ev.code !== 1000 ? String(ev.code) : 'WS');
+              if (!settled) finish(false, ev?.code && ev.code !== 1000 ? String(ev.code) : 'WS', String(ev?.reason || ''));
             };
           } catch (e) {
             finish(false, 'WS');
           }
         });
+      }
+
+      function buildFallbackCandidateOrder(primary, role) {
+        const pool = getSelectableModels({ ignoreFlagshipFilter: true }).filter(m => m !== primary);
+        const rankedAll = sortModelsForRole(pool, role);
+        const okOrIdle = [];
+        const cooledDown = [];
+        const rateLimited = [];
+        for (const m of rankedAll) {
+          const st = getModelStatus(m);
+          if (st.status === 'ok' || st.status === 'idle') okOrIdle.push(m);
+          else if (st.status === 'rate_limit') {
+            if (st.cooldownSec <= 0) cooledDown.push(m);
+            else rateLimited.push(m);
+          }
+        }
+        return [...new Set([...okOrIdle, ...cooledDown, ...rateLimited])].slice(0, 6);
       }
 
       async function callGeminiWithFallback(contents, generationConfig, { silent = false, timeoutMs = 15000, role = 'lite', systemInstruction = null, tools = null } = {}) {
@@ -12431,21 +13220,16 @@
         let lastRes = primaryRes;
         let lastError = primaryRes.error;
         const isBadKey = /API_KEY_INVALID|API key not valid/i.test(lastError);
-        const shouldFallback = [400, 404, 429, 500, 503].includes(primaryRes.status) && !isBadKey;
+        const shouldFallback = [400, 403, 404, 429, 500, 503].includes(primaryRes.status) && !isBadKey;
 
-        // Smart quality-ranked auto-downgrade: pick the BEST currently working model and persist it
+        // Smart quality-ranked 429/error rotation: prioritize healthy/standby models
         if (shouldFallback) {
-          const rankedAll = sortModelsForRole(getSelectableModels().filter(m => m !== primary), role);
-          const statusMap = loadModelStatusMap();
-          const nonErrorFirst = [
-            ...rankedAll.filter(m => statusMap[m]?.status !== 'error'),
-            ...rankedAll.filter(m => statusMap[m]?.status === 'error')
-          ];
-          const candidates = [...new Set(nonErrorFirst)].slice(0, 5);
+          const fallbackRole = role === 'transcribe' ? 'lite' : role;
+          const candidates = buildFallbackCandidateOrder(primary, fallbackRole);
           for (const model of candidates) {
             const res = await callGeminiSingleModel(model, contents, generationConfig, apiKey, timeoutMs, extraOptions);
             if (res.ok) {
-              saveStoredModelForRole(role, model);
+              if (role !== 'transcribe') saveStoredModelForRole(role, model);
               if (currentTab === 'settings') renderCurrentView();
               showToast(t('autoSwitchedModel')(primary, model), 'api');
               return res;
@@ -12499,7 +13283,7 @@
             try { data = JSON.parse(rawErrText); } catch (_) {}
             const msg = data?.error?.message || rawErrText.slice(0, 180) || res.statusText || `HTTP ${res.status}`;
             const isBadKey = /API_KEY_INVALID|API key not valid/i.test(msg);
-            if (!isBadKey) recordModelStatus(model, 'error', String(res.status));
+            if (!isBadKey) recordModelStatus(model, res.status, String(res.status), msg);
             return {
               ok: false,
               status: res.status,
@@ -12512,7 +13296,6 @@
           }
 
           if (!res.body || typeof res.body.getReader !== 'function') {
-            // Fallback for browsers without ReadableStream body
             const fallbackRes = await callGeminiSingleModel(model, contents, generationConfig, apiKey, timeoutMs, extraOptions);
             if (fallbackRes.ok && fallbackRes.text && typeof onTextDelta === 'function') {
               onTextDelta(fallbackRes.text, fallbackRes.text, model);
@@ -12553,7 +13336,6 @@
               if (typeof p.text === 'string' && p.text.length > 0) {
                 accumulatedText += p.text;
                 emittedAnyText = true;
-                // Merge adjacent text parts in rawContentParts
                 const prevPart = rawContentParts[rawContentParts.length - 1];
                 if (prevPart && typeof prevPart.text === 'string' && !prevPart.functionCall && !p.thoughtSignature && !prevPart.thoughtSignature) {
                   prevPart.text += p.text;
@@ -12648,16 +13430,10 @@
         let lastRes = primaryRes;
         let lastError = primaryRes.error;
         const isBadKey = /API_KEY_INVALID|API key not valid/i.test(lastError);
-        const shouldFallback = !primaryRes.emittedAnyText && [400, 404, 429, 500, 503].includes(primaryRes.status) && !isBadKey;
+        const shouldFallback = !primaryRes.emittedAnyText && [400, 403, 404, 429, 500, 503].includes(primaryRes.status) && !isBadKey;
 
         if (shouldFallback) {
-          const rankedAll = sortModelsForRole(getSelectableModels().filter(m => m !== primary), role);
-          const statusMap = loadModelStatusMap();
-          const nonErrorFirst = [
-            ...rankedAll.filter(m => statusMap[m]?.status !== 'error'),
-            ...rankedAll.filter(m => statusMap[m]?.status === 'error')
-          ];
-          const candidates = [...new Set(nonErrorFirst)].slice(0, 5);
+          const candidates = buildFallbackCandidateOrder(primary, role);
           for (const model of candidates) {
             const res = await callGeminiSingleModelStream(model, contents, generationConfig, apiKey, timeoutMs, extraOptions, onTextDelta);
             if (res.ok) {
@@ -12765,13 +13541,39 @@
       let settingsApiStatus = null; // { type: 'ok'|'err', text: string }
 
       function onDualModelSelectChange(role, modelVal) {
-        const clean = String(modelVal || '').replace(/^models\//, '').trim();
-        if (!isCleanGeminiModel(clean)) return;
-        saveStoredModelForRole(role, clean);
+        const clean = String(modelVal || '').replace(/^models\//i, '').trim();
+        if (!/^[a-zA-Z0-9._-]{3,120}$/.test(clean)) return;
+        saveStoredModelForRole(role, clean, true);
         settingsApiStatus = null;
+        if (role === 'live' && typeof liveSession !== 'undefined' && liveSession.active && typeof switchLiveModelHot === 'function') {
+          switchLiveModelHot(clean);
+        }
         if (currentTab === 'settings') renderCurrentView();
       }
 
+      function applyManualModelId(presetRole = '', presetModel = '') {
+        const roleEl = $('manualModelRoleSelect');
+        const inputEl = $('manualModelIdInput');
+        const role = presetRole || (roleEl ? roleEl.value : 'live');
+        const raw = presetModel || (inputEl ? inputEl.value : '');
+        const clean = String(raw || '').replace(/^models\//i, '').trim();
+        if (!/^[a-zA-Z0-9._-]{3,120}$/.test(clean)) {
+          showToast('⚠️ 請輸入有效的 Model ID（例：gemini-live-1）', 'api');
+          return;
+        }
+        saveCustomModelForRole(role, clean);
+        saveStoredModelForRole(role, clean, true);
+        if (inputEl && !presetModel) inputEl.value = '';
+        const roleLabelMap = { chat: 'Chat', lite: 'Lite', live: 'Live', transcribe: 'Transcribe' };
+        showToast(t('manualModelAppliedToast')(roleLabelMap[role] || role, clean), 'api');
+        if (role === 'live' && typeof liveSession !== 'undefined' && liveSession.active && typeof switchLiveModelHot === 'function') {
+          switchLiveModelHot(clean);
+        }
+        if (currentTab === 'settings') renderCurrentView();
+        renderChatDrawer();
+      }
+
+      // Clear localStorage stale model cache + stale errors and refetch GET /v1beta/models
       async function refreshModelListOnly() {
         const inputKey = $('mnCfgFieldA') ? sanitizeApiKey($('mnCfgFieldA').value) : getStoredGeminiKey();
         if (!inputKey) {
@@ -12779,13 +13581,23 @@
           return;
         }
         localStorage.setItem('mindnote_gemini_api_key', inputKey);
+        // Clear old model cache & stale status map so new models like gemini-live-1 / gemini-transcribe-1 appear fresh in standby
+        try {
+          localStorage.removeItem('mindnote_cached_models');
+          localStorage.removeItem(MODEL_META_STORAGE_KEY);
+          localStorage.removeItem(MODEL_STATUS_STORAGE_KEY);
+        } catch (e) {}
+
         isRefreshingModels = true;
+        settingsApiStatus = null;
         renderCurrentView();
         const syncRes = await fetchCleanGeminiModels(inputKey, {
           silent: true,
+          forceClearCache: true,
           preferredLite: getStoredLiteModel(),
           preferredChat: getStoredChatModel(),
-          preferredLive: getStoredLiveModel()
+          preferredLive: getStoredLiveModel(),
+          preferredTranscribe: getStoredTranscribeModel()
         });
         if (typeof fetchAvailableVoices === 'function') fetchAvailableVoices(inputKey, { silent: true });
         isRefreshingModels = false;
@@ -12800,7 +13612,8 @@
         renderChatDrawer();
       }
 
-      // Exhaustive batch verification across ALL fetched models (batches of 3, 180ms interval, never early-returning)
+      // Targeted protocol-aware verification: ONLY probes selected & visible flagship chat models (REST) + active Live models (WS)
+      // Never sends generateContent to non-chat models (Robotics/TTS/Embedding/Live/Transcribe) so no false red lights!
       async function verifyAndAutoSelectModels() {
         const inputKey = $('mnCfgFieldA') ? sanitizeApiKey($('mnCfgFieldA').value) : getStoredGeminiKey();
         if (!inputKey) {
@@ -12818,7 +13631,8 @@
           silent: true,
           preferredLite: getStoredLiteModel(),
           preferredChat: getStoredChatModel(),
-          preferredLive: getStoredLiveModel()
+          preferredLive: getStoredLiveModel(),
+          preferredTranscribe: getStoredTranscribeModel()
         });
         if (typeof fetchAvailableVoices === 'function') fetchAvailableVoices(inputKey, { silent: true });
         if (!syncRes.ok) {
@@ -12830,35 +13644,52 @@
           return;
         }
 
-        const allModels = [...syncRes.models];
         const metaMap = syncRes.metaMap || loadModelMetaMap();
-        verifyProgress = { done: 0, total: allModels.length };
+        // Only test the visible general-chat models (max 6) with REST + active/default Live models (max 2) with WebSocket
+        const chatToProbe = [...new Set([
+          getStoredChatModel(),
+          getStoredLiteModel(),
+          ...getSelectableModels().slice(0, 5)
+        ])].filter(m => classifyGeminiModel(m).category === 'chat');
+
+        const liveToProbe = [...new Set([
+          getStoredLiveModel(),
+          'gemini-live-1',
+          'gemini-4-live'
+        ])].filter(m => classifyGeminiModel(m).category === 'live' && !EXPERIMENTAL_LIVE_DUPLEX_RE.test(m)).slice(0, 3);
+
+        const probeTargets = [
+          ...chatToProbe.map(m => ({ model: m, kind: 'rest' })),
+          ...liveToProbe.map(m => ({ model: m, kind: 'live' }))
+        ];
+
+        verifyProgress = { done: 0, total: probeTargets.length };
         if (currentTab === 'settings') renderCurrentView();
 
         const okSet = new Set();
+        let rateLimitedCount = 0;
         let badKeyError = '';
-        const BATCH_SIZE = 3;
+        const BATCH_SIZE = 2;
 
-        for (let i = 0; i < allModels.length; i += BATCH_SIZE) {
-          const batch = allModels.slice(i, i + BATCH_SIZE);
-          const results = await Promise.all(batch.map(model => {
-            const supportsRest = modelSupportsMethod(model, 'generateContent', metaMap);
-            const supportsBidi = modelSupportsMethod(model, 'bidiGenerateContent', metaMap);
-            if (supportsRest) return probeGeminiRestModel(model, inputKey);
-            if (supportsBidi) return probeGeminiLiveWsModel(model, inputKey);
-            return probeGeminiRestModel(model, inputKey);
-          }));
+        for (let i = 0; i < probeTargets.length; i += BATCH_SIZE) {
+          const batch = probeTargets.slice(i, i + BATCH_SIZE);
+          const results = await Promise.all(batch.map(item =>
+            item.kind === 'live'
+              ? probeGeminiLiveWsModel(item.model, inputKey)
+              : probeGeminiRestModel(item.model, inputKey)
+          ));
 
           for (const r of results) {
             if (r.ok) okSet.add(r.model);
+            else if (r.status === 429) rateLimitedCount++;
             else if (r.isBadKey && !badKeyError) badKeyError = r.error;
           }
 
-          verifyProgress = { done: Math.min(allModels.length, i + batch.length), total: allModels.length };
+          verifyProgress = { done: Math.min(probeTargets.length, i + batch.length), total: probeTargets.length };
           if (currentTab === 'settings') renderCurrentView();
           if (badKeyError) break;
-          if (i + BATCH_SIZE < allModels.length) {
-            await new Promise(r => setTimeout(r, 180));
+          if (i + BATCH_SIZE < probeTargets.length) {
+            await new Promise(r => setTimeout(r, 220));
           }
         }
 
@@ -12872,8 +13703,8 @@
           return;
         }
 
-        const restGreen = syncRes.restModels.filter(m => okSet.has(m));
-        const liveGreen = syncRes.liveModels.filter(m => okSet.has(m));
+        const restGreen = chatToProbe.filter(m => okSet.has(m));
+        const liveGreen = liveToProbe.filter(m => okSet.has(m));
 
         const pickRoleBest = (role, currentModel, greenPool) => {
           if (currentModel && greenPool.includes(currentModel)) {
@@ -12893,7 +13724,8 @@
         const liveOutcome = pickRoleBest('live', getStoredLiveModel(), liveGreen);
 
         if (okSet.size > 0) {
-          const summary = `${okSet.size}/${allModels.length} OK · ${liteOutcome.model} / ${chatOutcome.model}`;
+          const limitNote = rateLimitedCount > 0 ? ` · ${rateLimitedCount} 限速中` : '';
+          const summary = `${okSet.size}/${probeTargets.length} OK${limitNote} · ${chatOutcome.model} / ${liveOutcome.model}`;
           const switchNotes = [
             liteOutcome.switchedFrom ? t('autoSwitchedModel')(liteOutcome.switchedFrom, liteOutcome.model) : '',
             chatOutcome.switchedFrom ? t('autoSwitchedModel')(chatOutcome.switchedFrom, chatOutcome.model) : '',
@@ -12905,8 +13737,12 @@
           };
           playSuccessChime();
           showToast(switchNotes || `✅ ${summary}`, 'api');
+        } else if (rateLimitedCount > 0) {
+          const msg = `${rateLimitedCount} 個模型目前處於 429 限速冷卻中，請稍候重試`;
+          settingsApiStatus = { type: 'err', text: `🟡 ${msg}` };
+          showToast(`🟡 ${msg}`, 'api');
         } else {
-          const errMsg = `0/${allModels.length} models passed verification`;
+          const errMsg = `0/${probeTargets.length} models passed verification`;
           settingsApiStatus = { type: 'err', text: `❌ ${errMsg}` };
           showToast('⚠️ Gemini API 提示: ' + errMsg, 'api');
         }
@@ -13539,10 +14375,12 @@
             ]
           }];
 
+          const storedTr = typeof getStoredTranscribeModel === 'function' ? getStoredTranscribeModel() : '';
+          const useTranscribeRole = Boolean(storedTr && !/live/i.test(storedTr));
           const res = await callGeminiWithFallback(
             contents,
             { temperature: 0.1, maxOutputTokens: 1024 },
-            { silent: true, timeoutMs: 30000, role: 'lite' }
+            { silent: true, timeoutMs: 30000, role: useTranscribeRole ? 'transcribe' : 'lite' }
           );
 
           if (res.ok) {
@@ -13754,14 +14592,26 @@
       }
 
       function batchToolbarHtml() {
-        if (!isBatchMode) return `<button type="button" class="btn btn-outlined sm batch-edit-btn" onclick="toggleBatchMode()" title="${esc(t('batchEdit'))}" aria-label="${esc(t('batchEdit'))}">${ICON.edit}<span class="btn-label">${t('batchEdit')}</span></button>`;
+        if (!isBatchMode) {
+          return `<button type="button" class="toolbar-icon-btn batch-edit-btn" onclick="toggleBatchMode()" title="${esc(t('batchEdit'))}" aria-label="${esc(t('batchEdit'))}">${ICON.edit}</button>`;
+        }
         const ids = currentViewIds.filter(id => !String(id).startsWith('temp-'));
         const allSel = ids.length > 0 && selectedNoteIds.size === ids.length;
+        const cnt = selectedNoteIds.size;
         return `
-          <button class="btn btn-text sm" onclick="selectAllCurrentNotes()">${allSel ? t('unselectAll') : t('selectAll')}</button>
-          <button class="btn btn-outlined sm" onclick="completeBatchSelected()" ${!selectedNoteIds.size ? 'disabled' : ''}>${ICON.check}<span>${t('batchComplete')} (${selectedNoteIds.size})</span></button>
-          <button class="btn btn-danger sm" onclick="deleteBatchSelected()" ${!selectedNoteIds.size ? 'disabled' : ''}>${ICON.trash}<span>${t('deleteSel')} (${selectedNoteIds.size})</span></button>
-          <button class="btn btn-filled sm" onclick="toggleBatchMode()">${t('batchExit')}</button>`;
+          <div class="global-batch-bar" role="toolbar" aria-label="${esc(t('batchEdit'))}">
+            <button type="button" class="btn btn-text sm batch-select-all-btn" onclick="selectAllCurrentNotes()">${allSel ? esc(t('unselectAll')) : esc(t('selectAll'))}</button>
+            <div class="batch-mid-actions">
+              <button type="button" class="btn btn-outlined sm batch-action-btn batch-complete-btn" onclick="completeBatchSelected()" ${!cnt ? 'disabled' : ''} title="${esc(t('batchComplete'))} (${cnt})" aria-label="${esc(t('batchComplete'))} (${cnt})">${ICON.check}<span class="batch-label-full">${esc(t('batchComplete'))} (${cnt})</span><span class="batch-label-compact">${cnt}</span></button>
+              <button type="button" class="btn btn-danger sm batch-action-btn batch-delete-btn" onclick="deleteBatchSelected()" ${!cnt ? 'disabled' : ''} title="${esc(t('deleteSel'))} (${cnt})" aria-label="${esc(t('deleteSel'))} (${cnt})">${ICON.trash}<span class="batch-label-full">${esc(t('deleteSel'))} (${cnt})</span><span class="batch-label-compact">${cnt}</span></button>
+            </div>
+            <button type="button" class="btn btn-filled sm batch-exit-btn" onclick="toggleBatchMode()">${esc(t('batchExit'))}</button>
+          </div>`;
+      }
+
+      function renderToolbarAddIconBtnHtml(onclickCode, tooltipText) {
+        const cleanTip = String(tooltipText || t('addBtn')).replace(/^[+＋]\s*/, '').trim() || t('addBtn');
+        return `<button type="button" class="toolbar-icon-btn toolbar-add-icon-btn course-action-btn academic-add-btn" onclick="${onclickCode}" title="${esc(cleanTip)}" aria-label="${esc(cleanTip)}">${ICON.plus}</button>`;
       }
 
       function getDueTimestamp(n) {
@@ -14255,7 +15105,7 @@
                 <span>${sectionTitle}</span>
                 <span class="hint" style="font-weight:500;">(${filteredNotes.length})</span>
               </h2>
-              <div class="home-unified-controls">
+              <div class="home-unified-controls ${isBatchMode ? 'is-batch-active' : ''}">
                 <div id="homeViewToggle" class="view-mode-switcher" role="group" aria-label="View mode">
                   <button type="button" class="view-mode-btn ${homeViewMode === 'list' ? 'active' : ''}" data-view="list" aria-pressed="${homeViewMode === 'list'}" title="${esc(t('viewList'))}" aria-label="${esc(t('viewList'))}" onclick="setHomeViewMode('list')">${ICON.viewList}</button>
                   <button type="button" class="view-mode-btn ${homeViewMode === 'card' ? 'active' : ''}" data-view="card" aria-pressed="${homeViewMode === 'card'}" title="${esc(t('viewCard'))}" aria-label="${esc(t('viewCard'))}" onclick="setHomeViewMode('card')">${ICON.viewCard}</button>
@@ -14411,12 +15261,12 @@
                 <p class="page-sub">${t(type === 'academic' ? 'catAcademicDesc' : 'catMemoDesc')}</p>
               </div>
             </div>
-            <div class="cat-toolbar-wrap">
+            <div class="cat-toolbar-wrap ${isBatchMode ? 'is-batch-active' : ''}">
               ${renderMiniSearchHtml(type)}
               <div class="cat-toolbar-actions academic-toolbar-controls ${isBatchMode ? 'is-batch-active' : ''}">
                 ${renderCategorySortSelectHtml(type)}
                 ${batchToolbarHtml()}
-                <button class="btn btn-filled sm academic-add-btn" onclick="openNewModalWithType('${type}')">＋ ${t('addBtn')}</button>
+                ${renderToolbarAddIconBtnHtml(`openNewModalWithType('${type}')`, t('addBtn'))}
               </div>
             </div>
           </div>
@@ -15045,13 +15895,13 @@
                   <p class="page-sub">${t('catAcademicDesc')}</p>
                 </div>
               </div>
-              <div class="cat-toolbar-wrap">
+              <div class="cat-toolbar-wrap ${isBatchMode ? 'is-batch-active' : ''}">
                 ${renderMiniSearchHtml('academic')}
                 <div class="cat-toolbar-actions academic-toolbar-controls ${isBatchMode ? 'is-batch-active' : ''}">
                   ${renderCategorySortSelectHtml('academic')}
-                  ${batchToolbarHtml()}
                   ${semesterBtnHtml}
-                  <button class="btn btn-filled sm course-action-btn academic-add-btn" onclick="openNewModalWithType('academic')">＋ ${t('addBtn')}</button>
+                  ${batchToolbarHtml()}
+                  ${renderToolbarAddIconBtnHtml(`openNewModalWithType('academic')`, t('courseAddWork'))}
                 </div>
               </div>
             </div>
@@ -15108,18 +15958,18 @@
               </div>
             </div>
             ${academicSubTab === 'coursework' ? `
-              <div class="cat-toolbar-wrap">
+              <div class="cat-toolbar-wrap ${isBatchMode ? 'is-batch-active' : ''}">
                 ${renderMiniSearchHtml('academic')}
                 <div class="cat-toolbar-actions academic-toolbar-controls ${isBatchMode ? 'is-batch-active' : ''}">
                   ${renderCategorySortSelectHtml('academic')}
-                  ${batchToolbarHtml()}
                   ${semesterBtnHtml}
-                  <button class="btn btn-filled sm course-action-btn academic-add-btn" onclick="openNewModalForCourse('${esc(selectedCourse.id)}')"><span class="add-label-desktop">${esc(t('courseAddWork'))}</span><span class="add-label-mobile">＋ ${esc(t('addBtn'))}</span></button>
+                  ${batchToolbarHtml()}
+                  ${renderToolbarAddIconBtnHtml(`openNewModalForCourse('${esc(selectedCourse.id)}')`, t('courseAddWork'))}
                 </div>
               </div>` : `
               <div class="cat-toolbar-actions academic-toolbar-controls">
                 ${semesterBtnHtml}
-                <button class="btn btn-filled sm course-action-btn academic-add-btn" onclick="openNewModalForCourse('${esc(selectedCourse.id)}')"><span class="add-label-desktop">${esc(t('courseAddWork'))}</span><span class="add-label-mobile">＋ ${esc(t('addBtn'))}</span></button>
+                ${renderToolbarAddIconBtnHtml(`openNewModalForCourse('${esc(selectedCourse.id)}')`, t('courseAddWork'))}
               </div>`}
           </div>
           ${capsuleHtml}
@@ -15133,8 +15983,8 @@
               </button>
             </div>
             <div class="course-subtabs-right">
-              ${metaParts.length ? `<span class="course-inline-meta">${esc(metaParts.join(' · '))}</span>` : ''}
-              <button type="button" class="course-edit-ghost-btn course-action-btn" onclick="openCourseModal('${esc(selectedCourse.id)}')">✎ ${esc(t('courseEditBtn'))}</button>
+              ${metaParts.length ? `<span class="course-inline-meta" title="${esc(metaParts.join(' · '))}">${esc(metaParts.join(' · '))}</span>` : ''}
+              <button type="button" class="course-edit-ghost-btn course-action-btn" onclick="openCourseModal('${esc(selectedCourse.id)}')" title="${esc(t('courseEditBtn'))}" aria-label="${esc(t('courseEditBtn'))}">${ICON.edit}</button>
             </div>
           </div>
           ${academicSubTab === 'coursework' ? courseworkHtml : renderCourseSyllabusHtml(selectedCourse)}`;
@@ -19955,32 +20805,51 @@
         onDualModelSelectChange(role, modelId);
       }
 
-      function renderStatusRingHtml(modelId) {
+      function renderModelExperimentalTagHtml(modelId) {
+        const cls = classifyGeminiModel(modelId);
+        if (cls.experimentalNote === 'experimental_english') {
+          return `<span class="model-exp-badge">${esc(t('modelExpEnglishBadge'))}</span>`;
+        }
+        return '';
+      }
+
+      function renderStatusPillHtml(modelId, showHideBtn = false) {
         const st = getModelStatus(modelId);
-        const cls = st.status === 'ok' ? 'ok' : st.status === 'error' ? 'error' : '';
-        const codeHtml = st.status === 'error' && st.code ? `<span class="status-code-tag">${esc(st.code)}</span>` : '';
-        return `<span class="custom-select-right">${codeHtml}<span class="status-ring ${cls}" aria-hidden="true"></span></span>`;
+        if (st.status === 'ok') {
+          return `<span class="status-pill ok" title="HTTP 200">🟢 ${esc(t('statusOkLabel'))}</span>`;
+        }
+        if (st.status === 'rate_limit') {
+          return `<span class="status-pill rate_limit" data-model-cooldown-id="${esc(modelId)}" title="HTTP ${esc(st.code || '429')}">🟡 ${esc(t('statusRateLimitLabel')(st.cooldownSec))}</span>`;
+        }
+        if (st.status === 'unavailable') {
+          const hideBtn = showHideBtn
+            ? `<span role="button" tabindex="0" class="model-hide-btn" onclick="hideGeminiModel('${esc(modelId)}', event)" title="${esc(t('hideModelBtn'))}">✕ ${esc(t('hideModelBtn'))}</span>`
+            : '';
+          const codeTxt = st.code ? ` ${st.code}` : '';
+          return `<span class="status-pill unavailable" title="HTTP ${esc(st.code || '404')}">🔴 ${esc(t('statusUnavailableLabel'))}${esc(codeTxt)}</span>${hideBtn}`;
+        }
+        return `<span class="status-pill idle">⚪ ${esc(t('statusIdleLabel'))}</span>`;
+      }
+
+      function renderStatusRingHtml(modelId, showHideBtn = true) {
+        return `<span class="custom-select-right">${renderStatusPillHtml(modelId, showHideBtn)}</span>`;
       }
 
       function renderCustomModelSelect(role, selectedModel, options) {
-        const st = getModelStatus(selectedModel);
-        const ringCls = st.status === 'ok' ? 'ok' : st.status === 'error' ? 'error' : '';
-        const codeHtml = st.status === 'error' && st.code ? `<span class="status-code-tag">${esc(st.code)}</span>` : '';
         return `
           <div class="custom-select" id="customSelect-${role}">
             <button type="button" class="custom-select-trigger" onclick="toggleCustomSelect('${role}', event)">
-              <span class="custom-select-val">${esc(selectedModel)}</span>
+              <span class="custom-select-val">${esc(selectedModel)}${renderModelExperimentalTagHtml(selectedModel)}</span>
               <span class="custom-select-right">
-                ${codeHtml}
-                <span class="status-ring ${ringCls}" aria-hidden="true"></span>
+                ${renderStatusPillHtml(selectedModel, false)}
                 <svg class="custom-select-chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
               </span>
             </button>
             <div class="custom-select-menu" role="listbox">
               ${options.map(m => `
                 <button type="button" class="custom-select-option ${m === selectedModel ? 'selected' : ''}" role="option" aria-selected="${m === selectedModel}" onclick="selectCustomModel('${role}', '${esc(m)}', event)">
-                  <span class="custom-select-val">${esc(m)}</span>
-                  ${renderStatusRingHtml(m)}
+                  <span class="custom-select-val">${esc(m)}${renderModelExperimentalTagHtml(m)}</span>
+                  ${renderStatusRingHtml(m, true)}
                 </button>`).join('')}
             </div>
           </div>`;
@@ -20927,20 +21796,22 @@
       let activeMobileSubpage = null;
 
       function getModelOptionsForRole(role) {
-        const currentLiteModel = getStoredLiteModel();
-        const currentChatModel = getStoredChatModel();
-        const currentLiveModel = getStoredLiveModel();
         if (role === 'live') {
+          const currentLiveModel = getStoredLiveModel();
           return sortModelsForRole([...new Set([currentLiveModel, ...getLiveSelectableModels()])], 'live');
         }
+        if (role === 'transcribe') {
+          const currentTrModel = getStoredTranscribeModel();
+          return sortModelsForRole([...new Set([currentTrModel, ...getTranscribeSelectableModels()])], 'transcribe');
+        }
         const baseList = getSelectableModels();
-        const current = role === 'chat' ? currentChatModel : currentLiteModel;
+        const current = role === 'chat' ? getStoredChatModel() : getStoredLiteModel();
         return sortModelsForRole([...new Set([current, ...baseList])], role);
       }
 
       function renderMobileModelStatusDot(modelId) {
         const st = getModelStatus(modelId);
-        const cls = st.status === 'ok' ? 'ok' : st.status === 'error' ? 'error' : '';
+        const cls = st.status === 'ok' ? 'ok' : st.status === 'rate_limit' ? 'rate_limit' : st.status === 'unavailable' ? 'unavailable' : 'idle';
         return `<span class="status-ring ${cls}" aria-hidden="true"></span>`;
       }
 
@@ -20955,28 +21826,25 @@
         activeMobileSubpage = type;
         if (backLabel) backLabel.textContent = t('backLabel');
 
-        if (type === 'lite' || type === 'chat' || type === 'live') {
+        if (type === 'lite' || type === 'chat' || type === 'live' || type === 'transcribe') {
           const titleMap = {
             lite: t('liteModelTitle'),
             chat: t('chatModelTitle'),
-            live: t('liveModelTitle')
+            live: t('liveModelTitle'),
+            transcribe: t('transcribeModelTitle')
           };
           if (titleEl) titleEl.textContent = titleMap[type] || '';
-          const selected = type === 'live' ? getStoredLiveModel() : (type === 'chat' ? getStoredChatModel() : getStoredLiteModel());
+          const selected = getStoredModel(type);
           const options = getModelOptionsForRole(type);
           bodyEl.innerHTML = `
             <div class="mobile-subpage-card" role="listbox">
               ${options.map(m => {
                 const isSel = m === selected;
-                const st = getModelStatus(m);
-                const ringCls = st.status === 'ok' ? 'ok' : st.status === 'error' ? 'error' : '';
-                const codeHtml = st.status === 'error' && st.code ? `<span class="status-code-tag">${esc(st.code)}</span>` : '';
                 return `
                   <button type="button" class="mobile-subpage-option ${isSel ? 'selected' : ''}" role="option" aria-selected="${isSel}" onclick="selectMobileModelOption('${type}', '${esc(m)}')">
-                    <span class="custom-select-val">${esc(m)}</span>
+                    <span class="custom-select-val">${esc(m)}${renderModelExperimentalTagHtml(m)}</span>
                     <span class="mobile-subpage-option-right">
-                      ${codeHtml}
-                      <span class="status-ring ${ringCls}" aria-hidden="true"></span>
+                      ${renderStatusPillHtml(m, true)}
                       ${isSel ? `<span class="mobile-subpage-check">${SETTINGS_ICON.check}</span>` : ''}
                     </span>
                   </button>`;
@@ -21057,10 +21925,15 @@
         const currentLiteModel = getStoredLiteModel();
         const currentChatModel = getStoredChatModel();
         const currentLiveModel = getStoredLiveModel();
+        const currentTranscribeModel = getStoredTranscribeModel();
         const liteOptions = getModelOptionsForRole('lite');
         const chatOptions = getModelOptionsForRole('chat');
         const liveOptions = getModelOptionsForRole('live');
+        const transcribeOptions = getModelOptionsForRole('transcribe');
         const liveIsNative = isNativeLiveModel(currentLiveModel);
+        const flagshipOnly = isFlagshipOnlyEnabled();
+        const hideExp = isHideExperimentalEnabled();
+        const hiddenCount = loadHiddenModelsSet().size;
         const testBtnLabel = isTestingSync
           ? (verifyProgress.total > 0 ? t('testingProgress')(verifyProgress.done, verifyProgress.total) : t('testingSyncModels'))
           : t('testSyncModels');
@@ -21138,23 +22011,32 @@
 
               <input type="hidden" id="geminiLiveModelInput" value="${esc(currentLiveModel)}">
 
-              <!-- Embedded Child Zone: 3 Dependent Models under this API Key -->
+              <!-- Embedded Child Zone: Strictly Segregated Model Pickers -->
               <div class="gemini-api-children-area">
+                <!-- Filter Bar + 4-State Status Legend -->
+                <div class="model-filter-bar">
+                  <div class="model-filter-toggles">
+                    <label class="chat-switch" style="font-size:12px; color:var(--on-surface);">
+                      <input type="checkbox" ${flagshipOnly ? 'checked' : ''} onchange="setFlagshipOnlyEnabled(this.checked)">
+                      <span class="chat-switch-track"></span>
+                      <span>${esc(t('flagshipOnlyToggle'))}</span>
+                    </label>
+                    <label class="chat-switch" style="font-size:12px; color:var(--on-surface);">
+                      <input type="checkbox" ${hideExp ? 'checked' : ''} onchange="setHideExperimentalEnabled(this.checked)">
+                      <span class="chat-switch-track"></span>
+                      <span>${esc(t('hideExperimentalToggle'))}</span>
+                    </label>
+                  </div>
+                  <div class="model-status-legend" aria-label="Status Legend">
+                    <span>🟢 ${esc(t('statusOkLabel'))}</span>
+                    <span>🟡 ${esc(t('statusRateLimitLabel')(0))}</span>
+                    <span>⚪ ${esc(t('statusIdleLabel'))}</span>
+                    <span>🔴 ${esc(t('statusUnavailableLabel'))}</span>
+                  </div>
+                </div>
+
                 <!-- Desktop (min-width: 769px): Indented Hierarchy Tree -->
                 <div class="desktop-api-settings gemini-models-tree">
-                  <div class="setting-row-card">
-                    <div class="setting-row-left">
-                      <span class="setting-row-icon">${SETTINGS_ICON.lite}</span>
-                      <div class="setting-row-text">
-                        <div class="setting-row-title">${esc(t('liteModelTitle'))}</div>
-                        <div class="setting-row-sub">${esc(t('liteModelDesc'))}</div>
-                      </div>
-                    </div>
-                    <div class="setting-row-control">
-                      ${renderCustomModelSelect('lite', currentLiteModel, liteOptions)}
-                    </div>
-                  </div>
-
                   <div class="setting-row-card">
                     <div class="setting-row-left">
                       <span class="setting-row-icon">${SETTINGS_ICON.chat}</span>
@@ -21165,6 +22047,19 @@
                     </div>
                     <div class="setting-row-control">
                       ${renderCustomModelSelect('chat', currentChatModel, chatOptions)}
+                    </div>
+                  </div>
+
+                  <div class="setting-row-card">
+                    <div class="setting-row-left">
+                      <span class="setting-row-icon">${SETTINGS_ICON.lite}</span>
+                      <div class="setting-row-text">
+                        <div class="setting-row-title">${esc(t('liteModelTitle'))}</div>
+                        <div class="setting-row-sub">${esc(t('liteModelDesc'))}</div>
+                      </div>
+                    </div>
+                    <div class="setting-row-control">
+                      ${renderCustomModelSelect('lite', currentLiteModel, liteOptions)}
                     </div>
                   </div>
 
@@ -21192,20 +22087,23 @@
                       ${renderLiveVoicePrefsHtml()}
                     </div>
                   </div>
+
+                  <div class="setting-row-card">
+                    <div class="setting-row-left">
+                      <span class="setting-row-icon" aria-hidden="true">🎙️</span>
+                      <div class="setting-row-text">
+                        <div class="setting-row-title">${esc(t('transcribeModelTitle'))}</div>
+                        <div class="setting-row-sub">${esc(t('transcribeModelDesc'))}</div>
+                      </div>
+                    </div>
+                    <div class="setting-row-control">
+                      ${renderCustomModelSelect('transcribe', currentTranscribeModel, transcribeOptions)}
+                    </div>
+                  </div>
                 </div>
 
                 <!-- Mobile (max-width: 768px): OPPO ColorOS Grouped White Card inside Parent Container -->
                 <div class="mobile-settings-group">
-                  <button type="button" class="mobile-setting-item" onclick="openMobileSettingsSubpage('lite')">
-                    <span class="mobile-setting-item-left">
-                      <span class="mobile-setting-item-title">${esc(t('liteModelTitle'))}</span>
-                      <span class="mobile-setting-item-val">
-                        <span class="val-text">${esc(currentLiteModel)}</span>
-                        ${renderMobileModelStatusDot(currentLiteModel)}
-                      </span>
-                    </span>
-                    ${SETTINGS_ICON.chevRight}
-                  </button>
                   <button type="button" class="mobile-setting-item" onclick="openMobileSettingsSubpage('chat')">
                     <span class="mobile-setting-item-left">
                       <span class="mobile-setting-item-title">${esc(t('chatModelTitle'))}</span>
@@ -21216,12 +22114,32 @@
                     </span>
                     ${SETTINGS_ICON.chevRight}
                   </button>
+                  <button type="button" class="mobile-setting-item" onclick="openMobileSettingsSubpage('lite')">
+                    <span class="mobile-setting-item-left">
+                      <span class="mobile-setting-item-title">${esc(t('liteModelTitle'))}</span>
+                      <span class="mobile-setting-item-val">
+                        <span class="val-text">${esc(currentLiteModel)}</span>
+                        ${renderMobileModelStatusDot(currentLiteModel)}
+                      </span>
+                    </span>
+                    ${SETTINGS_ICON.chevRight}
+                  </button>
                   <button type="button" class="mobile-setting-item" onclick="openMobileSettingsSubpage('live')">
                     <span class="mobile-setting-item-left">
                       <span class="mobile-setting-item-title">${esc(t('liveModelTitle'))}</span>
                       <span class="mobile-setting-item-val">
                         <span class="val-text">${esc(currentLiveModel)}</span>
                         ${renderMobileModelStatusDot(currentLiveModel)}
+                      </span>
+                    </span>
+                    ${SETTINGS_ICON.chevRight}
+                  </button>
+                  <button type="button" class="mobile-setting-item" onclick="openMobileSettingsSubpage('transcribe')">
+                    <span class="mobile-setting-item-left">
+                      <span class="mobile-setting-item-title">${esc(t('transcribeModelTitle'))}</span>
+                      <span class="mobile-setting-item-val">
+                        <span class="val-text">${esc(currentTranscribeModel)}</span>
+                        ${renderMobileModelStatusDot(currentTranscribeModel)}
                       </span>
                     </span>
                     ${SETTINGS_ICON.chevRight}
@@ -21237,6 +22155,24 @@
                   </button>
                 </div>
 
+                <!-- Manual Model ID Override & Quick gemini-live-1 Injection -->
+                <div class="manual-model-box">
+                  <div class="manual-model-head">
+                    <span>🧩 ${esc(t('manualModelTitle'))}</span>
+                    ${currentLiveModel !== 'gemini-live-1' ? `<button type="button" class="btn btn-text xs" style="padding:2px 8px;" onclick="applyManualModelId('live', 'gemini-live-1')">${esc(t('injectLive1Btn'))}</button>` : ''}
+                  </div>
+                  <div class="manual-model-row">
+                    <select id="manualModelRoleSelect" class="manual-model-role-select" aria-label="Target Role">
+                      <option value="live">Live (${esc(t('liveModelTitle'))})</option>
+                      <option value="chat">Chat (${esc(t('chatModelTitle'))})</option>
+                      <option value="lite">Lite (${esc(t('liteModelTitle'))})</option>
+                      <option value="transcribe">Transcribe (${esc(t('transcribeModelTitle'))})</option>
+                    </select>
+                    <input type="text" id="manualModelIdInput" class="modal-input manual-model-input" placeholder="${esc(t('manualModelPh'))}" autocomplete="off" spellcheck="false" onkeydown="if(event.key==='Enter'){event.preventDefault();applyManualModelId();}">
+                    <button type="button" class="btn btn-tonal sm" onclick="applyManualModelId()">${esc(t('manualModelApply'))}</button>
+                  </div>
+                </div>
+
                 <div class="gemini-parent-footer">
                   <div class="model-actions-row" style="margin-bottom:0;">
                     <button type="button" class="btn-refresh-icon" onclick="refreshModelListOnly()" ${isRefreshingModels || isTestingSync ? 'disabled' : ''}>
@@ -21245,6 +22181,7 @@
                     <button type="button" class="btn btn-tonal sm" onclick="verifyAndAutoSelectModels()" ${isTestingSync || isRefreshingModels ? 'disabled' : ''}>
                       ${isTestingSync ? ICON.spinner : ''}<span>${esc(testBtnLabel)}</span>
                     </button>
+                    ${hiddenCount > 0 ? `<button type="button" class="btn btn-text xs" onclick="restoreHiddenGeminiModels()" style="margin-left:auto;">${esc(t('restoreHiddenModels')(hiddenCount))}</button>` : ''}
                   </div>
                   ${settingsApiStatus ? `<div class="api-status-box ${settingsApiStatus.type}">${esc(settingsApiStatus.text)}</div>` : ''}
                 </div>
@@ -21423,6 +22360,7 @@
         const liteModel = getStoredLiteModel();
         const chatModel = getStoredChatModel();
         const liveModel = getStoredLiveModel();
+        const transcribeModel = getStoredTranscribeModel();
         if (val) {
           localStorage.setItem('mindnote_gemini_api_key', val);
         } else {
@@ -21431,12 +22369,13 @@
         localStorage.setItem('mindnote_model_lite', liteModel);
         localStorage.setItem('mindnote_model_chat', chatModel);
         localStorage.setItem('mindnote_model_live', liveModel);
+        localStorage.setItem('mindnote_model_transcribe', transcribeModel);
         settingsApiStatus = null;
         showToast(`✅ ${liteModel} / ${chatModel}`, 'api');
         renderCurrentView();
         renderChatDrawer();
         if (val) {
-          fetchCleanGeminiModels(val, { silent: true, preferredLite: liteModel, preferredChat: chatModel, preferredLive: liveModel });
+          fetchCleanGeminiModels(val, { silent: true, preferredLite: liteModel, preferredChat: chatModel, preferredLive: liveModel, preferredTranscribe: transcribeModel });
           if (typeof fetchAvailableVoices === 'function') fetchAvailableVoices(val, { silent: true });
         }
       }
@@ -25326,6 +26265,33 @@
 
       const LIVE_QUICK_VOICES = ['Aoede', 'Puck', 'Charon', 'Kore', 'Fenrir'];
 
+      function syncLiveQuickModelSelect() {
+        const sel = $('liveQuickModelSelect');
+        if (!sel) return;
+        const current = (typeof liveSession !== 'undefined' && liveSession.active && liveSession.modelName)
+          ? liveSession.modelName
+          : (typeof getStoredLiveModel === 'function' ? getStoredLiveModel() : DEFAULT_LIVE_MODEL);
+        const list = typeof getLiveSelectableModels === 'function'
+          ? [...new Set([current, 'gemini-live-1', 'gemini-4-live', ...getLiveSelectableModels()])]
+          : [current, 'gemini-live-1', 'gemini-4-live'];
+        sel.innerHTML = list.map(m => {
+          const cls = classifyGeminiModel(m);
+          const tag = cls.experimentalNote === 'experimental_english' ? ` (${t('modelExpEnglishBadge')})` : '';
+          return `<option value="${esc(m)}"${m === current ? ' selected' : ''}>${esc(m + tag)}</option>`;
+        }).join('');
+        sel.value = current;
+        sel.title = t('liveModelSwitchTitle');
+      }
+
+      function onLiveQuickModelSelectChange(modelId) {
+        const clean = String(modelId || '').replace(/^models\//i, '').trim();
+        if (!clean) return;
+        saveStoredModelForRole('live', clean, true);
+        if (typeof liveSession !== 'undefined' && liveSession.active && typeof switchLiveModelHot === 'function') {
+          switchLiveModelHot(clean);
+        }
+      }
+
       function syncLiveQuickVoiceSelect() {
         const sel = $('liveQuickVoiceSelect');
         if (!sel) return;
@@ -25334,6 +26300,7 @@
         sel.innerHTML = list.map(v => `<option value="${esc(v)}"${v === current ? ' selected' : ''}>${esc(v)}</option>`).join('');
         sel.value = current;
         sel.title = t('liveVoiceSwitchTitle');
+        syncLiveQuickModelSelect();
       }
 
       function updateChatLiveMicUi() {
@@ -25683,11 +26650,12 @@
                   properties: {
                     title: { type: 'STRING', description: 'Clean, concise actionable title with spoken fillers/commands stripped (e.g., "複習細胞生物學").' },
                     type: { type: 'STRING', enum: ['academic', 'memo'], description: 'Category: "academic" for exams, study, courses, papers, research; "memo" for daily life, errands, fitness, reminders.' },
-                    dueDate: { type: 'STRING', description: 'Due date in YYYY-MM-DD format (default today if unspecified).' },
+                    dueDate: { type: 'STRING', description: 'Due date in YYYY-MM-DD format. For academic exams where the user did not specify a date and Syllabus has no exam date, leave empty "" and ask the user first; for non-exam tasks default today if unspecified.' },
                     dueTime: { type: 'STRING', description: 'Optional due time in 24-hour HH:mm format, or empty string "".' },
                     content: { type: 'STRING', description: 'Optional supplementary note or details; empty string "" if none.' },
                     courseId: { type: 'STRING', description: 'Optional course ID (from Weekly Timetable & Courses in context) to link an academic card to its course workspace.' },
                     workTag: { type: 'STRING', enum: ['作業', 'Presentation', '小考', '期中/期末', '筆記'], description: 'Optional academic coursework tag.' },
+                    allowOffSchedule: { type: 'BOOLEAN', description: 'Set true ONLY after the user explicitly confirms an exam date that falls outside the course timetable weekdays (e.g., rescheduled class or unified exam).' },
                     steps: {
                       type: 'ARRAY',
                       items: { type: 'STRING' },
@@ -25716,6 +26684,7 @@
               content: { type: 'STRING', description: 'Updated content/notes.' },
               courseId: { type: 'STRING', description: 'Optional course ID (or empty string "" to unlink).' },
               workTag: { type: 'STRING', enum: ['作業', 'Presentation', '小考', '期中/期末', '筆記'], description: 'Optional updated coursework tag.' },
+              allowOffSchedule: { type: 'BOOLEAN', description: 'Set true ONLY after the user explicitly confirms an off-schedule exam date override.' },
               completed: { type: 'BOOLEAN', description: 'Set true to mark task completed, or false to reopen.' },
               steps: {
                 type: 'ARRAY',
@@ -25846,12 +26815,20 @@
           `- Task Summary: dueToday=${dueToday}, overdue=${overdue}, pending=${pending.length}, completed=${completed.length}`
         ];
 
+        const slotOrder = (timetableConfig?.slots || []).map(s => s.id);
+        const slotMap = new Map((timetableConfig?.slots || []).map(s => [s.id, s]));
         lines.push(`[Weekly Timetable & Courses (${activeCourses.length}) — ${timetableConfig.semester}]:`);
         if (activeCourses.length) {
           activeCourses.forEach((c, idx) => {
             const sched = formatCourseScheduleSummary(c) || '未排時段';
+            const dayDetails = getCourseScheduledDayDetails(c, slotOrder, slotMap);
+            const weekdayTag = dayDetails.length
+              ? `weekdays=[${dayDetails.map(d => `${d.zhLabel}/${d.enLabel} ${d.startTime || ''}${d.endTime ? '-' + d.endTime : ''}`.trim()).join(', ')}]`
+              : 'weekdays=[]';
             const extra = [c.room ? `room="${c.room}"` : '', c.teacher ? `teacher="${c.teacher}"` : ''].filter(Boolean).join(' | ');
-            lines.push(`${idx + 1}. courseId="${c.id}" | name="${c.name}" | schedule="${sched}"${extra ? ' | ' + extra : ''}`);
+            lines.push(`${idx + 1}. courseId="${c.id}" | name="${c.name}" | schedule="${sched}" | ${weekdayTag}${extra ? ' | ' + extra : ''}`);
+            const sylSummary = buildCourseSyllabusOverviewForAi(c);
+            lines.push(`   Syllabus & Outline: ${sylSummary || '（尚未記載課綱內容 / No syllabus entries yet）'}`);
           });
         } else {
           lines.push('(No courses configured in timetable yet)');
@@ -25887,13 +26864,286 @@
         return lines.join('\n');
       }
 
+      // ==========================================
+      // Shared Academic Exam Timetable & Syllabus Alignment Rules + JS Validation Safety Net
+      // ==========================================
+      const EXAM_KEYWORD_RE = /\b(exam|exams|midterm|midterms|final|finals|quiz|quizzes|test)\b|(期中|期末|小考|考試|考试|測驗|测验|段考|大考)/i;
+      const JS_DAY_ZH_LABELS = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
+      const JS_DAY_EN_LABELS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+      function parseLocalIsoDate(dateStr) {
+        const m = String(dateStr || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        if (!m) return null;
+        const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+        const dt = new Date(y, mo - 1, d);
+        if (Number.isNaN(dt.getTime()) || dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return null;
+        return { y, m: mo, d, dateObj: dt, jsDay: dt.getDay(), iso: `${y}-${pad(mo)}-${pad(d)}` };
+      }
+
+      function formatLocalIsoDate(dt) {
+        return `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}`;
+      }
+
+      function getCourseScheduledDayDetails(course, slotOrderArg = null, slotMapArg = null) {
+        if (!course || !Array.isArray(course.sessions) || !course.sessions.length) return [];
+        const slotOrder = slotOrderArg || (timetableConfig?.slots || []).map(s => s.id);
+        const slotMap = slotMapArg || new Map((timetableConfig?.slots || []).map(s => [s.id, s]));
+        const byJsDay = new Map();
+        for (const sess of course.sessions) {
+          if (!sess || !Array.isArray(sess.slotIds) || !sess.slotIds.length) continue;
+          const sDay = Math.max(1, Math.min(7, Math.round(Number(sess.day) || 1)));
+          const jsDay = sDay === 7 ? 0 : sDay; // sessions.day: 1=Mon..7=Sun -> JS getDay(): 0=Sun..6=Sat
+          const sortedIds = [...sess.slotIds].sort((a, b) => {
+            const ia = slotOrder.indexOf(a);
+            const ib = slotOrder.indexOf(b);
+            return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+          });
+          const firstSlot = slotMap.get(sortedIds[0]);
+          const lastSlot = slotMap.get(sortedIds[sortedIds.length - 1]);
+          const startTime = firstSlot?.start || '';
+          const endTime = lastSlot?.end || '';
+          const prev = byJsDay.get(jsDay);
+          if (!prev || (startTime && (!prev.startTime || startTime < prev.startTime))) {
+            byJsDay.set(jsDay, {
+              sessionDay: sDay,
+              jsDay,
+              zhLabel: JS_DAY_ZH_LABELS[jsDay],
+              enLabel: JS_DAY_EN_LABELS[jsDay],
+              startTime,
+              endTime
+            });
+          }
+        }
+        return [...byJsDay.values()].sort((a, b) => a.sessionDay - b.sessionDay);
+      }
+
+      function buildCourseSyllabusOverviewForAi(course) {
+        if (!course || !Array.isArray(course.syllabus) || !course.syllabus.length) return '';
+        const startDateStr = timetableConfig?.semesterStartDate || '';
+        const populated = course.syllabus
+          .map(w => {
+            const topic = String(w?.topic || '').trim();
+            const bullets = (Array.isArray(w?.outline) ? w.outline : [])
+              .map(b => String(b?.text || '').trim())
+              .filter(Boolean);
+            const combined = [topic, ...bullets].join(' | ');
+            const hasExam = EXAM_KEYWORD_RE.test(combined);
+            return { week: Number(w?.week) || 0, topic, bullets, hasExam };
+          })
+          .filter(w => w.topic || w.bullets.length > 0);
+        if (!populated.length) return '';
+
+        // Always keep exam-related weeks first, then fill with general outline summary
+        const examWeeks = populated.filter(w => w.hasExam);
+        const nonExamWeeks = populated.filter(w => !w.hasExam);
+        const selected = [...examWeeks, ...nonExamWeeks.slice(0, Math.max(0, 12 - examWeeks.length))]
+          .sort((a, b) => a.week - b.week);
+
+        return selected.map(w => {
+          const rangeObj = startDateStr ? getWeekDateRange(w.week, startDateStr) : null;
+          const rangeTag = rangeObj?.label ? ` (${rangeObj.label})` : '';
+          const bulletsText = w.bullets.length ? `: ${w.bullets.slice(0, 4).join('; ').slice(0, 140)}` : '';
+          const topicText = w.topic ? w.topic.slice(0, 80) : '(Untitled)';
+          return `W${w.week}${rangeTag} ${topicText}${bulletsText}`;
+        }).join(' || ');
+      }
+
+      function buildAcademicExamAlignmentRulePrompt() {
+        return [
+          `【學術考試建立強制規則（適用於所有 exam / midterm / final / 期中考 / 期末考 / 小考）】`,
+          `當用戶要求新增任何學術課程的考試類 Note/Card，且該課程存在於用戶課表（Timetable）並有對應上課時間時：`,
+          `1. 先檢查該課程的 Syllabus（課綱 / Syllabus & Outline）：`,
+          `   - 若 Syllabus 已經明確寫出該場考試的日期 → 無需反問哪一天，直接採用 Syllabus 日期（若未註明時間，自動對齊課表當日的上課開始時間）。`,
+          `2. 若 Syllabus 上沒有記載該場考試日期：`,
+          `   - 即使課表每週只有一堂課，若用戶未明確說出具體日期（如只說「加期中考」「下週期末考」），必須先詢問用戶「請問這場考試是哪一天？」不可自行猜測日期直接建卡。`,
+          `   - 若該課程每週上課兩次（或多次），必須明確列出該週對應的候選上課日期與星期（例如：「這門課週一與週四有課，請問是 12/21（一）還是 12/24（四）？」），一律詢問確認後才建立。`,
+          `   - 嚴格對齊課表星期幾：例如某課程僅在週一上課，考試日期絕不可落在週二（或其他非上課日）。若用戶口頭指定的日期換算星期後與課表不符，必須立即暫停建卡並提醒用戶：「課表上這門課在週一上課，但你提到的日期是週二，請確認日期是否有誤，或是屬於臨時調課／統一考試？」`,
+          `   - 僅當用戶確認日期（或明確表示為臨時調課／統一考試要破例覆寫）後，才可呼叫建卡工具寫入；若為用戶明確確認的非上課日統考／調課，呼叫 create_notes / update_note 時請帶入 allowOffSchedule: true。`
+        ].join('\n');
+      }
+
+      function isAcademicExamCardCandidate(rawItem, normCard) {
+        const workTag = String(normCard?.workTag || rawItem?.workTag || '').trim();
+        if (workTag === '期中/期末' || workTag === '小考') return true;
+        const text = `${rawItem?.title || ''} ${normCard?.title || ''} ${rawItem?.content || ''} ${normCard?.content || ''}`;
+        return EXAM_KEYWORD_RE.test(text);
+      }
+
+      function matchCourseForExamCandidate(rawItem, normCard) {
+        const directId = normCard?.courseId || resolveCourseIdInput(rawItem?.courseId ?? rawItem?.courseName ?? '');
+        if (directId) {
+          const directCourse = getCourseById(directId);
+          if (directCourse) return directCourse;
+        }
+        const hay = `${rawItem?.title || ''} ${normCard?.title || ''} ${rawItem?.content || ''} ${normCard?.content || ''}`.toLowerCase();
+        if (!hay.trim()) return null;
+        const active = getActiveCourses().slice().sort((a, b) => b.name.length - a.name.length);
+        for (const c of active) {
+          const cname = String(c.name || '').trim().toLowerCase();
+          if (cname.length >= 2 && hay.includes(cname)) return c;
+        }
+        return null;
+      }
+
+      function extractExplicitDatesFromText(text, refYear) {
+        const str = String(text || '');
+        const found = new Set();
+        let m;
+        const isoRe = /\b(20\d{2})[-/.](\d{1,2})[-/.](\d{1,2})\b/g;
+        while ((m = isoRe.exec(str)) !== null) {
+          const parsed = parseLocalIsoDate(`${m[1]}-${pad(Number(m[2]))}-${pad(Number(m[3]))}`);
+          if (parsed) found.add(parsed.iso);
+        }
+        const mdRe = /(?:^|[^\d])(\d{1,2})[\/月](\d{1,2})(?:日|號)?(?=$|[^\d])/g;
+        while ((m = mdRe.exec(str)) !== null) {
+          const mo = Number(m[1]), d = Number(m[2]);
+          if (mo >= 1 && mo <= 12 && d >= 1 && d <= 31) {
+            const parsed = parseLocalIsoDate(`${refYear}-${pad(mo)}-${pad(d)}`);
+            if (parsed) found.add(parsed.iso);
+          }
+        }
+        return [...found];
+      }
+
+      function checkSyllabusForExamDate(course, targetIsoDate) {
+        const result = { hasExamDocumented: false, exactDateDocumented: false, documentedDates: [] };
+        if (!course || !Array.isArray(course.syllabus) || !course.syllabus.length) return result;
+        const refYear = targetIsoDate ? Number(targetIsoDate.slice(0, 4)) : new Date().getFullYear();
+        const docDates = new Set();
+        const targetWeek = targetIsoDate ? getWeekNumberForDate(targetIsoDate) : null;
+        for (const w of course.syllabus) {
+          const topic = String(w?.topic || '').trim();
+          const bullets = (Array.isArray(w?.outline) ? w.outline : []).map(b => String(b?.text || '').trim()).filter(Boolean);
+          const text = [topic, ...bullets].join(' ');
+          if (!text) continue;
+          const mentionsExam = EXAM_KEYWORD_RE.test(text);
+          const datesInWeek = extractExplicitDatesFromText(text, refYear);
+          if (mentionsExam && datesInWeek.length) {
+            result.hasExamDocumented = true;
+            datesInWeek.forEach(d => docDates.add(d));
+          }
+          if (targetIsoDate && datesInWeek.includes(targetIsoDate) && mentionsExam) {
+            result.exactDateDocumented = true;
+          }
+          if (targetIsoDate && targetWeek !== null && Number(w?.week) === targetWeek && mentionsExam && datesInWeek.includes(targetIsoDate)) {
+            result.exactDateDocumented = true;
+          }
+        }
+        result.documentedDates = [...docDates].sort();
+        return result;
+      }
+
+      function getCandidateDatesInWeek(course, anchorDateObj) {
+        const details = getCourseScheduledDayDetails(course);
+        if (!details.length || !anchorDateObj) return [];
+        const jsDay = anchorDateObj.getDay();
+        const mondayOffset = jsDay === 0 ? -6 : (1 - jsDay); // Monday-based week (Mon..Sun)
+        const monday = new Date(anchorDateObj.getFullYear(), anchorDateObj.getMonth(), anchorDateObj.getDate() + mondayOffset);
+        return details.map(d => {
+          const dt = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + (d.sessionDay - 1));
+          const iso = formatLocalIsoDate(dt);
+          return {
+            date: iso,
+            shortDate: `${dt.getMonth() + 1}/${dt.getDate()}`,
+            weekdayZh: d.zhLabel,
+            weekdayEn: d.enLabel,
+            startTime: d.startTime || '',
+            label: `${iso} (${d.zhLabel}/${d.enLabel}${d.startTime ? ' ' + d.startTime : ''})`
+          };
+        });
+      }
+
+      function validateAcademicExamSchedule(rawItem, normCard, globalAllowOffSchedule = false) {
+        if (!isAcademicExamCardCandidate(rawItem, normCard)) {
+          return { ok: true };
+        }
+        const course = matchCourseForExamCandidate(rawItem, normCard);
+        if (!course) return { ok: true };
+        const dayDetails = getCourseScheduledDayDetails(course);
+        if (!dayDetails.length) return { ok: true };
+
+        const allowOverride = Boolean(rawItem?.allowOffSchedule || globalAllowOffSchedule);
+        const rawDateStr = String(rawItem?.dueDate ?? '').trim();
+        const scheduledJsDays = dayDetails.map(d => d.jsDay);
+        const scheduledLabelsZh = dayDetails.map(d => d.zhLabel);
+        const scheduledLabelsEn = dayDetails.map(d => d.enLabel);
+        const now = new Date();
+        const todayLocal = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const nextWeekLocal = new Date(todayLocal.getFullYear(), todayLocal.getMonth(), todayLocal.getDate() + 7);
+
+        // Case 1: AI did not supply a concrete date
+        if (!rawDateStr) {
+          const sylCheck = checkSyllabusForExamDate(course, '');
+          if (sylCheck.documentedDates.length === 1) {
+            const parsedDoc = parseLocalIsoDate(sylCheck.documentedDates[0]);
+            const matchedDay = parsedDoc ? dayDetails.find(d => d.jsDay === parsedDoc.jsDay) : null;
+            return {
+              ok: true,
+              autoCourseId: course.id,
+              autoDueDate: sylCheck.documentedDates[0],
+              autoDueTime: (!normCard?.dueTime && matchedDay?.startTime) ? matchedDay.startTime : ''
+            };
+          }
+          return {
+            ok: false,
+            blocked: true,
+            reason: 'MISSING_EXAM_DATE',
+            courseId: course.id,
+            courseName: course.name,
+            scheduledWeekdaysZh: scheduledLabelsZh,
+            scheduledWeekdaysEn: scheduledLabelsEn,
+            candidateDatesThisWeek: getCandidateDatesInWeek(course, todayLocal),
+            candidateDatesNextWeek: getCandidateDatesInWeek(course, nextWeekLocal),
+            syllabusHasExamDate: false,
+            message: `攔截建卡：課程「${course.name}」的 Syllabus 尚未記載此考試日期，且尚未提供明確考試日期。該課程課表上課日為 ${scheduledLabelsZh.join('、')}。請先向用戶確認考試日期（若每週多堂課請列出候選日期供選擇）後，再重新呼叫 create_notes。`
+          };
+        }
+
+        // Case 2: Concrete date supplied — validate weekday using LOCAL timezone (never UTC Date('YYYY-MM-DD'))
+        const parsedDate = parseLocalIsoDate(rawDateStr);
+        if (!parsedDate) return { ok: true };
+        const matchedDay = dayDetails.find(d => d.jsDay === parsedDate.jsDay);
+        if (matchedDay) {
+          return {
+            ok: true,
+            autoCourseId: course.id,
+            autoDueTime: (!normCard?.dueTime && matchedDay.startTime) ? matchedDay.startTime : ''
+          };
+        }
+
+        // Target date does NOT match the course's scheduled weekdays!
+        const sylCheck = checkSyllabusForExamDate(course, parsedDate.iso);
+        if (sylCheck.exactDateDocumented || allowOverride) {
+          return { ok: true, autoCourseId: course.id };
+        }
+
+        const candidatesInWeek = getCandidateDatesInWeek(course, parsedDate.dateObj);
+        const actualZh = JS_DAY_ZH_LABELS[parsedDate.jsDay];
+        const actualEn = JS_DAY_EN_LABELS[parsedDate.jsDay];
+        return {
+          ok: false,
+          blocked: true,
+          reason: 'EXAM_WEEKDAY_MISMATCH',
+          courseId: course.id,
+          courseName: course.name,
+          providedDate: parsedDate.iso,
+          providedWeekdayZh: actualZh,
+          providedWeekdayEn: actualEn,
+          scheduledWeekdaysZh: scheduledLabelsZh,
+          scheduledWeekdaysEn: scheduledLabelsEn,
+          candidateDatesInSameWeek: candidatesInWeek,
+          syllabusHasExamDate: sylCheck.hasExamDocumented,
+          message: `攔截建卡：課表上「${course.name}」的上課日為 ${scheduledLabelsZh.join('、')}，但目標日期 ${parsedDate.iso} 是 ${actualZh}（${actualEn}），且 Syllabus 未記載此日期。同週符合課表的候選日期：${candidatesInWeek.map(c => c.label).join('、')}。請暫停建卡並提醒用戶確認日期是否有誤，或確認是否屬於臨時調課／統一考試；僅於用戶明確確認破例覆寫後，才帶入 allowOffSchedule: true 重新呼叫工具。`
+        };
+      }
+
       function buildChatSystemInstruction() {
         return [
           `You are MindNote's intelligent personal planning & action assistant with scientific time-management thinking (energy curves, focus blocks, spaced repetition, prioritization).`,
           `Always reply naturally in the SAME language the user uses (Traditional Chinese, Simplified Chinese, or English). Display clock times in 12-hour AM/PM format in natural language replies (and use 24-hour "HH:mm" when calling tools).`,
           `[Direct Action Protocol — IMPORTANT]:`,
           `- You have direct tools to control the MindNote app: create_notes, update_note, delete_note, and navigate_view.`,
-          `- Whenever the user asks to create, add, split, modify, reschedule, complete/reopen, or delete cards, or switch app pages/tabs, ALWAYS call the corresponding tool directly instead of only giving text suggestions.`,
+          `- Whenever the user asks to create, add, split, modify, reschedule, complete/reopen, or delete cards, or switch app pages/tabs, ALWAYS call the corresponding tool directly instead of only giving text suggestions (EXCEPT when the Academic Exam rules below require confirming the date with the user first).`,
           `- When creating multiple parallel tasks/subjects, batch them into a single create_notes call with crisp, filler-free action titles.`,
           `- Keep "steps" empty ([]) unless the user explicitly asks to break down action steps.`,
           `- After tool execution completes, confirm concisely what you did based on the tool result.`,
@@ -25901,6 +27151,8 @@
           `- You ALWAYS have real-time internet search capability via the \`web_search\` tool.`,
           `- Whenever the user asks about real-time or external information (such as weather, stock prices, product prices, latest news, transit/bus schedules, academic facts, or anything after your knowledge cutoff), ALWAYS call \`web_search\` directly to retrieve up-to-date facts and NEVER claim that you cannot access the internet or lack real-time information.`,
           `- For the user's personal tasks, courses, timetable, or saved bus schedules already listed in the App State Snapshot below, prioritize the snapshot and App tools instead of web_search.`,
+          '',
+          buildAcademicExamAlignmentRulePrompt(),
           '',
           getAppContextSnapshot(),
           '',
@@ -25972,26 +27224,45 @@
             ? safeArgs.notes
             : (Array.isArray(safeArgs.cards) ? safeArgs.cards : (safeArgs.title ? [safeArgs] : []));
           const createdNotes = [];
+          const blockedExams = [];
           for (const item of rawItems) {
             const norm = normalizeDecomposedCard(item, 'memo', todayStr());
             if (!norm) continue;
+            const examCheck = validateAcademicExamSchedule(item, norm, Boolean(safeArgs.allowOffSchedule));
+            if (examCheck && examCheck.blocked) {
+              blockedExams.push({ title: norm.title, ...examCheck });
+              continue;
+            }
+            const resolvedCourseId = norm.courseId || examCheck?.autoCourseId || '';
+            const resolvedType = resolvedCourseId ? 'academic' : norm.type;
+            const resolvedDueDate = examCheck?.autoDueDate || norm.dueDate || todayStr();
+            const resolvedDueTime = norm.dueTime || examCheck?.autoDueTime || '';
             createdNotes.push({
               id: uid('note'),
-              type: norm.type,
+              type: resolvedType,
               title: norm.title,
               content: norm.content,
               reason: norm.reason || '',
               createdAt: nowIso,
               updatedAt: nowIso,
-              dueDate: norm.dueDate || todayStr(),
-              dueTime: norm.dueTime || '',
-              courseId: norm.courseId || '',
-              workTag: norm.workTag || '',
+              dueDate: resolvedDueDate,
+              dueTime: resolvedDueTime,
+              courseId: resolvedType === 'academic' ? resolvedCourseId : '',
+              workTag: resolvedType === 'academic' ? (norm.workTag || '') : '',
               completed: false,
               starred: false,
               tags: norm.tags || [],
               steps: norm.steps || []
             });
+          }
+          if (!createdNotes.length && blockedExams.length) {
+            return {
+              ok: false,
+              blocked: true,
+              needsUserConfirmation: true,
+              blockedExams,
+              error: blockedExams.map(b => b.message).join('\n')
+            };
           }
           if (!createdNotes.length) {
             return { ok: false, error: 'No valid notes provided to create.' };
@@ -26014,7 +27285,8 @@
               dueTime: n.dueTime,
               courseId: n.courseId,
               workTag: n.workTag
-            }))
+            })),
+            ...(blockedExams.length ? { needsUserConfirmation: true, blockedExams } : {})
           };
         }
 
@@ -26058,6 +27330,27 @@
           }
           if (Array.isArray(safeArgs.steps)) {
             updated.steps = normalizeAiStepsArray(safeArgs.steps);
+          }
+
+          // Double-check weekday alignment if updating dueDate on an academic exam card
+          if (typeof safeArgs.dueDate === 'string' && safeArgs.dueDate.trim()) {
+            const examUpdateCheck = validateAcademicExamSchedule(
+              { ...updated, dueDate: updated.dueDate, allowOffSchedule: safeArgs.allowOffSchedule },
+              updated,
+              Boolean(safeArgs.allowOffSchedule)
+            );
+            if (examUpdateCheck && examUpdateCheck.blocked) {
+              return {
+                ok: false,
+                blocked: true,
+                needsUserConfirmation: true,
+                ...examUpdateCheck,
+                error: examUpdateCheck.message
+              };
+            }
+            if (!updated.dueTime && examUpdateCheck?.autoDueTime) {
+              updated.dueTime = examUpdateCheck.autoDueTime;
+            }
           }
 
           notes = notes.map(n => n.id === target.id ? updated : n);
@@ -26533,44 +27826,39 @@
       function getWebSearchCandidateModels() {
         const meta = typeof loadModelMetaMap === 'function' ? loadModelMetaMap() : {};
         const isSearchEligible = (m) => {
-          const id = String(m || '').replace(/^models\//, '').trim();
-          if (!id || !isCleanGeminiModel(id)) return false;
-          if (/(live|native-audio|tts|audio|embedding|imagen|veo|aqa|translate|gemma)/i.test(id)) return false;
-          if (typeof modelSupportsMethod === 'function' && !modelSupportsMethod(id, 'generateContent', meta)) return false;
-          return true;
+          const id = String(m || '').replace(/^models\//i, '').trim();
+          if (!id) return false;
+          const cls = classifyGeminiModel(meta[id] ? { name: id, supportedGenerationMethods: meta[id].methods } : id);
+          return cls.category === 'chat';
         };
 
-        const storedLite = (typeof getStoredLiteModel === 'function' ? getStoredLiteModel() : '') || 'gemini-2.5-flash-lite';
+        const storedLite = (typeof getStoredLiteModel === 'function' ? getStoredLiteModel() : '') || DEFAULT_LITE_MODEL;
         const cached = typeof getCachedGeminiModels === 'function' ? getCachedGeminiModels() : [];
-        const selectable = (typeof getSelectableModels === 'function' ? getSelectableModels() : []).filter(isSearchEligible);
-        const preferredOrder = ['gemini-3.5-flash', 'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
+        const selectable = (typeof getSelectableModels === 'function' ? getSelectableModels({ ignoreFlagshipFilter: true }) : []).filter(isSearchEligible);
+        const preferredOrder = ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-4-hydrogen', 'gemini-3-flash-preview', 'gemini-2.5-flash', 'gemini-2.5-flash-lite'];
 
         const out = [];
         const pushUnique = (m) => {
-          const id = String(m || '').replace(/^models\//, '').trim();
+          const id = String(m || '').replace(/^models\//i, '').trim();
           if (id && isSearchEligible(id) && !out.includes(id)) out.push(id);
         };
 
-        // 1. Always try Settings' Fast Utility Model first
         pushUnique(storedLite);
 
         if (cached.length > 0 && selectable.length > 0) {
-          // 2. Prioritize known fast grounding models that exist under this API key
           preferredOrder.forEach(p => {
             if (selectable.includes(p)) pushUnique(p);
           });
-          // 3. Fallback through remaining fetched generateContent models (fast/flash first, then others)
           const sortedSelectable = typeof sortModelsForRole === 'function'
             ? sortModelsForRole(selectable, 'lite', meta)
             : selectable;
           sortedSelectable.forEach(pushUnique);
         } else {
-          // No fetched cache yet: use standard priority chain
           preferredOrder.forEach(pushUnique);
           selectable.forEach(pushUnique);
         }
 
-        if (!out.length) out.push('gemini-2.5-flash', 'gemini-2.5-flash-lite');
+        if (!out.length) out.push('gemini-3.8-flash', 'gemini-4-hydrogen');
         return out;
       }
 
@@ -27604,6 +28892,44 @@
           .slice(0, 1200);
       }
 
+      function switchLiveModelHot(newModelId) {
+        const clean = String(newModelId || '').replace(/^models\//i, '').trim();
+        if (!clean) return;
+        saveStoredModelForRole('live', clean, true);
+        if (typeof syncLiveQuickModelSelect === 'function') syncLiveQuickModelSelect();
+        if (!liveSession.active) return;
+        if (liveSession.modelName === clean && liveSession.wsReady) return;
+
+        const apiKey = getStoredGeminiKey();
+        if (!apiKey) return;
+
+        liveSession.modelName = clean;
+        liveSession.isHotReconnecting = true;
+        clearLiveWaitTimer();
+        clearLiveAudioQueue();
+        resetLiveTurnBubbles();
+        liveSession.wsReady = false;
+        liveSession.bargeInSpeechMs = 0;
+        liveSession.bargeInSuppressUntil = 0;
+        liveSession.pendingGroundingSources = [];
+        updateChatHeaderModelLabel(clean);
+
+        if (liveSession.ws) {
+          const oldWs = liveSession.ws;
+          liveSession.ws = null;
+          try {
+            oldWs.onopen = null;
+            oldWs.onmessage = null;
+            oldWs.onerror = null;
+            oldWs.onclose = null;
+            oldWs.close(1000, 'Hot model switch');
+          } catch (e) {}
+        }
+
+        const hotSummary = buildLiveHotReconnectContext();
+        connectLiveWebSocket(apiKey, { hotReconnectSummary: hotSummary, hotSwitchModel: clean });
+      }
+
       function switchLiveVoiceHot(newVoiceName, opts = {}) {
         const voice = String(newVoiceName || '').trim();
         if (!voice) return;
@@ -27648,6 +28974,23 @@
         const liveModelId = liveSession.modelName;
         const hotReconnectSummary = String(opts?.hotReconnectSummary || '').trim();
         const hotSwitchVoice = String(opts?.hotSwitchVoice || '').trim();
+        const hotSwitchModel = String(opts?.hotSwitchModel || '').trim();
+        const triedModels = Array.isArray(opts?.triedModels) ? [...opts.triedModels] : [];
+        if (!triedModels.includes(liveModelId)) triedModels.push(liveModelId);
+
+        const tryLiveFallbackModel = (statusCode, reasonMsg) => {
+          const pool = [...new Set(['gemini-4-live', 'gemini-live-1', ...getLiveSelectableModels()])]
+            .filter(m => !triedModels.includes(m) && !EXPERIMENTAL_LIVE_DUPLEX_RE.test(m));
+          const nextModel = pool[0];
+          if (!nextModel) return false;
+          liveSession.modelName = nextModel;
+          saveStoredModelForRole('live', nextModel, true);
+          updateChatHeaderModelLabel(nextModel);
+          if (typeof syncLiveQuickModelSelect === 'function') syncLiveQuickModelSelect();
+          showToast(t('autoSwitchedModel')(liveModelId, nextModel), 'api');
+          connectLiveWebSocket(apiKey, { hotReconnectSummary, hotSwitchVoice, triedModels });
+          return true;
+        };
 
         clearLiveWaitTimer();
         liveSession.wsReady = false;
@@ -27723,10 +29066,20 @@
           }
 
           if (msg.error) {
+            const errCode = Number(msg.error.code) || 0;
+            const errMsg = msg.error.message || JSON.stringify(msg.error);
+            if (errCode === 429 || /quota|rate|resource_exhausted/i.test(errMsg)) {
+              recordModelStatus(liveModelId, 'rate_limit', '429', errMsg);
+            } else if ([403, 404, 410].includes(errCode) || /not found|unsupported|permission/i.test(errMsg)) {
+              recordModelStatus(liveModelId, 'unavailable', String(errCode || '404'), errMsg);
+            }
+            if (!liveSession.wsReady && tryLiveFallbackModel(errCode, errMsg)) {
+              try { ws.onclose = null; ws.close(); } catch (e) {}
+              return;
+            }
             liveSession.hadError = true;
             liveSession.isHotReconnecting = false;
             console.error('[Gemini Live Error]', msg.error);
-            const errMsg = msg.error.message || JSON.stringify(msg.error);
             appendLiveSystemNotice(`⚠️ Gemini Live 錯誤 (${msg.error.code || 'API'}): ${errMsg}`);
             stopLiveVoiceSession(true);
             return;
@@ -27734,11 +29087,14 @@
 
           if (msg.setupComplete) {
             liveSession.wsReady = true;
+            recordModelStatus(liveModelId, 'ok');
             const wasHot = liveSession.isHotReconnecting;
             liveSession.isHotReconnecting = false;
             setLiveStatusPhase(liveSession.muted ? 'muted' : 'listening');
             playTickChime();
-            if (wasHot && hotSwitchVoice) {
+            if (wasHot && hotSwitchModel) {
+              showToast(t('liveModelSwitchedToast')(hotSwitchModel), 'api');
+            } else if (wasHot && hotSwitchVoice) {
               showToast(t('liveVoiceSwitchedToast')(hotSwitchVoice), 'api');
             }
             return;
@@ -27874,10 +29230,21 @@
 
         ws.onclose = ev => {
           if (ws !== liveSession.ws) return;
-          liveSession.isHotReconnecting = false;
+          const closeReason = String(ev.reason || '');
           const wasUnexpected = !liveSession.userInitiatedClose && (!liveSession.wsReady || ev.code !== 1000 || liveSession.hadError);
+          if (!liveSession.userInitiatedClose && !liveSession.wsReady && liveSession.active) {
+            if (/quota|rate|resource_exhausted|429/i.test(closeReason)) {
+              recordModelStatus(liveModelId, 'rate_limit', '429', closeReason);
+            } else if (ev.code === 1008 || /not found|unsupported|permission|policy|404|403|410/i.test(closeReason)) {
+              recordModelStatus(liveModelId, 'unavailable', String(ev.code || '1008'), closeReason);
+            }
+            if (tryLiveFallbackModel(ev.code, closeReason)) {
+              return;
+            }
+          }
+          liveSession.isHotReconnecting = false;
           if (wasUnexpected && liveSession.active) {
-            const reasonPart = ev.reason ? ` — ${ev.reason}` : '';
+            const reasonPart = closeReason ? ` — ${closeReason}` : '';
             appendLiveSystemNotice(`⚠️ Gemini Live 連線中斷 (code: ${ev.code || 'unknown'}${reasonPart})。目前模型：${liveSession.modelName}`);
           }
           if (liveSession.active) {
