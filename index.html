@@ -4757,6 +4757,66 @@
         height: 100%;
         display: block;
       }
+      .live-quick-voice-wrap {
+        display: none;
+        align-items: center;
+        gap: 4px;
+        margin-right: 2px;
+      }
+      .chat-drawer.is-live-active .live-quick-voice-wrap {
+        display: inline-flex;
+      }
+      .live-quick-voice-select {
+        appearance: none;
+        -webkit-appearance: none;
+        height: 28px;
+        padding: 0 22px 0 9px;
+        border-radius: 999px;
+        border: 1px solid rgba(59, 130, 246, 0.28);
+        background-color: rgba(59, 130, 246, 0.08);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%232563EB' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 7px center;
+        color: #1D4ED8;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        max-width: 106px;
+        text-overflow: ellipsis;
+        outline: none;
+        transition: background-color .18s ease, border-color .18s ease;
+      }
+      .live-quick-voice-select:hover {
+        background-color: rgba(59, 130, 246, 0.14);
+        border-color: rgba(59, 130, 246, 0.45);
+      }
+      .tavily-fallback-box {
+        margin-top: 14px;
+        padding-top: 14px;
+        border-top: 1px dashed rgba(148, 163, 184, 0.35);
+      }
+      .tavily-opt-badge {
+        font-size: 11px;
+        font-weight: 600;
+        padding: 2px 7px;
+        border-radius: 999px;
+        background: rgba(148, 163, 184, 0.16);
+        color: #475569;
+      }
+      .chat-stream-cursor {
+        display: inline-block;
+        width: 2px;
+        height: 1em;
+        margin-left: 2px;
+        vertical-align: -0.15em;
+        background: #3B82F6;
+        border-radius: 1px;
+        animation: chatStreamBlink 0.9s steps(2, start) infinite;
+      }
+      @keyframes chatStreamBlink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.15; }
+      }
       .chat-toolbar-right {
         display: flex;
         align-items: center;
@@ -8189,9 +8249,6 @@
       </div>
     </div>
 
-    <!-- Hidden Call-Volume Audio Output Element for Gemini Live -->
-    <audio id="liveVoiceOutputAudio" autoplay playsinline style="display:none;"></audio>
-
     <!-- Floating Mini Live Call Bar (when Live stays active while Chatbox is closed) -->
     <div id="liveMiniBar" class="live-mini-bar" role="region" aria-label="Active Gemini Live Call">
       <button type="button" class="live-mini-body" onclick="reopenChatFromLiveMiniBar()" title="返回 Live 對話視窗">
@@ -8223,6 +8280,15 @@
           <span id="chatModelBadge" class="chat-model-label"></span>
         </div>
         <div class="chat-head-actions">
+          <div class="live-quick-voice-wrap">
+            <select id="liveQuickVoiceSelect" class="live-quick-voice-select" onchange="switchLiveVoiceHot(this.value)" title="即時切換語音音色" aria-label="Switch Live Voice">
+              <option value="Aoede">Aoede</option>
+              <option value="Puck">Puck</option>
+              <option value="Charon">Charon</option>
+              <option value="Kore">Kore</option>
+              <option value="Fenrir">Fenrir</option>
+            </select>
+          </div>
           <button type="button" id="chatClearBtn" class="chat-clear-icon-btn" onclick="clearChatHistory()" title="清空對話" aria-label="清空對話">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4" />
@@ -8369,6 +8435,10 @@
           sprintSubReady: '待機中', sprintSubRun: '專注中', sprintSubPause: '已暫停', sprintSubDone: '衝刺完成',
           sprintHint: '不追求完美，只求動起來。撐過前幾分鐘就會進入狀態。', sprintReset: '重設', sprintStart: '開始專注', sprintPause: '暫停', sprintResume: '繼續', sprintMarkDone: '標記任務完成',
           secretShow: '顯示內容', secretHide: '隱藏內容',
+          tavilyTitle: 'Tavily Search API Key', tavilyBadgeOpt: '選填',
+          tavilyDesc: '選填：免費額度每月 1,000 次，當 Gemini 免費聯網配額不足時自動無縫接手查新聞／股市（天氣已內建免 Key 直連）。',
+          tavilyGetKeyLink: '免費取得 Tavily Key', tavilySavedToast: '已儲存 Tavily 備援搜尋 Key', tavilyClearedToast: '已清除 Tavily Key',
+          liveVoiceSwitchTitle: '即時切換 Live 語音音色', liveVoiceSwitchedToast: v => `🎙️ 已切換 Live 語音：${v}`,
           catAcademicDesc: '考試、作業、論文與研究。', catMemoDesc: '日常雜事、運動、聯絡與提醒。',
           emptyFlow: '這個篩選範圍內沒有待辦了，可切換排序查看全部。', emptyNotes: '目前沒有筆記，從上方輸入框新增吧。',
           calTitle: '日曆視圖', calSub: '把截止日攤開來看，告別時間盲區。', today: '今天', addOnDay: '＋ 在這天新增', emptyDay: '這天沒有安排，留白也很好。',
@@ -8766,6 +8836,10 @@
           sprintSubReady: '待机中', sprintSubRun: '专注中', sprintSubPause: '已暂停', sprintSubDone: '冲刺完成',
           sprintHint: '不追求完美，只求动起来。撑过前几分钟就会进入状态。', sprintReset: '重设', sprintStart: '开始专注', sprintPause: '暂停', sprintResume: '继续', sprintMarkDone: '标记任务完成',
           secretShow: '显示内容', secretHide: '隐藏内容',
+          tavilyTitle: 'Tavily Search API Key', tavilyBadgeOpt: '选填',
+          tavilyDesc: '选填：免费额度每月 1,000 次，当 Gemini 免费联网配额不足时自动无缝接手查新闻／股市（天气已内置免 Key 直连）。',
+          tavilyGetKeyLink: '免费获取 Tavily Key', tavilySavedToast: '已保存 Tavily 备援搜索 Key', tavilyClearedToast: '已清除 Tavily Key',
+          liveVoiceSwitchTitle: '实时切换 Live 语音音色', liveVoiceSwitchedToast: v => `🎙️ 已切换 Live 语音：${v}`,
           catAcademicDesc: '考试、作业、论文与研究。', catMemoDesc: '日常杂事、运动、联络与提醒。',
           emptyFlow: '这个筛选范围内没有待办了，可切换排序查看全部。', emptyNotes: '目前没有笔记，从上方输入框新增吧。',
           calTitle: '日历视图', calSub: '把截止日摊开来看，告别时间盲区。', today: '今天', addOnDay: '＋ 在这天新增', emptyDay: '这天没有安排，留白也很好。',
@@ -9163,6 +9237,10 @@
           sprintSubReady: 'Ready', sprintSubRun: 'Focusing', sprintSubPause: 'Paused', sprintSubDone: 'Sprint Done',
           sprintHint: 'Progress over perfection. Just get past the first 2 minutes.', sprintReset: 'Reset', sprintStart: 'Start', sprintPause: 'Pause', sprintResume: 'Resume', sprintMarkDone: 'Complete Task',
           secretShow: 'Show secret', secretHide: 'Hide secret',
+          tavilyTitle: 'Tavily Search API Key', tavilyBadgeOpt: 'Optional',
+          tavilyDesc: 'Optional: 1,000 free searches/month. Automatically takes over for news/stocks if Gemini free search quota hits limit (weather works free without any key).',
+          tavilyGetKeyLink: 'Get Free Tavily Key', tavilySavedToast: 'Saved Tavily fallback search key', tavilyClearedToast: 'Cleared Tavily key',
+          liveVoiceSwitchTitle: 'Switch Live voice mid-call', liveVoiceSwitchedToast: v => `🎙️ Switched Live voice: ${v}`,
           catAcademicDesc: 'Exams, assignments, papers & research.', catMemoDesc: 'Errands, workouts, emails & reminders.',
           emptyFlow: 'Clear for this filter. Switch sort to view all active tasks.', emptyNotes: 'No notes yet. Add one above.',
           calTitle: 'Calendar', calSub: 'See deadlines clearly to beat time blindness.', today: 'Today', addOnDay: '+ Add on day', emptyDay: 'Nothing scheduled. Enjoy the space.',
@@ -12388,6 +12466,221 @@
           error: lastError,
           errorMessage: lastRes?.errorMessage || lastError,
           rawResponse: lastRes?.rawResponse || null
+        };
+      }
+
+      // True SSE Streaming REST Client (streamGenerateContent?alt=sse) for real-time Chatbox output
+      async function callGeminiSingleModelStream(model, contents, generationConfig, apiKey, timeoutMs = 30000, extraOptions = {}, onTextDelta = null) {
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(apiKey)}`;
+        const payload = { contents, generationConfig };
+        if (extraOptions && extraOptions.systemInstruction) {
+          payload.systemInstruction = extraOptions.systemInstruction;
+        }
+        if (extraOptions && Array.isArray(extraOptions.tools) && extraOptions.tools.length) {
+          payload.tools = extraOptions.tools;
+        }
+        const controller = new AbortController();
+        let timer = setTimeout(() => controller.abort(), timeoutMs);
+        const resetIdleTimer = () => {
+          clearTimeout(timer);
+          timer = setTimeout(() => controller.abort(), timeoutMs);
+        };
+        let emittedAnyText = false;
+        try {
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            signal: controller.signal,
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) {
+            const rawErrText = await res.text().catch(() => '');
+            let data = {};
+            try { data = JSON.parse(rawErrText); } catch (_) {}
+            const msg = data?.error?.message || rawErrText.slice(0, 180) || res.statusText || `HTTP ${res.status}`;
+            const isBadKey = /API_KEY_INVALID|API key not valid/i.test(msg);
+            if (!isBadKey) recordModelStatus(model, 'error', String(res.status));
+            return {
+              ok: false,
+              status: res.status,
+              model,
+              emittedAnyText: false,
+              error: `${model} (${res.status}): ${msg}`,
+              errorMessage: msg,
+              rawResponse: data
+            };
+          }
+
+          if (!res.body || typeof res.body.getReader !== 'function') {
+            // Fallback for browsers without ReadableStream body
+            const fallbackRes = await callGeminiSingleModel(model, contents, generationConfig, apiKey, timeoutMs, extraOptions);
+            if (fallbackRes.ok && fallbackRes.text && typeof onTextDelta === 'function') {
+              onTextDelta(fallbackRes.text, fallbackRes.text, model);
+            }
+            return fallbackRes;
+          }
+
+          const reader = res.body.getReader();
+          const decoder = new TextDecoder('utf-8');
+          let sseBuffer = '';
+          let accumulatedText = '';
+          const functionCalls = [];
+          const rawContentParts = [];
+          let lastFinishReason = '';
+          let lastBlockReason = '';
+
+          const processSseDataLine = (line) => {
+            const trimmed = line.trim();
+            if (!trimmed || !trimmed.startsWith('data:')) return;
+            const jsonStr = trimmed.slice(5).trim();
+            if (!jsonStr || jsonStr === '[DONE]') return;
+            let parsed;
+            try {
+              parsed = JSON.parse(jsonStr);
+            } catch (_) {
+              return;
+            }
+            if (parsed?.promptFeedback?.blockReason) {
+              lastBlockReason = parsed.promptFeedback.blockReason;
+            }
+            const cand = parsed?.candidates?.[0];
+            if (!cand) return;
+            if (cand.finishReason) lastFinishReason = cand.finishReason;
+            const parts = cand?.content?.parts || [];
+            for (const p of parts) {
+              if (!p || typeof p !== 'object') continue;
+              if (p.thought) continue;
+              if (typeof p.text === 'string' && p.text.length > 0) {
+                accumulatedText += p.text;
+                emittedAnyText = true;
+                // Merge adjacent text parts in rawContentParts
+                const prevPart = rawContentParts[rawContentParts.length - 1];
+                if (prevPart && typeof prevPart.text === 'string' && !prevPart.functionCall && !p.thoughtSignature && !prevPart.thoughtSignature) {
+                  prevPart.text += p.text;
+                } else {
+                  rawContentParts.push({ ...p });
+                }
+                if (typeof onTextDelta === 'function') {
+                  onTextDelta(p.text, accumulatedText, model);
+                }
+              } else if (p.functionCall && p.functionCall.name) {
+                functionCalls.push(p.functionCall);
+                rawContentParts.push(p);
+              }
+            }
+          };
+
+          while (true) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            resetIdleTimer();
+            sseBuffer += decoder.decode(value, { stream: true });
+            const lines = sseBuffer.split(/\r?\n/);
+            sseBuffer = lines.pop() || '';
+            for (const line of lines) {
+              processSseDataLine(line);
+            }
+          }
+          sseBuffer += decoder.decode();
+          if (sseBuffer.trim()) {
+            for (const line of sseBuffer.split(/\r?\n/)) {
+              processSseDataLine(line);
+            }
+          }
+
+          const finalText = accumulatedText.trim();
+          const rawContent = rawContentParts.length ? { role: 'model', parts: rawContentParts } : null;
+          if (!finalText && !functionCalls.length) {
+            const reason = lastFinishReason || lastBlockReason || 'Empty response';
+            return {
+              ok: false,
+              status: 200,
+              model,
+              emittedAnyText,
+              error: `${model}: ${reason}`,
+              errorMessage: reason
+            };
+          }
+          recordModelStatus(model, 'ok');
+          return {
+            ok: true,
+            status: 200,
+            text: finalText,
+            rawText: accumulatedText,
+            parts: rawContentParts,
+            rawContent,
+            functionCalls,
+            model
+          };
+        } catch (e) {
+          const isTimeout = e?.name === 'AbortError';
+          const msg = isTimeout ? `Request timed out after ${Math.round(timeoutMs / 1000)}s` : (e?.message || 'Network error');
+          return {
+            ok: false,
+            status: 0,
+            model,
+            emittedAnyText,
+            isTimeout,
+            error: `${model}: ${msg}`,
+            errorMessage: msg
+          };
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      async function callGeminiStreamWithFallback(contents, generationConfig, { silent = false, timeoutMs = 30000, role = 'chat', systemInstruction = null, tools = null, onTextDelta = null } = {}) {
+        const apiKey = getStoredGeminiKey();
+        if (!apiKey) {
+          return { ok: false, status: 401, error: 'Missing API Key', errorMessage: 'Missing Gemini API Key' };
+        }
+        const extraOptions = {};
+        if (systemInstruction) extraOptions.systemInstruction = systemInstruction;
+        if (Array.isArray(tools) && tools.length) extraOptions.tools = tools;
+
+        const primary = getStoredModel(role);
+        const primaryRes = await callGeminiSingleModelStream(primary, contents, generationConfig, apiKey, timeoutMs, extraOptions, onTextDelta);
+        if (primaryRes.ok) {
+          if (currentTab === 'settings') renderCurrentView();
+          return primaryRes;
+        }
+
+        let lastRes = primaryRes;
+        let lastError = primaryRes.error;
+        const isBadKey = /API_KEY_INVALID|API key not valid/i.test(lastError);
+        const shouldFallback = !primaryRes.emittedAnyText && [400, 404, 429, 500, 503].includes(primaryRes.status) && !isBadKey;
+
+        if (shouldFallback) {
+          const rankedAll = sortModelsForRole(getSelectableModels().filter(m => m !== primary), role);
+          const statusMap = loadModelStatusMap();
+          const nonErrorFirst = [
+            ...rankedAll.filter(m => statusMap[m]?.status !== 'error'),
+            ...rankedAll.filter(m => statusMap[m]?.status === 'error')
+          ];
+          const candidates = [...new Set(nonErrorFirst)].slice(0, 5);
+          for (const model of candidates) {
+            const res = await callGeminiSingleModelStream(model, contents, generationConfig, apiKey, timeoutMs, extraOptions, onTextDelta);
+            if (res.ok) {
+              saveStoredModelForRole(role, model);
+              if (currentTab === 'settings') renderCurrentView();
+              showToast(t('autoSwitchedModel')(primary, model), 'api');
+              return res;
+            }
+            lastRes = res;
+            lastError = res.error;
+            if (res.emittedAnyText || /API_KEY_INVALID|API key not valid/i.test(lastError)) break;
+          }
+        }
+
+        if (currentTab === 'settings') renderCurrentView();
+        if (!silent) showToast('⚠️ Gemini API 提示: ' + lastError, 'api');
+        return {
+          ok: false,
+          status: lastRes?.status ?? 0,
+          model: lastRes?.model || primary,
+          isTimeout: Boolean(lastRes?.isTimeout),
+          error: lastError,
+          errorMessage: lastRes?.errorMessage || lastError
         };
       }
 
@@ -20503,7 +20796,11 @@
           opt.setAttribute('aria-selected', String(isSel));
         });
         syncLivePrefSummaryLabels();
+        if (typeof syncLiveQuickVoiceSelect === 'function') syncLiveQuickVoiceSelect();
         if (!keepSubpageOpen) closeAllCustomSelects();
+        if (typeof liveSession !== 'undefined' && liveSession.active && typeof switchLiveVoiceHot === 'function') {
+          switchLiveVoiceHot(voiceName, { fromSettings: true });
+        }
       }
 
       function handleVoicePreviewBtnClick(voiceName, btnEl, e) {
@@ -20951,6 +21248,32 @@
                   </div>
                   ${settingsApiStatus ? `<div class="api-status-box ${settingsApiStatus.type}">${esc(settingsApiStatus.text)}</div>` : ''}
                 </div>
+
+                <!-- Optional Fallback Search API Key (Tavily) -->
+                <div class="tavily-fallback-box">
+                  <div class="api-key-hero-head" style="margin-bottom:6px;">
+                    <div class="api-key-hero-title" style="font-size:13.5px;">
+                      <span class="api-key-hero-icon" aria-hidden="true">🌐</span>
+                      <span>${esc(t('tavilyTitle'))}</span>
+                      <span class="tavily-opt-badge">${esc(t('tavilyBadgeOpt'))}</span>
+                    </div>
+                    ${getStoredTavilyKey() ? `<span class="api-key-status-badge ok">${esc(t('apiKeyConfigured'))}</span>` : ''}
+                  </div>
+                  <div class="secret-input-wrap" style="margin-bottom:8px;">
+                    <input type="${getSecretInputType('mnCfgFieldC')}" id="mnCfgFieldC" name="mn_cfg_c" value="${esc(getStoredTavilyKey())}" class="modal-input ${getSecretMaskedClass('mnCfgFieldC')}" placeholder="tvly-…"
+                          autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false"
+                          data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
+                    ${renderSecretToggleBtnHtml('mnCfgFieldC')}
+                  </div>
+                  <p class="hint" style="margin:0 0 8px; font-size:12px; line-height:1.5;">${esc(t('tavilyDesc'))}</p>
+                  <div class="row gap8 wrap" style="align-items:center;">
+                    <button type="button" class="btn btn-tonal sm" onclick="saveTavilyApiKey()">${esc(t('saveSettings'))}</button>
+                    ${getStoredTavilyKey() ? `<button type="button" class="btn btn-danger-text sm" onclick="clearTavilyApiKey()">${esc(t('clearKey'))}</button>` : ''}
+                    <a class="sync-link-chip" style="margin:0 0 0 auto;" href="https://app.tavily.com/home" target="_blank" rel="noopener noreferrer">
+                      <span>↗</span><span>${esc(t('tavilyGetKeyLink'))}</span>
+                    </a>
+                  </div>
+                </div>
               </div>
             </div>
           </section>
@@ -21019,7 +21342,29 @@
           </section>`;
       }
 
-      const secretFieldVisible = { mnCfgFieldA: false, mnCfgFieldB: false };
+      const TAVILY_KEY_STORAGE = 'mindnote_tavily_api_key';
+      function getStoredTavilyKey() {
+        try { return sanitizeApiKey(localStorage.getItem(TAVILY_KEY_STORAGE) || ''); } catch (e) { return ''; }
+      }
+      function saveTavilyApiKey() {
+        const el = $('mnCfgFieldC');
+        const val = el ? sanitizeApiKey(el.value) : '';
+        if (val) {
+          localStorage.setItem(TAVILY_KEY_STORAGE, val);
+          showToast(`✅ ${t('tavilySavedToast')}`, 'api');
+        } else {
+          localStorage.removeItem(TAVILY_KEY_STORAGE);
+          showToast(t('tavilyClearedToast'), 'api');
+        }
+        renderCurrentView();
+      }
+      function clearTavilyApiKey() {
+        localStorage.removeItem(TAVILY_KEY_STORAGE);
+        showToast(t('tavilyClearedToast'), 'api');
+        renderCurrentView();
+      }
+
+      const secretFieldVisible = { mnCfgFieldA: false, mnCfgFieldB: false, mnCfgFieldC: false };
       const SECRET_EYE_OPEN_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>`;
       const SECRET_EYE_OFF_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg>`;
 
@@ -24979,6 +25324,18 @@
       const LIVE_STOP_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>`;
       const VOICE_MIC_OFF_SVG = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="2" x2="22" y2="22"/><path d="M18.89 13.23A7.12 7.12 0 0 0 19 12v-2"/><path d="M5 10v2a7 7 0 0 0 12 5"/><path d="M15 9.34V5a3 3 0 0 0-5.68-1.33"/><path d="M9 9v3a3 3 0 0 0 5.12 2.12"/><line x1="12" y1="19" x2="12" y2="22"/></svg>`;
 
+      const LIVE_QUICK_VOICES = ['Aoede', 'Puck', 'Charon', 'Kore', 'Fenrir'];
+
+      function syncLiveQuickVoiceSelect() {
+        const sel = $('liveQuickVoiceSelect');
+        if (!sel) return;
+        const current = typeof getStoredLiveVoice === 'function' ? getStoredLiveVoice() : 'Aoede';
+        const list = LIVE_QUICK_VOICES.includes(current) ? LIVE_QUICK_VOICES : [current, ...LIVE_QUICK_VOICES];
+        sel.innerHTML = list.map(v => `<option value="${esc(v)}"${v === current ? ' selected' : ''}>${esc(v)}</option>`).join('');
+        sel.value = current;
+        sel.title = t('liveVoiceSwitchTitle');
+      }
+
       function updateChatLiveMicUi() {
         const hasKey = Boolean(getStoredGeminiKey());
         const drawer = $('chatDrawer');
@@ -24991,6 +25348,7 @@
             if (liveSession.active) capsule.classList.remove('is-multiline');
           }
         }
+        syncLiveQuickVoiceSelect();
         const vBtn = $('chatVoiceBtn');
         if (vBtn) {
           if (liveSession.active) {
@@ -25195,9 +25553,12 @@
                 </div>`;
             }
             const hasErr = Boolean(m.errorText);
+            const providerLabel = m.provider ? String(m.provider) : 'Google';
             const pillLabel = hasErr
               ? `搜尋「${qText || '…'}」失敗：${m.errorText}`
-              : `已透過 Google 搜尋：${qText}`;
+              : (providerLabel === 'Open-Meteo'
+                  ? `已透過 Open-Meteo 取得即時天氣：${qText}`
+                  : `已透過 ${providerLabel} 搜尋：${qText}`);
             const validLinks = Array.isArray(m.sources)
               ? m.sources.filter(s => s && /^https?:\/\//i.test(String(s.url || s.uri || '').trim())).slice(0, 4)
               : [];
@@ -25234,6 +25595,9 @@
           const displayText = m.text
             ? (m.isLive && typeof cleanCjkTranscriptionSpaces === 'function' ? cleanCjkTranscriptionSpaces(m.text) : m.text)
             : '';
+          const streamCursorHtml = (m.role === 'model' && m.isStreaming)
+            ? '<span class="chat-stream-cursor" aria-hidden="true"></span>'
+            : '';
           const safeSources = (m.role === 'model' && Array.isArray(m.groundingSources))
             ? m.groundingSources.filter(s => s && /^https?:\/\//i.test(String(s.uri || '')))
             : [];
@@ -25248,22 +25612,22 @@
             ? `${t('chatRetryBtn')} (${m.errorText})`
             : t('chatRetryBtn');
           return `
-          <div class="chat-msg-wrap ${m.role === 'user' ? 'chat-user-msg-wrap ' : ''}${m.role} ${isFailedUser ? 'is-failed' : ''}">
+          <div class="chat-msg-wrap ${m.role === 'user' ? 'chat-user-msg-wrap ' : ''}${m.role} ${isFailedUser ? 'is-failed' : ''}" data-msg-id="${esc(m.id)}">
             ${modelTagHtml}
-            <div class="chat-bubble">${attHtml}${displayText ? formatChatBubbleHtml(displayText) : ''}</div>
+            <div class="chat-bubble">${attHtml}${displayText ? formatChatBubbleHtml(displayText) : ''}${streamCursorHtml}</div>
             ${sourcesHtml}
             ${m.role === 'user' ? `
               <div class="chat-user-actions">
                 <button type="button" class="chat-icon-action-btn copy-btn" onclick="copyChatMessageText('${esc(m.id)}', this)" title="${esc(t('chatCopyBtn'))}" aria-label="${esc(t('chatCopyBtn'))}">${CHAT_COPY_SVG}</button>
                 <button type="button" class="chat-icon-action-btn retry-btn" onclick="retryChatMessage('${esc(m.id)}')" title="${esc(retryTooltip)}" aria-label="${esc(t('chatRetryBtn'))}" ${isChatLoading ? 'disabled' : ''}>${CHAT_RETRY_SVG}</button>
               </div>` : ''}
-            ${m.role === 'model' ? `
+            ${m.role === 'model' && !m.isStreaming ? `
               <div class="chat-model-caption">
                 <button type="button" class="chat-save-btn" onclick="saveChatReplyAsNote('${esc(m.id)}', this)">${esc(t('chatSaveAsNote'))}</button>
               </div>` : ''}
           </div>`;
-        }).join('') + (isChatLoading ? `
-          <div class="chat-msg-wrap model">
+        }).join('') + (isChatLoading && !chatHistory.some(m => m.role === 'model' && m.isStreaming && m.text) ? `
+          <div class="chat-msg-wrap model" id="chatThinkingIndicator">
             <div class="chat-bubble row gap8"><span class="globe-3d-wrap is-spinning" aria-hidden="true"><span class="globe-3d-sphere"><span class="globe-3d-ring r1"></span><span class="globe-3d-ring r2"></span><span class="globe-3d-ring r3"></span><span class="globe-3d-ring r4"></span></span></span><span>${esc(t('thinking'))}…</span></div>
           </div>` : '');
 
@@ -25274,6 +25638,31 @@
           body.scrollTop = prevScrollTop;
         }
         updateChatScrollBottomBtn();
+      }
+
+      function patchStreamingChatBubble(msg) {
+        if (!msg || !msg.id) return;
+        const body = $('chatBody');
+        if (!body) return;
+        const wrap = body.querySelector(`.chat-msg-wrap[data-msg-id="${CSS.escape(msg.id)}"]`);
+        if (!wrap) {
+          renderChatDrawer();
+          return;
+        }
+        const thinkingEl = $('chatThinkingIndicator');
+        if (thinkingEl) thinkingEl.remove();
+        const bubble = wrap.querySelector('.chat-bubble');
+        if (bubble) {
+          const cursorHtml = msg.isStreaming ? '<span class="chat-stream-cursor" aria-hidden="true"></span>' : '';
+          bubble.innerHTML = `${msg.text ? formatChatBubbleHtml(msg.text) : ''}${cursorHtml}`;
+        }
+        if (msg.modelUsed) {
+          const tagSpan = wrap.querySelector('.chat-ai-model-tag span');
+          if (tagSpan && tagSpan.textContent !== msg.modelUsed) {
+            tagSpan.textContent = msg.modelUsed;
+          }
+        }
+        scrollChatToBottom(false);
       }
 
       // ==========================================
@@ -25524,7 +25913,7 @@
         return buildChatSystemInstruction();
       }
 
-      function buildLiveSystemInstruction() {
+      function buildLiveSystemInstruction(hotReconnectSummary = '') {
         const selectedPace = typeof getStoredLivePace === 'function' ? getStoredLivePace() : 1.0;
         const paceInstruction = typeof getLivePaceInstruction === 'function' ? getLivePaceInstruction(selectedPace) : '';
         const routingRules = [
@@ -25533,12 +25922,16 @@
           `2. 你隨時具備 web_search 聯網能力。當用戶詢問股價、價格、天氣、新聞或任何外部資訊時，請直接呼叫 web_search 工具查詢後再回覆，切勿回覆未開啟聯網。`,
           `3. 日常寒暄、閒聊或簡單討論請勿呼叫 web_search，保持最低語音延遲；回覆 web_search 結果時請濃縮為自然簡潔的口語摘要，不要朗讀網址。`,
           ``,
-          `[聽辨確認與多語自然口音規則]:`,
-          `1. 你正在進行即時語音對話，請仔細辨識用戶當前這一句的實際發音與語意，切勿把前幾輪提過的關鍵字套到新句子裡臆測。`,
-          `2. 若因環境雜音或語音片段不完整導致某個詞句聽不清楚，請自然簡短地請用戶再說一次或確認，絕對不要自行腦補不相關的主題。`,
-          `3. 維持原生多語自然口音與低延遲回覆節奏（中文自然流暢、英文道地自然）。`
+          `[反盲從、聽不清直說與多語自然口音規則 — 最高優先級]:`,
+          `1. 若用戶的語音模糊、斷續、過短或疑似背景雜訊／回音，絕不可猜測意圖，也絕不可順著上一句話題盲目附和，請直接簡短回覆「剛剛沒聽清楚，可以再說一次嗎？」`,
+          `2. 請保持獨立批判性思考，若用戶前提有誤請直接溫和指出，不要因為用戶反問就改口附和。`,
+          `3. 仔細辨識用戶當前這一句的實際發音與語意，切勿把前幾輪提過的關鍵字套到新句子裡腦補。`,
+          `4. 維持原生多語自然口音與低延遲回覆節奏（中文自然流暢、英文道地自然）。`
         ].join('\n');
-        return [buildChatSystemInstruction(), routingRules, paceInstruction].filter(Boolean).join('\n\n');
+        const resumeBlock = hotReconnectSummary
+          ? `[即時切換語音音色 — 無縫銜接對話上下文]:\n用戶剛剛在通話中切換了你的語音音色，請直接自然承接以下最近對話脈絡，不要重新自我介紹，等待用戶繼續發言即可：\n${hotReconnectSummary}`
+          : '';
+        return [buildChatSystemInstruction(), routingRules, paceInstruction, resumeBlock].filter(Boolean).join('\n\n');
       }
 
       function appendChatToolPill(summaryText) {
@@ -25756,18 +26149,42 @@
         let finalModel = '';
         let executedAnyTool = false;
         let caughtError = '';
+        let streamingAiMsg = null;
 
         try {
           for (let round = 0; round < MAX_TOOL_ROUNDS; round++) {
-            lastRes = await callGeminiWithFallback(
+            let roundStreamedText = '';
+            lastRes = await callGeminiStreamWithFallback(
               contents,
-              { temperature: 0.5, maxOutputTokens: 1500 },
+              { temperature: 0.5, maxOutputTokens: 2048 },
               {
                 silent: true,
-                timeoutMs: 28000,
+                timeoutMs: 32000,
                 role: 'chat',
                 systemInstruction: { parts: [{ text: buildChatSystemInstruction() }] },
-                tools: [{ functionDeclarations: [...APP_TOOL_DECLARATIONS, WEB_SEARCH_TOOL_DECLARATION] }]
+                tools: [{ functionDeclarations: [...APP_TOOL_DECLARATIONS, WEB_SEARCH_TOOL_DECLARATION] }],
+                onTextDelta: (delta, fullAccumulated, modelName) => {
+                  roundStreamedText = fullAccumulated;
+                  if (modelName) {
+                    finalModel = modelName;
+                    updateChatHeaderModelLabel(modelName);
+                  }
+                  if (!streamingAiMsg) {
+                    streamingAiMsg = {
+                      id: uid('cm'),
+                      role: 'model',
+                      text: fullAccumulated,
+                      modelUsed: modelName || finalModel || getStoredModel('chat'),
+                      isStreaming: true
+                    };
+                    chatHistory.push(streamingAiMsg);
+                    renderChatDrawer();
+                  } else {
+                    streamingAiMsg.text = fullAccumulated;
+                    if (modelName) streamingAiMsg.modelUsed = modelName;
+                    patchStreamingChatBubble(streamingAiMsg);
+                  }
+                }
               }
             );
             if (!lastRes || !lastRes.ok) break;
@@ -25775,8 +26192,24 @@
 
             const fcs = Array.isArray(lastRes.functionCalls) ? lastRes.functionCalls : [];
             if (!fcs.length) {
-              finalText = lastRes.text || '';
+              finalText = lastRes.text || roundStreamedText || '';
+              if (streamingAiMsg) {
+                streamingAiMsg.text = finalText;
+                streamingAiMsg.modelUsed = finalModel || lastRes.model || streamingAiMsg.modelUsed;
+                streamingAiMsg.isStreaming = false;
+              }
               break;
+            }
+
+            // If partial text streamed before tool call, finalize it before showing tool/search pills
+            if (streamingAiMsg) {
+              streamingAiMsg.isStreaming = false;
+              streamingAiMsg.text = String(streamingAiMsg.text || '').trim();
+              if (!streamingAiMsg.text) {
+                chatHistory = chatHistory.filter(m => m.id !== streamingAiMsg.id);
+              }
+              streamingAiMsg = null;
+              renderChatDrawer();
             }
 
             executedAnyTool = true;
@@ -25795,7 +26228,8 @@
                   pillId,
                   q,
                   searchRes.ok ? (searchRes.sources || []) : [],
-                  searchRes.ok ? null : (searchRes.error || '搜尋失敗')
+                  searchRes.ok ? null : (searchRes.error || '搜尋失敗'),
+                  searchRes.provider || ''
                 );
                 responseParts.push({
                   functionResponse: {
@@ -25824,16 +26258,26 @@
           caughtError = err?.message || String(err || 'Request failed');
         } finally {
           isChatLoading = false;
+          if (streamingAiMsg) {
+            streamingAiMsg.isStreaming = false;
+            streamingAiMsg.text = String(streamingAiMsg.text || '').trim();
+            if (!streamingAiMsg.text) {
+              chatHistory = chatHistory.filter(m => m.id !== streamingAiMsg.id);
+              streamingAiMsg = null;
+            }
+          }
           if (lastRes && lastRes.ok) {
             userMsg.status = 'sent';
             userMsg.errorText = '';
-            const replyText = finalText || (executedAnyTool ? (currentLang === 'en' ? 'Done! I have updated your MindNote.' : (currentLang === 'zh-CN' ? '已完成操作。' : '已完成操作。')) : '');
-            if (replyText) {
-              chatHistory.push({ id: uid('cm'), role: 'model', text: replyText, modelUsed: finalModel || lastRes.model });
+            if (!streamingAiMsg) {
+              const replyText = finalText || (executedAnyTool ? (currentLang === 'en' ? 'Done! I have updated your MindNote.' : (currentLang === 'zh-CN' ? '已完成操作。' : '已完成操作。')) : '');
+              if (replyText) {
+                chatHistory.push({ id: uid('cm'), role: 'model', text: replyText, modelUsed: finalModel || lastRes.model });
+              }
             }
             if (finalModel || lastRes.model) updateChatHeaderModelLabel(finalModel || lastRes.model);
             if (!executedAnyTool) playTickChime();
-          } else {
+          } else if (!streamingAiMsg) {
             userMsg.status = 'failed';
             userMsg.errorText = lastRes?.error || caughtError || t('chatSendFailed');
           }
@@ -25961,8 +26405,6 @@
         processor: null,
         silentGain: null,
         playCtx: null,
-        playDestNode: null,
-        playAudioRoutedDirect: false,
         wakeLock: null,
         micAnalyser: null,
         playAnalyser: null,
@@ -25975,7 +26417,11 @@
         currentUserMsgId: null,
         currentAiMsgId: null,
         pendingGroundingSources: [],
-        smoothedRms: 0
+        smoothedRms: 0,
+        noiseGateHoldUntil: 0,
+        bargeInSpeechMs: 0,
+        bargeInSuppressUntil: 0,
+        isHotReconnecting: false
       };
 
       // Independent turn-scoped Live bubble trackers (prevents AI bubble splitting)
@@ -26048,7 +26494,7 @@
         return pillId;
       }
 
-      function updateLiveSearchPill(pillId, query, sources = [], errorMsg = null) {
+      function updateLiveSearchPill(pillId, query, sources = [], errorMsg = null, provider = '') {
         const cleanQ = String(query || '').trim();
         const safeSources = Array.isArray(sources)
           ? sources.filter(s => s && /^https?:\/\//i.test(String(s.url || s.uri || '').trim())).slice(0, 4).map(s => ({
@@ -26063,6 +26509,7 @@
           existing.loading = false;
           existing.sources = safeSources;
           existing.errorText = errorMsg ? String(errorMsg) : '';
+          existing.provider = provider ? String(provider) : (existing.provider || '');
         } else {
           chatHistory.push({
             id: pillId || uid('search'),
@@ -26071,15 +26518,16 @@
             text: cleanQ,
             loading: false,
             sources: safeSources,
-            errorText: errorMsg ? String(errorMsg) : ''
+            errorText: errorMsg ? String(errorMsg) : '',
+            provider: provider ? String(provider) : ''
           });
         }
         saveChatHistorySession();
         renderChatDrawer();
       }
 
-      function appendLiveSearchPill(query, sources = [], errorMsg = null) {
-        updateLiveSearchPill(null, query, sources, errorMsg);
+      function appendLiveSearchPill(query, sources = [], errorMsg = null, provider = '') {
+        updateLiveSearchPill(null, query, sources, errorMsg, provider);
       }
 
       function getWebSearchCandidateModels() {
@@ -26126,21 +26574,238 @@
         return out;
       }
 
+      const WEATHER_CITY_ALIASES = [
+        ['清大', 'Hsinchu'], ['交大', 'Hsinchu'], ['竹科', 'Hsinchu'], ['新竹', 'Hsinchu'],
+        ['台大', 'Taipei'], ['政大', 'Taipei'], ['師大', 'Taipei'], ['台北', 'Taipei'], ['臺北', 'Taipei'],
+        ['新北', 'New Taipei'], ['板橋', 'New Taipei'], ['桃園', 'Taoyuan'], ['中壢', 'Taoyuan'],
+        ['台中', 'Taichung'], ['臺中', 'Taichung'], ['台南', 'Tainan'], ['臺南', 'Tainan'], ['成大', 'Tainan'],
+        ['高雄', 'Kaohsiung'], ['基隆', 'Keelung'], ['嘉義', 'Chiayi'], ['彰化', 'Changhua'],
+        ['宜蘭', 'Yilan'], ['花蓮', 'Hualien'], ['台東', 'Taitung'], ['臺東', 'Taitung'],
+        ['屏東', 'Pingtung'], ['苗栗', 'Miaoli'], ['南投', 'Nantou'], ['雲林', 'Yunlin'], ['澎湖', 'Penghu'],
+        ['東京', 'Tokyo'], ['大阪', 'Osaka'], ['京都', 'Kyoto'], ['札幌', 'Sapporo'], ['沖繩', 'Okinawa'],
+        ['首爾', 'Seoul'], ['釜山', 'Busan'], ['香港', 'Hong Kong'], ['澳門', 'Macau'], ['新加坡', 'Singapore'],
+        ['曼谷', 'Bangkok'], ['北京', 'Beijing'], ['上海', 'Shanghai'], ['深圳', 'Shenzhen'], ['廣州', 'Guangzhou'],
+        ['倫敦', 'London'], ['巴黎', 'Paris'], ['紐約', 'New York'], ['洛杉磯', 'Los Angeles'], ['舊金山', 'San Francisco'],
+        ['西雅圖', 'Seattle'], ['雪梨', 'Sydney'], ['墨爾本', 'Melbourne']
+      ];
+
+      function isWeatherSearchQuery(q) {
+        return /天氣|天气|氣溫|气温|下雨|降雨|溫度|温度|體感|体感|weather|forecast/i.test(String(q || ''));
+      }
+
+      function extractWeatherCityName(q) {
+        const raw = String(q || '').trim();
+        for (const [alias, enName] of WEATHER_CITY_ALIASES) {
+          if (raw.includes(alias)) return { geoName: enName, displayHint: alias };
+        }
+        const stripped = raw
+          .replace(/(今天|今日|明天|明日|後天|現在|目前|這週|本週|週末|請問|幫我查|查一下|查詢|告訴我|會不會|会不会|怎麼樣|怎么样|如何|預報|预报|天氣|天气|氣溫|气温|下雨|降雨|機率|概率|溫度|温度|濕度|湿度|體感|体感|風速|风速|的|嗎|吗|呢|喔|吧)/gi, ' ')
+          .replace(/\b(what|is|the|weather|forecast|temperature|rain|today|tomorrow|now|currently|in|at|for|like|will|it)\b/gi, ' ')
+          .replace(/[?!？！。，,、~～:：()（）「」]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+        if (stripped && stripped.length >= 2 && stripped.length <= 40) {
+          return { geoName: stripped, displayHint: stripped };
+        }
+        return { geoName: 'Hsinchu', displayHint: '新竹' };
+      }
+
+      function describeWmoWeatherCode(code) {
+        const c = Number(code);
+        if (c === 0) return '晴朗無雲';
+        if (c === 1) return '大致晴朗';
+        if (c === 2) return '局部多雲';
+        if (c === 3) return '陰天多雲';
+        if (c === 45 || c === 48) return '有霧';
+        if (c >= 51 && c <= 55) return '毛毛雨';
+        if (c === 56 || c === 57) return '凍毛毛雨';
+        if (c >= 61 && c <= 65) return c === 65 ? '大雨' : (c === 63 ? '中雨' : '小雨');
+        if (c === 66 || c === 67) return '凍雨';
+        if (c >= 71 && c <= 77) return '降雪';
+        if (c >= 80 && c <= 82) return c === 82 ? '大陣雨' : '局部陣雨';
+        if (c >= 85 && c <= 86) return '陣雪';
+        if (c >= 95) return '雷陣雨';
+        return '多雲';
+      }
+
+      async function fetchOpenMeteoWeather(cleanQuery, timeoutMs = 9000) {
+        const { geoName, displayHint } = extractWeatherCityName(cleanQuery);
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+          let lat = 24.8036;
+          let lon = 120.9686;
+          let locLabel = displayHint || geoName || '新竹';
+
+          const geoUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(geoName)}&count=1&format=json`;
+          const geoRes = await fetch(geoUrl, { signal: controller.signal });
+          if (geoRes.ok) {
+            const geoData = await geoRes.json();
+            const hit = Array.isArray(geoData?.results) ? geoData.results[0] : null;
+            if (hit && Number.isFinite(hit.latitude) && Number.isFinite(hit.longitude)) {
+              lat = hit.latitude;
+              lon = hit.longitude;
+              locLabel = displayHint && displayHint !== geoName
+                ? `${displayHint} (${hit.name})`
+                : [hit.name, hit.admin1, hit.country].filter(Boolean).slice(0, 2).join(', ');
+            }
+          }
+
+          const forecastUrl = `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto`;
+          const fRes = await fetch(forecastUrl, { signal: controller.signal });
+          if (!fRes.ok) throw new Error(`Open-Meteo HTTP ${fRes.status}`);
+          const fData = await fRes.json();
+          const cur = fData?.current || {};
+          const daily = fData?.daily || {};
+
+          const wDesc = describeWmoWeatherCode(cur.weather_code);
+          const curTemp = cur.temperature_2m !== undefined ? `${cur.temperature_2m}°C` : 'N/A';
+          const appTemp = cur.apparent_temperature !== undefined ? `${cur.apparent_temperature}°C` : 'N/A';
+          const hum = cur.relative_humidity_2m !== undefined ? `${cur.relative_humidity_2m}%` : 'N/A';
+          const precip = cur.precipitation !== undefined ? `${cur.precipitation} mm` : '0 mm';
+          const wind = cur.wind_speed_10m !== undefined ? `${cur.wind_speed_10m} km/h` : 'N/A';
+
+          const lines = [
+            `地點：${locLabel}`,
+            `目前天氣：${wDesc}，氣溫 ${curTemp}（體感 ${appTemp}），濕度 ${hum}，目前降水量 ${precip}，風速 ${wind}`
+          ];
+          if (Array.isArray(daily.time) && daily.time.length) {
+            const daysPreview = daily.time.slice(0, 3).map((dt, idx) => {
+              const hi = daily.temperature_2m_max?.[idx];
+              const lo = daily.temperature_2m_min?.[idx];
+              const pop = daily.precipitation_probability_max?.[idx];
+              return `${dt}：${lo ?? '?'}°C–${hi ?? '?'}°C，最高降雨機率 ${pop ?? '?'}%`;
+            });
+            lines.push(`未來預報：${daysPreview.join('；')}`);
+          }
+
+          return {
+            ok: true,
+            query: cleanQuery,
+            provider: 'Open-Meteo',
+            model: 'Open-Meteo',
+            answer: lines.join('\n'),
+            sources: [{ title: `Open-Meteo · ${locLabel}`, url: 'https://open-meteo.com/' }]
+          };
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      async function fetchTavilyFallbackSearch(cleanQuery, tavilyKey, timeoutMs = 10000) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+          const res = await fetch('https://api.tavily.com/search', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            signal: controller.signal,
+            body: JSON.stringify({
+              api_key: tavilyKey,
+              query: cleanQuery,
+              search_depth: 'basic',
+              include_answer: true,
+              max_results: 4
+            })
+          });
+          if (!res.ok) {
+            const errJson = await res.json().catch(() => ({}));
+            const msg = errJson?.detail?.error || errJson?.error || res.statusText || `HTTP ${res.status}`;
+            return { ok: false, error: `Tavily ${res.status}: ${String(msg).slice(0, 100)}` };
+          }
+          const data = await res.json();
+          const results = Array.isArray(data?.results) ? data.results : [];
+          const sources = results
+            .filter(r => r && /^https?:\/\//i.test(String(r.url || '')))
+            .slice(0, 4)
+            .map(r => ({ title: String(r.title || r.url).trim(), url: String(r.url).trim() }));
+          const snippets = results
+            .slice(0, 4)
+            .map((r, i) => `${i + 1}. ${r.title || ''}：${String(r.content || '').slice(0, 220)}`)
+            .join('\n');
+          const answer = [String(data?.answer || '').trim(), snippets].filter(Boolean).join('\n\n').trim();
+          return {
+            ok: true,
+            query: cleanQuery,
+            provider: 'Tavily',
+            model: 'Tavily Search',
+            answer: answer || '查無明確結果',
+            sources
+          };
+        } catch (err) {
+          return { ok: false, error: `Tavily: ${err?.message || 'Network error'}` };
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      async function fetchWikipediaFallbackSearch(cleanQuery, timeoutMs = 7000) {
+        // Skip Wikipedia for live prices / breaking news so we don't return stale encyclopedia bios
+        if (/股價|股价|股息|匯率|汇率|即時新聞|即时新闻|最新新聞|最新新闻|stock price|today news|breaking news/i.test(cleanQuery)) {
+          return { ok: false };
+        }
+        const langs = /[\u4e00-\u9fff]/.test(cleanQuery) ? ['zh', 'en'] : ['en', 'zh'];
+        for (const lang of langs) {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), timeoutMs);
+          try {
+            const searchUrl = `https://${lang}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(cleanQuery)}&srlimit=2&utf8=1&format=json&origin=*`;
+            const sRes = await fetch(searchUrl, { signal: controller.signal });
+            if (!sRes.ok) continue;
+            const sData = await sRes.json();
+            const hit = sData?.query?.search?.[0];
+            if (!hit || !hit.pageid) continue;
+            const extractUrl = `https://${lang}.wikipedia.org/w/api.php?action=query&pageids=${encodeURIComponent(hit.pageid)}&prop=extracts|info&inprop=url&exintro=1&explaintext=1&exchars=520&format=json&origin=*`;
+            const eRes = await fetch(extractUrl, { signal: controller.signal });
+            if (!eRes.ok) continue;
+            const eData = await eRes.json();
+            const page = eData?.query?.pages?.[String(hit.pageid)];
+            const extract = String(page?.extract || '').trim();
+            if (!extract) continue;
+            const pageUrl = page?.fullurl || `https://${lang}.wikipedia.org/?curid=${hit.pageid}`;
+            return {
+              ok: true,
+              query: cleanQuery,
+              provider: 'Wikipedia',
+              model: 'Wikipedia',
+              answer: `${page.title || hit.title}：\n${extract}`,
+              sources: [{ title: `Wikipedia · ${page.title || hit.title}`, url: pageUrl }]
+            };
+          } catch (_) {
+            // continue to next language
+          } finally {
+            clearTimeout(timer);
+          }
+        }
+        return { ok: false };
+      }
+
       async function executeWebSearchProxy(query, opts = {}) {
         const cleanQuery = String(query || '').trim();
         if (!cleanQuery) return { ok: false, error: '缺少搜尋關鍵字' };
 
-        const apiKey = (typeof getStoredGeminiKey === 'function' ? getStoredGeminiKey() : '').trim();
-        if (!apiKey) return { ok: false, error: '尚未設定 Gemini API Key' };
+        // 1. Zero-quota built-in Open-Meteo direct weather connection (100% free, CORS-ready, no API key needed)
+        if (!opts?.skipWeatherShortcut && isWeatherSearchQuery(cleanQuery)) {
+          try {
+            const weatherRes = await fetchOpenMeteoWeather(cleanQuery);
+            if (weatherRes && weatherRes.ok) return weatherRes;
+          } catch (weatherErr) {
+            console.warn('[Open-Meteo Weather Fallback]', weatherErr);
+          }
+        }
 
-        const candidates = getWebSearchCandidateModels();
+        const apiKey = (typeof getStoredGeminiKey === 'function' ? getStoredGeminiKey() : '').trim();
+        const tavilyKey = (typeof getStoredTavilyKey === 'function' ? getStoredTavilyKey() : '').trim();
+        if (!apiKey && !tavilyKey) return { ok: false, error: '尚未設定 Gemini API Key' };
+
+        const candidates = apiKey ? getWebSearchCandidateModels() : [];
         const promptText = String(opts?.promptText || '').trim() ||
           `請使用 Google 搜尋查詢以下問題，直接給出最新、精準的數據、價格或事實重點（繁體中文、精簡適合閱讀與語音播報，250字以內）：\n${cleanQuery}`;
         const maxOutputTokens = Number(opts?.maxOutputTokens) || 640;
         const timeoutMs = Number(opts?.timeoutMs) || 12000;
 
         let quotaErrorCount = 0;
-        let lastError = '';
+        const attemptErrors = [];
 
         for (let i = 0; i < candidates.length; i++) {
           const model = candidates[i];
@@ -26168,20 +26833,21 @@
 
             if (!res.ok) {
               const errData = await res.json().catch(() => ({}));
-              const errMsg = errData?.error?.message || res.statusText || 'Unknown error';
-              const isInvalidKey = /API_KEY_INVALID|API key not valid/i.test(errMsg);
+              const rawMsg = String(errData?.error?.message || res.statusText || 'Unknown error').replace(/\s+/g, ' ').trim();
+              const shortMsg = rawMsg.slice(0, 120);
+              const isInvalidKey = /API_KEY_INVALID|API key not valid/i.test(rawMsg);
               if (!isInvalidKey && typeof recordModelStatus === 'function') {
                 recordModelStatus(model, 'error', String(res.status));
               }
-              const isQuota = res.status === 429 || /quota|RESOURCE_EXHAUSTED|rate.?limit/i.test(errMsg);
-              const isRetryable = isQuota || res.status === 404 || res.status === 500 || res.status === 503 || /not found|not supported|overloaded|unavailable/i.test(errMsg);
+              const isQuota = res.status === 429 || /quota|RESOURCE_EXHAUSTED|rate.?limit/i.test(rawMsg);
+              const isRetryable = isQuota || res.status === 404 || res.status === 500 || res.status === 503 || /not found|not supported|overloaded|unavailable/i.test(rawMsg);
 
               if (isQuota) quotaErrorCount++;
-              lastError = `HTTP ${res.status} (${model}): ${errMsg}`;
-              console.warn('[web_search Proxy Fallback]', { status: res.status, model, query: cleanQuery, retryable: isRetryable, message: errMsg });
+              attemptErrors.push({ model, status: res.status, message: shortMsg, isQuota });
+              console.warn('[web_search Proxy Fallback]', { status: res.status, model, query: cleanQuery, retryable: isRetryable, message: rawMsg });
 
               if (isInvalidKey) {
-                return { ok: false, error: `HTTP ${res.status}: ${errMsg}` };
+                return { ok: false, error: `${res.status}: ${shortMsg}` };
               }
               if (isRetryable && i < candidates.length - 1) {
                 continue;
@@ -26216,29 +26882,56 @@
             return {
               ok: true,
               query: cleanQuery,
+              provider: 'Google',
               model,
               answer: answer || '查無明確結果',
               sources
             };
           } catch (err) {
             console.warn('[web_search Proxy Exception]', { model, query: cleanQuery, err });
-            lastError = err?.name === 'AbortError'
-              ? `聯網搜尋逾時 (${model})`
-              : (err?.message || '聯網搜尋發生錯誤');
+            const errMsg = err?.name === 'AbortError'
+              ? 'Request timeout'
+              : String(err?.message || 'Network error').slice(0, 120);
+            attemptErrors.push({ model, status: 0, message: errMsg, isQuota: false });
             if (i < candidates.length - 1) continue;
           } finally {
             clearTimeout(timer);
           }
         }
 
-        if (quotaErrorCount > 0) {
-          return {
-            ok: false,
-            quotaExhausted: true,
-            error: t('webSearchQuotaExhausted')
-          };
+        // 2. Seamless Fallback: Optional Tavily Search API Key (1,000 free/month, browser CORS)
+        if (tavilyKey) {
+          const tavilyRes = await fetchTavilyFallbackSearch(cleanQuery, tavilyKey, timeoutMs);
+          if (tavilyRes && tavilyRes.ok) return tavilyRes;
+          if (tavilyRes?.error) attemptErrors.push({ model: 'tavily', status: 0, message: tavilyRes.error, isQuota: false });
         }
-        return { ok: false, error: lastError || '聯網搜尋發生錯誤' };
+
+        // 3. Free Knowledge Fallback: Wikipedia API (when no Tavily Key & general knowledge query)
+        if (!tavilyKey && !opts?.skipWikiFallback) {
+          const wikiRes = await fetchWikipediaFallbackSearch(cleanQuery);
+          if (wikiRes && wikiRes.ok) return wikiRes;
+        }
+
+        // 4. Surface concise, real diagnostic reason (never swallow Google's raw error!)
+        const primaryErr = attemptErrors.find(e => e.isQuota) || attemptErrors[0];
+        let diagnostic = '聯網搜尋發生錯誤';
+        if (primaryErr) {
+          const isLimitZero = /limit\s*[:=]?\s*0\b/i.test(primaryErr.message);
+          if (primaryErr.status === 429 && isLimitZero) {
+            diagnostic = `429: limit 0 (免費 Key 未開通 Search Grounding；可至設定填入免費 Tavily Key)`;
+          } else if (primaryErr.status) {
+            diagnostic = `${primaryErr.status} (${primaryErr.model}): ${primaryErr.message}`;
+          } else {
+            diagnostic = `${primaryErr.model}: ${primaryErr.message}`;
+          }
+        }
+
+        return {
+          ok: false,
+          quotaExhausted: quotaErrorCount > 0,
+          attempts: attemptErrors,
+          error: diagnostic
+        };
       }
 
       function extractGroundingSourcesFromMetadata(meta) {
@@ -26376,16 +27069,65 @@
         return boosted;
       }
 
+      const LIVE_NOISE_GATE_RMS = 0.008;
+      const LIVE_BARGE_IN_RMS = 0.032;
+      const LIVE_BARGE_IN_HOLD_MS = 180;
+
+      function computeFloat32Rms(float32Array) {
+        if (!float32Array || !float32Array.length) return 0;
+        let sumSq = 0;
+        for (let i = 0; i < float32Array.length; i++) {
+          const v = float32Array[i];
+          sumSq += v * v;
+        }
+        return Math.sqrt(sumSq / float32Array.length);
+      }
+
       function sendLiveMicFloat32Chunk(float32Array, inputSampleRate) {
         if (!liveSession.active || !float32Array || !float32Array.length) return;
         if (liveSession.muted) {
+          liveSession.bargeInSpeechMs = 0;
           updateLiveMicGlow(null);
           return;
         }
-        const leveled = applySoftVoiceGain(float32Array);
-        const pcm16 = downsampleTo16kInt16(leveled, inputSampleRate, 16000);
+        const inRate = Number(inputSampleRate) || 16000;
+        const frameMs = (float32Array.length / inRate) * 1000;
+        const rawRms = computeFloat32Rms(float32Array);
+        const nowMs = Date.now();
+
+        // 1. Local Barge-in: sustained human voice (>180ms) while AI is speaking immediately cuts AI audio
+        const isAiSpeakingNow = liveSession.activeAudioSources.length > 0 || liveSession.phase === 'speaking';
+        if (isAiSpeakingNow && rawRms >= LIVE_BARGE_IN_RMS) {
+          liveSession.bargeInSpeechMs += frameMs;
+          if (liveSession.bargeInSpeechMs >= LIVE_BARGE_IN_HOLD_MS) {
+            clearLiveAudioQueue();
+            liveSession.bargeInSpeechMs = 0;
+            liveSession.bargeInSuppressUntil = nowMs + 450;
+            clearLiveWaitTimer();
+            setLiveStatusPhase('listening');
+          }
+        } else if (!isAiSpeakingNow || rawRms < LIVE_BARGE_IN_RMS * 0.6) {
+          liveSession.bargeInSpeechMs = Math.max(0, liveSession.bargeInSpeechMs - frameMs);
+        }
+
+        // 2. Lightweight Noise Gate with 260ms hangover to filter ambient floor hiss without clipping word endings
+        let pcm16;
+        if (rawRms >= LIVE_NOISE_GATE_RMS) {
+          liveSession.noiseGateHoldUntil = nowMs + 260;
+          const leveled = applySoftVoiceGain(float32Array);
+          pcm16 = downsampleTo16kInt16(leveled, inRate, 16000);
+          updateLiveMicGlow(pcm16);
+        } else if (nowMs <= liveSession.noiseGateHoldUntil) {
+          pcm16 = downsampleTo16kInt16(float32Array, inRate, 16000);
+          updateLiveMicGlow(pcm16);
+        } else {
+          // Below noise floor: send clean digital silence so server VAD detects end-of-turn without noise hallucinations
+          const outLen = Math.max(1, Math.floor(float32Array.length / (inRate / 16000)));
+          pcm16 = new Int16Array(outLen);
+          updateLiveMicGlow(null);
+        }
+
         if (!pcm16.length) return;
-        updateLiveMicGlow(pcm16);
         if (!liveSession.wsReady || !liveSession.ws || liveSession.ws.readyState !== 1) return;
         const base64Pcm = int16ToBase64(pcm16);
         try {
@@ -26400,22 +27142,7 @@
         } catch (err) {}
       }
 
-      function fallbackLivePlayAudioDirect() {
-        if (!liveSession.playAnalyser || !liveSession.playCtx || liveSession.playAudioRoutedDirect) return;
-        try {
-          if (liveSession.playDestNode) {
-            try { liveSession.playAnalyser.disconnect(liveSession.playDestNode); } catch (e) {}
-            liveSession.playDestNode = null;
-          }
-          const audioEl = $('liveVoiceOutputAudio');
-          if (audioEl) {
-            try { audioEl.pause(); audioEl.srcObject = null; } catch (e) {}
-          }
-          liveSession.playAnalyser.connect(liveSession.playCtx.destination);
-          liveSession.playAudioRoutedDirect = true;
-        } catch (e) {}
-      }
-
+      // Direct 24kHz AudioContext -> destination (NO <audio> MediaStreamDestination detour that triggers narrowband phone profiles!)
       function ensureLivePlayAnalyser() {
         if (!liveSession.playCtx || liveSession.playCtx.state === 'closed') return null;
         if (!liveSession.playAnalyser) {
@@ -26423,29 +27150,8 @@
             const analyser = liveSession.playCtx.createAnalyser();
             analyser.fftSize = 256;
             analyser.smoothingTimeConstant = 0.78;
+            analyser.connect(liveSession.playCtx.destination);
             liveSession.playAnalyser = analyser;
-            liveSession.playAudioRoutedDirect = false;
-
-            const audioEl = $('liveVoiceOutputAudio');
-            if (audioEl && typeof liveSession.playCtx.createMediaStreamDestination === 'function') {
-              try {
-                const destNode = liveSession.playCtx.createMediaStreamDestination();
-                analyser.connect(destNode);
-                liveSession.playDestNode = destNode;
-                audioEl.srcObject = destNode.stream;
-                audioEl.muted = false;
-                audioEl.volume = 1;
-                const playP = audioEl.play();
-                if (playP && typeof playP.catch === 'function') {
-                  playP.catch(() => fallbackLivePlayAudioDirect());
-                }
-              } catch (routeErr) {
-                fallbackLivePlayAudioDirect();
-              }
-            } else {
-              analyser.connect(liveSession.playCtx.destination);
-              liveSession.playAudioRoutedDirect = true;
-            }
           } catch (e) {
             liveSession.playAnalyser = null;
           }
@@ -26632,39 +27338,35 @@
         liveSession.waveRafId = requestAnimationFrame(drawFrame);
       }
 
-      function stopAllLiveAudioPlayback() {
+      function clearLiveAudioQueue() {
         if (Array.isArray(liveSession.activeAudioSources)) {
-          liveSession.activeAudioSources.forEach(source => {
-            try {
-              source.onended = null;
-              source.stop(0);
-              source.disconnect();
-            } catch (e) {}
-          });
+          for (const src of liveSession.activeAudioSources) {
+            try { src.onended = null; } catch (e) {}
+            try { src.stop(); } catch (e) {}
+            try { src.disconnect(); } catch (e) {}
+          }
           liveSession.activeAudioSources = [];
         }
         liveSession.nextPlayTime = 0;
       }
 
-      function clearLiveAudioQueue() {
-        stopAllLiveAudioPlayback();
+      function stopAllLiveAudioPlayback() {
+        clearLiveAudioQueue();
       }
 
       function playPcm24kBase64(base64Str) {
         if (!liveSession.active || !base64Str) return;
+        if (liveSession.bargeInSuppressUntil && Date.now() < liveSession.bargeInSuppressUntil) return;
         try {
           const A = window.AudioContext || window.webkitAudioContext;
           if (!A) return;
-          if (!liveSession.playCtx) {
+          if (!liveSession.playCtx || liveSession.playCtx.state === 'closed') {
             liveSession.playCtx = new A({ sampleRate: 24000 });
-            liveSession.nextPlayTime = liveSession.playCtx.currentTime;
+            liveSession.playAnalyser = null;
+            liveSession.nextPlayTime = 0;
           }
           if (liveSession.playCtx.state === 'suspended') {
             liveSession.playCtx.resume().catch(() => {});
-          }
-          const audioEl = $('liveVoiceOutputAudio');
-          if (audioEl && !liveSession.playAudioRoutedDirect && audioEl.srcObject && audioEl.paused) {
-            audioEl.play().catch(() => fallbackLivePlayAudioDirect());
           }
           const bin = atob(base64Str);
           const sampleCount = Math.floor(bin.length / 2);
@@ -26681,13 +27383,21 @@
           src.buffer = buf;
           const analyser = ensureLivePlayAnalyser();
           src.connect(analyser || liveSession.playCtx.destination);
-          const startAt = Math.max(liveSession.playCtx.currentTime, liveSession.nextPlayTime || 0);
+
+          // Strict cursor calibration: prevent negative lag or zero-gap overlaps that cause chorus/muddy thickening
+          const now = liveSession.playCtx.currentTime;
+          if (!liveSession.nextPlayTime || liveSession.nextPlayTime < now) {
+            liveSession.nextPlayTime = now + 0.02;
+          }
+          const startAt = liveSession.nextPlayTime;
           src.start(startAt);
           liveSession.nextPlayTime = startAt + buf.duration;
           liveSession.activeAudioSources.push(src);
+
           clearLiveWaitTimer();
           if (liveSession.phase !== 'speaking') setLiveStatusPhase('speaking');
           src.onended = () => {
+            try { src.disconnect(); } catch (e) {}
             liveSession.activeAudioSources = liveSession.activeAudioSources.filter(s => s !== src);
             if (liveSession.active && liveSession.wsReady && liveSession.activeAudioSources.length === 0 && liveSession.phase === 'speaking') {
               setLiveStatusPhase(liveSession.muted ? 'muted' : 'listening');
@@ -26873,15 +27583,9 @@
           if (!liveSession.playCtx || liveSession.playCtx.state === 'closed') {
             liveSession.playCtx = new A({ sampleRate: 24000 });
             liveSession.playAnalyser = null;
-            liveSession.playDestNode = null;
-            liveSession.playAudioRoutedDirect = false;
-            liveSession.nextPlayTime = liveSession.playCtx.currentTime;
+            liveSession.nextPlayTime = 0;
           }
           ensureLivePlayAnalyser();
-          const audioEl = $('liveVoiceOutputAudio');
-          if (audioEl && !liveSession.playAudioRoutedDirect && audioEl.srcObject && audioEl.paused) {
-            audioEl.play().catch(() => fallbackLivePlayAudioDirect());
-          }
           if (liveSession.playCtx.state === 'suspended') {
             return liveSession.playCtx.resume().catch(() => {});
           }
@@ -26889,9 +27593,61 @@
         return null;
       }
 
-      function connectLiveWebSocket(apiKey) {
+      function buildLiveHotReconnectContext() {
+        const recent = chatHistory
+          .filter(m => (m.role === 'user' || m.role === 'model') && m.text && String(m.text).trim())
+          .slice(-6);
+        if (!recent.length) return '';
+        return recent
+          .map(m => `${m.role === 'user' ? 'User' : 'Assistant'}: ${String(m.text).trim().slice(0, 220)}`)
+          .join('\n')
+          .slice(0, 1200);
+      }
+
+      function switchLiveVoiceHot(newVoiceName, opts = {}) {
+        const voice = String(newVoiceName || '').trim();
+        if (!voice) return;
+        const prevVoice = typeof getStoredLiveVoice === 'function' ? getStoredLiveVoice() : '';
+        localStorage.setItem(LIVE_VOICE_STORAGE_KEY, voice);
+        if (typeof syncLivePrefSummaryLabels === 'function') syncLivePrefSummaryLabels();
+        if (typeof syncLiveQuickVoiceSelect === 'function') syncLiveQuickVoiceSelect();
+        if (!liveSession.active) return;
+        if (opts?.fromSettings && voice === prevVoice && liveSession.wsReady) return;
+
+        const apiKey = getStoredGeminiKey();
+        if (!apiKey) return;
+
+        // Instant Hot-Reconnect (<1s) keeping microphone & 24kHz playCtx alive!
+        liveSession.isHotReconnecting = true;
+        clearLiveWaitTimer();
+        clearLiveAudioQueue();
+        resetLiveTurnBubbles();
+        liveSession.wsReady = false;
+        liveSession.bargeInSpeechMs = 0;
+        liveSession.bargeInSuppressUntil = 0;
+        liveSession.pendingGroundingSources = [];
+
+        if (liveSession.ws) {
+          const oldWs = liveSession.ws;
+          liveSession.ws = null;
+          try {
+            oldWs.onopen = null;
+            oldWs.onmessage = null;
+            oldWs.onerror = null;
+            oldWs.onclose = null;
+            oldWs.close(1000, 'Hot voice switch');
+          } catch (e) {}
+        }
+
+        const hotSummary = buildLiveHotReconnectContext();
+        connectLiveWebSocket(apiKey, { hotReconnectSummary: hotSummary, hotSwitchVoice: voice });
+      }
+
+      function connectLiveWebSocket(apiKey, opts = {}) {
         if (!liveSession.active) return;
         const liveModelId = liveSession.modelName;
+        const hotReconnectSummary = String(opts?.hotReconnectSummary || '').trim();
+        const hotSwitchVoice = String(opts?.hotSwitchVoice || '').trim();
 
         clearLiveWaitTimer();
         liveSession.wsReady = false;
@@ -26903,6 +27659,7 @@
         try {
           ws = new WebSocket(wsUrl);
         } catch (err) {
+          liveSession.isHotReconnecting = false;
           appendLiveSystemNotice(`⚠️ 無法建立 Gemini Live WebSocket 連線：${err?.message || err}`);
           stopLiveVoiceSession(true);
           return;
@@ -26915,12 +27672,12 @@
             return;
           }
           try {
-            const selectedVoice = typeof getStoredLiveVoice === 'function' ? getStoredLiveVoice() : 'Zephyr';
+            const selectedVoice = hotSwitchVoice || (typeof getStoredLiveVoice === 'function' ? getStoredLiveVoice() : 'Aoede');
             const liveDeclarations = [...APP_TOOL_DECLARATIONS, WEB_SEARCH_TOOL_DECLARATION];
             liveSession.usedSearch = true;
             updateChatLiveStatusUi();
 
-            const systemText = buildLiveSystemInstruction();
+            const systemText = buildLiveSystemInstruction(hotReconnectSummary);
             ws.send(JSON.stringify({
               setup: {
                 model: `models/${liveModelId}`,
@@ -26941,6 +27698,7 @@
               }
             }));
           } catch (sendErr) {
+            liveSession.isHotReconnecting = false;
             appendLiveSystemNotice(`⚠️ 傳送 Live Setup 失敗：${sendErr?.message || sendErr}`);
             stopLiveVoiceSession(true);
           }
@@ -26964,10 +27722,9 @@
             return;
           }
 
-          console.log('[Gemini Live RX]', Object.keys(msg), msg.serverContent ? Object.keys(msg.serverContent) : msg);
-
           if (msg.error) {
             liveSession.hadError = true;
+            liveSession.isHotReconnecting = false;
             console.error('[Gemini Live Error]', msg.error);
             const errMsg = msg.error.message || JSON.stringify(msg.error);
             appendLiveSystemNotice(`⚠️ Gemini Live 錯誤 (${msg.error.code || 'API'}): ${errMsg}`);
@@ -26977,8 +27734,13 @@
 
           if (msg.setupComplete) {
             liveSession.wsReady = true;
+            const wasHot = liveSession.isHotReconnecting;
+            liveSession.isHotReconnecting = false;
             setLiveStatusPhase(liveSession.muted ? 'muted' : 'listening');
             playTickChime();
+            if (wasHot && hotSwitchVoice) {
+              showToast(t('liveVoiceSwitchedToast')(hotSwitchVoice), 'api');
+            }
             return;
           }
 
@@ -26994,7 +27756,13 @@
                   setLiveStatusPhase('searching');
                   const pillId = createLiveSearchPill(q);
                   result = await executeWebSearchProxy(q);
-                  updateLiveSearchPill(pillId, q, result.ok ? (result.sources || []) : [], result.ok ? null : result.error);
+                  updateLiveSearchPill(
+                    pillId,
+                    q,
+                    result.ok ? (result.sources || []) : [],
+                    result.ok ? null : result.error,
+                    result.provider || ''
+                  );
                   if (liveSession.active) {
                     setLiveStatusPhase(liveSession.muted ? 'muted' : 'listening');
                   }
@@ -27022,7 +27790,6 @@
           }
 
           if (msg.toolCallCancellation) {
-            console.log('[Gemini Live] toolCallCancellation:', msg.toolCallCancellation);
             return;
           }
 
@@ -27035,11 +27802,12 @@
             attachLiveGroundingMetadata(gMeta);
           }
 
-          // Native Barge-in: immediately halt scheduled AI playback when user interrupts
+          // Native Barge-in: 0ms cut of all scheduled AI audio when server signals interrupted
           if (sc.interrupted === true) {
-            console.log('[Gemini Live] interrupted');
+            clearLiveAudioQueue();
             clearLiveWaitTimer();
-            stopAllLiveAudioPlayback();
+            liveSession.bargeInSpeechMs = 0;
+            liveSession.bargeInSuppressUntil = 0;
             resetLiveTurnBubbles();
             liveSession.pendingGroundingSources = [];
             setLiveStatusPhase(liveSession.muted ? 'muted' : 'listening');
@@ -27048,7 +27816,7 @@
           // User speech live transcription (right-side bubble)
           const liveInputText = sc.inputAudioTranscription?.text || sc.inputTranscription?.text || '';
           if (liveInputText) {
-            console.log('[Gemini Live inputTranscription]', liveInputText);
+            liveSession.bargeInSuppressUntil = 0;
             appendLiveTranscriptBubble('user', liveInputText);
             scheduleLiveWaitingIndicator();
           }
@@ -27072,15 +27840,14 @@
           }
 
           if (liveOutputText && !sc.interrupted) {
-            console.log('[Gemini Live outputTranscription]', liveOutputText);
             clearLiveWaitTimer();
             if (liveSession.phase !== 'speaking') setLiveStatusPhase('speaking');
             appendLiveTranscriptBubble('model', liveOutputText);
           }
 
           if (sc.turnComplete) {
-            console.log('[Gemini Live] turnComplete');
             clearLiveWaitTimer();
+            liveSession.bargeInSuppressUntil = 0;
             if (Array.isArray(liveSession.pendingGroundingSources) && liveSession.pendingGroundingSources.length) {
               const fallbackAi = currentLiveAiMsgId
                 ? chatHistory.find(m => m.id === currentLiveAiMsgId)
@@ -27107,7 +27874,7 @@
 
         ws.onclose = ev => {
           if (ws !== liveSession.ws) return;
-          console.log('[Gemini Live WS Close]', { code: ev.code, reason: ev.reason, wasClean: ev.wasClean });
+          liveSession.isHotReconnecting = false;
           const wasUnexpected = !liveSession.userInitiatedClose && (!liveSession.wsReady || ev.code !== 1000 || liveSession.hadError);
           if (wasUnexpected && liveSession.active) {
             const reasonPart = ev.reason ? ` — ${ev.reason}` : '';
@@ -27141,6 +27908,10 @@
         resetLiveTurnBubbles();
         liveSession.pendingGroundingSources = [];
         liveSession.smoothedRms = 0;
+        liveSession.noiseGateHoldUntil = 0;
+        liveSession.bargeInSpeechMs = 0;
+        liveSession.bargeInSuppressUntil = 0;
+        liveSession.isHotReconnecting = false;
 
         chatHistory.push({ id: uid('div'), role: 'divider', text: 'live對話' });
         saveChatHistorySession();
@@ -27341,6 +28112,10 @@
         resetLiveTurnBubbles();
         liveSession.pendingGroundingSources = [];
         liveSession.smoothedRms = 0;
+        liveSession.noiseGateHoldUntil = 0;
+        liveSession.bargeInSpeechMs = 0;
+        liveSession.bargeInSuppressUntil = 0;
+        liveSession.isHotReconnecting = false;
 
         clearLiveWaitTimer();
         stopLiveWaveVisualizer();
@@ -27374,15 +28149,6 @@
         if (liveSession.playAnalyser) {
           try { liveSession.playAnalyser.disconnect(); } catch (e) {}
           liveSession.playAnalyser = null;
-        }
-        if (liveSession.playDestNode) {
-          try { liveSession.playDestNode.disconnect(); } catch (e) {}
-          liveSession.playDestNode = null;
-        }
-        liveSession.playAudioRoutedDirect = false;
-        const liveAudioEl = $('liveVoiceOutputAudio');
-        if (liveAudioEl) {
-          try { liveAudioEl.pause(); liveAudioEl.srcObject = null; } catch (e) {}
         }
         if (liveSession.sourceNode) {
           try { liveSession.sourceNode.disconnect(); } catch (e) {}
@@ -28008,10 +28774,6 @@
               }
               if (liveSession.audioCtx && liveSession.audioCtx.state === 'suspended') {
                 liveSession.audioCtx.resume().catch(() => {});
-              }
-              const audioEl = $('liveVoiceOutputAudio');
-              if (audioEl && !liveSession.playAudioRoutedDirect && audioEl.srcObject && audioEl.paused) {
-                audioEl.play().catch(() => {});
               }
               acquireLiveWakeLock();
             }
