@@ -3487,39 +3487,55 @@
       }
       .custom-select.open .custom-select-chev { transform: rotate(180deg); color: var(--primary); }
       .custom-select-menu {
-        position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 60;
+        position: absolute; top: calc(100% + 6px); right: 0; left: auto; z-index: 60;
+        min-width: 100%; width: max-content; max-width: min(360px, 85vw); box-sizing: border-box;
         background: rgba(255, 255, 255, .98); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
         border: 1px solid rgba(15, 23, 42, .09); border-radius: 16px;
         box-shadow: 0 12px 32px rgba(15, 23, 42, .12); padding: 6px;
-        max-height: 230px; overflow-y: auto; -webkit-overflow-scrolling: touch;
+        max-height: 250px; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch;
         overscroll-behavior: contain; touch-action: pan-y;
         opacity: 0; transform: translateY(-6px) scale(.98); pointer-events: none;
         transition: opacity .2s ease, transform .24s cubic-bezier(0.2, 0, 0, 1);
       }
       .custom-select.open .custom-select-menu { opacity: 1; transform: none; pointer-events: auto; }
       .custom-select-option {
-        display: flex; align-items: center; justify-content: space-between; gap: 8px;
-        width: 100%; border: none; background: transparent; text-align: left;
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        width: 100%; box-sizing: border-box; border: none; background: transparent; text-align: left;
         padding: 9px 12px; border-radius: 10px; font-size: 13px; cursor: pointer;
         color: var(--on-surface); transition: background-color .16s ease;
       }
+      .custom-select-option .custom-select-val {
+        flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      }
       .custom-select-option:hover { background: var(--surface-dim); }
       .custom-select-option.selected { background: #EEF4FF; color: var(--primary); font-weight: 600; }
+
+      /* Minimal Hollow-Ring Model Status Indicators */
+      .model-status-ring,
       .status-ring {
-        width: 10px; height: 10px; border-radius: 50%; background: transparent; flex-shrink: 0;
+        display: inline-block;
+        width: 9px; height: 9px; border-radius: 50%;
+        background: transparent !important;
         border: 2px solid #94A3B8;
+        box-sizing: border-box;
+        flex-shrink: 0;
+        transition: border-color .18s ease, transform .18s ease;
       }
-      .status-ring.ok          { border-color: #16A34A; background: #16A34A; }
-      .status-ring.rate_limit  { border-color: #D97706; background: #F59E0B; }
-      .status-ring.idle        { border-color: #CBD5E1; background: #F1F5F9; }
+      .model-status-ring.status-ready,
+      .status-ring.ok          { border-color: #10B981; }
+      .model-status-ring.status-rate-limit,
+      .status-ring.rate_limit  { border-color: #F59E0B; }
+      .model-status-ring.status-untested,
+      .status-ring.idle        { border-color: #94A3B8; }
+      .model-status-ring.status-unavailable,
       .status-ring.unavailable,
-      .status-ring.error       { border-color: #E11D48; background: #E11D48; }
+      .status-ring.error       { border-color: #EF4444; }
       .status-code-tag {
         font-size: 10.5px; font-weight: 700; color: #E11D48;
         letter-spacing: .01em; font-variant-numeric: tabular-nums;
       }
       .status-pill {
-        display: inline-flex; align-items: center; gap: 4px;
+        display: inline-flex; align-items: center; gap: 5px;
         padding: 2px 7px; border-radius: 999px;
         font-size: 10.5px; font-weight: 700; line-height: 1.3;
         white-space: nowrap; font-variant-numeric: tabular-nums;
@@ -3528,6 +3544,374 @@
       .status-pill.rate_limit  { background: #FEF3C7; color: #B45309; }
       .status-pill.idle        { background: #F1F5F9; color: #64748B; }
       .status-pill.unavailable { background: #FFE4E6; color: #BE123C; }
+
+      /* Collapsible Advanced Settings Accordion */
+      .settings-advanced-details {
+        margin-top: 14px;
+        border: 1px solid #E2E8F0;
+        border-radius: 14px;
+        background: #F8FAFC;
+        overflow: visible;
+      }
+      .settings-advanced-summary {
+        list-style: none;
+        display: flex; align-items: center; justify-content: space-between; gap: 8px;
+        padding: 11px 14px;
+        font-size: 13px; font-weight: 600; color: #475569;
+        cursor: pointer; user-select: none;
+        border-radius: 13px;
+        transition: background-color .16s ease, color .16s ease;
+      }
+      .settings-advanced-summary::-webkit-details-marker { display: none; }
+      .settings-advanced-summary:hover { background: rgba(15, 23, 42, .03); color: #0F172A; }
+      .settings-adv-arrow {
+        display: inline-block; transition: transform .2s ease; color: #64748B; margin-right: 4px;
+      }
+      .settings-advanced-details[open] .settings-adv-arrow { transform: rotate(90deg); color: #2563EB; }
+      .settings-advanced-body {
+        padding: 4px 14px 14px;
+        border-top: 1px solid #E2E8F0;
+        display: flex; flex-direction: column; gap: 12px;
+      }
+      .stt-mode-select {
+        width: 100%; height: 42px; padding: 0 34px 0 14px;
+        border-radius: 14px; border: 1px solid var(--outline);
+        background: var(--surface-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;
+        -webkit-appearance: none; appearance: none;
+        font-size: 13.5px; font-weight: 500; color: var(--on-surface); cursor: pointer;
+        transition: border-color .2s ease, box-shadow .2s ease;
+      }
+      .stt-mode-select:hover { border-color: var(--on-surface-variant); }
+      .stt-mode-select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(11,87,208,.12); }
+      .settings-adv-media-box,
+      .settings-adv-hidden-box {
+        padding: 12px; border-radius: 12px;
+        background: #FFFFFF; border: 1px solid #E2E8F0;
+      }
+      .settings-adv-hidden-list {
+        display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px;
+      }
+      .settings-adv-hidden-chip {
+        display: inline-flex; align-items: center; gap: 6px;
+        padding: 4px 10px; border-radius: 999px;
+        background: #FFF1F2; border: 1px solid rgba(225, 29, 72, .2);
+        font-size: 11.5px; font-weight: 600; color: #9F1239;
+      }
+      .settings-adv-hidden-chip button {
+        border: none; background: transparent; color: #BE123C; cursor: pointer;
+        font-size: 11px; font-weight: 700; padding: 0 2px;
+      }
+
+      /* RemNote Advanced Outliner Blocks: H2, H3, Callout, Divider, Local Image */
+      .wf-outline-canvas.is-file-dragover {
+        outline: 2px dashed #3B82F6;
+        outline-offset: 6px;
+        background: rgba(59, 130, 246, .04);
+        border-radius: 14px;
+      }
+      .wf-node-row.is-heading-h2 {
+        margin-top: 14px;
+        margin-bottom: 4px;
+      }
+      .wf-node-row.is-heading-h2 .wf-node-input {
+        font-size: 22px !important;
+        font-weight: 800;
+        line-height: 1.32;
+        letter-spacing: -0.02em;
+        color: #0F172A;
+      }
+      .wf-node-row.is-heading-h3 {
+        margin-top: 10px;
+        margin-bottom: 2px;
+      }
+      .wf-node-row.is-heading-h3 .wf-node-input {
+        font-size: 18.5px !important;
+        font-weight: 700;
+        line-height: 1.36;
+        letter-spacing: -0.015em;
+        color: #1E293B;
+      }
+      .wf-node-row.is-callout {
+        margin: 6px 0;
+      }
+      .wf-callout-box {
+        flex: 1; min-width: 0;
+        display: flex; align-items: flex-start; gap: 10px;
+        padding: 11px 14px;
+        border-radius: 12px;
+        border-left: 3.5px solid #3B82F6;
+        background: linear-gradient(135deg, rgba(239, 246, 255, .92) 0%, rgba(248, 250, 252, .92) 100%);
+        box-shadow: inset 0 0 0 1px rgba(59, 130, 246, .14);
+        transition: background-color .18s ease, border-color .18s ease;
+      }
+      .wf-callout-box.tone-amber {
+        border-left-color: #F59E0B;
+        background: linear-gradient(135deg, rgba(255, 251, 235, .95) 0%, rgba(254, 243, 199, .38) 100%);
+        box-shadow: inset 0 0 0 1px rgba(245, 158, 11, .2);
+      }
+      .wf-callout-icon-btn {
+        border: none; background: transparent; padding: 0;
+        font-size: 16px; line-height: 1.45; cursor: pointer; flex-shrink: 0;
+        transition: transform .15s ease;
+      }
+      .wf-callout-icon-btn:hover { transform: scale(1.16); }
+      .wf-callout-box .wf-node-input {
+        flex: 1; min-width: 0;
+      }
+      .wf-node-row.is-divider {
+        padding-top: 8px;
+        padding-bottom: 8px;
+        align-items: center;
+      }
+      .wf-divider-line-wrap {
+        flex: 1; min-width: 0; display: flex; align-items: center; padding: 6px 0;
+        cursor: pointer;
+      }
+      .wf-divider-hr {
+        width: 100%; height: 1px; border: none; margin: 0;
+        background: linear-gradient(90deg, rgba(148, 163, 184, .18), rgba(148, 163, 184, .55) 20%, rgba(148, 163, 184, .55) 80%, rgba(148, 163, 184, .18));
+      }
+      .wf-node-row.is-image-node {
+        align-items: flex-start;
+        padding-top: 6px;
+        padding-bottom: 8px;
+      }
+      .wf-image-card {
+        flex: 1; min-width: 0; max-width: 680px;
+        border-radius: 14px;
+        background: #F8FAFC;
+        border: 1px solid #E2E8F0;
+        overflow: hidden;
+        position: relative;
+        transition: box-shadow .18s ease, border-color .18s ease;
+      }
+      .wf-image-card:hover {
+        border-color: #CBD5E1;
+        box-shadow: 0 4px 16px rgba(15, 23, 42, .06);
+      }
+      .wf-image-stage {
+        position: relative;
+        background: #F1F5F9;
+        display: flex; align-items: center; justify-content: center;
+        min-height: 80px;
+      }
+      .wf-image-thumb {
+        display: block;
+        max-width: 100%;
+        max-height: 440px;
+        width: auto; height: auto;
+        object-fit: contain;
+        cursor: zoom-in;
+        border-radius: 12px 12px 0 0;
+      }
+      .wf-image-del-btn {
+        position: absolute; top: 8px; right: 8px; z-index: 3;
+        width: 28px; height: 28px; border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, .35);
+        background: rgba(15, 23, 42, .62); color: #FFFFFF;
+        backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+        display: inline-flex; align-items: center; justify-content: center;
+        font-size: 13px; cursor: pointer;
+        opacity: 0; transition: opacity .16s ease, transform .16s ease, background-color .16s ease;
+      }
+      .wf-image-card:hover .wf-image-del-btn,
+      .wf-image-del-btn:focus-visible { opacity: 1; }
+      .wf-image-del-btn:hover { background: #DC2626; transform: scale(1.06); }
+      @media (hover: none) {
+        .wf-image-del-btn { opacity: .92; }
+      }
+      .wf-image-caption-input {
+        width: 100%; box-sizing: border-box;
+        border: none; border-top: 1px solid #E2E8F0;
+        background: #FFFFFF;
+        padding: 8px 12px;
+        font-size: 13px; color: #475569;
+        outline: none;
+      }
+      .wf-image-caption-input:focus { color: #0F172A; background: #FAFCFF; }
+      .wf-image-missing {
+        padding: 18px 16px;
+        display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+        background: linear-gradient(135deg, #F8FAFC 0%, #F1F5F9 100%);
+        color: #64748B; font-size: 13px; line-height: 1.45;
+      }
+      .wf-image-missing-text {
+        display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1;
+      }
+
+      /* Slash Command Popover Menu */
+      .wf-slash-menu {
+        position: fixed; z-index: 220;
+        width: 268px; max-width: calc(100vw - 24px);
+        max-height: 310px; overflow-y: auto;
+        background: rgba(255, 255, 255, .98);
+        backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+        border: 1px solid rgba(15, 23, 42, .1);
+        border-radius: 14px;
+        box-shadow: 0 14px 36px rgba(15, 23, 42, .16);
+        padding: 6px;
+        display: none;
+      }
+      .wf-slash-menu.is-open { display: block; }
+      .wf-slash-head {
+        font-size: 11px; font-weight: 700; color: #94A3B8; letter-spacing: .04em;
+        padding: 4px 10px 6px; text-transform: uppercase;
+      }
+      .wf-slash-item {
+        width: 100%; border: none; background: transparent;
+        display: flex; align-items: center; gap: 10px;
+        padding: 8px 10px; border-radius: 10px;
+        text-align: left; cursor: pointer; color: #0F172A;
+        transition: background-color .12s ease;
+      }
+      .wf-slash-item:hover,
+      .wf-slash-item.is-active { background: #EEF4FF; color: #1D4ED8; }
+      .wf-slash-icon {
+        width: 28px; height: 28px; border-radius: 8px;
+        background: #F1F5F9; border: 1px solid #E2E8F0;
+        display: inline-flex; align-items: center; justify-content: center;
+        font-size: 13px; font-weight: 800; color: #334155; flex-shrink: 0;
+      }
+      .wf-slash-item.is-active .wf-slash-icon { background: #DBEAFE; border-color: #93C5FD; color: #1D4ED8; }
+      .wf-slash-text { min-width: 0; flex: 1; }
+      .wf-slash-title { font-size: 13px; font-weight: 600; line-height: 1.25; }
+      .wf-slash-desc { font-size: 11.5px; color: #64748B; margin-top: 1px; line-height: 1.25; }
+
+      /* Document Export Menu */
+      .doc-export-wrap { position: relative; display: inline-flex; }
+      .doc-export-menu {
+        position: absolute; top: calc(100% + 6px); right: 0; z-index: 120;
+        min-width: 196px; padding: 6px;
+        background: rgba(255, 255, 255, .98);
+        backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+        border: 1px solid rgba(15, 23, 42, .1);
+        border-radius: 14px;
+        box-shadow: 0 12px 30px rgba(15, 23, 42, .14);
+        display: none; flex-direction: column; gap: 2px;
+      }
+      .doc-export-wrap.is-open .doc-export-menu { display: flex; }
+      .doc-export-item {
+        width: 100%; border: none; background: transparent;
+        display: flex; align-items: center; gap: 9px;
+        padding: 9px 11px; border-radius: 9px;
+        font-size: 13px; font-weight: 600; color: #1E293B;
+        text-align: left; cursor: pointer; white-space: nowrap;
+        transition: background-color .14s ease;
+      }
+      .doc-export-item:hover { background: #F1F5F9; color: #0F172A; }
+
+      /* Toolbar divider & quick media buttons */
+      .doc-fmt-sep {
+        width: 1px; height: 18px; background: #E2E8F0; margin: 0 2px; flex-shrink: 0;
+      }
+      .doc-fmt-action-btn {
+        height: 30px; padding: 0 9px; border-radius: 9px;
+        border: 1px solid transparent; background: transparent;
+        color: #334155; font-size: 12.5px; font-weight: 600;
+        display: inline-flex; align-items: center; gap: 4px;
+        cursor: pointer; white-space: nowrap; flex-shrink: 0;
+        transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+      }
+      .doc-fmt-action-btn:hover { background: #F1F5F9; color: #0F172A; border-color: #E2E8F0; }
+
+      /* Fullscreen Media Lightbox Modal */
+      #mediaLightboxModal {
+        z-index: 260;
+        background: rgba(15, 23, 42, .86);
+        backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      }
+      .media-lightbox-inner {
+        position: relative; max-width: 92vw; max-height: 90vh;
+        display: flex; flex-direction: column; align-items: center; gap: 10px;
+      }
+      .media-lightbox-img {
+        max-width: 92vw; max-height: 80vh;
+        border-radius: 12px; box-shadow: 0 20px 60px rgba(0, 0, 0, .45);
+        object-fit: contain; background: #0F172A;
+      }
+      .media-lightbox-caption {
+        color: #E2E8F0; font-size: 13.5px; text-align: center; max-width: 720px;
+      }
+      .media-lightbox-close {
+        position: fixed; top: 18px; right: 18px; z-index: 265;
+        width: 40px; height: 40px; border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, .25);
+        background: rgba(15, 23, 42, .7); color: #FFFFFF;
+        display: inline-flex; align-items: center; justify-content: center;
+        cursor: pointer; transition: background-color .16s ease, transform .16s ease;
+      }
+      .media-lightbox-close:hover { background: rgba(255, 255, 255, .18); transform: scale(1.06); }
+
+      /* Audio Transcribe Modal */
+      .tr-mode-tabs {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+        padding: 4px; border-radius: 12px; background: #F1F5F9; margin-bottom: 14px;
+      }
+      .tr-mode-tab {
+        border: none; border-radius: 9px; padding: 8px 10px;
+        background: transparent; color: #475569; font-size: 13px; font-weight: 600;
+        cursor: pointer; transition: background-color .16s ease, color .16s ease, box-shadow .16s ease;
+      }
+      .tr-mode-tab.active {
+        background: #FFFFFF; color: #0F172A; box-shadow: 0 1px 4px rgba(15, 23, 42, .08);
+      }
+      .tr-recorder-panel {
+        padding: 20px 16px; border-radius: 16px;
+        border: 1px solid #E2E8F0; background: #F8FAFC;
+        display: flex; flex-direction: column; align-items: center; gap: 12px;
+      }
+      .tr-rec-timer {
+        font-size: 32px; font-weight: 800; font-variant-numeric: tabular-nums;
+        letter-spacing: .03em; color: #0F172A;
+      }
+      .tr-rec-timer.is-recording { color: #DC2626; }
+      .tr-rec-controls {
+        display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center;
+      }
+      .tr-file-pill {
+        margin-top: 10px; padding: 10px 12px; border-radius: 12px;
+        background: #EEF4FF; border: 1px solid #BFDBFE;
+        display: flex; align-items: center; justify-content: space-between; gap: 8px;
+        font-size: 12.5px; color: #1E3A8A; font-weight: 600;
+      }
+      .tr-output-radio-group {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0 12px;
+      }
+      .tr-output-card {
+        border: 1.5px solid #E2E8F0; border-radius: 12px; padding: 10px 12px;
+        background: #FFFFFF; cursor: pointer; text-align: left;
+        transition: border-color .16s ease, background-color .16s ease;
+      }
+      .tr-output-card.selected {
+        border-color: #2563EB; background: #EFF6FF;
+      }
+      .tr-output-card-title { font-size: 13px; font-weight: 700; color: #0F172A; }
+      .tr-output-card-sub { font-size: 11.5px; color: #64748B; margin-top: 2px; line-height: 1.35; }
+      .tr-progress-wrap {
+        margin-top: 10px; padding: 10px 12px; border-radius: 12px;
+        background: #F8FAFC; border: 1px solid #E2E8F0;
+      }
+      .tr-progress-bar-bg {
+        width: 100%; height: 6px; border-radius: 999px; background: #E2E8F0;
+        overflow: hidden; margin-top: 6px;
+      }
+      .tr-progress-bar-fill {
+        height: 100%; border-radius: 999px; background: linear-gradient(90deg, #3B82F6, #6366F1);
+        transition: width .25s ease;
+      }
+      .tr-preview-box {
+        margin-top: 12px; padding: 12px; border-radius: 12px;
+        background: #F8FAFC; border: 1px solid #E2E8F0;
+        max-height: 220px; overflow-y: auto;
+        font-size: 13px; line-height: 1.55; color: #1E293B;
+      }
+      .tr-preview-node {
+        padding: 2px 0;
+      }
+      @media (max-width: 768px) {
+        .tr-output-radio-group { grid-template-columns: 1fr; }
+        .doc-fmt-action-btn .doc-fmt-act-lbl { display: none; }
+      }
       .model-exp-badge {
         display: inline-flex; align-items: center;
         margin-left: 6px; padding: 1px 6px; border-radius: 999px;
@@ -8431,6 +8815,85 @@
       </div>
     </div>
 
+    <!-- Hidden Inputs & Portals for Local IndexedDB Media + Slash Menu -->
+    <input type="file" id="docInsertImgInput" accept="image/*" multiple style="display:none" onchange="handleDocInsertImageFiles(this.files); this.value='';">
+    <input type="file" id="docReuploadImgInput" accept="image/*" style="display:none" onchange="handleDocReuploadImageFile(this.files[0]); this.value='';">
+    <div id="wfSlashMenu" class="wf-slash-menu" role="listbox" aria-label="Slash Commands" onmousedown="event.preventDefault()"></div>
+
+    <!-- ================= Fullscreen Media Lightbox Modal ================= -->
+    <div id="mediaLightboxModal" class="modal-overlay" onclick="closeMediaLightbox()">
+      <button type="button" class="media-lightbox-close" onclick="event.stopPropagation(); closeMediaLightbox();" aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="media-lightbox-inner" onclick="event.stopPropagation()">
+        <img id="mediaLightboxImg" class="media-lightbox-img" src="" alt="">
+        <div id="mediaLightboxCaption" class="media-lightbox-caption"></div>
+      </div>
+    </div>
+
+    <!-- ================= Audio Transcribe to Notes Modal (gemini-transcribe-1) ================= -->
+    <div id="audioTranscribeModal" class="modal-overlay" onclick="if(event.target===this) closeAudioTranscribeModal()">
+      <div class="modal-box" style="max-width:560px;" onclick="event.stopPropagation()">
+        <div class="sheet-handle"></div>
+        <div class="modal-head">
+          <h2 class="modal-title" id="audioTrModalHeading">🎙 音檔轉筆記</h2>
+          <button class="icon-btn sm" onclick="closeAudioTranscribeModal()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <div class="tr-mode-tabs" role="tablist">
+          <button type="button" id="trTabUpload" class="tr-mode-tab active" onclick="switchAudioTrSourceTab('upload')">📁 上傳音檔</button>
+          <button type="button" id="trTabRecord" class="tr-mode-tab" onclick="switchAudioTrSourceTab('record')">🔴 現場長錄音</button>
+        </div>
+
+        <div id="trUploadPane">
+          <input type="file" id="audioTrFileInput" accept="audio/*,.m4a,.mp3,.wav,.ogg,.webm,.aac,.flac" style="display:none" onchange="handleAudioTrFileSelect(this.files[0]); this.value='';">
+          <div id="audioTrDropzone" class="ai-dropzone" onclick="$('audioTrFileInput').click()"
+              ondragover="event.preventDefault(); this.classList.add('dragover');"
+              ondragleave="this.classList.remove('dragover');"
+              ondrop="event.preventDefault(); this.classList.remove('dragover'); handleAudioTrFileSelect(event.dataTransfer.files[0]);">
+            <div id="audioTrDropLabel" style="font-size:13.5px; font-weight:600; color:#334155;">點擊選擇或拖曳音檔至此</div>
+            <div id="audioTrDropSub" style="font-size:12px; color:#64748B; margin-top:4px;">支援 .m4a / .mp3 / .wav / .ogg / .webm（超過 15MB 自動走 Files API 斷點續傳）</div>
+          </div>
+        </div>
+
+        <div id="trRecordPane" style="display:none;">
+          <div class="tr-recorder-panel">
+            <div id="trRecTimer" class="tr-rec-timer">00:00</div>
+            <div id="trRecStateHint" style="font-size:12px; color:#64748B;">點擊下方開始課堂或會議長錄音</div>
+            <div class="tr-rec-controls">
+              <button type="button" id="trRecStartBtn" class="btn btn-filled sm" onclick="startLongAudioRecording()">● 開始錄音</button>
+              <button type="button" id="trRecPauseBtn" class="btn btn-outlined sm" style="display:none;" onclick="togglePauseLongAudioRecording()">⏸ 暫停</button>
+              <button type="button" id="trRecStopBtn" class="btn btn-danger-text sm" style="display:none;" onclick="stopLongAudioRecording()">■ 停止並打包</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="trSelectedFileSlot"></div>
+
+        <div class="tr-output-radio-group" role="radiogroup">
+          <button type="button" id="trOutStructured" class="tr-output-card selected" onclick="selectAudioTrOutputMode('structured')">
+            <div class="tr-output-card-title" id="trOutStructuredTitle">✦ AI 整理成結構化筆記（推薦）</div>
+            <div class="tr-output-card-sub" id="trOutStructuredSub">先轉錄再由主模型整理成多層標題、重點框與大綱樹</div>
+          </button>
+          <button type="button" id="trOutRaw" class="tr-output-card" onclick="selectAudioTrOutputMode('raw')">
+            <div class="tr-output-card-title" id="trOutRawTitle">📝 直接插入逐字稿</div>
+            <div class="tr-output-card-sub" id="trOutRawSub">保留時間戳與段落，直接寫入目前筆記大綱</div>
+          </button>
+        </div>
+
+        <div id="trProgressSlot"></div>
+        <div id="trResultPreviewSlot"></div>
+
+        <div class="row gap8" style="justify-content:flex-end; margin-top:14px;">
+          <button type="button" class="btn btn-text" onclick="closeAudioTranscribeModal()" id="trCancelBtn">取消</button>
+          <button type="button" class="btn btn-ask-gemini" onclick="runAudioTranscribePipeline()" id="trRunBtn" disabled>✦ 開始轉錄</button>
+          <button type="button" class="btn btn-filled" onclick="insertAudioTrResultIntoNote()" id="trInsertBtn" style="display:none;">插入到筆記</button>
+        </div>
+      </div>
+    </div>
+
     <!-- Floating Mini Live Call Bar (when Live stays active while Chatbox is closed) -->
     <div id="liveMiniBar" class="live-mini-bar" role="region" aria-label="Active Gemini Live Call">
       <button type="button" class="live-mini-body" onclick="reopenChatFromLiveMiniBar()" title="返回 Live 對話視窗">
@@ -8705,12 +9168,69 @@
           apiKeyUnset: '未設定',
           liteModelTitle: '快速工具模型',
           liteModelDesc: '快速建卡 / 拆解步驟 / 背景聯網代理',
-          chatModelTitle: '一般文字與 PDF 對話',
-          chatModelDesc: 'AI 對話 / PDF 解析 / 課表與公車匯入',
-          liveModelTitle: 'Live 即時語音模型',
+          chatModelTitle: 'AI 對話與讀檔',
+          chatModelDesc: '負責聊天、讀 PDF、課表與公車匯入',
+          liveModelTitle: '即時語音（Live）',
           liveModelDesc: '預設優先 gemini-live-1（備援 gemini-4-live）',
-          transcribeModelTitle: '語音轉錄模型',
-          transcribeModelDesc: '獨立供音檔／即時聽寫使用（不混入聊天選單）',
+          transcribeModelTitle: '語音轉文字（輸入框麥克風）',
+          transcribeModelDesc: '可選自動辨識、一般 AI 辨識或純瀏覽器內建語音',
+          sttModeAuto: '自動（推薦）',
+          sttModeGemini: '一般 AI 辨識',
+          sttModeBrowser: '瀏覽器內建語音（0 配額）',
+          sttModeDescAuto: '優先使用專用轉錄／多模態 AI，失敗自動降級為瀏覽器內建語音',
+          sttModeDescGemini: '直接使用主對話 AI 進行語音轉文字校準',
+          sttModeDescBrowser: '完全不消耗 Gemini 配額，直接使用瀏覽器即時語音聽寫',
+          advSettingsSummary: '進階設定（平常不用動）',
+          advMediaTitle: '本地圖片儲存管理（IndexedDB）',
+          advMediaStats: (count, mb) => `共 ${count} 張本地圖片 · 佔用 ${mb} MB（不佔用雲端同步空間）`,
+          advMediaCleanupBtn: '清理未引用孤兒圖片',
+          advMediaCleanedToast: (n, mb) => n > 0 ? `✅ 已清理 ${n} 張未引用圖片（釋放 ${mb} MB）` : '✨ 目前沒有未引用的孤兒圖片',
+          advHiddenTitle: '不可用 / 已隱藏模型管理',
+          docInsertImgBtn: '插入圖片',
+          docAudioTrBtn: '音檔轉筆記',
+          docExportBtn: '匯出',
+          docExportMd: '匯出 Markdown (.md)',
+          docExportCopyText: '複製純文字大綱',
+          docExportMdToast: '✅ 已下載 Markdown 檔案',
+          docExportCopyToast: '✅ 已複製純文字大綱到剪貼簿',
+          imgCaptionPh: '新增圖片說明…',
+          imgMissingNotice: '🖼 此圖片僅儲存在原裝置本地（不佔用雲端同步空間）',
+          imgReuploadBtn: '在此裝置補傳',
+          imgSavedToast: (kb) => `🖼 已壓縮並儲存至本地圖片庫（${kb} KB）`,
+          slashMenuHead: '插入區塊 / 格式',
+          slashH2Title: '章節大標題 (H2)',
+          slashH2Desc: '無項目符號、加粗放大 22px',
+          slashH3Title: '子章節標題 (H3)',
+          slashH3Desc: '無項目符號、加粗放大 18.5px',
+          slashCalloutTitle: '重點框（Callout）',
+          slashCalloutDesc: '柔光提示區塊，點擊圖示可切換藍／琥珀配色',
+          slashCheckboxTitle: '待辦核取方塊',
+          slashCheckboxDesc: '建立可勾選的待辦任務項目',
+          slashImageTitle: '本地圖片',
+          slashImageDesc: '挑選圖片自動壓縮並存入本機 IndexedDB',
+          slashDividerTitle: '分隔線',
+          slashDividerDesc: '插入極簡水平分隔線',
+          slashAudioTitle: '音檔轉筆記（Transcribe）',
+          slashAudioDesc: '上傳音檔或現場長錄音，自動整理成大綱',
+          audioTrTitle: '🎙 音檔轉筆記',
+          audioTrTabUpload: '📁 上傳音檔',
+          audioTrTabRecord: '🔴 現場長錄音',
+          audioTrDropLabel: '點擊選擇或拖曳音檔至此',
+          audioTrDropSub: '支援 .m4a / .mp3 / .wav / .ogg / .webm（超過 15MB 自動走 Files API 上傳）',
+          audioTrRecHintIdle: '點擊下方開始課堂或會議長錄音',
+          audioTrRecHintLive: '錄音中… 可隨時暫停或停止打包',
+          audioTrRecHintPaused: '已暫停錄音，可繼續或停止打包',
+          audioTrRecStart: '● 開始錄音',
+          audioTrRecPause: '⏸ 暫停',
+          audioTrRecResume: '▶ 繼續錄音',
+          audioTrRecStop: '■ 停止並打包',
+          audioTrOutStructured: '✦ AI 整理成結構化筆記（推薦）',
+          audioTrOutStructuredSub: '先轉錄再由主模型整理成多層標題、重點框與大綱樹',
+          audioTrOutRaw: '📝 直接插入逐字稿',
+          audioTrOutRawSub: '保留時間戳與段落，直接寫入目前筆記大綱',
+          audioTrRunBtn: '✦ 開始轉錄',
+          audioTrInsertBtn: '插入到筆記',
+          audioTrInsertedToast: n => `✅ 已將 ${n} 筆轉錄大綱插入筆記`,
           flagshipOnlyToggle: '只顯示最新主力模型',
           hideExperimentalToggle: '隱藏實驗／僅英文模型',
           modelExpEnglishBadge: '實驗版 · 偏重英文',
@@ -9124,12 +9644,69 @@
           apiKeyUnset: '未设置',
           liteModelTitle: '快速工具模型',
           liteModelDesc: '快速建卡 / 拆解步骤 / 后台联网代理',
-          chatModelTitle: '一般文字与 PDF 对话',
-          chatModelDesc: 'AI 对话 / PDF 解析 / 课表与公交导入',
-          liveModelTitle: 'Live 实时语音模型',
+          chatModelTitle: 'AI 对话与读档',
+          chatModelDesc: '负责聊天、读 PDF、课表与公交导入',
+          liveModelTitle: '实时语音（Live）',
           liveModelDesc: '默认优先 gemini-live-1（备用 gemini-4-live）',
-          transcribeModelTitle: '语音转录模型',
-          transcribeModelDesc: '独立供音频／实时听写使用（不混入聊天选单）',
+          transcribeModelTitle: '语音转文字（输入框麦克风）',
+          transcribeModelDesc: '可选自动识别、一般 AI 识别或纯浏览器内置语音',
+          sttModeAuto: '自动（推荐）',
+          sttModeGemini: '一般 AI 识别',
+          sttModeBrowser: '浏览器内置语音（0 配额）',
+          sttModeDescAuto: '优先使用专用转录／多模态 AI，失败自动降级为浏览器内置语音',
+          sttModeDescGemini: '直接使用主对话 AI 进行语音转文字校准',
+          sttModeDescBrowser: '完全不消耗 Gemini 配额，直接使用浏览器实时语音听写',
+          advSettingsSummary: '高级设置（平常不用动）',
+          advMediaTitle: '本地图片存储管理（IndexedDB）',
+          advMediaStats: (count, mb) => `共 ${count} 张本地图片 · 占用 ${mb} MB（不占用云端同步空间）`,
+          advMediaCleanupBtn: '清理未引用孤儿图片',
+          advMediaCleanedToast: (n, mb) => n > 0 ? `✅ 已清理 ${n} 张未引用图片（释放 ${mb} MB）` : '✨ 当前没有未引用的孤儿图片',
+          advHiddenTitle: '不可用 / 已隐藏模型管理',
+          docInsertImgBtn: '插入图片',
+          docAudioTrBtn: '音频转笔记',
+          docExportBtn: '导出',
+          docExportMd: '导出 Markdown (.md)',
+          docExportCopyText: '复制纯文本大纲',
+          docExportMdToast: '✅ 已下载 Markdown 文件',
+          docExportCopyToast: '✅ 已复制纯文本大纲到剪贴板',
+          imgCaptionPh: '添加图片说明…',
+          imgMissingNotice: '🖼 此图片仅保存在原设备本地（不占用云端同步空间）',
+          imgReuploadBtn: '在此设备补传',
+          imgSavedToast: (kb) => `🖼 已压缩并保存至本地图片库（${kb} KB）`,
+          slashMenuHead: '插入区块 / 格式',
+          slashH2Title: '章节大标题 (H2)',
+          slashH2Desc: '无项目符号、加粗放大 22px',
+          slashH3Title: '子章节标题 (H3)',
+          slashH3Desc: '无项目符号、加粗放大 18.5px',
+          slashCalloutTitle: '重点框（Callout）',
+          slashCalloutDesc: '柔光提示区块，点击图标可切换蓝／琥珀配色',
+          slashCheckboxTitle: '待办复选框',
+          slashCheckboxDesc: '创建可勾选的待办任务项目',
+          slashImageTitle: '本地图片',
+          slashImageDesc: '选择图片自动压缩并存入本地 IndexedDB',
+          slashDividerTitle: '分隔线',
+          slashDividerDesc: '插入极简水平分隔线',
+          slashAudioTitle: '音频转笔记（Transcribe）',
+          slashAudioDesc: '上传音频或现场长录音，自动整理成大纲',
+          audioTrTitle: '🎙 音频转笔记',
+          audioTrTabUpload: '📁 上传音频',
+          audioTrTabRecord: '🔴 现场长录音',
+          audioTrDropLabel: '点击选择或拖拽音频至此',
+          audioTrDropSub: '支持 .m4a / .mp3 / .wav / .ogg / .webm（超过 15MB 自动走 Files API 上传）',
+          audioTrRecHintIdle: '点击下方开始课堂或会议长录音',
+          audioTrRecHintLive: '录音中… 可随时暂停或停止打包',
+          audioTrRecHintPaused: '已暂停录音，可继续或停止打包',
+          audioTrRecStart: '● 开始录音',
+          audioTrRecPause: '⏸ 暂停',
+          audioTrRecResume: '▶ 继续录音',
+          audioTrRecStop: '■ 停止并打包',
+          audioTrOutStructured: '✦ AI 整理成结构化笔记（推荐）',
+          audioTrOutStructuredSub: '先转录再由主模型整理成多层标题、重点框与大纲树',
+          audioTrOutRaw: '📝 直接插入逐字稿',
+          audioTrOutRawSub: '保留时间戳与段落，直接写入当前笔记大纲',
+          audioTrRunBtn: '✦ 开始转录',
+          audioTrInsertBtn: '插入到笔记',
+          audioTrInsertedToast: n => `✅ 已将 ${n} 条转录大纲插入笔记`,
           flagshipOnlyToggle: '只显示最新主力模型',
           hideExperimentalToggle: '隐藏实验／仅英文模型',
           modelExpEnglishBadge: '实验版 · 偏重英文',
@@ -9543,12 +10120,69 @@
           apiKeyUnset: 'Not Set',
           liteModelTitle: 'Fast Utility Model',
           liteModelDesc: 'Quick Capture / Steps / Search Proxy',
-          chatModelTitle: 'Text & PDF Chat Model',
-          chatModelDesc: 'AI Chat / PDF Parsing / Schedule & Bus Import',
-          liveModelTitle: 'Live Voice Model',
+          chatModelTitle: 'AI Chat & Files',
+          chatModelDesc: 'Chat, PDF parsing, timetable & bus import',
+          liveModelTitle: 'Live Voice',
           liveModelDesc: 'Defaults to gemini-live-1 (fallback: gemini-4-live)',
-          transcribeModelTitle: 'Transcribe Model',
-          transcribeModelDesc: 'Dedicated audio & live dictation (kept separate from chat)',
+          transcribeModelTitle: 'Voice to Text (Input Mic)',
+          transcribeModelDesc: 'Choose Auto, Gemini AI, or Browser-only dictation',
+          sttModeAuto: 'Auto (Recommended)',
+          sttModeGemini: 'Gemini AI Dictation',
+          sttModeBrowser: 'Browser Built-in (0 Quota)',
+          sttModeDescAuto: 'Tries Transcribe / Gemini AI first; falls back to browser speech automatically',
+          sttModeDescGemini: 'Always calibrates voice dictation using your primary Gemini model',
+          sttModeDescBrowser: 'Uses native browser SpeechRecognition only (0 Gemini API quota)',
+          advSettingsSummary: 'Advanced Settings (Usually unchanged)',
+          advMediaTitle: 'Local Image Storage (IndexedDB)',
+          advMediaStats: (count, mb) => `${count} local images · ${mb} MB (not synced to cloud)`,
+          advMediaCleanupBtn: 'Clean Up Orphan Images',
+          advMediaCleanedToast: (n, mb) => n > 0 ? `✅ Removed ${n} unused images (freed ${mb} MB)` : '✨ No unused orphan images found',
+          advHiddenTitle: 'Unavailable / Hidden Models',
+          docInsertImgBtn: 'Image',
+          docAudioTrBtn: 'Audio Notes',
+          docExportBtn: 'Export',
+          docExportMd: 'Export Markdown (.md)',
+          docExportCopyText: 'Copy Plain Outline',
+          docExportMdToast: '✅ Downloaded Markdown file',
+          docExportCopyToast: '✅ Copied plain outline to clipboard',
+          imgCaptionPh: 'Add image caption…',
+          imgMissingNotice: '🖼 This image is stored locally on the original device only (excluded from cloud sync)',
+          imgReuploadBtn: 'Upload on this device',
+          imgSavedToast: (kb) => `🖼 Compressed & saved locally (${kb} KB)`,
+          slashMenuHead: 'Insert Block / Format',
+          slashH2Title: 'Section Heading (H2)',
+          slashH2Desc: 'No bullet, bold 22px heading',
+          slashH3Title: 'Sub-heading (H3)',
+          slashH3Desc: 'No bullet, bold 18.5px heading',
+          slashCalloutTitle: 'Callout Box',
+          slashCalloutDesc: 'Soft highlight box; click icon to switch blue/amber',
+          slashCheckboxTitle: 'To-do Checkbox',
+          slashCheckboxDesc: 'Create a checkable task item',
+          slashImageTitle: 'Local Image',
+          slashImageDesc: 'Pick an image, auto-compressed into IndexedDB',
+          slashDividerTitle: 'Divider',
+          slashDividerDesc: 'Insert a minimal horizontal divider',
+          slashAudioTitle: 'Audio to Notes (Transcribe)',
+          slashAudioDesc: 'Upload audio or record live, turn into notes',
+          audioTrTitle: '🎙 Audio to Notes',
+          audioTrTabUpload: '📁 Upload Audio',
+          audioTrTabRecord: '🔴 Live Long Recording',
+          audioTrDropLabel: 'Click to pick or drop an audio file here',
+          audioTrDropSub: 'Supports .m4a / .mp3 / .wav / .ogg / .webm (>15MB uses Files API resumable upload)',
+          audioTrRecHintIdle: 'Click below to start a lecture or meeting recording',
+          audioTrRecHintLive: 'Recording… pause or stop anytime',
+          audioTrRecHintPaused: 'Paused. Resume or stop to package audio',
+          audioTrRecStart: '● Start Recording',
+          audioTrRecPause: '⏸ Pause',
+          audioTrRecResume: '▶ Resume',
+          audioTrRecStop: '■ Stop & Package',
+          audioTrOutStructured: '✦ AI Structured Notes (Recommended)',
+          audioTrOutStructuredSub: 'Transcribe then organize into H2/H3, callouts & nested outline',
+          audioTrOutRaw: '📝 Insert Raw Transcript',
+          audioTrOutRawSub: 'Keep timestamps & paragraphs directly in this note',
+          audioTrRunBtn: '✦ Start Transcribe',
+          audioTrInsertBtn: 'Insert into Note',
+          audioTrInsertedToast: n => `✅ Inserted ${n} transcribed outline items`,
           flagshipOnlyToggle: 'Latest flagship models only',
           hideExperimentalToggle: 'Hide experimental / English-only',
           modelExpEnglishBadge: 'Experimental · English-focused',
@@ -10187,10 +10821,13 @@
         return 17;
       }
 
+      const VALID_STEP_NODE_TYPES = ['text', 'h2', 'h3', 'callout', 'image', 'divider'];
+
       function normalizeStepNode(s, fallbackStyle = 'checkbox') {
         if (typeof s === 'string') {
           return {
             id: generateUniqueStepId('step'),
+            type: 'text',
             text: s,
             html: '',
             fontSize: 17,
@@ -10207,15 +10844,20 @@
         const safeId = String(s?.id || generateUniqueStepId('step')).replace(/[^a-zA-Z0-9_-]/g, '') || generateUniqueStepId('step');
         const indentNum = Number(s?.indent);
         const indent = Number.isFinite(indentNum) ? Math.max(0, Math.min(3, Math.round(indentNum))) : 0;
+        const rawType = String(s?.type || '').trim().toLowerCase();
+        const type = VALID_STEP_NODE_TYPES.includes(rawType) ? rawType : (s?.mediaId ? 'image' : 'text');
         const rawStyle = String(s?.style || '').trim().toLowerCase();
-        const style = (rawStyle === 'bullet' || rawStyle === 'checkbox' || rawStyle === 'none') ? rawStyle : fallbackStyle;
-        const isDone = Boolean(s?.done !== undefined ? s.done : s?.completed);
+        const style = (type === 'h2' || type === 'h3' || type === 'callout' || type === 'image' || type === 'divider')
+          ? 'none'
+          : ((rawStyle === 'bullet' || rawStyle === 'checkbox' || rawStyle === 'none') ? rawStyle : fallbackStyle);
+        const isDone = style === 'checkbox' && Boolean(s?.done !== undefined ? s.done : s?.completed);
         const fontSize = wfNormalizeFontSize(s?.fontSize);
         const fontFamily = wfNormalizeFontFamily(s?.fontFamily);
         const rawColor = String(s?.color || '').trim();
         const color = /^#[0-9a-fA-F]{6}$/.test(rawColor) ? rawColor.toUpperCase() : '';
-        return {
+        const out = {
           id: safeId,
+          type,
           text: String(s?.text ?? ''),
           html: typeof s?.html === 'string' ? s.html : '',
           fontSize,
@@ -10228,11 +10870,28 @@
           completed: isDone,
           collapsed: Boolean(s?.collapsed)
         };
+        if (type === 'callout') {
+          out.calloutTone = s?.calloutTone === 'amber' ? 'amber' : 'blue';
+        }
+        if (type === 'image') {
+          const cleanMediaId = String(s?.mediaId || '').replace(/[^a-zA-Z0-9_-]/g, '').trim();
+          out.mediaId = cleanMediaId || `img_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+          out.caption = String(s?.caption ?? s?.text ?? '');
+          // Never allow base64 payloads inside synced step objects
+          out.text = '';
+          out.html = '';
+        }
+        return out;
       }
 
       function getStepProgressStats(steps) {
-        const list = Array.isArray(steps) ? steps.filter(s => String(s?.text || '').trim().length > 0) : [];
-        const checkboxes = list.filter(s => (s.style || 'checkbox') === 'checkbox');
+        const list = Array.isArray(steps) ? steps.filter(s => {
+          if (!s) return false;
+          if (s.type === 'divider') return false;
+          if (s.type === 'image') return Boolean(s.mediaId);
+          return String(s.text || '').trim().length > 0;
+        }) : [];
+        const checkboxes = list.filter(s => (s.type || 'text') === 'text' && (s.style || 'checkbox') === 'checkbox');
         const done = checkboxes.filter(s => Boolean(s.done !== undefined ? s.done : s.completed)).length;
         const checkboxTotal = checkboxes.length;
         const allCount = list.length;
@@ -10242,6 +10901,224 @@
           ? `${done}/${checkboxTotal}`
           : (allCount > 0 ? t('wfItemCount')(allCount) : '');
         return { hasCheckboxes, done, total: checkboxTotal, allCount, pct, label };
+      }
+
+      // ==========================================
+      // Local IndexedDB Media Engine (MindNoteMediaDB)
+      // Images stay purely local (auto-compressed WebP/JPEG <=1400px), never bloating localStorage or GitHub Gist
+      // ==========================================
+      const MEDIA_DB_NAME = 'MindNoteMediaDB';
+      const MEDIA_DB_VERSION = 1;
+      const MEDIA_STORE_NAME = 'images';
+      let mediaDbPromise = null;
+      const mediaObjectUrlCache = new Map();
+      let pendingReuploadMediaTarget = null; // { noteId, stepId, mediaId }
+
+      function openMediaDb() {
+        if (mediaDbPromise) return mediaDbPromise;
+        mediaDbPromise = new Promise((resolve, reject) => {
+          if (typeof indexedDB === 'undefined') {
+            reject(new Error('IndexedDB unavailable'));
+            return;
+          }
+          const req = indexedDB.open(MEDIA_DB_NAME, MEDIA_DB_VERSION);
+          req.onupgradeneeded = (ev) => {
+            const db = ev.target.result;
+            if (!db.objectStoreNames.contains(MEDIA_STORE_NAME)) {
+              db.createObjectStore(MEDIA_STORE_NAME, { keyPath: 'id' });
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => {
+            mediaDbPromise = null;
+            reject(req.error || new Error('Failed to open MindNoteMediaDB'));
+          };
+        });
+        return mediaDbPromise;
+      }
+
+      async function compressImageToBlob(fileOrBlob, maxDim = 1400, quality = 0.8) {
+        if (!fileOrBlob) throw new Error('No image blob');
+        const bitmapUrl = URL.createObjectURL(fileOrBlob);
+        try {
+          const img = await new Promise((resolve, reject) => {
+            const el = new Image();
+            el.onload = () => resolve(el);
+            el.onerror = () => reject(new Error('Image decode failed'));
+            el.src = bitmapUrl;
+          });
+          const origW = img.naturalWidth || img.width || 1;
+          const origH = img.naturalHeight || img.height || 1;
+          const longest = Math.max(origW, origH);
+          const scale = longest > maxDim ? (maxDim / longest) : 1;
+          const width = Math.max(1, Math.round(origW * scale));
+          const height = Math.max(1, Math.round(origH * scale));
+
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
+          ctx.drawImage(img, 0, 0, width, height);
+
+          const toBlobAsync = (mime, q) => new Promise(res => canvas.toBlob(b => res(b), mime, q));
+          let outBlob = await toBlobAsync('image/webp', quality);
+          let outMime = 'image/webp';
+          if (!outBlob || outBlob.type !== 'image/webp') {
+            outBlob = await toBlobAsync('image/jpeg', quality);
+            outMime = 'image/jpeg';
+          }
+          if (!outBlob) {
+            outBlob = fileOrBlob;
+            outMime = fileOrBlob.type || 'image/jpeg';
+          }
+          return { blob: outBlob, width, height, size: outBlob.size, mimeType: outMime };
+        } finally {
+          URL.revokeObjectURL(bitmapUrl);
+        }
+      }
+
+      async function saveMediaImage(fileOrBlob, forcedMediaId = null) {
+        const compressed = await compressImageToBlob(fileOrBlob, 1400, 0.8);
+        const id = (forcedMediaId && String(forcedMediaId).replace(/[^a-zA-Z0-9_-]/g, ''))
+          || `img_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+        const record = {
+          id,
+          blob: compressed.blob,
+          width: compressed.width,
+          height: compressed.height,
+          size: compressed.size,
+          mimeType: compressed.mimeType,
+          createdAt: Date.now()
+        };
+        const db = await openMediaDb();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(MEDIA_STORE_NAME, 'readwrite');
+          tx.objectStore(MEDIA_STORE_NAME).put(record);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error || new Error('IndexedDB write failed'));
+        });
+        if (mediaObjectUrlCache.has(id)) {
+          try { URL.revokeObjectURL(mediaObjectUrlCache.get(id)); } catch (e) {}
+          mediaObjectUrlCache.delete(id);
+        }
+        const url = URL.createObjectURL(compressed.blob);
+        mediaObjectUrlCache.set(id, url);
+        return { ...record, url };
+      }
+
+      async function getMediaImage(mediaId) {
+        if (!mediaId) return null;
+        try {
+          const db = await openMediaDb();
+          return await new Promise((resolve, reject) => {
+            const tx = db.transaction(MEDIA_STORE_NAME, 'readonly');
+            const req = tx.objectStore(MEDIA_STORE_NAME).get(mediaId);
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => reject(req.error);
+          });
+        } catch (e) {
+          return null;
+        }
+      }
+
+      async function getMediaObjectUrl(mediaId) {
+        if (!mediaId) return '';
+        if (mediaObjectUrlCache.has(mediaId)) return mediaObjectUrlCache.get(mediaId);
+        const rec = await getMediaImage(mediaId);
+        if (!rec || !rec.blob) return '';
+        const url = URL.createObjectURL(rec.blob);
+        mediaObjectUrlCache.set(mediaId, url);
+        return url;
+      }
+
+      async function deleteMediaImage(mediaId) {
+        if (!mediaId) return;
+        if (mediaObjectUrlCache.has(mediaId)) {
+          try { URL.revokeObjectURL(mediaObjectUrlCache.get(mediaId)); } catch (e) {}
+          mediaObjectUrlCache.delete(mediaId);
+        }
+        try {
+          const db = await openMediaDb();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(MEDIA_STORE_NAME, 'readwrite');
+            tx.objectStore(MEDIA_STORE_NAME).delete(mediaId);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          });
+        } catch (e) {}
+      }
+
+      async function getMediaStorageStats() {
+        try {
+          const db = await openMediaDb();
+          const all = await new Promise((resolve, reject) => {
+            const tx = db.transaction(MEDIA_STORE_NAME, 'readonly');
+            const req = tx.objectStore(MEDIA_STORE_NAME).getAll();
+            req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
+            req.onerror = () => reject(req.error);
+          });
+          const totalBytes = all.reduce((sum, item) => sum + (Number(item?.size) || Number(item?.blob?.size) || 0), 0);
+          return { count: all.length, totalBytes, mb: (totalBytes / (1024 * 1024)).toFixed(2) };
+        } catch (e) {
+          return { count: 0, totalBytes: 0, mb: '0.00' };
+        }
+      }
+
+      async function refreshLocalMediaStatsUi() {
+        const el = $('advMediaStatsText');
+        if (!el) return;
+        const st = await getMediaStorageStats();
+        el.textContent = t('advMediaStats')(st.count, st.mb);
+      }
+
+      async function cleanupOrphanMediaImages() {
+        try {
+          const referenced = new Set();
+          (notes || []).forEach(n => {
+            if (!n || n.deleted) return;
+            (n.steps || []).forEach(s => {
+              if (s && s.mediaId) referenced.add(s.mediaId);
+            });
+          });
+          const db = await openMediaDb();
+          const all = await new Promise((resolve, reject) => {
+            const tx = db.transaction(MEDIA_STORE_NAME, 'readonly');
+            const req = tx.objectStore(MEDIA_STORE_NAME).getAll();
+            req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
+            req.onerror = () => reject(req.error);
+          });
+          let removed = 0;
+          let freedBytes = 0;
+          for (const item of all) {
+            if (!item?.id || referenced.has(item.id)) continue;
+            freedBytes += Number(item.size) || Number(item.blob?.size) || 0;
+            await deleteMediaImage(item.id);
+            removed++;
+          }
+          showToast(t('advMediaCleanedToast')(removed, (freedBytes / (1024 * 1024)).toFixed(2)), 'api');
+          refreshLocalMediaStatsUi();
+        } catch (e) {
+          showToast('❌ 清理失敗', 'api');
+        }
+      }
+
+      async function openMediaLightbox(mediaId, caption = '') {
+        const url = await getMediaObjectUrl(mediaId);
+        if (!url) return;
+        const img = $('mediaLightboxImg');
+        const cap = $('mediaLightboxCaption');
+        if (img) img.src = url;
+        if (cap) {
+          cap.textContent = caption || '';
+          cap.style.display = caption ? 'block' : 'none';
+        }
+        openModal('mediaLightboxModal');
+      }
+
+      function closeMediaLightbox() {
+        closeModal('mediaLightboxModal');
       }
 
       function normalizeNote(n) {
@@ -12447,10 +13324,22 @@
               const mid = el.dataset.modelCooldownId;
               const st = getModelStatus(mid);
               if (st.status === 'rate_limit') {
-                el.textContent = t('statusRateLimitLabel')(st.cooldownSec);
+                const tip = `${t('statusRateLimitLabel')(st.cooldownSec)} (HTTP ${st.code || '429'})`;
+                el.setAttribute('title', tip);
+                el.setAttribute('aria-label', tip);
+                if (!el.classList.contains('model-status-ring')) {
+                  el.textContent = t('statusRateLimitLabel')(st.cooldownSec);
+                }
               } else {
-                el.className = 'status-pill idle';
-                el.textContent = t('statusIdleLabel');
+                const tip = t('statusIdleLabel');
+                if (el.classList.contains('model-status-ring')) {
+                  el.className = 'model-status-ring status-untested';
+                } else {
+                  el.className = 'status-pill idle';
+                  el.textContent = tip;
+                }
+                el.setAttribute('title', tip);
+                el.setAttribute('aria-label', tip);
                 delete el.dataset.modelCooldownId;
               }
             });
@@ -14350,7 +15239,40 @@
         if (isPrompt) syncPromptHasText();
       }
 
+      const VOICE_STT_MODE_KEY = 'mindnote_voice_stt_mode';
+
+      function getVoiceSttMode() {
+        try {
+          const raw = String(localStorage.getItem(VOICE_STT_MODE_KEY) || 'auto').trim().toLowerCase();
+          if (raw === 'gemini' || raw === 'browser' || raw === 'auto') return raw;
+        } catch (e) {}
+        return 'auto';
+      }
+
+      function setVoiceSttMode(mode) {
+        const clean = (mode === 'gemini' || mode === 'browser') ? mode : 'auto';
+        try { localStorage.setItem(VOICE_STT_MODE_KEY, clean); } catch (e) {}
+        if (currentTab === 'settings') renderCurrentView();
+      }
+
+      function getVoiceSttModeLabel(mode = getVoiceSttMode()) {
+        if (mode === 'gemini') return t('sttModeGemini');
+        if (mode === 'browser') return t('sttModeBrowser');
+        return t('sttModeAuto');
+      }
+
+      function getVoiceSttModeDesc(mode = getVoiceSttMode()) {
+        if (mode === 'gemini') return t('sttModeDescGemini');
+        if (mode === 'browser') return t('sttModeDescBrowser');
+        return t('sttModeDescAuto');
+      }
+
       async function calibrateVoiceWithGemini(blob, mimeType, targetInputId, baseText) {
+        const sttMode = getVoiceSttMode();
+        if (sttMode === 'browser') {
+          updateUnifiedVoiceUi('idle');
+          return;
+        }
         if (!getStoredGeminiKey() || !blob || blob.size < 400) {
           updateUnifiedVoiceUi('idle');
           return;
@@ -14375,13 +15297,32 @@
             ]
           }];
 
-          const storedTr = typeof getStoredTranscribeModel === 'function' ? getStoredTranscribeModel() : '';
-          const useTranscribeRole = Boolean(storedTr && !/live/i.test(storedTr));
-          const res = await callGeminiWithFallback(
-            contents,
-            { temperature: 0.1, maxOutputTokens: 1024 },
-            { silent: true, timeoutMs: 30000, role: useTranscribeRole ? 'transcribe' : 'lite' }
-          );
+          let res = { ok: false, text: '', model: '' };
+          if (sttMode === 'gemini') {
+            res = await callGeminiWithFallback(
+              contents,
+              { temperature: 0.1, maxOutputTokens: 1024 },
+              { silent: true, timeoutMs: 30000, role: 'chat' }
+            );
+          } else {
+            // Auto (recommended): try dedicated transcribe model first, then fallback to multimodal chat/lite model;
+            // if all fail, preserve the browser SpeechRecognition transcript already in the input box.
+            const storedTr = typeof getStoredTranscribeModel === 'function' ? getStoredTranscribeModel() : '';
+            if (storedTr && !/live/i.test(storedTr)) {
+              res = await callGeminiWithFallback(
+                contents,
+                { temperature: 0.1, maxOutputTokens: 1024 },
+                { silent: true, timeoutMs: 28000, role: 'transcribe' }
+              );
+            }
+            if (!res.ok || !cleanTranscribedText(res.text)) {
+              res = await callGeminiWithFallback(
+                contents,
+                { temperature: 0.1, maxOutputTokens: 1024 },
+                { silent: true, timeoutMs: 30000, role: 'chat' }
+              );
+            }
+          }
 
           if (res.ok) {
             const finalGeminiText = cleanTranscribedText(res.text);
@@ -14397,6 +15338,7 @@
             }
           }
         } catch (e) {
+          // Graceful degradation: retain live SpeechRecognition text already written to input
         } finally {
           voiceState.transcribing = false;
           updateUnifiedVoiceUi('idle');
@@ -14406,7 +15348,7 @@
       async function toggleUnifiedVoice(targetInputId = 'quickPromptInput', btnId = 'voiceBtn') {
         if (voiceState.transcribing) return;
 
-        // If currently recording, stop and trigger Track B Gemini calibration
+        // If currently recording, stop and trigger Track B Gemini calibration (unless browser-only mode)
         if (voiceState.recording) {
           const wasSameBtn = voiceState.btnId === btnId;
           voiceState.recording = false;
@@ -14429,8 +15371,10 @@
         const targetEl = $(targetInputId);
         if (!targetEl) return;
 
+        const sttMode = getVoiceSttMode();
         const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-        const canRecord = Boolean(navigator.mediaDevices?.getUserMedia && typeof window.MediaRecorder !== 'undefined');
+        const shouldRecordAudio = sttMode !== 'browser' && Boolean(getStoredGeminiKey());
+        const canRecord = shouldRecordAudio && Boolean(navigator.mediaDevices?.getUserMedia && typeof window.MediaRecorder !== 'undefined');
         if (!SpeechRec && !canRecord) return;
 
         const badgeId = targetInputId === 'chatInput' ? 'chatVoiceBadge' : 'voiceStatusBadge';
@@ -14443,7 +15387,7 @@
         voiceState.seconds = 0;
         voiceState.audioChunks = [];
 
-        // Track B: Acquire microphone stream for high-accuracy Gemini audio calibration (60s cap)
+        // Track B: Acquire microphone stream for Gemini audio calibration (skipped in browser-only mode)
         let startedRecorder = false;
         if (canRecord) {
           try {
@@ -14479,7 +15423,7 @@
           }
         }
 
-        // Track A: Live SpeechRecognition preview ("speak-as-you-type")
+        // Track A: Live SpeechRecognition preview ("speak-as-you-type" + automatic fallback)
         let startedRec = false;
         if (SpeechRec) {
           try {
@@ -20813,26 +21757,37 @@
         return '';
       }
 
-      function renderStatusPillHtml(modelId, showHideBtn = false) {
+      function getModelStatusRingMeta(modelId) {
         const st = getModelStatus(modelId);
         if (st.status === 'ok') {
-          return `<span class="status-pill ok" title="HTTP 200">🟢 ${esc(t('statusOkLabel'))}</span>`;
+          return { ringClass: 'status-ready', tooltip: `${t('statusOkLabel')} (HTTP 200)`, cooldown: false };
         }
         if (st.status === 'rate_limit') {
-          return `<span class="status-pill rate_limit" data-model-cooldown-id="${esc(modelId)}" title="HTTP ${esc(st.code || '429')}">🟡 ${esc(t('statusRateLimitLabel')(st.cooldownSec))}</span>`;
+          return {
+            ringClass: 'status-rate-limit',
+            tooltip: `${t('statusRateLimitLabel')(st.cooldownSec)} (HTTP ${st.code || '429'})`,
+            cooldown: true
+          };
         }
         if (st.status === 'unavailable') {
-          const hideBtn = showHideBtn
-            ? `<span role="button" tabindex="0" class="model-hide-btn" onclick="hideGeminiModel('${esc(modelId)}', event)" title="${esc(t('hideModelBtn'))}">✕ ${esc(t('hideModelBtn'))}</span>`
-            : '';
-          const codeTxt = st.code ? ` ${st.code}` : '';
-          return `<span class="status-pill unavailable" title="HTTP ${esc(st.code || '404')}">🔴 ${esc(t('statusUnavailableLabel'))}${esc(codeTxt)}</span>${hideBtn}`;
+          const codeTxt = st.code ? ` HTTP ${st.code}` : '';
+          return { ringClass: 'status-unavailable', tooltip: `${t('statusUnavailableLabel')}${codeTxt}`, cooldown: false };
         }
-        return `<span class="status-pill idle">⚪ ${esc(t('statusIdleLabel'))}</span>`;
+        return { ringClass: 'status-untested', tooltip: t('statusIdleLabel'), cooldown: false };
       }
 
-      function renderStatusRingHtml(modelId, showHideBtn = true) {
-        return `<span class="custom-select-right">${renderStatusPillHtml(modelId, showHideBtn)}</span>`;
+      function renderModelStatusRingHtml(modelId) {
+        const meta = getModelStatusRingMeta(modelId);
+        const cdAttr = meta.cooldown ? ` data-model-cooldown-id="${esc(modelId)}"` : '';
+        return `<span class="model-status-ring ${meta.ringClass}"${cdAttr} title="${esc(meta.tooltip)}" aria-label="${esc(meta.tooltip)}"></span>`;
+      }
+
+      function renderStatusPillHtml(modelId, showHideBtn = false) {
+        return renderModelStatusRingHtml(modelId);
+      }
+
+      function renderStatusRingHtml(modelId, showHideBtn = false) {
+        return `<span class="custom-select-right">${renderModelStatusRingHtml(modelId)}</span>`;
       }
 
       function renderCustomModelSelect(role, selectedModel, options) {
@@ -20841,15 +21796,15 @@
             <button type="button" class="custom-select-trigger" onclick="toggleCustomSelect('${role}', event)">
               <span class="custom-select-val">${esc(selectedModel)}${renderModelExperimentalTagHtml(selectedModel)}</span>
               <span class="custom-select-right">
-                ${renderStatusPillHtml(selectedModel, false)}
+                ${renderModelStatusRingHtml(selectedModel)}
                 <svg class="custom-select-chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
               </span>
             </button>
             <div class="custom-select-menu" role="listbox">
               ${options.map(m => `
                 <button type="button" class="custom-select-option ${m === selectedModel ? 'selected' : ''}" role="option" aria-selected="${m === selectedModel}" onclick="selectCustomModel('${role}', '${esc(m)}', event)">
-                  <span class="custom-select-val">${esc(m)}${renderModelExperimentalTagHtml(m)}</span>
-                  ${renderStatusRingHtml(m, true)}
+                  <span class="custom-select-val" title="${esc(m)}">${esc(m)}${renderModelExperimentalTagHtml(m)}</span>
+                  ${renderStatusRingHtml(m, false)}
                 </button>`).join('')}
             </div>
           </div>`;
@@ -21810,9 +22765,7 @@
       }
 
       function renderMobileModelStatusDot(modelId) {
-        const st = getModelStatus(modelId);
-        const cls = st.status === 'ok' ? 'ok' : st.status === 'rate_limit' ? 'rate_limit' : st.status === 'unavailable' ? 'unavailable' : 'idle';
-        return `<span class="status-ring ${cls}" aria-hidden="true"></span>`;
+        return renderModelStatusRingHtml(modelId);
       }
 
       function openMobileSettingsSubpage(type) {
@@ -21826,7 +22779,31 @@
         activeMobileSubpage = type;
         if (backLabel) backLabel.textContent = t('backLabel');
 
-        if (type === 'lite' || type === 'chat' || type === 'live' || type === 'transcribe') {
+        if (type === 'sttMode') {
+          if (titleEl) titleEl.textContent = t('transcribeModelTitle');
+          const curMode = getVoiceSttMode();
+          const modes = [
+            { id: 'auto', label: t('sttModeAuto'), desc: t('sttModeDescAuto') },
+            { id: 'gemini', label: t('sttModeGemini'), desc: t('sttModeDescGemini') },
+            { id: 'browser', label: t('sttModeBrowser'), desc: t('sttModeDescBrowser') }
+          ];
+          bodyEl.innerHTML = `
+            <div class="mobile-subpage-card" role="listbox">
+              ${modes.map(m => {
+                const isSel = m.id === curMode;
+                return `
+                  <button type="button" class="mobile-subpage-option ${isSel ? 'selected' : ''}" role="option" aria-selected="${isSel}" onclick="setVoiceSttMode('${m.id}'); closeMobileSettingsSubpage(false);">
+                    <span style="min-width:0; flex:1; text-align:left;">
+                      <span class="custom-select-val" style="display:block;">${esc(m.label)}</span>
+                      <span style="display:block; font-size:11.5px; color:#64748B; margin-top:2px; line-height:1.35;">${esc(m.desc)}</span>
+                    </span>
+                    <span class="mobile-subpage-option-right">
+                      ${isSel ? `<span class="mobile-subpage-check">${SETTINGS_ICON.check}</span>` : ''}
+                    </span>
+                  </button>`;
+              }).join('')}
+            </div>`;
+        } else if (type === 'lite' || type === 'chat' || type === 'live' || type === 'transcribe') {
           const titleMap = {
             lite: t('liteModelTitle'),
             chat: t('chatModelTitle'),
@@ -21844,7 +22821,7 @@
                   <button type="button" class="mobile-subpage-option ${isSel ? 'selected' : ''}" role="option" aria-selected="${isSel}" onclick="selectMobileModelOption('${type}', '${esc(m)}')">
                     <span class="custom-select-val">${esc(m)}${renderModelExperimentalTagHtml(m)}</span>
                     <span class="mobile-subpage-option-right">
-                      ${renderStatusPillHtml(m, true)}
+                      ${renderModelStatusRingHtml(m)}
                       ${isSel ? `<span class="mobile-subpage-check">${SETTINGS_ICON.check}</span>` : ''}
                     </span>
                   </button>`;
@@ -21926,6 +22903,7 @@
         const currentChatModel = getStoredChatModel();
         const currentLiveModel = getStoredLiveModel();
         const currentTranscribeModel = getStoredTranscribeModel();
+        const currentSttMode = getVoiceSttMode();
         const liteOptions = getModelOptionsForRole('lite');
         const chatOptions = getModelOptionsForRole('chat');
         const liveOptions = getModelOptionsForRole('live');
@@ -21933,7 +22911,10 @@
         const liveIsNative = isNativeLiveModel(currentLiveModel);
         const flagshipOnly = isFlagshipOnlyEnabled();
         const hideExp = isHideExperimentalEnabled();
-        const hiddenCount = loadHiddenModelsSet().size;
+        const hiddenSet = loadHiddenModelsSet();
+        const hiddenCount = hiddenSet.size;
+        const statusMap = loadModelStatusMap();
+        const unavailableModels = Object.keys(statusMap).filter(id => statusMap[id]?.status === 'unavailable' && !hiddenSet.has(id));
         const testBtnLabel = isTestingSync
           ? (verifyProgress.total > 0 ? t('testingProgress')(verifyProgress.done, verifyProgress.total) : t('testingSyncModels'))
           : t('testSyncModels');
@@ -22011,32 +22992,11 @@
 
               <input type="hidden" id="geminiLiveModelInput" value="${esc(currentLiveModel)}">
 
-              <!-- Embedded Child Zone: Strictly Segregated Model Pickers -->
+              <!-- Minimalist Main View: Only 3 Plain-Language Items -->
               <div class="gemini-api-children-area">
-                <!-- Filter Bar + 4-State Status Legend -->
-                <div class="model-filter-bar">
-                  <div class="model-filter-toggles">
-                    <label class="chat-switch" style="font-size:12px; color:var(--on-surface);">
-                      <input type="checkbox" ${flagshipOnly ? 'checked' : ''} onchange="setFlagshipOnlyEnabled(this.checked)">
-                      <span class="chat-switch-track"></span>
-                      <span>${esc(t('flagshipOnlyToggle'))}</span>
-                    </label>
-                    <label class="chat-switch" style="font-size:12px; color:var(--on-surface);">
-                      <input type="checkbox" ${hideExp ? 'checked' : ''} onchange="setHideExperimentalEnabled(this.checked)">
-                      <span class="chat-switch-track"></span>
-                      <span>${esc(t('hideExperimentalToggle'))}</span>
-                    </label>
-                  </div>
-                  <div class="model-status-legend" aria-label="Status Legend">
-                    <span>🟢 ${esc(t('statusOkLabel'))}</span>
-                    <span>🟡 ${esc(t('statusRateLimitLabel')(0))}</span>
-                    <span>⚪ ${esc(t('statusIdleLabel'))}</span>
-                    <span>🔴 ${esc(t('statusUnavailableLabel'))}</span>
-                  </div>
-                </div>
-
-                <!-- Desktop (min-width: 769px): Indented Hierarchy Tree -->
+                <!-- Desktop (min-width: 769px): Clean 3-Item Tree -->
                 <div class="desktop-api-settings gemini-models-tree">
+                  <!-- 1. AI Chat & Files -->
                   <div class="setting-row-card">
                     <div class="setting-row-left">
                       <span class="setting-row-icon">${SETTINGS_ICON.chat}</span>
@@ -22050,19 +23010,7 @@
                     </div>
                   </div>
 
-                  <div class="setting-row-card">
-                    <div class="setting-row-left">
-                      <span class="setting-row-icon">${SETTINGS_ICON.lite}</span>
-                      <div class="setting-row-text">
-                        <div class="setting-row-title">${esc(t('liteModelTitle'))}</div>
-                        <div class="setting-row-sub">${esc(t('liteModelDesc'))}</div>
-                      </div>
-                    </div>
-                    <div class="setting-row-control">
-                      ${renderCustomModelSelect('lite', currentLiteModel, liteOptions)}
-                    </div>
-                  </div>
-
+                  <!-- 2. Live Voice (+ Embedded Voice & Pace) -->
                   <div id="desktopLiveModelCard" class="setting-row-card setting-row-card-live ${desktopLivePrefsExpanded ? 'expanded' : ''}">
                     <div class="setting-row-card-top">
                       <div class="setting-row-left">
@@ -22088,21 +23036,26 @@
                     </div>
                   </div>
 
+                  <!-- 3. Voice to Text (Input Mic) 3-Way Plain-Language Selector -->
                   <div class="setting-row-card">
                     <div class="setting-row-left">
                       <span class="setting-row-icon" aria-hidden="true">🎙️</span>
                       <div class="setting-row-text">
                         <div class="setting-row-title">${esc(t('transcribeModelTitle'))}</div>
-                        <div class="setting-row-sub">${esc(t('transcribeModelDesc'))}</div>
+                        <div class="setting-row-sub">${esc(getVoiceSttModeDesc(currentSttMode))}</div>
                       </div>
                     </div>
                     <div class="setting-row-control">
-                      ${renderCustomModelSelect('transcribe', currentTranscribeModel, transcribeOptions)}
+                      <select id="voiceSttModeSelect" class="stt-mode-select" aria-label="${esc(t('transcribeModelTitle'))}" onchange="setVoiceSttMode(this.value)">
+                        <option value="auto" ${currentSttMode === 'auto' ? 'selected' : ''}>${esc(t('sttModeAuto'))}</option>
+                        <option value="gemini" ${currentSttMode === 'gemini' ? 'selected' : ''}>${esc(t('sttModeGemini'))}</option>
+                        <option value="browser" ${currentSttMode === 'browser' ? 'selected' : ''}>${esc(t('sttModeBrowser'))}</option>
+                      </select>
                     </div>
                   </div>
                 </div>
 
-                <!-- Mobile (max-width: 768px): OPPO ColorOS Grouped White Card inside Parent Container -->
+                <!-- Mobile (max-width: 768px): Clean 3-Item Card + Live Prefs -->
                 <div class="mobile-settings-group">
                   <button type="button" class="mobile-setting-item" onclick="openMobileSettingsSubpage('chat')">
                     <span class="mobile-setting-item-left">
@@ -22110,16 +23063,6 @@
                       <span class="mobile-setting-item-val">
                         <span class="val-text">${esc(currentChatModel)}</span>
                         ${renderMobileModelStatusDot(currentChatModel)}
-                      </span>
-                    </span>
-                    ${SETTINGS_ICON.chevRight}
-                  </button>
-                  <button type="button" class="mobile-setting-item" onclick="openMobileSettingsSubpage('lite')">
-                    <span class="mobile-setting-item-left">
-                      <span class="mobile-setting-item-title">${esc(t('liteModelTitle'))}</span>
-                      <span class="mobile-setting-item-val">
-                        <span class="val-text">${esc(currentLiteModel)}</span>
-                        ${renderMobileModelStatusDot(currentLiteModel)}
                       </span>
                     </span>
                     ${SETTINGS_ICON.chevRight}
@@ -22134,16 +23077,6 @@
                     </span>
                     ${SETTINGS_ICON.chevRight}
                   </button>
-                  <button type="button" class="mobile-setting-item" onclick="openMobileSettingsSubpage('transcribe')">
-                    <span class="mobile-setting-item-left">
-                      <span class="mobile-setting-item-title">${esc(t('transcribeModelTitle'))}</span>
-                      <span class="mobile-setting-item-val">
-                        <span class="val-text">${esc(currentTranscribeModel)}</span>
-                        ${renderMobileModelStatusDot(currentTranscribeModel)}
-                      </span>
-                    </span>
-                    ${SETTINGS_ICON.chevRight}
-                  </button>
                   <button type="button" class="mobile-setting-item" onclick="openMobileSettingsSubpage('livePrefs')">
                     <span class="mobile-setting-item-left">
                       <span class="mobile-setting-item-title">${esc(t('livePrefTitle'))}</span>
@@ -22153,64 +23086,161 @@
                     </span>
                     ${SETTINGS_ICON.chevRight}
                   </button>
+                  <button type="button" class="mobile-setting-item" onclick="openMobileSettingsSubpage('sttMode')">
+                    <span class="mobile-setting-item-left">
+                      <span class="mobile-setting-item-title">${esc(t('transcribeModelTitle'))}</span>
+                      <span class="mobile-setting-item-val">
+                        <span class="val-text">${esc(getVoiceSttModeLabel(currentSttMode))}</span>
+                      </span>
+                    </span>
+                    ${SETTINGS_ICON.chevRight}
+                  </button>
                 </div>
 
-                <!-- Manual Model ID Override & Quick gemini-live-1 Injection -->
-                <div class="manual-model-box">
-                  <div class="manual-model-head">
-                    <span>🧩 ${esc(t('manualModelTitle'))}</span>
-                    ${currentLiveModel !== 'gemini-live-1' ? `<button type="button" class="btn btn-text xs" style="padding:2px 8px;" onclick="applyManualModelId('live', 'gemini-live-1')">${esc(t('injectLive1Btn'))}</button>` : ''}
-                  </div>
-                  <div class="manual-model-row">
-                    <select id="manualModelRoleSelect" class="manual-model-role-select" aria-label="Target Role">
-                      <option value="live">Live (${esc(t('liveModelTitle'))})</option>
-                      <option value="chat">Chat (${esc(t('chatModelTitle'))})</option>
-                      <option value="lite">Lite (${esc(t('liteModelTitle'))})</option>
-                      <option value="transcribe">Transcribe (${esc(t('transcribeModelTitle'))})</option>
-                    </select>
-                    <input type="text" id="manualModelIdInput" class="modal-input manual-model-input" placeholder="${esc(t('manualModelPh'))}" autocomplete="off" spellcheck="false" onkeydown="if(event.key==='Enter'){event.preventDefault();applyManualModelId();}">
-                    <button type="button" class="btn btn-tonal sm" onclick="applyManualModelId()">${esc(t('manualModelApply'))}</button>
-                  </div>
-                </div>
+                ${settingsApiStatus ? `<div class="api-status-box ${settingsApiStatus.type}" style="margin-top:10px;">${esc(settingsApiStatus.text)}</div>` : ''}
 
-                <div class="gemini-parent-footer">
-                  <div class="model-actions-row" style="margin-bottom:0;">
-                    <button type="button" class="btn-refresh-icon" onclick="refreshModelListOnly()" ${isRefreshingModels || isTestingSync ? 'disabled' : ''}>
-                      ${isRefreshingModels ? ICON.spinner : ''}<span>${esc(isRefreshingModels ? t('refreshingModels') : t('refreshModelsList'))}</span>
-                    </button>
-                    <button type="button" class="btn btn-tonal sm" onclick="verifyAndAutoSelectModels()" ${isTestingSync || isRefreshingModels ? 'disabled' : ''}>
-                      ${isTestingSync ? ICON.spinner : ''}<span>${esc(testBtnLabel)}</span>
-                    </button>
-                    ${hiddenCount > 0 ? `<button type="button" class="btn btn-text xs" onclick="restoreHiddenGeminiModels()" style="margin-left:auto;">${esc(t('restoreHiddenModels')(hiddenCount))}</button>` : ''}
-                  </div>
-                  ${settingsApiStatus ? `<div class="api-status-box ${settingsApiStatus.type}">${esc(settingsApiStatus.text)}</div>` : ''}
-                </div>
-
-                <!-- Optional Fallback Search API Key (Tavily) -->
-                <div class="tavily-fallback-box">
-                  <div class="api-key-hero-head" style="margin-bottom:6px;">
-                    <div class="api-key-hero-title" style="font-size:13.5px;">
-                      <span class="api-key-hero-icon" aria-hidden="true">🌐</span>
-                      <span>${esc(t('tavilyTitle'))}</span>
-                      <span class="tavily-opt-badge">${esc(t('tavilyBadgeOpt'))}</span>
+                <!-- Collapsible Advanced Settings Accordion (Closed by Default) -->
+                <details class="settings-advanced-details" id="settingsAdvancedDetails">
+                  <summary class="settings-advanced-summary">
+                    <span><span class="settings-adv-arrow" aria-hidden="true">▸</span> ${esc(t('advSettingsSummary'))}</span>
+                  </summary>
+                  <div class="settings-advanced-body">
+                    <!-- Model Filter Toggles + Hollow-Ring Status Legend + Refresh/Verify Actions -->
+                    <div class="model-filter-bar" style="margin-bottom:0; background:#FFFFFF;">
+                      <div class="model-filter-toggles">
+                        <label class="chat-switch" style="font-size:12px; color:var(--on-surface);">
+                          <input type="checkbox" ${flagshipOnly ? 'checked' : ''} onchange="setFlagshipOnlyEnabled(this.checked)">
+                          <span class="chat-switch-track"></span>
+                          <span>${esc(t('flagshipOnlyToggle'))}</span>
+                        </label>
+                        <label class="chat-switch" style="font-size:12px; color:var(--on-surface);">
+                          <input type="checkbox" ${hideExp ? 'checked' : ''} onchange="setHideExperimentalEnabled(this.checked)">
+                          <span class="chat-switch-track"></span>
+                          <span>${esc(t('hideExperimentalToggle'))}</span>
+                        </label>
+                      </div>
+                      <div class="model-status-legend" aria-label="Status Legend">
+                        <span><span class="model-status-ring status-ready"></span>${esc(t('statusOkLabel'))}</span>
+                        <span><span class="model-status-ring status-rate-limit"></span>${esc(t('statusRateLimitLabel')(0))}</span>
+                        <span><span class="model-status-ring status-untested"></span>${esc(t('statusIdleLabel'))}</span>
+                        <span><span class="model-status-ring status-unavailable"></span>${esc(t('statusUnavailableLabel'))}</span>
+                      </div>
                     </div>
-                    ${getStoredTavilyKey() ? `<span class="api-key-status-badge ok">${esc(t('apiKeyConfigured'))}</span>` : ''}
+
+                    <div class="model-actions-row" style="margin-bottom:0;">
+                      <button type="button" class="btn-refresh-icon" onclick="refreshModelListOnly()" ${isRefreshingModels || isTestingSync ? 'disabled' : ''}>
+                        ${isRefreshingModels ? ICON.spinner : ''}<span>${esc(isRefreshingModels ? t('refreshingModels') : t('refreshModelsList'))}</span>
+                      </button>
+                      <button type="button" class="btn btn-tonal sm" onclick="verifyAndAutoSelectModels()" ${isTestingSync || isRefreshingModels ? 'disabled' : ''}>
+                        ${isTestingSync ? ICON.spinner : ''}<span>${esc(testBtnLabel)}</span>
+                      </button>
+                      ${hiddenCount > 0 ? `<button type="button" class="btn btn-text xs" onclick="restoreHiddenGeminiModels()" style="margin-left:auto;">${esc(t('restoreHiddenModels')(hiddenCount))}</button>` : ''}
+                    </div>
+
+                    <!-- Fast Utility Model (Optional Override) -->
+                    <div class="setting-row-card" style="padding:12px 14px;">
+                      <div class="setting-row-left">
+                        <span class="setting-row-icon">${SETTINGS_ICON.lite}</span>
+                        <div class="setting-row-text">
+                          <div class="setting-row-title">${esc(t('liteModelTitle'))}</div>
+                          <div class="setting-row-sub">${esc(t('liteModelDesc'))}</div>
+                        </div>
+                      </div>
+                      <div class="setting-row-control">
+                        ${renderCustomModelSelect('lite', currentLiteModel, liteOptions)}
+                      </div>
+                    </div>
+
+                    <!-- Dedicated Transcribe Model Override -->
+                    <div class="setting-row-card" style="padding:12px 14px;">
+                      <div class="setting-row-left">
+                        <span class="setting-row-icon" aria-hidden="true">🎧</span>
+                        <div class="setting-row-text">
+                          <div class="setting-row-title">Transcribe Model</div>
+                          <div class="setting-row-sub">gemini-transcribe-1</div>
+                        </div>
+                      </div>
+                      <div class="setting-row-control">
+                        ${renderCustomModelSelect('transcribe', currentTranscribeModel, transcribeOptions)}
+                      </div>
+                    </div>
+
+                    <!-- Manual Model ID Override & Quick gemini-live-1 Injection -->
+                    <div class="manual-model-box" style="margin-top:0; background:#FFFFFF;">
+                      <div class="manual-model-head">
+                        <span>🧩 ${esc(t('manualModelTitle'))}</span>
+                        ${currentLiveModel !== 'gemini-live-1' ? `<button type="button" class="btn btn-text xs" style="padding:2px 8px;" onclick="applyManualModelId('live', 'gemini-live-1')">${esc(t('injectLive1Btn'))}</button>` : ''}
+                      </div>
+                      <div class="manual-model-row">
+                        <select id="manualModelRoleSelect" class="manual-model-role-select" aria-label="Target Role">
+                          <option value="live">Live (${esc(t('liveModelTitle'))})</option>
+                          <option value="chat">Chat (${esc(t('chatModelTitle'))})</option>
+                          <option value="lite">Lite (${esc(t('liteModelTitle'))})</option>
+                          <option value="transcribe">Transcribe</option>
+                        </select>
+                        <input type="text" id="manualModelIdInput" class="modal-input manual-model-input" placeholder="${esc(t('manualModelPh'))}" autocomplete="off" spellcheck="false" onkeydown="if(event.key==='Enter'){event.preventDefault();applyManualModelId();}">
+                        <button type="button" class="btn btn-tonal sm" onclick="applyManualModelId()">${esc(t('manualModelApply'))}</button>
+                      </div>
+                    </div>
+
+                    ${(unavailableModels.length > 0 || hiddenCount > 0) ? `
+                      <div class="settings-adv-hidden-box">
+                        <div class="row gap8" style="justify-content:space-between; align-items:center;">
+                          <span style="font-size:12.5px; font-weight:700; color:#334155;">${esc(t('advHiddenTitle'))}</span>
+                          ${hiddenCount > 0 ? `<button type="button" class="btn btn-text xs" onclick="restoreHiddenGeminiModels()">${esc(t('restoreHiddenModels')(hiddenCount))}</button>` : ''}
+                        </div>
+                        ${unavailableModels.length > 0 ? `
+                          <div class="settings-adv-hidden-list">
+                            ${unavailableModels.map(m => `
+                              <span class="settings-adv-hidden-chip">
+                                <span class="model-status-ring status-unavailable"></span>
+                                <span>${esc(m)}</span>
+                                <button type="button" onclick="hideGeminiModel('${esc(m)}', event)" title="${esc(t('hideModelBtn'))}">✕</button>
+                              </span>
+                            `).join('')}
+                          </div>
+                        ` : ''}
+                      </div>
+                    ` : ''}
+
+                    <!-- Optional Fallback Search API Key (Tavily) -->
+                    <div class="tavily-fallback-box" style="margin-top:0; background:#FFFFFF;">
+                      <div class="api-key-hero-head" style="margin-bottom:6px;">
+                        <div class="api-key-hero-title" style="font-size:13.5px;">
+                          <span class="api-key-hero-icon" aria-hidden="true">🌐</span>
+                          <span>${esc(t('tavilyTitle'))}</span>
+                          <span class="tavily-opt-badge">${esc(t('tavilyBadgeOpt'))}</span>
+                        </div>
+                        ${getStoredTavilyKey() ? `<span class="api-key-status-badge ok">${esc(t('apiKeyConfigured'))}</span>` : ''}
+                      </div>
+                      <div class="secret-input-wrap" style="margin-bottom:8px;">
+                        <input type="${getSecretInputType('mnCfgFieldC')}" id="mnCfgFieldC" name="mn_cfg_c" value="${esc(getStoredTavilyKey())}" class="modal-input ${getSecretMaskedClass('mnCfgFieldC')}" placeholder="tvly-…"
+                              autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false"
+                              data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
+                        ${renderSecretToggleBtnHtml('mnCfgFieldC')}
+                      </div>
+                      <p class="hint" style="margin:0 0 8px; font-size:12px; line-height:1.5;">${esc(t('tavilyDesc'))}</p>
+                      <div class="row gap8 wrap" style="align-items:center;">
+                        <button type="button" class="btn btn-tonal sm" onclick="saveTavilyApiKey()">${esc(t('saveSettings'))}</button>
+                        ${getStoredTavilyKey() ? `<button type="button" class="btn btn-danger-text sm" onclick="clearTavilyApiKey()">${esc(t('clearKey'))}</button>` : ''}
+                        <a class="sync-link-chip" style="margin:0 0 0 auto;" href="https://app.tavily.com/home" target="_blank" rel="noopener noreferrer">
+                          <span>↗</span><span>${esc(t('tavilyGetKeyLink'))}</span>
+                        </a>
+                      </div>
+                    </div>
+
+                    <!-- Local IndexedDB Image Storage Manager -->
+                    <div class="settings-adv-media-box">
+                      <div class="row gap8 wrap" style="justify-content:space-between; align-items:center;">
+                        <div>
+                          <div style="font-size:13px; font-weight:700; color:#0F172A;">🖼 ${esc(t('advMediaTitle'))}</div>
+                          <div id="advMediaStatsText" style="font-size:12px; color:#64748B; margin-top:3px;">${esc(t('advMediaStats')(0, '0.00'))}</div>
+                        </div>
+                        <button type="button" class="btn btn-outlined sm" onclick="cleanupOrphanMediaImages()">${esc(t('advMediaCleanupBtn'))}</button>
+                      </div>
+                    </div>
                   </div>
-                  <div class="secret-input-wrap" style="margin-bottom:8px;">
-                    <input type="${getSecretInputType('mnCfgFieldC')}" id="mnCfgFieldC" name="mn_cfg_c" value="${esc(getStoredTavilyKey())}" class="modal-input ${getSecretMaskedClass('mnCfgFieldC')}" placeholder="tvly-…"
-                          autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false"
-                          data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
-                    ${renderSecretToggleBtnHtml('mnCfgFieldC')}
-                  </div>
-                  <p class="hint" style="margin:0 0 8px; font-size:12px; line-height:1.5;">${esc(t('tavilyDesc'))}</p>
-                  <div class="row gap8 wrap" style="align-items:center;">
-                    <button type="button" class="btn btn-tonal sm" onclick="saveTavilyApiKey()">${esc(t('saveSettings'))}</button>
-                    ${getStoredTavilyKey() ? `<button type="button" class="btn btn-danger-text sm" onclick="clearTavilyApiKey()">${esc(t('clearKey'))}</button>` : ''}
-                    <a class="sync-link-chip" style="margin:0 0 0 auto;" href="https://app.tavily.com/home" target="_blank" rel="noopener noreferrer">
-                      <span>↗</span><span>${esc(t('tavilyGetKeyLink'))}</span>
-                    </a>
-                  </div>
-                </div>
+                </details>
               </div>
             </div>
           </section>
@@ -22277,6 +23307,7 @@
               <button class="btn btn-danger-text sm" onclick="resetToDefaults()">${t('resetDemo')}</button>
             </div>
           </section>`;
+        refreshLocalMediaStatsUi();
       }
 
       const TAVILY_KEY_STORAGE = 'mindnote_tavily_api_key';
@@ -22790,8 +23821,29 @@
       }
 
       function wfHandlePaste(e, noteId, el) {
+        const dt = e.clipboardData || window.clipboardData;
+        // Detect clipboard image / screenshot paste -> compress & store in local MindNoteMediaDB
+        const pastedImgFiles = [];
+        if (dt?.items && dt.items.length) {
+          for (const item of dt.items) {
+            if (item.kind === 'file' && String(item.type || '').startsWith('image/')) {
+              const f = item.getAsFile();
+              if (f) pastedImgFiles.push(f);
+            }
+          }
+        } else if (dt?.files && dt.files.length) {
+          for (const f of dt.files) {
+            if (String(f.type || '').startsWith('image/')) pastedImgFiles.push(f);
+          }
+        }
+        if (pastedImgFiles.length > 0) {
+          e.preventDefault();
+          wfInsertImageBlobs(noteId, pastedImgFiles, el?.dataset?.stepId || null);
+          return;
+        }
+
         e.preventDefault();
-        const plain = (e.clipboardData || window.clipboardData)?.getData('text/plain') || '';
+        const plain = dt?.getData('text/plain') || '';
         if (!plain) return;
         const clean = plain.replace(/\r?\n+/g, ' ');
         if (document.queryCommandSupported && document.queryCommandSupported('insertText')) {
@@ -23189,6 +24241,22 @@
                 </button>
               </div>
             </div>
+
+            <span class="doc-fmt-sep" aria-hidden="true"></span>
+
+            <button type="button" class="doc-fmt-action-btn"
+              onmousedown="event.preventDefault()" onpointerdown="event.preventDefault()"
+              onclick="triggerDocInsertImage()"
+              title="${esc(t('docInsertImgBtn'))}" aria-label="${esc(t('docInsertImgBtn'))}">
+              <span aria-hidden="true">🖼</span><span class="doc-fmt-act-lbl">${esc(t('docInsertImgBtn'))}</span>
+            </button>
+
+            <button type="button" class="doc-fmt-action-btn"
+              onmousedown="event.preventDefault()" onpointerdown="event.preventDefault()"
+              onclick="openAudioTranscribeModal()"
+              title="${esc(t('docAudioTrBtn'))}" aria-label="${esc(t('docAudioTrBtn'))}">
+              <span aria-hidden="true">🎙</span><span class="doc-fmt-act-lbl">${esc(t('docAudioTrBtn'))}</span>
+            </button>
 
             <div class="doc-shortcut-wrap ${docShortcutPopoverPinned ? 'is-pinned' : ''}" id="docShortcutWrap">
               <button type="button" id="docShortcutBtn" class="doc-shortcut-btn"
@@ -23860,10 +24928,11 @@
           const m = meta[idx];
           if (!m.visible) return '';
           const indent = Math.max(0, Math.min(3, Number(s.indent) || 0));
-          const style = s.style || 'checkbox';
+          const nodeType = VALID_STEP_NODE_TYPES.includes(s.type) ? s.type : (s.mediaId ? 'image' : 'text');
+          const style = (nodeType === 'text') ? (s.style || 'checkbox') : 'none';
           const fontSizePx = wfNormalizeFontSize(s.fontSize);
           const fontMeta = wfGetFontFamilyMeta(s.fontFamily);
-          const isDone = style === 'checkbox' && Boolean(s.done ?? s.completed);
+          const isDone = nodeType === 'text' && style === 'checkbox' && Boolean(s.done ?? s.completed);
           const isStageDone = !isDone && m.allChildCheckboxesDone;
           const isBold = Boolean(s.bold);
           const isMultiSelected = selectedStepIds.has(s.id);
@@ -23878,27 +24947,68 @@
             ? `<span class="wf-collapse-slot"><button type="button" class="wf-collapse-btn" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" onclick="wfToggleCollapse('${esc(noteId)}','${esc(s.id)}')" aria-label="Toggle collapse">${s.collapsed ? '▸' : '▾'}</button></span>`
             : `<span class="wf-collapse-slot is-empty" aria-hidden="true"></span>`;
 
+          const rowStyleAttr = `--indent:${indent}; --node-fs:${fontSizePx}px;${fontMeta.css ? ` --node-ff:${fontMeta.css};` : ''}`;
+
+          // 1. Minimal Horizontal Divider Block
+          if (nodeType === 'divider') {
+            return `
+              <div class="wf-node-row outliner-row is-divider ${isMultiSelected ? 'is-multi-selected' : ''}"
+                   style="${rowStyleAttr}" data-indent="${indent}" data-style="none" data-node-type="divider" data-step-row-id="${esc(s.id)}">
+                ${guidesHtml}
+                <span class="wf-collapse-slot is-empty" aria-hidden="true"></span>
+                <span class="wf-marker-slot"><span class="wf-none-spacer" aria-hidden="true"></span></span>
+                <div class="wf-divider-line-wrap" onclick="wfInsertTextLineAfter('${esc(noteId)}','${esc(s.id)}')">
+                  <hr class="wf-divider-hr">
+                </div>
+                <div class="wf-row-actions">
+                  <button type="button" class="wf-action-btn del" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" onclick="wfDeleteNode('${esc(noteId)}','${esc(s.id)}')" title="${esc(t('wfDelTitle'))}" aria-label="${esc(t('wfDelTitle'))}">✕</button>
+                </div>
+              </div>`;
+          }
+
+          // 2. Local IndexedDB Image Block (Zero Base64 in localStorage / Gist)
+          if (nodeType === 'image') {
+            const mediaId = String(s.mediaId || '').trim();
+            const caption = String(s.caption || '');
+            return `
+              <div class="wf-node-row outliner-row is-image-node ${isMultiSelected ? 'is-multi-selected' : ''}"
+                   style="${rowStyleAttr}" data-indent="${indent}" data-style="none" data-node-type="image" data-step-row-id="${esc(s.id)}">
+                ${guidesHtml}
+                ${collapseSlotHtml}
+                <span class="wf-marker-slot"><span class="wf-none-spacer" aria-hidden="true"></span></span>
+                <div class="wf-image-card">
+                  <div class="wf-image-stage" data-media-id="${esc(mediaId)}" data-note-id="${esc(noteId)}" data-step-id="${esc(s.id)}" data-caption="${esc(caption)}">
+                    <span style="padding:18px; font-size:12px; color:#94A3B8;">🖼 …</span>
+                  </div>
+                  <input type="text" class="wf-image-caption-input" value="${esc(caption)}"
+                    placeholder="${esc(t('imgCaptionPh'))}"
+                    oninput="wfUpdateImageCaption('${esc(noteId)}','${esc(s.id)}', this.value)"
+                    onblur="flushWfSave()">
+                </div>
+                <div class="wf-row-actions">
+                  <button type="button" class="wf-action-btn del" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" onclick="wfDeleteNode('${esc(noteId)}','${esc(s.id)}')" title="${esc(t('wfDelTitle'))}" aria-label="${esc(t('wfDelTitle'))}">✕</button>
+                </div>
+              </div>`;
+          }
+
           let markerHtml = '';
-          if (style === 'checkbox') {
+          if (nodeType === 'text' && style === 'checkbox') {
             markerHtml = `<button type="button" class="wf-checkbox-btn ${isDone ? 'is-checked' : ''}" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" onclick="wfToggleCheckbox('${esc(noteId)}','${esc(s.id)}')" aria-label="Toggle task" aria-pressed="${isDone}">${WF_CHECK_SVG}</button>`;
-          } else if (style === 'bullet') {
+          } else if (nodeType === 'text' && style === 'bullet') {
             markerHtml = `<button type="button" class="wf-bullet-btn" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" onclick="${m.hasChildren ? `wfToggleCollapse('${esc(noteId)}','${esc(s.id)}')` : `wfFocusRow('${esc(s.id)}')`}" aria-label="Bullet">${WF_BULLET_SVG}</button>`;
           } else {
             markerHtml = `<span class="wf-none-spacer" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" aria-hidden="true"></span>`;
           }
 
-          const placeholder = (isDraftOnly || (idx === 0 && !s.text && steps.length === 1)) ? t('wfEmptyPh') : '';
+          const placeholder = (isDraftOnly || (idx === 0 && !s.text && steps.length === 1))
+            ? t('wfEmptyPh')
+            : (nodeType === 'h2' ? 'Heading 2' : nodeType === 'h3' ? 'Heading 3' : nodeType === 'callout' ? t('slashCalloutTitle') : '');
           const safeInnerHtml = s.html ? wfSanitizeInlineHtml(s.html) : esc(s.text || '');
-          const rowStyleAttr = `--indent:${indent}; --node-fs:${fontSizePx}px;${fontMeta.css ? ` --node-ff:${fontMeta.css};` : ''}`;
+          const typeClass = nodeType === 'h2' ? 'is-heading-h2'
+            : nodeType === 'h3' ? 'is-heading-h3'
+            : nodeType === 'callout' ? 'is-callout' : '';
 
-          return `
-            <div class="wf-node-row outliner-row ${isDone ? 'is-done' : ''} ${isStageDone ? 'is-stage-done' : ''} ${isBold ? 'is-bold' : ''} ${isMultiSelected ? 'is-multi-selected' : ''} ${s.collapsed && m.hasChildren ? 'is-collapsed' : ''}"
-                 style="${rowStyleAttr}" data-indent="${indent}" data-style="${style}" data-size="${fontSizePx}" data-step-row-id="${esc(s.id)}">
-              ${guidesHtml}
-              ${collapseSlotHtml}
-              <span class="wf-marker-slot">${markerHtml}</span>
-              <div class="wf-node-main">
-                <div class="wf-node-input" contenteditable="true" role="textbox" aria-multiline="true"
+          const editableHtml = `<div class="wf-node-input" contenteditable="true" role="textbox" aria-multiline="true"
                   data-step-id="${esc(s.id)}"
                   data-placeholder="${esc(placeholder)}"
                   spellcheck="false"
@@ -23909,8 +25019,28 @@
                   oncompositionend="wfHandleCompositionEnd(event, '${esc(noteId)}', this)"
                   oninput="wfHandleInput(event, '${esc(noteId)}', this)"
                   onpaste="wfHandlePaste(event, '${esc(noteId)}', this)"
-                  onkeydown="wfHandleKeydown(event, '${esc(noteId)}', this)">${safeInnerHtml}</div>
-                ${m.hasChildren && s.collapsed ? `<button type="button" class="wf-collapsed-badge" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" onclick="wfToggleCollapse('${esc(noteId)}','${esc(s.id)}')">+${m.descendantCount}</button>` : ''}
+                  onkeydown="wfHandleKeydown(event, '${esc(noteId)}', this)">${safeInnerHtml}</div>`;
+
+          const collapsedBadgeHtml = (m.hasChildren && s.collapsed)
+            ? `<button type="button" class="wf-collapsed-badge" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" onclick="wfToggleCollapse('${esc(noteId)}','${esc(s.id)}')">… ${m.descendantCount}</button>`
+            : '';
+
+          const mainContentHtml = nodeType === 'callout'
+            ? `<div class="wf-callout-box ${s.calloutTone === 'amber' ? 'tone-amber' : 'tone-blue'}">
+                 <button type="button" class="wf-callout-icon-btn" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" onclick="wfToggleCalloutTone('${esc(noteId)}','${esc(s.id)}')" title="切換藍／琥珀重點配色">${s.calloutTone === 'amber' ? '⚠️' : '💡'}</button>
+                 ${editableHtml}
+                 ${collapsedBadgeHtml}
+               </div>`
+            : `${editableHtml}${collapsedBadgeHtml}`;
+
+          return `
+            <div class="wf-node-row outliner-row ${typeClass} ${isDone ? 'is-done' : ''} ${isStageDone ? 'is-stage-done' : ''} ${isBold ? 'is-bold' : ''} ${isMultiSelected ? 'is-multi-selected' : ''} ${s.collapsed && m.hasChildren ? 'is-collapsed' : ''}"
+                 style="${rowStyleAttr}" data-indent="${indent}" data-style="${style}" data-node-type="${nodeType}" data-size="${fontSizePx}" data-step-row-id="${esc(s.id)}">
+              ${guidesHtml}
+              ${collapseSlotHtml}
+              <span class="wf-marker-slot">${markerHtml}</span>
+              <div class="wf-node-main">
+                ${mainContentHtml}
               </div>
               <div class="wf-row-actions">
                 <button type="button" class="wf-action-btn del" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" onclick="wfDeleteNode('${esc(noteId)}','${esc(s.id)}')" title="${esc(t('wfDelTitle'))}" aria-label="${esc(t('wfDelTitle'))}">✕</button>
@@ -23944,7 +25074,10 @@
                 </div>
               </div>
               <div id="wfAiLoadingSlot">${isAiBusy ? `<div class="wf-ai-loading-bar">${ICON.spinner}<span>${esc(t('wfAiPlanning'))}</span></div>` : ''}</div>
-              <div class="wf-outline-canvas" id="wfOutlineCanvas">
+              <div class="wf-outline-canvas" id="wfOutlineCanvas"
+                ondragover="wfHandleCanvasDragOver(event)"
+                ondragleave="wfHandleCanvasDragLeave(event)"
+                ondrop="wfHandleCanvasDrop(event, '${esc(noteId)}')">
                 ${rowsHtml}
               </div>
               <div class="wf-mobile-toolbar" id="wfMobileToolbar" role="toolbar" aria-label="Workflow controls">
@@ -23960,6 +25093,7 @@
 
         wfResizeAllInputs();
         wfSyncMultiSelectDom(noteId);
+        hydrateOutlinerImages(noteId);
 
         if (focusTarget && focusTarget.stepId) {
           const targetEl = box.querySelector(`.wf-node-input[data-step-id="${CSS.escape(focusTarget.stepId)}"]`);
@@ -24148,6 +25282,14 @@
           return;
         }
 
+        // Check Slash Command trigger ("/" or "/query" at line start)
+        const slashMatch = normalized.match(/^\/([a-zA-Z0-9\u4e00-\u9fff_-]*)$/);
+        if (slashMatch) {
+          openWfSlashMenu(noteId, ctx.step.id, el, slashMatch[1] || '');
+        } else if (wfSlashState.open) {
+          closeWfSlashMenu();
+        }
+
         wfSyncStepFromDom(ctx.step, el);
         ctx.note.updatedAt = new Date().toISOString();
         wfSaveActiveSelection();
@@ -24159,6 +25301,9 @@
       function wfHandleKeydown(e, noteId, el) {
         if (e.isComposing || e.keyCode === 229 || wfComposingEl === el) return;
         const stepId = el.dataset.stepId;
+
+        // Intercept navigation when '/' Slash Command menu is open
+        if (wfSlashState.open && handleWfSlashKeydown(e)) return;
 
         // Shift + ArrowUp / ArrowDown -> multi-node range selection
         if (e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
@@ -24195,6 +25340,7 @@
           const ctx = wfEnsureStep(noteId, el.dataset.stepId);
           if (!ctx) return;
           wfSyncStepFromDom(ctx.step, el);
+          ctx.step.type = 'text';
           const order = ['bullet', 'checkbox', 'none'];
           const cur = ctx.step.style || 'checkbox';
           const next = order[(order.indexOf(cur) + 1) % order.length];
@@ -24220,7 +25366,8 @@
           if (!ctx) return;
           wfSyncStepFromDom(ctx.step, el);
           let celebrate = false;
-          if ((ctx.step.style || 'checkbox') !== 'checkbox') {
+          if ((ctx.step.type || 'text') !== 'text' || (ctx.step.style || 'checkbox') !== 'checkbox') {
+            ctx.step.type = 'text';
             ctx.step.style = 'checkbox';
             ctx.step.done = false;
             ctx.step.completed = false;
@@ -24244,6 +25391,7 @@
         // Enter -> flush ALL rows first, then split rich text cleanly at cursor and inherit style & indent
         if (e.key === 'Enter' && !e.shiftKey && !e.altKey) {
           e.preventDefault();
+          closeWfSlashMenu();
           flushAllOutlinerDomToState(noteId);
           const ctx = wfEnsureStep(noteId, el.dataset.stepId);
           if (!ctx) return;
@@ -24257,14 +25405,16 @@
           if (ctx.step.collapsed && curMeta?.hasChildren && afterText === '') {
             insertIdx = ctx.index + 1 + curMeta.descendantCount;
           }
-          const inheritedStyle = (ctx.step.style === 'bullet' || ctx.step.style === 'checkbox' || ctx.step.style === 'none')
-            ? ctx.step.style
-            : 'bullet';
+          const isSpecialBlock = ctx.step.type && ctx.step.type !== 'text';
+          const inheritedStyle = isSpecialBlock
+            ? 'bullet'
+            : ((ctx.step.style === 'bullet' || ctx.step.style === 'checkbox' || ctx.step.style === 'none') ? ctx.step.style : 'bullet');
           const newStep = {
             id: generateUniqueStepId('step'),
+            type: 'text',
             text: afterText,
             html: afterHtml,
-            fontSize: wfNormalizeFontSize(ctx.step.fontSize),
+            fontSize: isSpecialBlock ? 17 : wfNormalizeFontSize(ctx.step.fontSize),
             fontFamily: wfNormalizeFontFamily(ctx.step.fontFamily),
             color: '',
             bold: false,
@@ -24312,12 +25462,22 @@
           return;
         }
 
-        // Backspace at line start -> checkbox -> bullet -> none -> outdent -> delete empty line
+        // Backspace at line start -> special block -> checkbox -> bullet -> none -> outdent -> delete empty line
         if (e.key === 'Backspace' && wfIsSelectionCollapsedInEl(el) && wfGetCaretCharOffset(el) === 0) {
           flushAllOutlinerDomToState(noteId);
           const ctx = wfEnsureStep(noteId, el.dataset.stepId);
           if (!ctx) return;
           wfSyncStepFromDom(ctx.step, el);
+          if (ctx.step.type && ctx.step.type !== 'text') {
+            e.preventDefault();
+            ctx.step.type = 'text';
+            ctx.step.style = 'bullet';
+            delete ctx.step.calloutTone;
+            ctx.note.updatedAt = new Date().toISOString();
+            commitLocalChange({ noteId, skipRender: true });
+            renderLightboxStepsOutliner(noteId, { stepId: ctx.step.id, caret: 0 });
+            return;
+          }
           const style = ctx.step.style || 'checkbox';
           if (style === 'checkbox') {
             e.preventDefault();
@@ -24460,12 +25620,484 @@
         if (!note || !Array.isArray(note.steps)) return;
         const idx = note.steps.findIndex(s => s.id === stepId);
         if (idx === -1) return;
-        note.steps.splice(idx, 1);
+        const [removed] = note.steps.splice(idx, 1);
+        if (removed?.mediaId) {
+          deleteMediaImage(removed.mediaId);
+        }
         selectedStepIds.delete(stepId);
         note.updatedAt = new Date().toISOString();
         commitLocalChange({ noteId, skipRender: true });
         const fallbackStep = note.steps[Math.max(0, idx - 1)];
         renderLightboxStepsOutliner(noteId, fallbackStep ? { stepId: fallbackStep.id, caret: 'end' } : null);
+      }
+
+      // ==========================================
+      // RemNote Outliner Local Image Insertion, Hydration, Callout Toggle, '/' Slash Menu & Note Export
+      // ==========================================
+      function wfToggleCalloutTone(noteId, stepId) {
+        flushAllOutlinerDomToState(noteId);
+        const note = notes.find(n => n.id === noteId);
+        const step = note?.steps?.find(s => s.id === stepId);
+        if (!step) return;
+        step.calloutTone = step.calloutTone === 'amber' ? 'blue' : 'amber';
+        note.updatedAt = new Date().toISOString();
+        commitLocalChange({ noteId, skipRender: true });
+        renderLightboxStepsOutliner(noteId, { stepId, caret: 'end' });
+      }
+
+      function wfInsertTextLineAfter(noteId, stepId) {
+        flushAllOutlinerDomToState(noteId);
+        const note = notes.find(n => n.id === noteId);
+        if (!note || !Array.isArray(note.steps)) return;
+        const idx = note.steps.findIndex(s => s.id === stepId);
+        const insertAt = idx >= 0 ? idx + 1 : note.steps.length;
+        const fresh = normalizeStepNode({ type: 'text', text: '', style: 'bullet', indent: idx >= 0 ? (note.steps[idx].indent || 0) : 0 }, 'bullet');
+        note.steps.splice(insertAt, 0, fresh);
+        note.updatedAt = new Date().toISOString();
+        wfActiveStepId = fresh.id;
+        commitLocalChange({ noteId, skipRender: true });
+        renderLightboxStepsOutliner(noteId, { stepId: fresh.id, caret: 0 });
+      }
+
+      function wfUpdateImageCaption(noteId, stepId, caption) {
+        const note = notes.find(n => n.id === noteId);
+        const step = note?.steps?.find(s => s.id === stepId);
+        if (!step) return;
+        step.caption = String(caption || '');
+        note.updatedAt = new Date().toISOString();
+        const stage = $('lightboxStepsBox')?.querySelector(`.wf-image-stage[data-step-id="${CSS.escape(stepId)}"]`);
+        if (stage) stage.dataset.caption = step.caption;
+        scheduleWfSave(noteId);
+      }
+
+      async function hydrateOutlinerImages(noteId) {
+        const box = $('lightboxStepsBox');
+        if (!box) return;
+        const stages = Array.from(box.querySelectorAll('.wf-image-stage[data-media-id]'));
+        for (const stage of stages) {
+          const mediaId = stage.dataset.mediaId;
+          const stepId = stage.dataset.stepId;
+          const caption = stage.dataset.caption || '';
+          const url = await getMediaObjectUrl(mediaId);
+          if (!stage.isConnected) continue;
+          if (url) {
+            stage.innerHTML = `
+              <img class="wf-image-thumb" src="${url}" alt="${esc(caption || 'Note image')}"
+                onclick="openMediaLightbox('${esc(mediaId)}', this.closest('.wf-image-stage')?.dataset?.caption || '')">
+              <button type="button" class="wf-image-del-btn"
+                onclick="event.stopPropagation(); wfDeleteNode('${esc(noteId)}','${esc(stepId)}')"
+                title="${esc(t('wfDelTitle'))}" aria-label="${esc(t('wfDelTitle'))}">✕</button>`;
+          } else {
+            stage.innerHTML = `
+              <div class="wf-image-missing">
+                <div class="wf-image-missing-text">${esc(t('imgMissingNotice'))}</div>
+                <div class="row gap6">
+                  <button type="button" class="btn btn-outlined xs" onclick="triggerDocReuploadImage('${esc(noteId)}','${esc(stepId)}','${esc(mediaId)}')">${esc(t('imgReuploadBtn'))}</button>
+                  <button type="button" class="btn btn-danger-text xs" onclick="wfDeleteNode('${esc(noteId)}','${esc(stepId)}')">✕</button>
+                </div>
+              </div>`;
+          }
+        }
+      }
+
+      function triggerDocInsertImage() {
+        closeWfSlashMenu();
+        const inp = $('docInsertImgInput');
+        if (inp) inp.click();
+      }
+
+      function triggerDocReuploadImage(noteId, stepId, mediaId) {
+        pendingReuploadMediaTarget = { noteId, stepId, mediaId };
+        const inp = $('docReuploadImgInput');
+        if (inp) inp.click();
+      }
+
+      async function handleDocInsertImageFiles(fileList) {
+        const noteId = activeNoteDocId || activeLightboxNoteId;
+        if (!noteId || !fileList || !fileList.length) return;
+        const imgFiles = Array.from(fileList).filter(f => String(f.type || '').startsWith('image/'));
+        if (!imgFiles.length) return;
+        await wfInsertImageBlobs(noteId, imgFiles, wfActiveStepId);
+      }
+
+      async function handleDocReuploadImageFile(file) {
+        if (!file || !pendingReuploadMediaTarget) return;
+        const { noteId, mediaId } = pendingReuploadMediaTarget;
+        pendingReuploadMediaTarget = null;
+        try {
+          const saved = await saveMediaImage(file, mediaId);
+          showToast(t('imgSavedToast')(Math.max(1, Math.round(saved.size / 1024))), 'api');
+          if ((activeNoteDocId || activeLightboxNoteId) === noteId) {
+            hydrateOutlinerImages(noteId);
+          }
+        } catch (e) {
+          showToast('❌ 圖片儲存失敗', 'api');
+        }
+      }
+
+      async function wfInsertImageBlobs(noteId, fileArray, anchorStepId = null) {
+        const note = notes.find(n => n.id === noteId);
+        if (!note || !Array.isArray(fileArray) || !fileArray.length) return;
+        flushAllOutlinerDomToState(noteId);
+        if (!Array.isArray(note.steps)) note.steps = [];
+
+        let anchorIdx = anchorStepId ? note.steps.findIndex(s => s.id === anchorStepId) : -1;
+        let baseIndent = anchorIdx >= 0 ? (note.steps[anchorIdx].indent || 0) : 0;
+        let replaceEmptyAnchor = false;
+        if (anchorIdx >= 0 && (note.steps[anchorIdx].type || 'text') === 'text' && !String(note.steps[anchorIdx].text || '').trim()) {
+          replaceEmptyAnchor = true;
+        }
+        let insertAt = anchorIdx >= 0 ? (replaceEmptyAnchor ? anchorIdx : anchorIdx + 1) : note.steps.length;
+        let lastInsertedId = null;
+
+        for (let i = 0; i < fileArray.length; i++) {
+          const file = fileArray[i];
+          try {
+            const saved = await saveMediaImage(file);
+            const imgNode = normalizeStepNode({
+              id: generateUniqueStepId('step'),
+              type: 'image',
+              mediaId: saved.id,
+              caption: '',
+              indent: baseIndent,
+              style: 'none'
+            }, 'none');
+            if (replaceEmptyAnchor && i === 0) {
+              note.steps.splice(insertAt, 1, imgNode);
+            } else {
+              note.steps.splice(insertAt, 0, imgNode);
+            }
+            insertAt++;
+            lastInsertedId = imgNode.id;
+            showToast(t('imgSavedToast')(Math.max(1, Math.round(saved.size / 1024))), 'api');
+          } catch (e) {
+            showToast('❌ 圖片壓縮失敗', 'api');
+          }
+        }
+
+        if (lastInsertedId) {
+          // Ensure an editable line exists right after the inserted image so typing flows naturally
+          if (!note.steps[insertAt] || (note.steps[insertAt].type || 'text') !== 'text') {
+            const nextLine = normalizeStepNode({ type: 'text', text: '', indent: baseIndent, style: 'bullet' }, 'bullet');
+            note.steps.splice(insertAt, 0, nextLine);
+            wfActiveStepId = nextLine.id;
+          }
+          note.updatedAt = new Date().toISOString();
+          commitLocalChange({ noteId, skipRender: true });
+          renderLightboxStepsOutliner(noteId, wfActiveStepId ? { stepId: wfActiveStepId, caret: 0 } : null);
+        }
+      }
+
+      function wfHandleCanvasDragOver(e) {
+        if (!e?.dataTransfer?.types || !Array.from(e.dataTransfer.types).includes('Files')) return;
+        e.preventDefault();
+        $('wfOutlineCanvas')?.classList.add('is-file-dragover');
+      }
+
+      function wfHandleCanvasDragLeave(e) {
+        const canvas = $('wfOutlineCanvas');
+        if (!canvas) return;
+        if (!e.relatedTarget || !canvas.contains(e.relatedTarget)) {
+          canvas.classList.remove('is-file-dragover');
+        }
+      }
+
+      function wfHandleCanvasDrop(e, noteId) {
+        const canvas = $('wfOutlineCanvas');
+        if (canvas) canvas.classList.remove('is-file-dragover');
+        const files = e?.dataTransfer?.files;
+        if (!files || !files.length) return;
+        const imgFiles = Array.from(files).filter(f => String(f.type || '').startsWith('image/'));
+        if (!imgFiles.length) return;
+        e.preventDefault();
+        e.stopPropagation();
+        wfInsertImageBlobs(noteId, imgFiles, wfActiveStepId);
+      }
+
+      // ---- Lightweight '/' Slash Command Menu ----
+      const wfSlashState = {
+        open: false,
+        noteId: null,
+        stepId: null,
+        query: '',
+        activeIdx: 0,
+        filtered: []
+      };
+
+      function getWfSlashCommands() {
+        return [
+          { id: 'h2', icon: 'H2', title: t('slashH2Title'), desc: t('slashH2Desc'), keywords: 'h2 heading title 標題 大標題 章節' },
+          { id: 'h3', icon: 'H3', title: t('slashH3Title'), desc: t('slashH3Desc'), keywords: 'h3 subheading 子標題 標題' },
+          { id: 'callout', icon: '💡', title: t('slashCalloutTitle'), desc: t('slashCalloutDesc'), keywords: 'callout box tip note 重點 提示 框 法條 公式' },
+          { id: 'checkbox', icon: '☑', title: t('slashCheckboxTitle'), desc: t('slashCheckboxDesc'), keywords: 'todo check checkbox task 待辦 勾選 核取' },
+          { id: 'image', icon: '🖼', title: t('slashImageTitle'), desc: t('slashImageDesc'), keywords: 'img image photo pic 圖片 照片 截圖' },
+          { id: 'divider', icon: '―', title: t('slashDividerTitle'), desc: t('slashDividerDesc'), keywords: 'hr divider line 分隔 分隔線' },
+          { id: 'audio', icon: '🎙', title: t('slashAudioTitle'), desc: t('slashAudioDesc'), keywords: 'audio voice record transcribe 錄音 音檔 轉錄 逐字稿' }
+        ];
+      }
+
+      function openWfSlashMenu(noteId, stepId, anchorEl, query = '') {
+        const menu = $('wfSlashMenu');
+        if (!menu || !anchorEl) return;
+        const q = String(query || '').trim().toLowerCase();
+        const all = getWfSlashCommands();
+        const filtered = q
+          ? all.filter(c => c.id.includes(q) || c.title.toLowerCase().includes(q) || c.keywords.toLowerCase().includes(q))
+          : all;
+        if (!filtered.length) {
+          closeWfSlashMenu();
+          return;
+        }
+        wfSlashState.open = true;
+        wfSlashState.noteId = noteId;
+        wfSlashState.stepId = stepId;
+        wfSlashState.query = q;
+        wfSlashState.filtered = filtered;
+        wfSlashState.activeIdx = Math.min(wfSlashState.activeIdx, filtered.length - 1);
+        if (wfSlashState.activeIdx < 0) wfSlashState.activeIdx = 0;
+
+        renderWfSlashMenuItems();
+        menu.classList.add('is-open');
+
+        const rect = anchorEl.getBoundingClientRect();
+        const menuW = 268;
+        const left = Math.max(12, Math.min(window.innerWidth - menuW - 12, rect.left));
+        const spaceBelow = window.innerHeight - rect.bottom;
+        const top = spaceBelow > 220 ? (rect.bottom + 6) : Math.max(12, rect.top - Math.min(300, filtered.length * 48 + 38));
+        menu.style.left = `${left}px`;
+        menu.style.top = `${top}px`;
+      }
+
+      function renderWfSlashMenuItems() {
+        const menu = $('wfSlashMenu');
+        if (!menu) return;
+        menu.innerHTML = `
+          <div class="wf-slash-head">${esc(t('slashMenuHead'))}</div>
+          ${wfSlashState.filtered.map((cmd, i) => `
+            <button type="button" class="wf-slash-item ${i === wfSlashState.activeIdx ? 'is-active' : ''}"
+              role="option" aria-selected="${i === wfSlashState.activeIdx}"
+              onmousedown="event.preventDefault()"
+              onclick="executeWfSlashCommand('${cmd.id}')">
+              <span class="wf-slash-icon" aria-hidden="true">${cmd.icon}</span>
+              <span class="wf-slash-text">
+                <div class="wf-slash-title">${esc(cmd.title)}</div>
+                <div class="wf-slash-desc">${esc(cmd.desc)}</div>
+              </span>
+            </button>
+          `).join('')}`;
+      }
+
+      function closeWfSlashMenu() {
+        wfSlashState.open = false;
+        const menu = $('wfSlashMenu');
+        if (menu) menu.classList.remove('is-open');
+      }
+
+      function handleWfSlashKeydown(e) {
+        if (!wfSlashState.open || !wfSlashState.filtered.length) return false;
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          wfSlashState.activeIdx = (wfSlashState.activeIdx + 1) % wfSlashState.filtered.length;
+          renderWfSlashMenuItems();
+          return true;
+        }
+        if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          wfSlashState.activeIdx = (wfSlashState.activeIdx - 1 + wfSlashState.filtered.length) % wfSlashState.filtered.length;
+          renderWfSlashMenuItems();
+          return true;
+        }
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const chosen = wfSlashState.filtered[wfSlashState.activeIdx];
+          if (chosen) executeWfSlashCommand(chosen.id);
+          return true;
+        }
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeWfSlashMenu();
+          return true;
+        }
+        return false;
+      }
+
+      function executeWfSlashCommand(cmdId) {
+        const noteId = wfSlashState.noteId || activeNoteDocId || activeLightboxNoteId;
+        const stepId = wfSlashState.stepId || wfActiveStepId;
+        closeWfSlashMenu();
+        if (!noteId) return;
+
+        flushAllOutlinerDomToState(noteId);
+        const ctx = wfEnsureStep(noteId, stepId || '__draft__');
+        if (!ctx) return;
+
+        // Clear the "/..." slash trigger text
+        ctx.step.text = '';
+        ctx.step.html = '';
+
+        if (cmdId === 'h2' || cmdId === 'h3') {
+          ctx.step.type = cmdId;
+          ctx.step.style = 'none';
+          ctx.step.done = false;
+          ctx.step.completed = false;
+          ctx.note.updatedAt = new Date().toISOString();
+          commitLocalChange({ noteId, skipRender: true });
+          renderLightboxStepsOutliner(noteId, { stepId: ctx.step.id, caret: 0 });
+          return;
+        }
+        if (cmdId === 'callout') {
+          ctx.step.type = 'callout';
+          ctx.step.calloutTone = 'blue';
+          ctx.step.style = 'none';
+          ctx.step.done = false;
+          ctx.step.completed = false;
+          ctx.note.updatedAt = new Date().toISOString();
+          commitLocalChange({ noteId, skipRender: true });
+          renderLightboxStepsOutliner(noteId, { stepId: ctx.step.id, caret: 0 });
+          return;
+        }
+        if (cmdId === 'checkbox') {
+          ctx.step.type = 'text';
+          ctx.step.style = 'checkbox';
+          ctx.step.done = false;
+          ctx.step.completed = false;
+          ctx.note.updatedAt = new Date().toISOString();
+          commitLocalChange({ noteId, skipRender: true });
+          renderLightboxStepsOutliner(noteId, { stepId: ctx.step.id, caret: 0 });
+          return;
+        }
+        if (cmdId === 'divider') {
+          ctx.step.type = 'divider';
+          ctx.step.style = 'none';
+          const nextLine = normalizeStepNode({ type: 'text', text: '', indent: ctx.step.indent, style: 'bullet' }, 'bullet');
+          ctx.steps.splice(ctx.index + 1, 0, nextLine);
+          ctx.note.updatedAt = new Date().toISOString();
+          wfActiveStepId = nextLine.id;
+          commitLocalChange({ noteId, skipRender: true });
+          renderLightboxStepsOutliner(noteId, { stepId: nextLine.id, caret: 0 });
+          return;
+        }
+        if (cmdId === 'image') {
+          wfActiveStepId = ctx.step.id;
+          ctx.note.updatedAt = new Date().toISOString();
+          commitLocalChange({ noteId, skipRender: true });
+          renderLightboxStepsOutliner(noteId);
+          triggerDocInsertImage();
+          return;
+        }
+        if (cmdId === 'audio') {
+          wfActiveStepId = ctx.step.id;
+          ctx.note.updatedAt = new Date().toISOString();
+          commitLocalChange({ noteId, skipRender: true });
+          renderLightboxStepsOutliner(noteId);
+          openAudioTranscribeModal(noteId);
+          return;
+        }
+      }
+
+      // ---- One-Click Note Export (Markdown .md & Plain Text Outline) ----
+      function toggleDocExportMenu(e) {
+        if (e) e.stopPropagation();
+        const wrap = $('docExportWrap');
+        if (!wrap) return;
+        wrap.classList.toggle('is-open');
+      }
+
+      function buildNoteExportText(note, format = 'markdown') {
+        if (!note) return '';
+        const lines = [];
+        const title = String(note.title || 'Untitled').trim();
+        lines.push(format === 'markdown' ? `# ${title}` : title);
+        lines.push('');
+
+        const steps = Array.isArray(note.steps) ? note.steps : [];
+        for (const s of steps) {
+          if (!s) continue;
+          const indent = Math.max(0, Math.min(3, Number(s.indent) || 0));
+          const padStr = '  '.repeat(indent);
+          const nodeType = VALID_STEP_NODE_TYPES.includes(s.type) ? s.type : (s.mediaId ? 'image' : 'text');
+          const txt = String(s.text || '').trim();
+
+          if (nodeType === 'divider') {
+            lines.push(format === 'markdown' ? '---' : '----------------');
+            continue;
+          }
+          if (nodeType === 'image') {
+            const cap = String(s.caption || '').trim() || 'Image';
+            lines.push(format === 'markdown'
+              ? `${padStr}![${cap}](${s.mediaId || 'local-image'})`
+              : `${padStr}[圖片: ${cap}]`);
+            continue;
+          }
+          if (!txt) continue;
+          if (nodeType === 'h2') {
+            lines.push(format === 'markdown' ? `\n## ${txt}` : `\n${txt}`);
+            continue;
+          }
+          if (nodeType === 'h3') {
+            lines.push(format === 'markdown' ? `\n### ${txt}` : `\n${padStr}${txt}`);
+            continue;
+          }
+          if (nodeType === 'callout') {
+            const icon = s.calloutTone === 'amber' ? '⚠️' : '💡';
+            lines.push(format === 'markdown' ? `${padStr}> ${icon} ${txt}` : `${padStr}[${icon}] ${txt}`);
+            continue;
+          }
+          const style = s.style || 'bullet';
+          if (style === 'checkbox') {
+            const mark = (s.done ?? s.completed) ? '[x]' : '[ ]';
+            lines.push(format === 'markdown' ? `${padStr}- ${mark} ${txt}` : `${padStr}${mark} ${txt}`);
+          } else if (style === 'bullet') {
+            lines.push(`${padStr}- ${txt}`);
+          } else {
+            lines.push(`${padStr}${txt}`);
+          }
+        }
+        return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
+      }
+
+      function exportNoteAsMarkdown(noteId) {
+        $('docExportWrap')?.classList.remove('is-open');
+        flushAllOutlinerDomToState(noteId);
+        const note = notes.find(n => n.id === noteId);
+        if (!note) return;
+        const md = buildNoteExportText(note, 'markdown');
+        const safeName = String(note.title || 'MindNote').replace(/[\\/:*?"<>|]+/g, '_').slice(0, 60) || 'MindNote';
+        const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${safeName}.md`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast(t('docExportMdToast'), 'api');
+      }
+
+      async function copyNotePlainOutline(noteId) {
+        $('docExportWrap')?.classList.remove('is-open');
+        flushAllOutlinerDomToState(noteId);
+        const note = notes.find(n => n.id === noteId);
+        if (!note) return;
+        const text = buildNoteExportText(note, 'plain');
+        try {
+          if (navigator.clipboard?.writeText) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+          showToast(t('docExportCopyToast'), 'api');
+        } catch (e) {
+          showToast('❌ 複製失敗', 'api');
+        }
       }
 
       function wfMobileAction(action, value = '') {
@@ -25256,6 +26888,20 @@
                 <button type="button" id="docMetaToggleBtn" class="doc-act-btn info ${docMetaEditorOpen ? 'is-active' : ''}" onclick="toggleDocMetaPanel()" title="${esc(t('docCardInfo'))}">
                   ${DOC_GEAR_SVG}<span class="doc-act-lbl-hide-sm">${esc(t('docCardInfo'))}</span>
                 </button>
+                <div class="doc-export-wrap" id="docExportWrap">
+                  <button type="button" class="doc-act-btn" onclick="toggleDocExportMenu(event)" title="${esc(t('docExportBtn'))}">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    <span class="doc-act-lbl-hide-sm">${esc(t('docExportBtn'))}</span>
+                  </button>
+                  <div class="doc-export-menu" role="menu">
+                    <button type="button" class="doc-export-item" onclick="exportNoteAsMarkdown('${nid}')">
+                      <span aria-hidden="true">📄</span><span>${esc(t('docExportMd'))}</span>
+                    </button>
+                    <button type="button" class="doc-export-item" onclick="copyNotePlainOutline('${nid}')">
+                      <span aria-hidden="true">📋</span><span>${esc(t('docExportCopyText'))}</span>
+                    </button>
+                  </div>
+                </div>
                 <button type="button" class="doc-act-icon-btn" onclick="deleteNote('${nid}')" title="${esc(t('del'))}" aria-label="${esc(t('del'))}">
                   ${DOC_TRASH_SVG}
                 </button>
@@ -30101,6 +31747,567 @@
             ? '再按一次返回退出应用'
             : '再按一次返回退出應用';
         showToast(exitMsg, 'exit');
+      });
+
+      // ==========================================
+      // Audio Recording & gemini-transcribe-1 Long Audio to Notes Engine
+      // ==========================================
+      const AUDIO_TR_INLINE_LIMIT = 15 * 1024 * 1024; // 15 MB
+      const audioTrState = {
+        noteId: null,
+        sourceTab: 'upload',
+        outputMode: 'structured',
+        blob: null,
+        fileName: '',
+        mimeType: 'audio/webm',
+        recorder: null,
+        stream: null,
+        chunks: [],
+        recStatus: 'idle', // 'idle' | 'recording' | 'paused'
+        recSeconds: 0,
+        recTimer: null,
+        busy: false,
+        rawTranscript: '',
+        resultNodes: []
+      };
+
+      function inferAudioMimeFromFile(file) {
+        const rawType = String(file?.type || '').toLowerCase().trim();
+        if (rawType && rawType !== 'application/octet-stream') {
+          if (rawType.includes('m4a') || rawType === 'audio/x-m4a') return 'audio/mp4';
+          if (rawType.includes('mp3')) return 'audio/mpeg';
+          return rawType.split(';')[0];
+        }
+        const name = String(file?.name || '').toLowerCase();
+        if (name.endsWith('.m4a') || name.endsWith('.mp4') || name.endsWith('.aac')) return 'audio/mp4';
+        if (name.endsWith('.mp3')) return 'audio/mpeg';
+        if (name.endsWith('.wav')) return 'audio/wav';
+        if (name.endsWith('.ogg')) return 'audio/ogg';
+        if (name.endsWith('.flac')) return 'audio/flac';
+        return 'audio/webm';
+      }
+
+      function formatDurationMmSs(sec) {
+        const s = Math.max(0, Math.floor(Number(sec) || 0));
+        const mm = String(Math.floor(s / 60)).padStart(2, '0');
+        const ss = String(s % 60).padStart(2, '0');
+        return `${mm}:${ss}`;
+      }
+
+      function stopAudioTrRecorderStreams() {
+        if (audioTrState.recTimer) {
+          clearInterval(audioTrState.recTimer);
+          audioTrState.recTimer = null;
+        }
+        if (audioTrState.stream) {
+          try { audioTrState.stream.getTracks().forEach(tr => tr.stop()); } catch (e) {}
+          audioTrState.stream = null;
+        }
+        audioTrState.recorder = null;
+        audioTrState.recStatus = 'idle';
+      }
+
+      function openAudioTranscribeModal(noteId = (activeNoteDocId || activeLightboxNoteId)) {
+        closeWfSlashMenu();
+        if (!noteId) {
+          showToast('請先開啟一張筆記卡片', 'api');
+          return;
+        }
+        stopAudioTrRecorderStreams();
+        audioTrState.noteId = noteId;
+        audioTrState.blob = null;
+        audioTrState.fileName = '';
+        audioTrState.chunks = [];
+        audioTrState.recSeconds = 0;
+        audioTrState.busy = false;
+        audioTrState.rawTranscript = '';
+        audioTrState.resultNodes = [];
+
+        if ($('audioTrModalHeading')) $('audioTrModalHeading').textContent = t('audioTrTitle');
+        if ($('trTabUpload')) $('trTabUpload').textContent = t('audioTrTabUpload');
+        if ($('trTabRecord')) $('trTabRecord').textContent = t('audioTrTabRecord');
+        if ($('audioTrDropLabel')) $('audioTrDropLabel').textContent = t('audioTrDropLabel');
+        if ($('audioTrDropSub')) $('audioTrDropSub').textContent = t('audioTrDropSub');
+        if ($('trOutStructuredTitle')) $('trOutStructuredTitle').textContent = t('audioTrOutStructured');
+        if ($('trOutStructuredSub')) $('trOutStructuredSub').textContent = t('audioTrOutStructuredSub');
+        if ($('trOutRawTitle')) $('trOutRawTitle').textContent = t('audioTrOutRaw');
+        if ($('trOutRawSub')) $('trOutRawSub').textContent = t('audioTrOutRawSub');
+        if ($('trCancelBtn')) $('trCancelBtn').textContent = t('cancel');
+        if ($('trRunBtn')) {
+          $('trRunBtn').textContent = t('audioTrRunBtn');
+          $('trRunBtn').disabled = true;
+        }
+        if ($('trInsertBtn')) {
+          $('trInsertBtn').textContent = t('audioTrInsertBtn');
+          $('trInsertBtn').style.display = 'none';
+        }
+        if ($('trSelectedFileSlot')) $('trSelectedFileSlot').innerHTML = '';
+        if ($('trProgressSlot')) $('trProgressSlot').innerHTML = '';
+        if ($('trResultPreviewSlot')) $('trResultPreviewSlot').innerHTML = '';
+
+        switchAudioTrSourceTab('upload');
+        selectAudioTrOutputMode('structured');
+        updateLongRecUi();
+        openModal('audioTranscribeModal');
+      }
+
+      function closeAudioTranscribeModal() {
+        if (audioTrState.recorder && audioTrState.recorder.state !== 'inactive') {
+          try { audioTrState.recorder.onstop = null; audioTrState.recorder.stop(); } catch (e) {}
+        }
+        stopAudioTrRecorderStreams();
+        closeModal('audioTranscribeModal');
+      }
+
+      function switchAudioTrSourceTab(tab) {
+        audioTrState.sourceTab = tab === 'record' ? 'record' : 'upload';
+        $('trTabUpload')?.classList.toggle('active', audioTrState.sourceTab === 'upload');
+        $('trTabRecord')?.classList.toggle('active', audioTrState.sourceTab === 'record');
+        if ($('trUploadPane')) $('trUploadPane').style.display = audioTrState.sourceTab === 'upload' ? '' : 'none';
+        if ($('trRecordPane')) $('trRecordPane').style.display = audioTrState.sourceTab === 'record' ? '' : 'none';
+      }
+
+      function selectAudioTrOutputMode(mode) {
+        audioTrState.outputMode = mode === 'raw' ? 'raw' : 'structured';
+        $('trOutStructured')?.classList.toggle('selected', audioTrState.outputMode === 'structured');
+        $('trOutRaw')?.classList.toggle('selected', audioTrState.outputMode === 'raw');
+      }
+
+      function renderAudioTrFilePill() {
+        const slot = $('trSelectedFileSlot');
+        const runBtn = $('trRunBtn');
+        if (!slot) return;
+        if (!audioTrState.blob) {
+          slot.innerHTML = '';
+          if (runBtn) runBtn.disabled = true;
+          return;
+        }
+        const mb = (audioTrState.blob.size / (1024 * 1024)).toFixed(2);
+        const routeTag = audioTrState.blob.size > AUDIO_TR_INLINE_LIMIT ? 'Files API 續傳' : '直傳模式';
+        slot.innerHTML = `
+          <div class="tr-file-pill">
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">🎵 ${esc(audioTrState.fileName)} · ${mb} MB (${routeTag})</span>
+            <button type="button" class="btn btn-text xs" style="padding:2px 6px;" onclick="clearAudioTrSelectedFile()">✕</button>
+          </div>`;
+        if (runBtn) runBtn.disabled = audioTrState.busy;
+      }
+
+      function clearAudioTrSelectedFile() {
+        audioTrState.blob = null;
+        audioTrState.fileName = '';
+        audioTrState.resultNodes = [];
+        renderAudioTrFilePill();
+        if ($('trResultPreviewSlot')) $('trResultPreviewSlot').innerHTML = '';
+        if ($('trInsertBtn')) $('trInsertBtn').style.display = 'none';
+      }
+
+      function handleAudioTrFileSelect(file) {
+        if (!file) return;
+        audioTrState.blob = file;
+        audioTrState.fileName = file.name || `audio_${Date.now()}.m4a`;
+        audioTrState.mimeType = inferAudioMimeFromFile(file);
+        audioTrState.resultNodes = [];
+        if ($('trResultPreviewSlot')) $('trResultPreviewSlot').innerHTML = '';
+        if ($('trInsertBtn')) $('trInsertBtn').style.display = 'none';
+        renderAudioTrFilePill();
+      }
+
+      function updateLongRecUi() {
+        const timerEl = $('trRecTimer');
+        const hintEl = $('trRecStateHint');
+        const startBtn = $('trRecStartBtn');
+        const pauseBtn = $('trRecPauseBtn');
+        const stopBtn = $('trRecStopBtn');
+        if (timerEl) {
+          timerEl.textContent = formatDurationMmSs(audioTrState.recSeconds);
+          timerEl.classList.toggle('is-recording', audioTrState.recStatus === 'recording');
+        }
+        if (hintEl) {
+          hintEl.textContent = audioTrState.recStatus === 'recording'
+            ? t('audioTrRecHintLive')
+            : audioTrState.recStatus === 'paused'
+              ? t('audioTrRecHintPaused')
+              : t('audioTrRecHintIdle');
+        }
+        if (startBtn) {
+          startBtn.textContent = t('audioTrRecStart');
+          startBtn.style.display = audioTrState.recStatus === 'idle' ? '' : 'none';
+        }
+        if (pauseBtn) {
+          pauseBtn.textContent = audioTrState.recStatus === 'paused' ? t('audioTrRecResume') : t('audioTrRecPause');
+          pauseBtn.style.display = audioTrState.recStatus === 'idle' ? 'none' : '';
+        }
+        if (stopBtn) {
+          stopBtn.textContent = t('audioTrRecStop');
+          stopBtn.style.display = audioTrState.recStatus === 'idle' ? 'none' : '';
+        }
+      }
+
+      async function startLongAudioRecording() {
+        if (audioTrState.recStatus !== 'idle') return;
+        if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
+          showToast('❌ 此瀏覽器不支援現場錄音，請改用上傳音檔', 'api');
+          return;
+        }
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const preferred = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'];
+          const chosen = preferred.find(m => typeof MediaRecorder.isTypeSupported === 'function' && MediaRecorder.isTypeSupported(m)) || '';
+          const rec = chosen ? new MediaRecorder(stream, { mimeType: chosen }) : new MediaRecorder(stream);
+          const actualMime = (rec.mimeType || chosen || 'audio/webm').split(';')[0];
+
+          audioTrState.stream = stream;
+          audioTrState.recorder = rec;
+          audioTrState.chunks = [];
+          audioTrState.recSeconds = 0;
+          audioTrState.recStatus = 'recording';
+
+          rec.ondataavailable = (ev) => {
+            if (ev.data && ev.data.size > 0) audioTrState.chunks.push(ev.data);
+          };
+          rec.onstop = () => {
+            const finalBlob = new Blob(audioTrState.chunks, { type: actualMime });
+            const durLabel = formatDurationMmSs(audioTrState.recSeconds);
+            const ext = actualMime.includes('mp4') ? 'm4a' : actualMime.includes('ogg') ? 'ogg' : 'webm';
+            audioTrState.chunks = [];
+            stopAudioTrRecorderStreams();
+            updateLongRecUi();
+            if (finalBlob.size > 0) {
+              audioTrState.blob = finalBlob;
+              audioTrState.mimeType = actualMime;
+              audioTrState.fileName = `recording_${durLabel.replace(':', 'm')}s.${ext}`;
+              renderAudioTrFilePill();
+            }
+          };
+
+          rec.start(1000);
+          audioTrState.recTimer = setInterval(() => {
+            if (audioTrState.recStatus === 'recording') {
+              audioTrState.recSeconds++;
+              updateLongRecUi();
+            }
+          }, 1000);
+          updateLongRecUi();
+        } catch (e) {
+          stopAudioTrRecorderStreams();
+          updateLongRecUi();
+          showToast('❌ 無法取得麥克風權限', 'api');
+        }
+      }
+
+      function togglePauseLongAudioRecording() {
+        const rec = audioTrState.recorder;
+        if (!rec) return;
+        try {
+          if (audioTrState.recStatus === 'recording' && typeof rec.pause === 'function') {
+            rec.pause();
+            audioTrState.recStatus = 'paused';
+          } else if (audioTrState.recStatus === 'paused' && typeof rec.resume === 'function') {
+            rec.resume();
+            audioTrState.recStatus = 'recording';
+          }
+        } catch (e) {}
+        updateLongRecUi();
+      }
+
+      function stopLongAudioRecording() {
+        const rec = audioTrState.recorder;
+        if (rec && rec.state !== 'inactive') {
+          try { rec.stop(); } catch (e) { stopAudioTrRecorderStreams(); updateLongRecUi(); }
+        } else {
+          stopAudioTrRecorderStreams();
+          updateLongRecUi();
+        }
+      }
+
+      function setAudioTrProgress(label, pct = 0, isError = false) {
+        const slot = $('trProgressSlot');
+        if (!slot) return;
+        if (!label) { slot.innerHTML = ''; return; }
+        slot.innerHTML = `
+          <div class="tr-progress-wrap" style="${isError ? 'border-color:#FECACA; background:#FEF2F2; color:#B91C1C;' : ''}">
+            <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:600;">
+              <span>${esc(label)}</span>
+              ${!isError ? `<span>${Math.round(pct)}%</span>` : ''}
+            </div>
+            ${!isError ? `<div class="tr-progress-bar-bg"><div class="tr-progress-bar-fill" style="width:${Math.max(4, Math.min(100, pct))}%"></div></div>` : ''}
+          </div>`;
+      }
+
+      function getAudioTranscribeModelCandidates() {
+        const list = [];
+        const pushUnique = (id) => {
+          const clean = String(id || '').replace(/^models\//i, '').trim();
+          if (clean && !/live/i.test(clean) && !list.includes(clean)) list.push(clean);
+        };
+        pushUnique('gemini-transcribe-1');
+        if (typeof getStoredTranscribeModel === 'function') pushUnique(getStoredTranscribeModel());
+        if (typeof getStoredChatModel === 'function') pushUnique(getStoredChatModel());
+        if (typeof getStoredLiteModel === 'function') pushUnique(getStoredLiteModel());
+        return list;
+      }
+
+      async function uploadAudioToGeminiFilesApi(blob, mimeType, displayName, apiKey) {
+        setAudioTrProgress('初始化 Gemini Files API 斷點續傳…', 15);
+        const startUrl = `https://generativelanguage.googleapis.com/upload/v1beta/files?uploadType=resumable&key=${encodeURIComponent(apiKey)}`;
+        const startResp = await fetch(startUrl, {
+          method: 'POST',
+          headers: {
+            'X-Goog-Upload-Protocol': 'resumable',
+            'X-Goog-Upload-Command': 'start',
+            'X-Goog-Upload-Header-Content-Length': String(blob.size),
+            'X-Goog-Upload-Header-Content-Type': mimeType,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ file: { display_name: displayName || 'mindnote_audio' } })
+        });
+        if (!startResp.ok) {
+          throw new Error(`Files API 初始化失敗 (HTTP ${startResp.status})`);
+        }
+        const uploadUrl = startResp.headers.get('x-goog-upload-url') || startResp.headers.get('X-Goog-Upload-URL');
+        if (!uploadUrl) {
+          throw new Error('無法取得續傳網址 (missing x-goog-upload-url)');
+        }
+
+        setAudioTrProgress('正在上傳長音檔至 Gemini Files API…', 42);
+        const upResp = await fetch(uploadUrl, {
+          method: 'POST',
+          headers: {
+            'X-Goog-Upload-Offset': '0',
+            'X-Goog-Upload-Command': 'upload, finalize',
+            'Content-Type': mimeType
+          },
+          body: blob
+        });
+        if (!upResp.ok) {
+          throw new Error(`音檔上傳失敗 (HTTP ${upResp.status})`);
+        }
+        const upJson = await upResp.json();
+        let fileObj = upJson.file || upJson;
+        if (!fileObj?.uri) throw new Error('Files API 未回傳 fileUri');
+
+        // Poll until file state is ACTIVE
+        let polls = 0;
+        while (fileObj.state === 'PROCESSING' && polls < 30 && fileObj.name) {
+          polls++;
+          setAudioTrProgress(`雲端音檔轉碼處理中… (${polls})`, Math.min(62, 46 + polls * 2));
+          await new Promise(r => setTimeout(r, 2000));
+          const pollResp = await fetch(`https://generativelanguage.googleapis.com/v1beta/${fileObj.name}?key=${encodeURIComponent(apiKey)}`);
+          if (pollResp.ok) {
+            const pJson = await pollResp.json();
+            fileObj = pJson.file || pJson;
+          }
+          if (fileObj.state === 'FAILED') throw new Error('Gemini 音檔處理失敗');
+        }
+        return fileObj;
+      }
+
+      async function callAudioTranscribeModels(audioPart, apiKey) {
+        const candidates = getAudioTranscribeModelCandidates();
+        const promptText = '請精準逐字轉錄這段音檔。若有明顯段落或說話者轉換請分段並於段首標註時間戳（例如 [00:00]）。請保留原本的繁體中文、英文專有名詞與數字，不要翻譯或遺漏重要內容，漢字之間不要插入多餘空格。';
+        let lastErr = '';
+        for (const modelId of candidates) {
+          try {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+            const resp = await fetch(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                contents: [{ parts: [audioPart, { text: promptText }] }],
+                generationConfig: { temperature: 0.1 }
+              })
+            });
+            if (!resp.ok) {
+              if (typeof recordModelStatus === 'function') recordModelStatus(modelId, resp.status, String(resp.status));
+              lastErr = `${modelId}: HTTP ${resp.status}`;
+              continue;
+            }
+            const data = await resp.json();
+            const text = (data?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
+            if (text) {
+              if (typeof recordModelStatus === 'function') recordModelStatus(modelId, 200, '200');
+              return { ok: true, text, model: modelId };
+            }
+          } catch (e) {
+            lastErr = `${modelId}: ${e?.message || 'network error'}`;
+          }
+        }
+        return { ok: false, error: lastErr || 'All transcribe models failed' };
+      }
+
+      function convertRawTranscriptToNodes(transcriptText, fileName = '') {
+        const lines = String(transcriptText || '')
+          .split(/\n+/)
+          .map(l => l.trim())
+          .filter(Boolean);
+        const nodes = [
+          normalizeStepNode({ type: 'h3', text: `🎙 音檔逐字稿${fileName ? `（${fileName}）` : ''}`, indent: 0, style: 'none' }, 'none')
+        ];
+        lines.forEach(line => {
+          nodes.push(normalizeStepNode({ type: 'text', text: line, indent: 1, style: 'bullet' }, 'bullet'));
+        });
+        return nodes;
+      }
+
+      async function structureTranscriptToRemNoteNodes(transcriptText) {
+        const structPrompt = `請將以下語音逐字稿整理成結構清晰的 RemNote 多層級筆記大綱。
+請嚴格只回傳 JSON（不要加 markdown 程式碼圍欄）：
+{
+  "nodes": [
+    { "type": "h2", "indent": 0, "style": "none", "text": "主題大標題" },
+    { "type": "callout", "calloutTone": "blue", "indent": 0, "style": "none", "text": "核心摘要、重要公式、法條或定義" },
+    { "type": "h3", "indent": 0, "style": "none", "text": "子章節標題" },
+    { "type": "text", "indent": 0, "style": "bullet", "text": "重點項目" },
+    { "type": "text", "indent": 1, "style": "bullet", "text": "細節補充" },
+    { "type": "text", "indent": 0, "style": "checkbox", "text": "待辦行動／課後作業（若逐字稿有提到）" }
+  ]
+}
+規則：
+- type 僅能為 "h2"、"h3"、"callout"、"text"
+- indent 為 0 到 3 的整數
+- 保留繁體中文與原本的英文專業術語，精煉清晰不遺漏重點。
+
+以下是逐字稿內容：
+${transcriptText.slice(0, 28000)}`;
+
+        const res = await callGeminiWithFallback(
+          [{ parts: [{ text: structPrompt }] }],
+          { temperature: 0.2, responseMimeType: 'application/json' },
+          { silent: true, timeoutMs: 60000, role: 'chat' }
+        );
+        if (res.ok && res.text) {
+          try {
+            const rawJson = res.text.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+            const parsed = JSON.parse(rawJson);
+            const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.nodes) ? parsed.nodes : []);
+            if (arr.length > 0) {
+              return arr
+                .filter(x => x && String(x.text || '').trim())
+                .map(x => normalizeStepNode({
+                  type: ['h2', 'h3', 'callout', 'text'].includes(x.type) ? x.type : 'text',
+                  calloutTone: x.calloutTone === 'amber' ? 'amber' : 'blue',
+                  style: x.style === 'checkbox' ? 'checkbox' : (x.style === 'none' ? 'none' : 'bullet'),
+                  indent: Math.max(0, Math.min(3, Number(x.indent) || 0)),
+                  text: String(x.text || '').trim()
+                }, 'bullet'));
+            }
+          } catch (e) {}
+        }
+        return convertRawTranscriptToNodes(transcriptText, audioTrState.fileName);
+      }
+
+      function renderAudioTrPreview(nodes) {
+        const slot = $('trResultPreviewSlot');
+        const insertBtn = $('trInsertBtn');
+        if (!slot) return;
+        if (!Array.isArray(nodes) || !nodes.length) {
+          slot.innerHTML = '';
+          if (insertBtn) insertBtn.style.display = 'none';
+          return;
+        }
+        slot.innerHTML = `
+          <div class="tr-preview-box">
+            ${nodes.map(n => {
+              const padPx = (Number(n.indent) || 0) * 18;
+              if (n.type === 'h2') return `<div class="tr-preview-node" style="font-size:15px; font-weight:800; color:#0F172A; margin-top:6px;">${esc(n.text)}</div>`;
+              if (n.type === 'h3') return `<div class="tr-preview-node" style="font-size:13.5px; font-weight:700; color:#1E293B; margin-top:4px; padding-left:${padPx}px;">${esc(n.text)}</div>`;
+              if (n.type === 'callout') return `<div class="tr-preview-node" style="margin:4px 0; padding:6px 10px; border-radius:8px; background:#EFF6FF; border-left:3px solid #3B82F6;">💡 ${esc(n.text)}</div>`;
+              const mark = n.style === 'checkbox' ? '☐ ' : '• ';
+              return `<div class="tr-preview-node" style="padding-left:${padPx}px;">${mark}${esc(n.text)}</div>`;
+            }).join('')}
+          </div>`;
+        if (insertBtn) insertBtn.style.display = '';
+      }
+
+      async function runAudioTranscribePipeline() {
+        if (audioTrState.busy) return;
+        const apiKey = getStoredGeminiKey();
+        if (!apiKey) {
+          setAudioTrProgress('請先至 Settings 設定 Gemini API Key', 0, true);
+          return;
+        }
+        if (!audioTrState.blob) return;
+
+        audioTrState.busy = true;
+        if ($('trRunBtn')) $('trRunBtn').disabled = true;
+        if ($('trInsertBtn')) $('trInsertBtn').style.display = 'none';
+        if ($('trResultPreviewSlot')) $('trResultPreviewSlot').innerHTML = '';
+
+        try {
+          let audioPart = null;
+          if (audioTrState.blob.size > AUDIO_TR_INLINE_LIMIT) {
+            const fileObj = await uploadAudioToGeminiFilesApi(audioTrState.blob, audioTrState.mimeType, audioTrState.fileName, apiKey);
+            audioPart = { fileData: { mimeType: audioTrState.mimeType, fileUri: fileObj.uri } };
+          } else {
+            setAudioTrProgress('正在編碼音檔…', 28);
+            const b64 = await blobToBase64(audioTrState.blob);
+            audioPart = { inlineData: { mimeType: audioTrState.mimeType, data: b64 } };
+          }
+
+          setAudioTrProgress('gemini-transcribe-1 語音轉錄中…', 68);
+          const trRes = await callAudioTranscribeModels(audioPart, apiKey);
+          if (!trRes.ok || !trRes.text) {
+            throw new Error(trRes.error || '音檔轉錄失敗');
+          }
+          audioTrState.rawTranscript = trRes.text;
+
+          if (audioTrState.outputMode === 'structured') {
+            setAudioTrProgress(`已由 ${trRes.model} 完成轉錄，正在整理結構化筆記…`, 88);
+            audioTrState.resultNodes = await structureTranscriptToRemNoteNodes(trRes.text);
+          } else {
+            audioTrState.resultNodes = convertRawTranscriptToNodes(trRes.text, audioTrState.fileName);
+          }
+
+          setAudioTrProgress(`✅ 完成！（使用 ${trRes.model} · 共 ${audioTrState.resultNodes.length} 筆大綱）`, 100);
+          renderAudioTrPreview(audioTrState.resultNodes);
+          playTickChime();
+        } catch (e) {
+          setAudioTrProgress(`❌ ${e?.message || '轉錄發生錯誤'}`, 0, true);
+        } finally {
+          audioTrState.busy = false;
+          if ($('trRunBtn')) $('trRunBtn').disabled = !audioTrState.blob;
+        }
+      }
+
+      function insertAudioTrResultIntoNote() {
+        const noteId = audioTrState.noteId || activeNoteDocId || activeLightboxNoteId;
+        const nodesToInsert = audioTrState.resultNodes;
+        if (!noteId || !Array.isArray(nodesToInsert) || !nodesToInsert.length) return;
+        const note = notes.find(n => n.id === noteId);
+        if (!note) return;
+        flushAllOutlinerDomToState(noteId);
+        if (!Array.isArray(note.steps)) note.steps = [];
+
+        const cloned = nodesToInsert.map(n => normalizeStepNode({ ...n, id: generateUniqueStepId('step') }, n.style || 'bullet'));
+        const anchorIdx = wfActiveStepId ? note.steps.findIndex(s => s.id === wfActiveStepId) : -1;
+        if (anchorIdx >= 0) {
+          const anchor = note.steps[anchorIdx];
+          if ((anchor.type || 'text') === 'text' && !String(anchor.text || '').trim()) {
+            note.steps.splice(anchorIdx, 1, ...cloned);
+          } else {
+            note.steps.splice(anchorIdx + 1, 0, ...cloned);
+          }
+        } else {
+          note.steps.push(...cloned);
+        }
+        note.updatedAt = new Date().toISOString();
+        wfActiveStepId = cloned[cloned.length - 1]?.id || null;
+        commitLocalChange({ noteId, skipRender: true });
+        renderLightboxStepsOutliner(noteId, wfActiveStepId ? { stepId: wfActiveStepId, caret: 'end' } : null);
+        showToast(t('audioTrInsertedToast')(cloned.length), 'api');
+        closeAudioTranscribeModal();
+      }
+
+      // Close Slash Menu & Export dropdown on outside click
+      document.addEventListener('click', (ev) => {
+        const slashMenu = $('wfSlashMenu');
+        if (wfSlashState.open && slashMenu && !slashMenu.contains(ev.target) && !ev.target.closest?.('.wf-node-input')) {
+          closeWfSlashMenu();
+        }
+        const expWrap = $('docExportWrap');
+        if (expWrap && expWrap.classList.contains('is-open') && !expWrap.contains(ev.target)) {
+          expWrap.classList.remove('is-open');
+        }
       });
 
       // Boot & Liquid-Mercury Nav Indicator Sync
