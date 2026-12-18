@@ -358,6 +358,29 @@
         transform-origin: 21px 14.5px;
         animation: spin .85s linear infinite;
       }
+      /* Top Floating Sync Progress Capsule (e.g. 同步中（圖片 1/2）… -> 已同步) */
+      .sync-status-pill {
+        position: fixed; top: 14px; left: 50%; z-index: 240;
+        transform: translate(-50%, -18px); opacity: 0; pointer-events: none;
+        display: inline-flex; align-items: center; gap: 7px;
+        padding: 6px 14px; border-radius: 999px;
+        background: rgba(255, 255, 255, .96);
+        backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+        border: 1px solid rgba(15, 23, 42, .1);
+        box-shadow: 0 8px 24px rgba(15, 23, 42, .12);
+        font-size: 12.5px; font-weight: 600; color: #1E293B;
+        transition: opacity .22s ease, transform .26s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .sync-status-pill.is-visible { opacity: 1; transform: translate(-50%, 0); }
+      .sync-status-pill.is-synced { border-color: rgba(16, 185, 129, .28); color: #047857; }
+      .sync-status-pill.is-warn { border-color: rgba(245, 158, 11, .35); color: #B45309; }
+      .sync-status-pill-dot {
+        width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+        background: #3B82F6;
+      }
+      .sync-status-pill.is-syncing .sync-status-pill-dot { animation: cloudSyncPulse 1s ease-in-out infinite; }
+      .sync-status-pill.is-synced .sync-status-pill-dot { background: #10B981; }
+      .sync-status-pill.is-warn .sync-status-pill-dot { background: #F59E0B; }
       @keyframes cloudSyncPulse {
         0%, 100% { transform: scale(1); opacity: 1; }
         50% { transform: scale(1.09); opacity: .78; }
@@ -3486,7 +3509,8 @@
         color: var(--muted); transition: transform .22s ease;
       }
       .custom-select.open .custom-select-chev { transform: rotate(180deg); color: var(--primary); }
-      .custom-select-menu {
+      .custom-select-menu,
+      .model-select-menu {
         position: absolute; top: calc(100% + 6px); right: 0; left: auto; z-index: 60;
         min-width: 100%; width: max-content; max-width: min(360px, 85vw); box-sizing: border-box;
         background: rgba(255, 255, 255, .98); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
@@ -3498,13 +3522,15 @@
         transition: opacity .2s ease, transform .24s cubic-bezier(0.2, 0, 0, 1);
       }
       .custom-select.open .custom-select-menu { opacity: 1; transform: none; pointer-events: auto; }
-      .custom-select-option {
+      .custom-select-option,
+      .model-select-option {
         display: flex; align-items: center; justify-content: space-between; gap: 10px;
         width: 100%; box-sizing: border-box; border: none; background: transparent; text-align: left;
         padding: 9px 12px; border-radius: 10px; font-size: 13px; cursor: pointer;
         color: var(--on-surface); transition: background-color .16s ease;
       }
-      .custom-select-option .custom-select-val {
+      .custom-select-option .custom-select-val,
+      .model-option-name {
         flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
       }
       .custom-select-option:hover { background: var(--surface-dim); }
@@ -3698,11 +3724,18 @@
       .wf-image-thumb {
         display: block;
         max-width: 100%;
-        max-height: 440px;
+        max-height: 240px;
         width: auto; height: auto;
         object-fit: contain;
         cursor: zoom-in;
-        border-radius: 12px 12px 0 0;
+        border-radius: 10px;
+      }
+      .wf-image-sync-badge {
+        position: absolute; bottom: 8px; left: 8px; z-index: 3;
+        padding: 2px 8px; border-radius: 999px;
+        background: rgba(15, 23, 42, .64); color: #F8FAFC;
+        backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+        font-size: 10.5px; font-weight: 600; pointer-events: none;
       }
       .wf-image-del-btn {
         position: absolute; top: 8px; right: 8px; z-index: 3;
@@ -3842,51 +3875,54 @@
       }
       .media-lightbox-close:hover { background: rgba(255, 255, 255, .18); transform: scale(1.06); }
 
-      /* Audio Transcribe Modal */
+      /* Audio Transcribe Independent Canvas Modal */
+      .tr-canvas-tip {
+        padding: 9px 12px; border-radius: 11px; margin-bottom: 12px;
+        background: linear-gradient(135deg, #F0F9FF 0%, #F8FAFC 100%);
+        border: 1px solid #BAE6FD; color: #0369A1;
+        font-size: 12px; line-height: 1.5;
+      }
       .tr-mode-tabs {
-        display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
-        padding: 4px; border-radius: 12px; background: #F1F5F9; margin-bottom: 14px;
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+        padding: 4px; border-radius: 12px; background: #F1F5F9; margin-bottom: 12px;
       }
       .tr-mode-tab {
-        border: none; border-radius: 9px; padding: 8px 10px;
-        background: transparent; color: #475569; font-size: 13px; font-weight: 600;
+        border: none; border-radius: 9px; padding: 8px 8px;
+        background: transparent; color: #475569; font-size: 12.5px; font-weight: 600;
         cursor: pointer; transition: background-color .16s ease, color .16s ease, box-shadow .16s ease;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
       }
       .tr-mode-tab.active {
         background: #FFFFFF; color: #0F172A; box-shadow: 0 1px 4px rgba(15, 23, 42, .08);
       }
       .tr-recorder-panel {
-        padding: 20px 16px; border-radius: 16px;
+        padding: 18px 16px; border-radius: 16px;
         border: 1px solid #E2E8F0; background: #F8FAFC;
-        display: flex; flex-direction: column; align-items: center; gap: 12px;
+        display: flex; flex-direction: column; align-items: center; gap: 10px;
       }
       .tr-rec-timer {
-        font-size: 32px; font-weight: 800; font-variant-numeric: tabular-nums;
+        font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums;
         letter-spacing: .03em; color: #0F172A;
       }
       .tr-rec-timer.is-recording { color: #DC2626; }
       .tr-rec-controls {
         display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center;
       }
+      .tr-paste-area {
+        width: 100%; box-sizing: border-box; min-height: 112px; max-height: 220px;
+        padding: 11px 13px; border-radius: 13px;
+        border: 1px solid #CBD5E1; background: #FFFFFF;
+        font-family: inherit; font-size: 13px; line-height: 1.55; color: #0F172A;
+        resize: vertical; outline: none;
+        transition: border-color .16s ease, box-shadow .16s ease;
+      }
+      .tr-paste-area:focus { border-color: #3B82F6; box-shadow: 0 0 0 3px rgba(59, 130, 246, .12); }
       .tr-file-pill {
-        margin-top: 10px; padding: 10px 12px; border-radius: 12px;
+        margin-top: 10px; padding: 9px 12px; border-radius: 12px;
         background: #EEF4FF; border: 1px solid #BFDBFE;
         display: flex; align-items: center; justify-content: space-between; gap: 8px;
         font-size: 12.5px; color: #1E3A8A; font-weight: 600;
       }
-      .tr-output-radio-group {
-        display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0 12px;
-      }
-      .tr-output-card {
-        border: 1.5px solid #E2E8F0; border-radius: 12px; padding: 10px 12px;
-        background: #FFFFFF; cursor: pointer; text-align: left;
-        transition: border-color .16s ease, background-color .16s ease;
-      }
-      .tr-output-card.selected {
-        border-color: #2563EB; background: #EFF6FF;
-      }
-      .tr-output-card-title { font-size: 13px; font-weight: 700; color: #0F172A; }
-      .tr-output-card-sub { font-size: 11.5px; color: #64748B; margin-top: 2px; line-height: 1.35; }
       .tr-progress-wrap {
         margin-top: 10px; padding: 10px 12px; border-radius: 12px;
         background: #F8FAFC; border: 1px solid #E2E8F0;
@@ -3899,18 +3935,65 @@
         height: 100%; border-radius: 999px; background: linear-gradient(90deg, #3B82F6, #6366F1);
         transition: width .25s ease;
       }
-      .tr-preview-box {
-        margin-top: 12px; padding: 12px; border-radius: 12px;
+      .tr-speaker-bar {
+        display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+        margin-top: 12px; padding: 8px 10px; border-radius: 11px;
         background: #F8FAFC; border: 1px solid #E2E8F0;
-        max-height: 220px; overflow-y: auto;
-        font-size: 13px; line-height: 1.55; color: #1E293B;
       }
-      .tr-preview-node {
-        padding: 2px 0;
+      .tr-speaker-bar-lbl {
+        font-size: 11.5px; font-weight: 700; color: #64748B; margin-right: 2px;
+      }
+      .tr-speaker-chip {
+        display: inline-flex; align-items: center; gap: 5px;
+        padding: 3px 9px; border-radius: 999px; border: 1px solid transparent;
+        font-size: 12px; font-weight: 700; cursor: pointer;
+        transition: transform .14s ease, filter .14s ease;
+      }
+      .tr-speaker-chip:hover { filter: brightness(.95); transform: translateY(-1px); }
+      .tr-speaker-canvas {
+        margin-top: 8px; padding: 10px; border-radius: 14px;
+        background: #FFFFFF; border: 1px solid #E2E8F0;
+        max-height: 290px; overflow-y: auto;
+        display: flex; flex-direction: column; gap: 8px;
+      }
+      .tr-seg-row {
+        padding: 9px 12px; border-radius: 11px;
+        border-left: 3.5px solid #3B82F6;
+        background: #F8FAFC;
+        display: flex; flex-direction: column; gap: 4px;
+      }
+      .tr-seg-head {
+        display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      }
+      .tr-seg-badge {
+        border: none; padding: 2px 9px; border-radius: 999px;
+        font-size: 11.5px; font-weight: 700; cursor: pointer;
+        display: inline-flex; align-items: center; gap: 4px;
+        transition: filter .14s ease;
+      }
+      .tr-seg-badge:hover { filter: brightness(.94); }
+      .tr-seg-rename-input {
+        width: 112px; padding: 2px 7px; border-radius: 8px;
+        border: 1.5px solid #3B82F6; background: #FFFFFF;
+        font-size: 12px; font-weight: 700; color: #0F172A; outline: none;
+      }
+      .tr-seg-time {
+        font-size: 11px; font-weight: 600; color: #64748B;
+        font-variant-numeric: tabular-nums;
+      }
+      .tr-seg-text {
+        font-size: 13px; line-height: 1.58; color: #1E293B;
+        white-space: pre-wrap; word-break: break-word;
+      }
+      .tr-canvas-actions {
+        display: flex; align-items: center; justify-content: flex-end; gap: 8px;
+        flex-wrap: wrap; margin-top: 14px; padding-top: 12px;
+        border-top: 1px solid #E2E8F0;
       }
       @media (max-width: 768px) {
-        .tr-output-radio-group { grid-template-columns: 1fr; }
         .doc-fmt-action-btn .doc-fmt-act-lbl { display: none; }
+        .tr-canvas-actions { justify-content: stretch; }
+        .tr-canvas-actions .btn { flex: 1; justify-content: center; }
       }
       .model-exp-badge {
         display: inline-flex; align-items: center;
@@ -8362,7 +8445,7 @@
     <main id="main-container">
       <div class="prompt-bar" id="promptBar">
         <input type="file" id="promptImageInput" accept="image/*" multiple style="display:none" onchange="handleAttachmentFiles('prompt', this.files); this.value='';">
-        <input type="file" id="promptFileInput" accept=".pdf,.txt,.md,.csv,.json,image/*" multiple style="display:none" onchange="handleAttachmentFiles('prompt', this.files); this.value='';">
+        <input type="file" id="promptFileInput" accept=".pdf,.txt,.md,.csv,.json,image/*,audio/*,.m4a,.mp3,.wav,.ogg,.webm,.aac,.flac" multiple style="display:none" onchange="handleAttachmentFiles('prompt', this.files); this.value='';">
         <div class="prompt-composer-meta">
           <span id="voiceStatusBadge" class="voice-status-badge" aria-live="polite"></span>
           <div id="promptAttachmentStrip" class="attachment-strip"></div>
@@ -8831,20 +8914,31 @@
       </div>
     </div>
 
-    <!-- ================= Audio Transcribe to Notes Modal (gemini-transcribe-1) ================= -->
+    <!-- Floating Sync Progress Status Pill (Integrates Gist + Private Repo Image Upload Progress) -->
+    <div id="syncStatusFloatPill" class="sync-status-pill" role="status" aria-live="polite">
+      <span class="sync-status-pill-dot" aria-hidden="true"></span>
+      <span id="syncStatusFloatText"></span>
+    </div>
+
+    <!-- ================= Audio Transcribe Independent Canvas Modal (gemini-transcribe-1) ================= -->
     <div id="audioTranscribeModal" class="modal-overlay" onclick="if(event.target===this) closeAudioTranscribeModal()">
-      <div class="modal-box" style="max-width:560px;" onclick="event.stopPropagation()">
+      <div class="modal-box" style="max-width:680px;" onclick="event.stopPropagation()">
         <div class="sheet-handle"></div>
         <div class="modal-head">
-          <h2 class="modal-title" id="audioTrModalHeading">🎙 音檔轉筆記</h2>
+          <h2 class="modal-title" id="audioTrModalHeading">🎙 音檔轉錄畫布（Transcribe Canvas）</h2>
           <button class="icon-btn sm" onclick="closeAudioTranscribeModal()">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
           </button>
         </div>
 
+        <div class="tr-canvas-tip" id="trCanvasTipBanner">
+          💡 可直接貼上現有逐字稿整理，或上傳／錄製音檔在此畫布轉錄預覽（原始音檔不佔用 GitHub 空間；超過 15 分鐘錄音若需區分講者建議分段）
+        </div>
+
         <div class="tr-mode-tabs" role="tablist">
           <button type="button" id="trTabUpload" class="tr-mode-tab active" onclick="switchAudioTrSourceTab('upload')">📁 上傳音檔</button>
           <button type="button" id="trTabRecord" class="tr-mode-tab" onclick="switchAudioTrSourceTab('record')">🔴 現場長錄音</button>
+          <button type="button" id="trTabPaste" class="tr-mode-tab" onclick="switchAudioTrSourceTab('paste')">📋 貼上逐字稿</button>
         </div>
 
         <div id="trUploadPane">
@@ -8854,7 +8948,7 @@
               ondragleave="this.classList.remove('dragover');"
               ondrop="event.preventDefault(); this.classList.remove('dragover'); handleAudioTrFileSelect(event.dataTransfer.files[0]);">
             <div id="audioTrDropLabel" style="font-size:13.5px; font-weight:600; color:#334155;">點擊選擇或拖曳音檔至此</div>
-            <div id="audioTrDropSub" style="font-size:12px; color:#64748B; margin-top:4px;">支援 .m4a / .mp3 / .wav / .ogg / .webm（超過 15MB 自動走 Files API 斷點續傳）</div>
+            <div id="audioTrDropSub" style="font-size:12px; color:#64748B; margin-top:4px;">支援 .m4a / .mp3 / .wav / .ogg / .webm（超過 15MB 自動走 Files API 續傳）</div>
           </div>
         </div>
 
@@ -8870,26 +8964,27 @@
           </div>
         </div>
 
-        <div id="trSelectedFileSlot"></div>
+        <div id="trPastePane" style="display:none;">
+          <textarea id="trPasteTextarea" class="tr-paste-area" placeholder="直接貼上會議紀錄、課堂逐字稿（支援 [00:00] Speaker 1: 內容 或一般分段文字）…" oninput="handleAudioTrPasteInput()"></textarea>
+          <div class="row gap8" style="justify-content:flex-end; margin-top:8px;">
+            <button type="button" class="btn btn-tonal sm" id="trLoadPasteBtn" onclick="loadPastedTranscriptToCanvas()">載入至講者畫布</button>
+          </div>
+        </div>
 
-        <div class="tr-output-radio-group" role="radiogroup">
-          <button type="button" id="trOutStructured" class="tr-output-card selected" onclick="selectAudioTrOutputMode('structured')">
-            <div class="tr-output-card-title" id="trOutStructuredTitle">✦ AI 整理成結構化筆記（推薦）</div>
-            <div class="tr-output-card-sub" id="trOutStructuredSub">先轉錄再由主模型整理成多層標題、重點框與大綱樹</div>
-          </button>
-          <button type="button" id="trOutRaw" class="tr-output-card" onclick="selectAudioTrOutputMode('raw')">
-            <div class="tr-output-card-title" id="trOutRawTitle">📝 直接插入逐字稿</div>
-            <div class="tr-output-card-sub" id="trOutRawSub">保留時間戳與段落，直接寫入目前筆記大綱</div>
-          </button>
+        <div id="trSelectedFileSlot"></div>
+        <div class="row gap8" id="trRunBarSlot" style="justify-content:flex-end; margin-top:10px; display:none;">
+          <button type="button" class="btn btn-ask-gemini sm" onclick="runAudioTranscribePipeline()" id="trRunBtn" disabled>✦ 開始轉錄至畫布</button>
         </div>
 
         <div id="trProgressSlot"></div>
+        <div id="trSpeakerBarSlot"></div>
         <div id="trResultPreviewSlot"></div>
 
-        <div class="row gap8" style="justify-content:flex-end; margin-top:14px;">
-          <button type="button" class="btn btn-text" onclick="closeAudioTranscribeModal()" id="trCancelBtn">取消</button>
-          <button type="button" class="btn btn-ask-gemini" onclick="runAudioTranscribePipeline()" id="trRunBtn" disabled>✦ 開始轉錄</button>
-          <button type="button" class="btn btn-filled" onclick="insertAudioTrResultIntoNote()" id="trInsertBtn" style="display:none;">插入到筆記</button>
+        <div class="tr-canvas-actions" id="trCanvasActionsBar">
+          <button type="button" class="btn btn-text sm" onclick="closeAudioTranscribeModal()" id="trCancelBtn" style="margin-right:auto;">取消</button>
+          <button type="button" class="btn btn-outlined sm" onclick="copyAudioTrTranscript()" id="trCopyBtn" style="display:none;">複製逐字稿</button>
+          <button type="button" class="btn btn-tonal sm" onclick="insertAudioTrRawToNote()" id="trInsertRawBtn" style="display:none;">原樣插入筆記</button>
+          <button type="button" class="btn btn-ask-gemini sm" onclick="organizeAndInsertAudioTrToNote()" id="trAiOrganizeBtn" style="display:none;">✦ AI 整理成樹狀大綱再插入</button>
         </div>
       </div>
     </div>
@@ -8956,7 +9051,7 @@
       <button type="button" id="chatScrollBottomBtn" class="chat-scroll-bottom-btn" onclick="scrollChatToBottom(true)" title="捲至最新訊息" aria-label="Scroll to latest message">↓</button>
       <div class="chat-foot">
         <input type="file" id="chatImageInput" accept="image/*" multiple style="display:none" onchange="handleAttachmentFiles('chat', this.files); this.value='';">
-        <input type="file" id="chatFileInput" accept=".pdf,.txt,.md,.csv,.json,image/*" multiple style="display:none" onchange="handleAttachmentFiles('chat', this.files); this.value='';">
+        <input type="file" id="chatFileInput" accept=".pdf,.txt,.md,.csv,.json,image/*,audio/*,.m4a,.mp3,.wav,.ogg,.webm,.aac,.flac" multiple style="display:none" onchange="handleAttachmentFiles('chat', this.files); this.value='';">
         <div class="chat-composer-meta">
           <span id="chatVoiceBadge" class="voice-status-badge" aria-live="polite"></span>
           <div id="chatAttachmentStrip" class="attachment-strip"></div>
@@ -8980,7 +9075,10 @@
                 <span>🖼️</span><span data-i18n="attachImage">圖片 / 拍照</span>
               </button>
               <button type="button" class="attach-menu-item" onclick="closeAllAttachMenus(); $('chatFileInput').click();">
-                <span>📄</span><span data-i18n="attachFile">文件 / PDF / 雲端檔案</span>
+                <span>📄</span><span data-i18n="attachFile">文件 / PDF / 音檔</span>
+              </button>
+              <button type="button" class="attach-menu-item" onclick="closeAllAttachMenus(); openAudioTranscribeModal(activeNoteDocId || activeLightboxNoteId || null);">
+                <span>🎙️</span><span>音檔轉錄畫布（Transcribe）</span>
               </button>
             </div>
           </div>
@@ -9130,9 +9228,17 @@
           liveFallbackNote: '連續免持語音模式',
           testingProgress: (done, total) => `正在測試 ${done}/${total}…`,
           syncTitle: 'GitHub Gist 跨裝置自動同步',
-          syncTokenLabel: 'GitHub Personal Access Token（僅需 gist 權限）',
+          syncTokenLabel: 'GitHub Personal Access Token（需 gist 權限；同步圖片需加勾 repo）',
           syncTokenLink: '前往 GitHub 一鍵領取安全 Token',
-          syncTokenNote: '僅勾選 gist 權限；各人使用自己的 GitHub 帳號，資料完全私密隔離。',
+          syncTokenNote: '純文字筆記走私密 Gist；若要跨裝置同步圖片，請同時勾選 repo 權限並於下方填入私人儲存庫名稱。',
+          syncMediaRepoLabel: '圖片同步儲存庫（Private Repo，選填）',
+          syncMediaRepoPh: '你的帳號/mindnote-media',
+          syncMediaRepoNote: '選填：填入私人儲存庫名稱即可跨裝置同步筆記圖片；直接沿用上方同一組 GitHub Token（需勾選 gist 與 repo 權限）。',
+          advMediaTokenTitle: '圖片 Repo 專用 Token（選填）',
+          advMediaTokenNote: '留白將直接沿用上方主 GitHub Token；若想將圖片儲存庫權限獨立隔離，可在此單獨填入專用 Token。',
+          syncImgProgress: (i, total) => `同步中（圖片 ${i}/${total}）…`,
+          syncDonePill: '已同步',
+          syncImgPartialPill: (failed) => `文字已同步（${failed} 張圖片待下次補傳）`,
           syncGistIdLabel: '已綁定私密 Gist ID',
           syncUnbound: '尚未建立（首次同步將自動建立）',
           syncUnbind: '解除綁定',
@@ -9194,7 +9300,7 @@
           docExportMdToast: '✅ 已下載 Markdown 檔案',
           docExportCopyToast: '✅ 已複製純文字大綱到剪貼簿',
           imgCaptionPh: '新增圖片說明…',
-          imgMissingNotice: '🖼 此圖片僅儲存在原裝置本地（不佔用雲端同步空間）',
+          imgMissingNotice: '🖼 此圖片僅存於原裝置本地（設定 Private Repo 後即可跨裝置同步）',
           imgReuploadBtn: '在此裝置補傳',
           imgSavedToast: (kb) => `🖼 已壓縮並儲存至本地圖片庫（${kb} KB）`,
           slashMenuHead: '插入區塊 / 格式',
@@ -9206,15 +9312,20 @@
           slashCalloutDesc: '柔光提示區塊，點擊圖示可切換藍／琥珀配色',
           slashCheckboxTitle: '待辦核取方塊',
           slashCheckboxDesc: '建立可勾選的待辦任務項目',
-          slashImageTitle: '本地圖片',
-          slashImageDesc: '挑選圖片自動壓縮並存入本機 IndexedDB',
+          slashImageTitle: '插入圖片 (/img)',
+          slashImageDesc: '自動壓縮並存入本機，設定 Private Repo 可跨裝置同步',
           slashDividerTitle: '分隔線',
           slashDividerDesc: '插入極簡水平分隔線',
-          slashAudioTitle: '音檔轉筆記（Transcribe）',
-          slashAudioDesc: '上傳音檔或現場長錄音，自動整理成大綱',
-          audioTrTitle: '🎙 音檔轉筆記',
+          slashAudioTitle: '音檔轉錄畫布（Transcribe）',
+          slashAudioDesc: '上傳音檔、現場長錄音或貼上逐字稿整理成大綱',
+          audioTrTitle: '🎙 音檔轉錄畫布（Transcribe Canvas）',
+          audioTrTip: '💡 可直接貼上現有逐字稿整理，或上傳／錄製音檔在此畫布轉錄預覽（原始音檔不佔用 GitHub 空間；超過 15 分鐘錄音若需區分講者建議分段）',
           audioTrTabUpload: '📁 上傳音檔',
           audioTrTabRecord: '🔴 現場長錄音',
+          audioTrTabPaste: '📋 貼上逐字稿',
+          audioTrCopyBtn: '複製逐字稿',
+          audioTrInsertRawBtn: '原樣插入筆記',
+          audioTrAiOrganizeBtn: '✦ AI 整理成樹狀大綱再插入',
           audioTrDropLabel: '點擊選擇或拖曳音檔至此',
           audioTrDropSub: '支援 .m4a / .mp3 / .wav / .ogg / .webm（超過 15MB 自動走 Files API 上傳）',
           audioTrRecHintIdle: '點擊下方開始課堂或會議長錄音',
@@ -9606,9 +9717,17 @@
           liveFallbackNote: '连续免提语音模式',
           testingProgress: (done, total) => `正在测试 ${done}/${total}…`,
           syncTitle: 'GitHub Gist 跨设备自动同步',
-          syncTokenLabel: 'GitHub Personal Access Token（仅需 gist 权限）',
+          syncTokenLabel: 'GitHub Personal Access Token（需 gist 权限；同步图片需加勾 repo）',
           syncTokenLink: '前往 GitHub 一键领取安全 Token',
-          syncTokenNote: '仅勾选 gist 权限；每人使用自己的 GitHub 账号，数据完全私密隔离。',
+          syncTokenNote: '纯文本笔记走私密 Gist；若要跨设备同步图片，请同时勾选 repo 权限并于下方填入私人仓库名称。',
+          syncMediaRepoLabel: '图片同步仓库（Private Repo，选填）',
+          syncMediaRepoPh: '你的账号/mindnote-media',
+          syncMediaRepoNote: '选填：填入私人仓库名称即可跨设备同步笔记图片；直接沿用上方同一组 GitHub Token（需勾选 gist 与 repo 权限）。',
+          advMediaTokenTitle: '图片 Repo 专用 Token（选填）',
+          advMediaTokenNote: '留白将直接沿用上方主 GitHub Token；若想将图片仓库权限独立隔离，可在此单独填入专用 Token。',
+          syncImgProgress: (i, total) => `同步中（图片 ${i}/${total}）…`,
+          syncDonePill: '已同步',
+          syncImgPartialPill: (failed) => `文字已同步（${failed} 张图片待下次补传）`,
           syncGistIdLabel: '已绑定私密 Gist ID',
           syncUnbound: '尚未创建（首次同步将自动创建）',
           syncUnbind: '解除绑定',
@@ -9670,7 +9789,7 @@
           docExportMdToast: '✅ 已下载 Markdown 文件',
           docExportCopyToast: '✅ 已复制纯文本大纲到剪贴板',
           imgCaptionPh: '添加图片说明…',
-          imgMissingNotice: '🖼 此图片仅保存在原设备本地（不占用云端同步空间）',
+          imgMissingNotice: '🖼 此图片仅存于原设备本地（设置 Private Repo 后即可跨设备同步）',
           imgReuploadBtn: '在此设备补传',
           imgSavedToast: (kb) => `🖼 已压缩并保存至本地图片库（${kb} KB）`,
           slashMenuHead: '插入区块 / 格式',
@@ -9682,15 +9801,20 @@
           slashCalloutDesc: '柔光提示区块，点击图标可切换蓝／琥珀配色',
           slashCheckboxTitle: '待办复选框',
           slashCheckboxDesc: '创建可勾选的待办任务项目',
-          slashImageTitle: '本地图片',
-          slashImageDesc: '选择图片自动压缩并存入本地 IndexedDB',
+          slashImageTitle: '插入图片 (/img)',
+          slashImageDesc: '自动压缩并存入本地，设置 Private Repo 可跨设备同步',
           slashDividerTitle: '分隔线',
           slashDividerDesc: '插入极简水平分隔线',
-          slashAudioTitle: '音频转笔记（Transcribe）',
-          slashAudioDesc: '上传音频或现场长录音，自动整理成大纲',
-          audioTrTitle: '🎙 音频转笔记',
+          slashAudioTitle: '音频转录画布（Transcribe）',
+          slashAudioDesc: '上传音频、现场长录音或粘贴逐字稿整理成大纲',
+          audioTrTitle: '🎙 音频转录画布（Transcribe Canvas）',
+          audioTrTip: '💡 可直接粘贴现有逐字稿整理，或上传／录制音频在此画布转录预览（原始音频不占用 GitHub 空间；超过 15 分钟录音若需区分讲者建议分段）',
           audioTrTabUpload: '📁 上传音频',
           audioTrTabRecord: '🔴 现场长录音',
+          audioTrTabPaste: '📋 粘贴逐字稿',
+          audioTrCopyBtn: '复制逐字稿',
+          audioTrInsertRawBtn: '原样插入笔记',
+          audioTrAiOrganizeBtn: '✦ AI 整理成树状大纲再插入',
           audioTrDropLabel: '点击选择或拖拽音频至此',
           audioTrDropSub: '支持 .m4a / .mp3 / .wav / .ogg / .webm（超过 15MB 自动走 Files API 上传）',
           audioTrRecHintIdle: '点击下方开始课堂或会议长录音',
@@ -10082,9 +10206,17 @@
           liveFallbackNote: 'Continuous Hands-Free Mode',
           testingProgress: (done, total) => `Testing ${done}/${total}…`,
           syncTitle: 'GitHub Gist Cross-Device Sync',
-          syncTokenLabel: 'GitHub Personal Access Token (gist scope only)',
+          syncTokenLabel: 'GitHub Personal Access Token (gist scope; add repo for image sync)',
           syncTokenLink: 'Create secure GitHub Token',
-          syncTokenNote: 'Only check the gist scope. Each user uses their own GitHub account so data stays completely private.',
+          syncTokenNote: 'Text notes sync via Private Gist; check repo scope and set a Private Repo below to sync note images across devices.',
+          syncMediaRepoLabel: 'Image Sync Repo (Private Repo, Optional)',
+          syncMediaRepoPh: 'your-username/mindnote-media',
+          syncMediaRepoNote: 'Optional: enter a private repo to sync note images across devices; reuses the GitHub Token above (requires gist + repo scopes).',
+          advMediaTokenTitle: 'Dedicated Media Repo Token (Optional)',
+          advMediaTokenNote: 'Leave blank to reuse the main GitHub Token above, or enter a separate repo-scoped token.',
+          syncImgProgress: (i, total) => `Syncing (Image ${i}/${total})…`,
+          syncDonePill: 'Synced',
+          syncImgPartialPill: (failed) => `Notes synced (${failed} images pending retry)`,
           syncGistIdLabel: 'Bound Private Gist ID',
           syncUnbound: 'Not created yet (auto-created on first sync)',
           syncUnbind: 'Unbind',
@@ -10146,7 +10278,7 @@
           docExportMdToast: '✅ Downloaded Markdown file',
           docExportCopyToast: '✅ Copied plain outline to clipboard',
           imgCaptionPh: 'Add image caption…',
-          imgMissingNotice: '🖼 This image is stored locally on the original device only (excluded from cloud sync)',
+          imgMissingNotice: '🖼 Image stored locally on original device (configure a Private Repo to sync across devices)',
           imgReuploadBtn: 'Upload on this device',
           imgSavedToast: (kb) => `🖼 Compressed & saved locally (${kb} KB)`,
           slashMenuHead: 'Insert Block / Format',
@@ -10158,15 +10290,20 @@
           slashCalloutDesc: 'Soft highlight box; click icon to switch blue/amber',
           slashCheckboxTitle: 'To-do Checkbox',
           slashCheckboxDesc: 'Create a checkable task item',
-          slashImageTitle: 'Local Image',
-          slashImageDesc: 'Pick an image, auto-compressed into IndexedDB',
+          slashImageTitle: 'Insert Image (/img)',
+          slashImageDesc: 'Auto-compressed locally; syncs via Private Repo if set',
           slashDividerTitle: 'Divider',
           slashDividerDesc: 'Insert a minimal horizontal divider',
-          slashAudioTitle: 'Audio to Notes (Transcribe)',
-          slashAudioDesc: 'Upload audio or record live, turn into notes',
-          audioTrTitle: '🎙 Audio to Notes',
+          slashAudioTitle: 'Transcribe Canvas',
+          slashAudioDesc: 'Upload audio, record live, or paste transcript into notes',
+          audioTrTitle: '🎙 Transcribe Canvas',
+          audioTrTip: '💡 Paste an existing transcript directly, or upload/record audio to preview here (raw audio never uses GitHub space; split recordings over 15 min for best speaker diarization).',
           audioTrTabUpload: '📁 Upload Audio',
-          audioTrTabRecord: '🔴 Live Long Recording',
+          audioTrTabRecord: '🔴 Live Recording',
+          audioTrTabPaste: '📋 Paste Transcript',
+          audioTrCopyBtn: 'Copy Transcript',
+          audioTrInsertRawBtn: 'Insert As-Is',
+          audioTrAiOrganizeBtn: '✦ AI Tree Outline & Insert',
           audioTrDropLabel: 'Click to pick or drop an audio file here',
           audioTrDropSub: 'Supports .m4a / .mp3 / .wav / .ogg / .webm (>15MB uses Files API resumable upload)',
           audioTrRecHintIdle: 'Click below to start a lecture or meeting recording',
@@ -10877,6 +11014,7 @@
           const cleanMediaId = String(s?.mediaId || '').replace(/[^a-zA-Z0-9_-]/g, '').trim();
           out.mediaId = cleanMediaId || `img_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
           out.caption = String(s?.caption ?? s?.text ?? '');
+          out.synced = Boolean(s?.synced);
           // Never allow base64 payloads inside synced step objects
           out.text = '';
           out.html = '';
@@ -11023,6 +11161,33 @@
         }
       }
 
+      async function saveRawMediaBlob(mediaId, blob) {
+        if (!mediaId || !blob) return null;
+        const id = String(mediaId).replace(/[^a-zA-Z0-9_-]/g, '');
+        if (!id) return null;
+        const record = {
+          id,
+          blob,
+          size: Number(blob.size) || 0,
+          mimeType: blob.type || 'image/webp',
+          createdAt: Date.now()
+        };
+        const db = await openMediaDb();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(MEDIA_STORE_NAME, 'readwrite');
+          tx.objectStore(MEDIA_STORE_NAME).put(record);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error || new Error('IndexedDB write failed'));
+        });
+        if (mediaObjectUrlCache.has(id)) {
+          try { URL.revokeObjectURL(mediaObjectUrlCache.get(id)); } catch (e) {}
+          mediaObjectUrlCache.delete(id);
+        }
+        const url = URL.createObjectURL(blob);
+        mediaObjectUrlCache.set(id, url);
+        return url;
+      }
+
       async function getMediaObjectUrl(mediaId) {
         if (!mediaId) return '';
         if (mediaObjectUrlCache.has(mediaId)) return mediaObjectUrlCache.get(mediaId);
@@ -11031,6 +11196,98 @@
         const url = URL.createObjectURL(rec.blob);
         mediaObjectUrlCache.set(mediaId, url);
         return url;
+      }
+
+      // Upload compressed image Blob to user's GitHub Private Repo (dual-channel media sync)
+      async function uploadImageToRepo(mediaId, blob, repo, token) {
+        if (!mediaId || !blob || !repo || !token) throw new Error('Missing repo upload parameters');
+        const cleanId = String(mediaId).replace(/[^a-zA-Z0-9_-]/g, '');
+        const base64 = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onloadend = () => {
+            const res = String(reader.result || '');
+            const idx = res.indexOf(',');
+            resolve(idx >= 0 ? res.slice(idx + 1) : res);
+          };
+          reader.onerror = () => reject(reader.error || new Error('FileReader failed'));
+          reader.readAsDataURL(blob);
+        });
+        const repoPath = encodeURI(repo);
+        const url = `https://api.github.com/repos/${repoPath}/contents/images/${encodeURIComponent(cleanId)}.webp`;
+        const doPut = async (sha = null) => {
+          const body = { message: `Add ${cleanId}`, content: base64 };
+          if (sha) body.sha = sha;
+          return fetch(url, {
+            method: 'PUT',
+            headers: {
+              'Authorization': `Bearer ${token}`,
+              'Accept': 'application/vnd.github+json',
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(body)
+          });
+        };
+        let res = await doPut();
+        if (res.status === 422) {
+          // File already exists on remote; fetch current SHA to update cleanly
+          const headRes = await fetch(url, {
+            headers: {
+              'Authorization': `Bearer ${token}`,
+              'Accept': 'application/vnd.github+json'
+            }
+          });
+          if (headRes.ok) {
+            const meta = await headRes.json().catch(() => null);
+            if (meta?.sha) {
+              res = await doPut(meta.sha);
+            } else {
+              return true;
+            }
+          }
+        }
+        if (!res.ok) throw new Error(`Repo upload failed: HTTP ${res.status}`);
+        return true;
+      }
+
+      const mediaRemoteFetchInFlight = new Map();
+
+      // Cross-device image resolution: Local IndexedDB first -> GitHub Private Repo raw Blob -> cache back to IDB
+      async function resolveNoteImageUrl(mediaId, repoOverride = null, tokenOverride = null) {
+        if (!mediaId) return null;
+        const localUrl = await getMediaObjectUrl(mediaId);
+        if (localUrl) return localUrl;
+
+        const repo = repoOverride !== null ? sanitizeGhRepo(repoOverride) : getGhMediaRepo();
+        const token = tokenOverride !== null ? sanitizeGhToken(tokenOverride) : getEffectiveMediaToken();
+        if (!repo || !token || (typeof navigator !== 'undefined' && navigator.onLine === false)) return null;
+
+        const cleanId = String(mediaId).replace(/[^a-zA-Z0-9_-]/g, '');
+        if (!cleanId) return null;
+        if (mediaRemoteFetchInFlight.has(cleanId)) {
+          return mediaRemoteFetchInFlight.get(cleanId);
+        }
+
+        const promise = (async () => {
+          try {
+            const url = `https://api.github.com/repos/${encodeURI(repo)}/contents/images/${encodeURIComponent(cleanId)}.webp`;
+            const res = await fetch(url, {
+              headers: {
+                'Authorization': `Bearer ${token}`,
+                'Accept': 'application/vnd.github.raw+json'
+              }
+            });
+            if (!res.ok) return null;
+            const blob = await res.blob();
+            if (!blob || !blob.size) return null;
+            return await saveRawMediaBlob(cleanId, blob);
+          } catch (e) {
+            return null;
+          } finally {
+            mediaRemoteFetchInFlight.delete(cleanId);
+          }
+        })();
+        mediaRemoteFetchInFlight.set(cleanId, promise);
+        return promise;
       }
 
       async function deleteMediaImage(mediaId) {
@@ -11105,7 +11362,7 @@
       }
 
       async function openMediaLightbox(mediaId, caption = '') {
-        const url = await getMediaObjectUrl(mediaId);
+        const url = await resolveNoteImageUrl(mediaId);
         if (!url) return;
         const img = $('mediaLightboxImg');
         const cap = $('mediaLightboxCaption');
@@ -11771,6 +12028,8 @@
       const GH_SYNC_FILE = 'mindnote_sync.json';
       const GH_TOKEN_KEY = 'mindnote_gh_token';
       const GH_GIST_ID_KEY = 'mindnote_gh_gist_id';
+      const GH_MEDIA_REPO_KEY = 'mindnote_gh_media_repo';
+      const GH_MEDIA_TOKEN_KEY = 'mindnote_gh_media_token';
       const GH_AUTO_SYNC_KEY = 'mindnote_gh_auto_sync';
       const GH_LAST_SYNC_KEY = 'mindnote_gh_last_sync';
       const DELETED_IDS_KEY = 'mindnote_deleted_ids';
@@ -11781,6 +12040,7 @@
       let ghSyncInFlight = false;
       let ghAutoSyncTimer = null;
       let ghDashAnimTimer = null;
+      let ghSyncPillTimer = null;
       let ghSyncLastError = '';
       let lastAutoPullAt = 0;
       let ghSyncDeferredAfterEdit = false;
@@ -11797,10 +12057,81 @@
       }
 
       const sanitizeGhToken = k => String(k || '').trim().replace(/\s+/g, '');
+      function sanitizeGhRepo(raw) {
+        let s = String(raw || '').trim();
+        s = s.replace(/^https?:\/\/github\.com\//i, '').replace(/\.git$/i, '').replace(/^\/+|\/+$/g, '');
+        const parts = s.split('/').filter(Boolean);
+        if (parts.length < 2) return '';
+        const owner = parts[0].replace(/[^a-zA-Z0-9._-]/g, '');
+        const repo = parts[1].replace(/[^a-zA-Z0-9._-]/g, '');
+        return (owner && repo) ? `${owner}/${repo}` : '';
+      }
       const getGhToken = () => sanitizeGhToken(localStorage.getItem(GH_TOKEN_KEY));
       const getGhGistId = () => String(localStorage.getItem(GH_GIST_ID_KEY) || '').trim();
+      const getGhMediaRepo = () => sanitizeGhRepo(localStorage.getItem(GH_MEDIA_REPO_KEY));
+      const getGhMediaToken = () => sanitizeGhToken(localStorage.getItem(GH_MEDIA_TOKEN_KEY));
+      const getEffectiveMediaToken = () => getGhMediaToken() || getGhToken();
       const isGhAutoSyncEnabled = () => localStorage.getItem(GH_AUTO_SYNC_KEY) !== '0';
       const getGhLastSyncIso = () => String(localStorage.getItem(GH_LAST_SYNC_KEY) || '').trim();
+
+      function showSyncFloatPill(text, mode = 'syncing', autoHideMs = 0) {
+        const pill = $('syncStatusFloatPill');
+        const label = $('syncStatusFloatText');
+        if (!pill || !label) return;
+        clearTimeout(ghSyncPillTimer);
+        ghSyncPillTimer = null;
+        if (!text) {
+          pill.classList.remove('is-visible', 'is-syncing', 'is-synced', 'is-warn');
+          return;
+        }
+        label.textContent = text;
+        pill.classList.remove('is-syncing', 'is-synced', 'is-warn');
+        pill.classList.add('is-visible', 'is-' + mode);
+        if (autoHideMs > 0) {
+          ghSyncPillTimer = setTimeout(() => {
+            ghSyncPillTimer = null;
+            pill.classList.remove('is-visible');
+          }, autoHideMs);
+        }
+      }
+
+      async function syncPendingImagesToRepo(noteList) {
+        const repo = getGhMediaRepo();
+        const mediaToken = getEffectiveMediaToken();
+        if (!repo || !mediaToken || !Array.isArray(noteList)) {
+          return { uploaded: 0, failed: 0, total: 0 };
+        }
+        const pending = [];
+        for (const n of noteList) {
+          if (!n || n.isOptimistic || !Array.isArray(n.steps)) continue;
+          for (const s of n.steps) {
+            if (s && s.type === 'image' && s.mediaId && !s.synced) {
+              const rec = await getMediaImage(s.mediaId);
+              if (rec && rec.blob) {
+                pending.push({ note: n, step: s, blob: rec.blob });
+              }
+            }
+          }
+        }
+        if (!pending.length) return { uploaded: 0, failed: 0, total: 0 };
+
+        let uploaded = 0;
+        let failed = 0;
+        for (let i = 0; i < pending.length; i++) {
+          const item = pending[i];
+          showSyncFloatPill(t('syncImgProgress')(i + 1, pending.length), 'syncing');
+          try {
+            await uploadImageToRepo(item.step.mediaId, item.blob, repo, mediaToken);
+            item.step.synced = true;
+            item.note.updatedAt = new Date().toISOString();
+            uploaded++;
+          } catch (e) {
+            item.step.synced = false;
+            failed++;
+          }
+        }
+        return { uploaded, failed, total: pending.length };
+      }
 
       function loadDeletedIds(nowMs = Date.now()) {
         try {
@@ -12180,6 +12511,7 @@
 
           // 3. First-time creation of private Gist
           if (!gistObj) {
+            const imgRes = await syncPendingImagesToRepo(localReal);
             const initialPayload = {
               version: 4,
               updatedAt: new Date().toISOString(),
@@ -12205,9 +12537,17 @@
             }
             const created = await createRes.json();
             if (created?.id) localStorage.setItem(GH_GIST_ID_KEY, created.id);
+            if (imgRes.uploaded > 0) {
+              const optimistic = notes.filter(n => n && n.isOptimistic);
+              notes = [...optimistic, ...localReal];
+              commitLocalChange({ triggerSync: false });
+            }
             localStorage.setItem(GH_LAST_SYNC_KEY, new Date().toISOString());
             ghSyncStatus = 'synced';
             syncSucceeded = true;
+            if (imgRes.total > 0) {
+              showSyncFloatPill(imgRes.failed > 0 ? t('syncImgPartialPill')(imgRes.failed) : t('syncDonePill'), imgRes.failed > 0 ? 'warn' : 'synced', 2600);
+            }
             if (manual) playTickChime();
             return { ok: true, created: true };
           }
@@ -12247,6 +12587,9 @@
           const mergedTt = mergeTimetableConfigs(localTt, remoteTt);
           const mergedBus = mergeBusSystemsList(localBus, remoteBus);
 
+          // 5.5 Dual-channel media sync: upload any unsynced local images to Private Repo
+          const imgSyncRes = await syncPendingImagesToRepo(merged.notes);
+
           const localSig = buildSyncSignature(localReal, localDel, localCourses, localTt, localBus);
           const remoteSig = buildSyncSignature(remoteNotes, remoteDeleted, remoteCourses, remoteTt, remoteBus);
           const mergedSig = buildSyncSignature(merged.notes, merged.deletedIds, mergedCourses, mergedTt, mergedBus);
@@ -12256,6 +12599,7 @@
           if (!manual && isOutlinerEditingActive()) {
             ghSyncDeferredAfterEdit = true;
             ghSyncStatus = getGhLastSyncIso() ? 'synced' : 'unconfigured';
+            if (imgSyncRes.total > 0) showSyncFloatPill('', 'syncing');
             return { ok: false, reason: 'editing_locked' };
           }
 
@@ -12302,11 +12646,24 @@
           lastAutoPullAt = Date.now();
           ghSyncStatus = 'synced';
           syncSucceeded = true;
+          if (imgSyncRes.total > 0) {
+            showSyncFloatPill(
+              imgSyncRes.failed > 0 ? t('syncImgPartialPill')(imgSyncRes.failed) : t('syncDonePill'),
+              imgSyncRes.failed > 0 ? 'warn' : 'synced',
+              2600
+            );
+          } else if (manual) {
+            showSyncFloatPill(t('syncDonePill'), 'synced', 1800);
+          }
+          if (activeNoteDocId && typeof hydrateOutlinerImages === 'function') {
+            hydrateOutlinerImages(activeNoteDocId);
+          }
           if (manual) playTickChime();
           return { ok: true };
         } catch (err) {
           ghSyncStatus = 'offline';
           ghSyncLastError = err?.message || 'Sync error';
+          showSyncFloatPill('', 'syncing');
           return { ok: false, error: ghSyncLastError };
         } finally {
           ghSyncInFlight = false;
@@ -12326,10 +12683,35 @@
           localStorage.removeItem(GH_TOKEN_KEY);
           ghSyncStatus = 'unconfigured';
         }
+        if ($('mnCfgMediaRepo')) {
+          const repoVal = sanitizeGhRepo($('mnCfgMediaRepo').value);
+          if (repoVal) localStorage.setItem(GH_MEDIA_REPO_KEY, repoVal);
+          else localStorage.removeItem(GH_MEDIA_REPO_KEY);
+        }
         ghSyncLastError = '';
         updateSyncCloudButtons();
         renderCurrentView();
         if (val) syncWithGitHubGist({ manual: true });
+      }
+
+      function saveGitHubMediaToken() {
+        const el = $('mnCfgFieldD');
+        if (!el) return;
+        const val = sanitizeGhToken(el.value);
+        if (val) {
+          localStorage.setItem(GH_MEDIA_TOKEN_KEY, val);
+          showToast('✅ 已儲存圖片 Repo 專用 Token', 'api');
+        } else {
+          localStorage.removeItem(GH_MEDIA_TOKEN_KEY);
+          showToast('已清除專用 Token（改為沿用主 GitHub Token）', 'api');
+        }
+        renderCurrentView();
+      }
+
+      function clearGitHubMediaToken() {
+        localStorage.removeItem(GH_MEDIA_TOKEN_KEY);
+        showToast('已清除專用 Token（改為沿用主 GitHub Token）', 'api');
+        renderCurrentView();
       }
 
       function toggleGhAutoSync(checked) {
@@ -12809,10 +13191,17 @@
         const files = Array.from(fileList || []);
         if (!files.length) return;
         const list = pendingAttachments[scope] || (pendingAttachments[scope] = []);
+        let openedAudioCanvas = false;
         for (const file of files) {
-          if (list.length >= 6) break;
           const mime = (file.type || '').toLowerCase();
           const ext = (file.name.split('.').pop() || '').toLowerCase();
+          const isAudio = mime.startsWith('audio/') || ['m4a', 'mp3', 'wav', 'ogg', 'webm', 'aac', 'flac', 'mp4'].includes(ext) && !mime.startsWith('video/');
+          if (isAudio && !openedAudioCanvas) {
+            openedAudioCanvas = true;
+            openAudioTranscribeModal(activeNoteDocId || activeLightboxNoteId || null, file);
+            continue;
+          }
+          if (list.length >= 6) break;
           const isImage = mime.startsWith('image/') || ['png', 'jpg', 'jpeg', 'webp', 'gif', 'heic'].includes(ext);
           const isPdf = mime === 'application/pdf' || ext === 'pdf';
           const isText = mime.startsWith('text/') || ['txt', 'md', 'csv', 'json'].includes(ext);
@@ -22927,6 +23316,8 @@
 
         const ghToken = getGhToken();
         const ghGistId = getGhGistId();
+        const ghMediaRepo = getGhMediaRepo();
+        const ghMediaToken = getGhMediaToken();
         const ghAuto = isGhAutoSyncEnabled();
         const ghLastSync = formatSyncTimeDisplay(getGhLastSyncIso());
         const ghStatus = getEffectiveCloudStatus();
@@ -23229,6 +23620,28 @@
                       </div>
                     </div>
 
+                    <!-- Optional Dedicated Token for Media Private Repo -->
+                    <div class="settings-adv-media-box">
+                      <div class="api-key-hero-head" style="margin-bottom:6px;">
+                        <div class="api-key-hero-title" style="font-size:13px;">
+                          <span class="api-key-hero-icon" aria-hidden="true">🔑</span>
+                          <span>${esc(t('advMediaTokenTitle'))}</span>
+                        </div>
+                        ${ghMediaToken ? `<span class="api-key-status-badge ok">${esc(t('apiKeyConfigured'))}</span>` : ''}
+                      </div>
+                      <div class="secret-input-wrap" style="margin-bottom:8px;">
+                        <input type="${getSecretInputType('mnCfgFieldD')}" id="mnCfgFieldD" name="mn_cfg_d" value="${esc(ghMediaToken)}" class="modal-input ${getSecretMaskedClass('mnCfgFieldD')}" placeholder="ghp_… / github_pat_…"
+                              autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false"
+                              data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
+                        ${renderSecretToggleBtnHtml('mnCfgFieldD')}
+                      </div>
+                      <p class="hint" style="margin:0 0 8px; font-size:12px; line-height:1.5;">${esc(t('advMediaTokenNote'))}</p>
+                      <div class="row gap8 wrap" style="align-items:center;">
+                        <button type="button" class="btn btn-tonal sm" onclick="saveGitHubMediaToken()">${esc(t('saveSettings'))}</button>
+                        ${ghMediaToken ? `<button type="button" class="btn btn-danger-text sm" onclick="clearGitHubMediaToken()">${esc(t('clearKey'))}</button>` : ''}
+                      </div>
+                    </div>
+
                     <!-- Local IndexedDB Image Storage Manager -->
                     <div class="settings-adv-media-box">
                       <div class="row gap8 wrap" style="justify-content:space-between; align-items:center;">
@@ -23261,10 +23674,16 @@
               ${renderSecretToggleBtnHtml('mnCfgFieldB')}
             </div>
 
-            <a class="sync-link-chip" href="https://github.com/settings/tokens/new?scopes=gist&description=MindNote_Sync" target="_blank" rel="noopener noreferrer">
+            <a class="sync-link-chip" href="https://github.com/settings/tokens/new?scopes=gist,repo&description=MindNote_Sync" target="_blank" rel="noopener noreferrer">
               <span>↗</span><span>${esc(t('syncTokenLink'))}</span>
             </a>
             <p class="hint" style="margin-bottom:12px; line-height:1.5;">${esc(t('syncTokenNote'))}</p>
+
+            <label class="field-label" for="mnCfgMediaRepo">${esc(t('syncMediaRepoLabel'))}</label>
+            <input type="text" id="mnCfgMediaRepo" name="mn_cfg_media_repo" value="${esc(ghMediaRepo)}" class="modal-input" style="margin-bottom:6px;"
+                  placeholder="${esc(t('syncMediaRepoPh'))}"
+                  autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+            <p class="hint" style="margin-bottom:12px; line-height:1.5;">${esc(t('syncMediaRepoNote'))}</p>
 
             <div class="sync-meta-box">
               <div class="sync-meta-line">
@@ -23332,7 +23751,7 @@
         renderCurrentView();
       }
 
-      const secretFieldVisible = { mnCfgFieldA: false, mnCfgFieldB: false, mnCfgFieldC: false };
+      const secretFieldVisible = { mnCfgFieldA: false, mnCfgFieldB: false, mnCfgFieldC: false, mnCfgFieldD: false };
       const SECRET_EYE_OPEN_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>`;
       const SECRET_EYE_OFF_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg>`;
 
@@ -24885,6 +25304,10 @@
         if (!selPack) return false;
         const { note } = selPack;
         const firstIdx = note.steps.findIndex(s => selectedStepIds.has(s.id));
+        const removedSteps = note.steps.filter(s => selectedStepIds.has(s.id));
+        removedSteps.forEach(s => {
+          if (s && s.type === 'image' && s.mediaId) deleteMediaImage(s.mediaId);
+        });
         note.steps = note.steps.filter(s => !selectedStepIds.has(s.id));
         selectedStepIds.clear();
         selectionAnchorId = null;
@@ -25673,17 +26096,24 @@
       async function hydrateOutlinerImages(noteId) {
         const box = $('lightboxStepsBox');
         if (!box) return;
+        const note = notes.find(n => n.id === noteId);
+        const hasRepo = Boolean(getGhMediaRepo() && getEffectiveMediaToken());
         const stages = Array.from(box.querySelectorAll('.wf-image-stage[data-media-id]'));
         for (const stage of stages) {
           const mediaId = stage.dataset.mediaId;
           const stepId = stage.dataset.stepId;
           const caption = stage.dataset.caption || '';
-          const url = await getMediaObjectUrl(mediaId);
+          const stepObj = note?.steps?.find(s => s.id === stepId);
+          const url = await resolveNoteImageUrl(mediaId);
           if (!stage.isConnected) continue;
           if (url) {
+            const pendingSyncBadge = (hasRepo && stepObj && !stepObj.synced)
+              ? `<span class="wf-image-sync-badge">☁ 待同步</span>`
+              : '';
             stage.innerHTML = `
               <img class="wf-image-thumb" src="${url}" alt="${esc(caption || 'Note image')}"
                 onclick="openMediaLightbox('${esc(mediaId)}', this.closest('.wf-image-stage')?.dataset?.caption || '')">
+              ${pendingSyncBadge}
               <button type="button" class="wf-image-del-btn"
                 onclick="event.stopPropagation(); wfDeleteNode('${esc(noteId)}','${esc(stepId)}')"
                 title="${esc(t('wfDelTitle'))}" aria-label="${esc(t('wfDelTitle'))}">✕</button>`;
@@ -25722,10 +26152,17 @@
 
       async function handleDocReuploadImageFile(file) {
         if (!file || !pendingReuploadMediaTarget) return;
-        const { noteId, mediaId } = pendingReuploadMediaTarget;
+        const { noteId, stepId, mediaId } = pendingReuploadMediaTarget;
         pendingReuploadMediaTarget = null;
         try {
           const saved = await saveMediaImage(file, mediaId);
+          const note = notes.find(n => n.id === noteId);
+          const step = note?.steps?.find(s => s.id === stepId);
+          if (note && step) {
+            step.synced = false;
+            note.updatedAt = new Date().toISOString();
+            commitLocalChange({ noteId, skipRender: true });
+          }
           showToast(t('imgSavedToast')(Math.max(1, Math.round(saved.size / 1024))), 'api');
           if ((activeNoteDocId || activeLightboxNoteId) === noteId) {
             hydrateOutlinerImages(noteId);
@@ -25760,7 +26197,8 @@
               mediaId: saved.id,
               caption: '',
               indent: baseIndent,
-              style: 'none'
+              style: 'none',
+              synced: false
             }, 'none');
             if (replaceEmptyAnchor && i === 0) {
               note.steps.splice(insertAt, 1, imgNode);
@@ -31750,13 +32188,21 @@
       });
 
       // ==========================================
-      // Audio Recording & gemini-transcribe-1 Long Audio to Notes Engine
+      // Audio Recording & gemini-transcribe-1 Independent Transcribe Canvas Engine
       // ==========================================
       const AUDIO_TR_INLINE_LIMIT = 15 * 1024 * 1024; // 15 MB
+      const TR_SPEAKER_PALETTES = [
+        { border: '#3B82F6', bg: '#F0F7FF', badgeBg: '#DBEAFE', badgeText: '#1D4ED8' },
+        { border: '#10B981', bg: '#ECFDF5', badgeBg: '#D1FAE5', badgeText: '#047857' },
+        { border: '#F59E0B', bg: '#FFFBEB', badgeBg: '#FEF3C7', badgeText: '#B45309' },
+        { border: '#8B5CF6', bg: '#F5F3FF', badgeBg: '#EDE9FE', badgeText: '#6D28D9' },
+        { border: '#EC4899', bg: '#FDF2F8', badgeBg: '#FCE7F3', badgeText: '#BE185D' },
+        { border: '#06B6D4', bg: '#ECFEFF', badgeBg: '#CFFAFE', badgeText: '#0E7490' }
+      ];
+
       const audioTrState = {
         noteId: null,
-        sourceTab: 'upload',
-        outputMode: 'structured',
+        sourceTab: 'upload', // 'upload' | 'record' | 'paste'
         blob: null,
         fileName: '',
         mimeType: 'audio/webm',
@@ -31768,7 +32214,8 @@
         recTimer: null,
         busy: false,
         rawTranscript: '',
-        resultNodes: []
+        segments: [], // [{ timestamp: '00:00', speaker: 'Speaker 1', text: '...' }]
+        editingSpeaker: null
       };
 
       function inferAudioMimeFromFile(file) {
@@ -31807,48 +32254,44 @@
         audioTrState.recStatus = 'idle';
       }
 
-      function openAudioTranscribeModal(noteId = (activeNoteDocId || activeLightboxNoteId)) {
+      function openAudioTranscribeModal(noteId = (activeNoteDocId || activeLightboxNoteId || null), preloadedFile = null) {
         closeWfSlashMenu();
-        if (!noteId) {
-          showToast('請先開啟一張筆記卡片', 'api');
-          return;
-        }
         stopAudioTrRecorderStreams();
-        audioTrState.noteId = noteId;
+        audioTrState.noteId = noteId || null;
         audioTrState.blob = null;
         audioTrState.fileName = '';
         audioTrState.chunks = [];
         audioTrState.recSeconds = 0;
         audioTrState.busy = false;
         audioTrState.rawTranscript = '';
-        audioTrState.resultNodes = [];
+        audioTrState.segments = [];
+        audioTrState.editingSpeaker = null;
 
         if ($('audioTrModalHeading')) $('audioTrModalHeading').textContent = t('audioTrTitle');
+        if ($('trCanvasTipBanner')) $('trCanvasTipBanner').textContent = t('audioTrTip');
         if ($('trTabUpload')) $('trTabUpload').textContent = t('audioTrTabUpload');
         if ($('trTabRecord')) $('trTabRecord').textContent = t('audioTrTabRecord');
+        if ($('trTabPaste')) $('trTabPaste').textContent = t('audioTrTabPaste');
         if ($('audioTrDropLabel')) $('audioTrDropLabel').textContent = t('audioTrDropLabel');
         if ($('audioTrDropSub')) $('audioTrDropSub').textContent = t('audioTrDropSub');
-        if ($('trOutStructuredTitle')) $('trOutStructuredTitle').textContent = t('audioTrOutStructured');
-        if ($('trOutStructuredSub')) $('trOutStructuredSub').textContent = t('audioTrOutStructuredSub');
-        if ($('trOutRawTitle')) $('trOutRawTitle').textContent = t('audioTrOutRaw');
-        if ($('trOutRawSub')) $('trOutRawSub').textContent = t('audioTrOutRawSub');
         if ($('trCancelBtn')) $('trCancelBtn').textContent = t('cancel');
-        if ($('trRunBtn')) {
-          $('trRunBtn').textContent = t('audioTrRunBtn');
-          $('trRunBtn').disabled = true;
-        }
-        if ($('trInsertBtn')) {
-          $('trInsertBtn').textContent = t('audioTrInsertBtn');
-          $('trInsertBtn').style.display = 'none';
-        }
+        if ($('trCopyBtn')) $('trCopyBtn').textContent = t('audioTrCopyBtn');
+        if ($('trInsertRawBtn')) $('trInsertRawBtn').textContent = t('audioTrInsertRawBtn');
+        if ($('trAiOrganizeBtn')) $('trAiOrganizeBtn').textContent = t('audioTrAiOrganizeBtn');
+        if ($('trPasteTextarea')) $('trPasteTextarea').value = '';
         if ($('trSelectedFileSlot')) $('trSelectedFileSlot').innerHTML = '';
         if ($('trProgressSlot')) $('trProgressSlot').innerHTML = '';
+        if ($('trSpeakerBarSlot')) $('trSpeakerBarSlot').innerHTML = '';
         if ($('trResultPreviewSlot')) $('trResultPreviewSlot').innerHTML = '';
 
         switchAudioTrSourceTab('upload');
-        selectAudioTrOutputMode('structured');
         updateLongRecUi();
+        renderAudioTrCanvas();
         openModal('audioTranscribeModal');
+
+        if (preloadedFile) {
+          handleAudioTrFileSelect(preloadedFile);
+        }
       }
 
       function closeAudioTranscribeModal() {
@@ -31860,26 +32303,30 @@
       }
 
       function switchAudioTrSourceTab(tab) {
-        audioTrState.sourceTab = tab === 'record' ? 'record' : 'upload';
+        audioTrState.sourceTab = (tab === 'record' || tab === 'paste') ? tab : 'upload';
         $('trTabUpload')?.classList.toggle('active', audioTrState.sourceTab === 'upload');
         $('trTabRecord')?.classList.toggle('active', audioTrState.sourceTab === 'record');
+        $('trTabPaste')?.classList.toggle('active', audioTrState.sourceTab === 'paste');
         if ($('trUploadPane')) $('trUploadPane').style.display = audioTrState.sourceTab === 'upload' ? '' : 'none';
         if ($('trRecordPane')) $('trRecordPane').style.display = audioTrState.sourceTab === 'record' ? '' : 'none';
+        if ($('trPastePane')) $('trPastePane').style.display = audioTrState.sourceTab === 'paste' ? '' : 'none';
+        updateAudioTrRunBarVisibility();
       }
 
-      function selectAudioTrOutputMode(mode) {
-        audioTrState.outputMode = mode === 'raw' ? 'raw' : 'structured';
-        $('trOutStructured')?.classList.toggle('selected', audioTrState.outputMode === 'structured');
-        $('trOutRaw')?.classList.toggle('selected', audioTrState.outputMode === 'raw');
+      function updateAudioTrRunBarVisibility() {
+        const bar = $('trRunBarSlot');
+        const runBtn = $('trRunBtn');
+        const showAudioRun = (audioTrState.sourceTab !== 'paste') && Boolean(audioTrState.blob);
+        if (bar) bar.style.display = showAudioRun ? 'flex' : 'none';
+        if (runBtn) runBtn.disabled = audioTrState.busy || !audioTrState.blob;
       }
 
       function renderAudioTrFilePill() {
         const slot = $('trSelectedFileSlot');
-        const runBtn = $('trRunBtn');
         if (!slot) return;
         if (!audioTrState.blob) {
           slot.innerHTML = '';
-          if (runBtn) runBtn.disabled = true;
+          updateAudioTrRunBarVisibility();
           return;
         }
         const mb = (audioTrState.blob.size / (1024 * 1024)).toFixed(2);
@@ -31889,16 +32336,13 @@
             <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">🎵 ${esc(audioTrState.fileName)} · ${mb} MB (${routeTag})</span>
             <button type="button" class="btn btn-text xs" style="padding:2px 6px;" onclick="clearAudioTrSelectedFile()">✕</button>
           </div>`;
-        if (runBtn) runBtn.disabled = audioTrState.busy;
+        updateAudioTrRunBarVisibility();
       }
 
       function clearAudioTrSelectedFile() {
         audioTrState.blob = null;
         audioTrState.fileName = '';
-        audioTrState.resultNodes = [];
         renderAudioTrFilePill();
-        if ($('trResultPreviewSlot')) $('trResultPreviewSlot').innerHTML = '';
-        if ($('trInsertBtn')) $('trInsertBtn').style.display = 'none';
       }
 
       function handleAudioTrFileSelect(file) {
@@ -31906,10 +32350,189 @@
         audioTrState.blob = file;
         audioTrState.fileName = file.name || `audio_${Date.now()}.m4a`;
         audioTrState.mimeType = inferAudioMimeFromFile(file);
-        audioTrState.resultNodes = [];
-        if ($('trResultPreviewSlot')) $('trResultPreviewSlot').innerHTML = '';
-        if ($('trInsertBtn')) $('trInsertBtn').style.display = 'none';
         renderAudioTrFilePill();
+      }
+
+      function handleAudioTrPasteInput() {
+        const ta = $('trPasteTextarea');
+        const btn = $('trLoadPasteBtn');
+        if (btn && ta) btn.disabled = !ta.value.trim();
+      }
+
+      function parseTranscriptToSegments(rawText) {
+        const txt = String(rawText || '').trim();
+        if (!txt) return [];
+
+        // 1. Try structured JSON first
+        try {
+          const cleaned = txt.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+          if (cleaned.startsWith('{') || cleaned.startsWith('[')) {
+            const parsed = JSON.parse(cleaned);
+            const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.segments) ? parsed.segments : []);
+            if (arr.length > 0) {
+              const out = arr
+                .filter(x => x && String(x.text || '').trim())
+                .map(x => ({
+                  timestamp: String(x.timestamp || x.time || '').replace(/^\[|\]$/g, '').trim(),
+                  speaker: String(x.speaker || 'Speaker 1').trim() || 'Speaker 1',
+                  text: String(x.text || '').trim()
+                }));
+              if (out.length > 0) return out;
+            }
+          }
+        } catch (e) {}
+
+        // 2. Fallback heuristic line parser for pasted transcripts or plain text outputs
+        const lines = txt.split(/\r?\n+/).map(l => l.trim()).filter(Boolean);
+        const segments = [];
+        for (const line of lines) {
+          let timestamp = '';
+          let speaker = '';
+          let body = line;
+
+          // Match leading [00:00] or (00:00) or 00:00:00
+          const tsMatch = body.match(/^[\[(]?(\d{1,2}:\d{2}(?::\d{2})?)[\])]?\s*/);
+          if (tsMatch) {
+            timestamp = tsMatch[1];
+            body = body.slice(tsMatch[0].length).trim();
+          }
+
+          // Match speaker prefix like "Speaker 1:", "講者 2：", "教授:"
+          const spkMatch = body.match(/^([^:：\n]{1,22})[:：]\s*(.+)$/);
+          if (spkMatch && !/^https?$/i.test(spkMatch[1].trim())) {
+            speaker = spkMatch[1].trim();
+            body = spkMatch[2].trim();
+          } else {
+            speaker = segments.length > 0 ? segments[segments.length - 1].speaker : 'Speaker 1';
+          }
+
+          if (body) {
+            segments.push({ timestamp, speaker, text: body });
+          }
+        }
+        return segments;
+      }
+
+      function loadPastedTranscriptToCanvas() {
+        const ta = $('trPasteTextarea');
+        const raw = String(ta?.value || '').trim();
+        if (!raw) return;
+        audioTrState.rawTranscript = raw;
+        audioTrState.segments = parseTranscriptToSegments(raw);
+        audioTrState.editingSpeaker = null;
+        if (!audioTrState.fileName) audioTrState.fileName = '貼上逐字稿';
+        setAudioTrProgress(`✅ 已載入 ${audioTrState.segments.length} 段逐字稿至講者畫布（點講者標籤可改名）`, 100);
+        renderAudioTrCanvas();
+      }
+
+      function getUniqueAudioTrSpeakers() {
+        const seen = [];
+        for (const seg of audioTrState.segments) {
+          const spk = String(seg.speaker || 'Speaker 1').trim() || 'Speaker 1';
+          if (!seen.includes(spk)) seen.push(spk);
+        }
+        return seen;
+      }
+
+      function getSpeakerPalette(speakerName, speakerList) {
+        const idx = Math.max(0, speakerList.indexOf(speakerName));
+        return TR_SPEAKER_PALETTES[idx % TR_SPEAKER_PALETTES.length];
+      }
+
+      function startRenameAudioTrSpeakerByIdx(idx) {
+        const speakers = getUniqueAudioTrSpeakers();
+        const speakerName = speakers[idx];
+        if (!speakerName) return;
+        audioTrState.editingSpeaker = speakerName;
+        renderAudioTrCanvas();
+        const inp = document.querySelector('.tr-seg-rename-input');
+        if (inp) {
+          inp.focus();
+          inp.select();
+        }
+      }
+
+      function commitRenameAudioTrSpeakerByIdx(idx, newName) {
+        const speakers = getUniqueAudioTrSpeakers();
+        const oldName = speakers[idx];
+        const cleanNew = String(newName || '').trim();
+        audioTrState.editingSpeaker = null;
+        if (oldName && cleanNew && cleanNew !== oldName) {
+          audioTrState.segments.forEach(seg => {
+            if (seg.speaker === oldName) seg.speaker = cleanNew;
+          });
+        }
+        renderAudioTrCanvas();
+      }
+
+      function renderAudioTrCanvas() {
+        const barSlot = $('trSpeakerBarSlot');
+        const previewSlot = $('trResultPreviewSlot');
+        const copyBtn = $('trCopyBtn');
+        const rawBtn = $('trInsertRawBtn');
+        const aiBtn = $('trAiOrganizeBtn');
+        const hasSegs = Array.isArray(audioTrState.segments) && audioTrState.segments.length > 0;
+
+        if (copyBtn) { copyBtn.style.display = hasSegs ? '' : 'none'; copyBtn.disabled = audioTrState.busy; }
+        if (rawBtn) { rawBtn.style.display = hasSegs ? '' : 'none'; rawBtn.disabled = audioTrState.busy; }
+        if (aiBtn) { aiBtn.style.display = hasSegs ? '' : 'none'; aiBtn.disabled = audioTrState.busy; }
+
+        if (!hasSegs) {
+          if (barSlot) barSlot.innerHTML = '';
+          if (previewSlot) previewSlot.innerHTML = '';
+          return;
+        }
+
+        const speakers = getUniqueAudioTrSpeakers();
+        if (barSlot) {
+          barSlot.innerHTML = `
+            <div class="tr-speaker-bar">
+              <span class="tr-speaker-bar-lbl">講者（點擊改名）：</span>
+              ${speakers.map((spk, idx) => {
+                const pal = getSpeakerPalette(spk, speakers);
+                if (audioTrState.editingSpeaker === spk) {
+                  return `<input type="text" class="tr-seg-rename-input" value="${esc(spk)}"
+                    onkeydown="if(event.key==='Enter'){event.preventDefault();commitRenameAudioTrSpeakerByIdx(${idx}, this.value);}else if(event.key==='Escape'){audioTrState.editingSpeaker=null;renderAudioTrCanvas();}"
+                    onblur="commitRenameAudioTrSpeakerByIdx(${idx}, this.value)">`;
+                }
+                return `<button type="button" class="tr-speaker-chip"
+                  style="background:${pal.badgeBg}; color:${pal.badgeText}; border-color:${pal.border}33;"
+                  onclick="startRenameAudioTrSpeakerByIdx(${idx})" title="點擊重新命名此講者">
+                  <span>${esc(spk)}</span><span style="opacity:.7; font-size:10.5px;">✎</span>
+                </button>`;
+              }).join('')}
+            </div>`;
+        }
+
+        if (previewSlot) {
+          previewSlot.innerHTML = `
+            <div class="tr-speaker-canvas">
+              ${audioTrState.segments.map(seg => {
+                const spkIdx = Math.max(0, speakers.indexOf(seg.speaker));
+                const pal = getSpeakerPalette(seg.speaker, speakers);
+                return `
+                  <div class="tr-seg-row" style="border-left-color:${pal.border}; background:${pal.bg};">
+                    <div class="tr-seg-head">
+                      <button type="button" class="tr-seg-badge"
+                        style="background:${pal.badgeBg}; color:${pal.badgeText};"
+                        onclick="startRenameAudioTrSpeakerByIdx(${spkIdx})" title="點擊重新命名講者">
+                        <span>${esc(seg.speaker)}</span>
+                      </button>
+                      ${seg.timestamp ? `<span class="tr-seg-time">[${esc(seg.timestamp)}]</span>` : ''}
+                    </div>
+                    <div class="tr-seg-text">${esc(seg.text)}</div>
+                  </div>`;
+              }).join('')}
+            </div>`;
+        }
+      }
+
+      function formatAudioTrSegmentsAsText() {
+        return audioTrState.segments.map(seg => {
+          const ts = seg.timestamp ? `[${seg.timestamp}] ` : '';
+          const spk = seg.speaker ? `${seg.speaker}：` : '';
+          return `${ts}${spk}${seg.text}`;
+        }).join('\n');
       }
 
       function updateLongRecUi() {
@@ -32069,7 +32692,7 @@
           throw new Error('無法取得續傳網址 (missing x-goog-upload-url)');
         }
 
-        setAudioTrProgress('正在上傳長音檔至 Gemini Files API…', 42);
+        setAudioTrProgress('上傳音檔至 Gemini Files API…', 42);
         const upResp = await fetch(uploadUrl, {
           method: 'POST',
           headers: {
@@ -32090,8 +32713,8 @@
         let polls = 0;
         while (fileObj.state === 'PROCESSING' && polls < 30 && fileObj.name) {
           polls++;
-          setAudioTrProgress(`雲端音檔轉碼處理中… (${polls})`, Math.min(62, 46 + polls * 2));
-          await new Promise(r => setTimeout(r, 2000));
+          setAudioTrProgress(`音檔處理中，請稍候… (${polls})`, Math.min(62, 46 + polls * 2));
+          await new Promise(r => setTimeout(r, 2500));
           const pollResp = await fetch(`https://generativelanguage.googleapis.com/v1beta/${fileObj.name}?key=${encodeURIComponent(apiKey)}`);
           if (pollResp.ok) {
             const pJson = await pollResp.json();
@@ -32104,7 +32727,18 @@
 
       async function callAudioTranscribeModels(audioPart, apiKey) {
         const candidates = getAudioTranscribeModelCandidates();
-        const promptText = '請精準逐字轉錄這段音檔。若有明顯段落或說話者轉換請分段並於段首標註時間戳（例如 [00:00]）。請保留原本的繁體中文、英文專有名詞與數字，不要翻譯或遺漏重要內容，漢字之間不要插入多餘空格。';
+        const promptText = `請精準逐字轉錄這段音檔並區分講者。請嚴格只回傳 JSON（不要加 markdown 圍欄）：
+{
+  "segments": [
+    { "timestamp": "00:00", "speaker": "Speaker 1", "text": "完整轉錄文字" },
+    { "timestamp": "00:28", "speaker": "Speaker 2", "text": "另一位講者的完整轉錄文字" }
+  ]
+}
+規則：
+- 依說話者轉換或語意段落切分 segments，時間戳格式為 MM:SS。
+- 若只有單一講者，統一標記為 "Speaker 1"；有多位講者時依序標記 "Speaker 1"、"Speaker 2" 等。
+- 保留原本繁體中文、英文專有名詞與數字，不要翻譯或遺漏重要內容，漢字之間不要插入多餘空格。`;
+
         let lastErr = '';
         for (const modelId of candidates) {
           try {
@@ -32114,7 +32748,7 @@
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
                 contents: [{ parts: [audioPart, { text: promptText }] }],
-                generationConfig: { temperature: 0.1 }
+                generationConfig: { temperature: 0.1, responseMimeType: 'application/json' }
               })
             });
             if (!resp.ok) {
@@ -32135,16 +32769,17 @@
         return { ok: false, error: lastErr || 'All transcribe models failed' };
       }
 
-      function convertRawTranscriptToNodes(transcriptText, fileName = '') {
-        const lines = String(transcriptText || '')
-          .split(/\n+/)
-          .map(l => l.trim())
-          .filter(Boolean);
+      function convertSegmentsToRawNodes(segments, fileName = '') {
         const nodes = [
           normalizeStepNode({ type: 'h3', text: `🎙 音檔逐字稿${fileName ? `（${fileName}）` : ''}`, indent: 0, style: 'none' }, 'none')
         ];
-        lines.forEach(line => {
-          nodes.push(normalizeStepNode({ type: 'text', text: line, indent: 1, style: 'bullet' }, 'bullet'));
+        (segments || []).forEach(seg => {
+          const ts = seg.timestamp ? `[${seg.timestamp}] ` : '';
+          const spk = seg.speaker ? `${seg.speaker}：` : '';
+          const line = `${ts}${spk}${seg.text || ''}`.trim();
+          if (line) {
+            nodes.push(normalizeStepNode({ type: 'text', text: line, indent: 1, style: 'bullet' }, 'bullet'));
+          }
         });
         return nodes;
       }
@@ -32165,6 +32800,7 @@
 規則：
 - type 僅能為 "h2"、"h3"、"callout"、"text"
 - indent 為 0 到 3 的整數
+- 若逐字稿含多位講者（例如教授、同學），可在重點中保留關鍵講者觀點。
 - 保留繁體中文與原本的英文專業術語，精煉清晰不遺漏重點。
 
 以下是逐字稿內容：
@@ -32193,30 +32829,7 @@ ${transcriptText.slice(0, 28000)}`;
             }
           } catch (e) {}
         }
-        return convertRawTranscriptToNodes(transcriptText, audioTrState.fileName);
-      }
-
-      function renderAudioTrPreview(nodes) {
-        const slot = $('trResultPreviewSlot');
-        const insertBtn = $('trInsertBtn');
-        if (!slot) return;
-        if (!Array.isArray(nodes) || !nodes.length) {
-          slot.innerHTML = '';
-          if (insertBtn) insertBtn.style.display = 'none';
-          return;
-        }
-        slot.innerHTML = `
-          <div class="tr-preview-box">
-            ${nodes.map(n => {
-              const padPx = (Number(n.indent) || 0) * 18;
-              if (n.type === 'h2') return `<div class="tr-preview-node" style="font-size:15px; font-weight:800; color:#0F172A; margin-top:6px;">${esc(n.text)}</div>`;
-              if (n.type === 'h3') return `<div class="tr-preview-node" style="font-size:13.5px; font-weight:700; color:#1E293B; margin-top:4px; padding-left:${padPx}px;">${esc(n.text)}</div>`;
-              if (n.type === 'callout') return `<div class="tr-preview-node" style="margin:4px 0; padding:6px 10px; border-radius:8px; background:#EFF6FF; border-left:3px solid #3B82F6;">💡 ${esc(n.text)}</div>`;
-              const mark = n.style === 'checkbox' ? '☐ ' : '• ';
-              return `<div class="tr-preview-node" style="padding-left:${padPx}px;">${mark}${esc(n.text)}</div>`;
-            }).join('')}
-          </div>`;
-        if (insertBtn) insertBtn.style.display = '';
+        return convertSegmentsToRawNodes(audioTrState.segments, audioTrState.fileName);
       }
 
       async function runAudioTranscribePipeline() {
@@ -32229,57 +32842,72 @@ ${transcriptText.slice(0, 28000)}`;
         if (!audioTrState.blob) return;
 
         audioTrState.busy = true;
-        if ($('trRunBtn')) $('trRunBtn').disabled = true;
-        if ($('trInsertBtn')) $('trInsertBtn').style.display = 'none';
-        if ($('trResultPreviewSlot')) $('trResultPreviewSlot').innerHTML = '';
+        updateAudioTrRunBarVisibility();
+        renderAudioTrCanvas();
 
         try {
           let audioPart = null;
           if (audioTrState.blob.size > AUDIO_TR_INLINE_LIMIT) {
             const fileObj = await uploadAudioToGeminiFilesApi(audioTrState.blob, audioTrState.mimeType, audioTrState.fileName, apiKey);
-            audioPart = { fileData: { mimeType: audioTrState.mimeType, fileUri: fileObj.uri } };
+            audioPart = { fileData: { mimeType: fileObj.mimeType || audioTrState.mimeType, fileUri: fileObj.uri } };
           } else {
             setAudioTrProgress('正在編碼音檔…', 28);
             const b64 = await blobToBase64(audioTrState.blob);
             audioPart = { inlineData: { mimeType: audioTrState.mimeType, data: b64 } };
           }
 
-          setAudioTrProgress('gemini-transcribe-1 語音轉錄中…', 68);
+          setAudioTrProgress('gemini-transcribe-1 語音轉錄與講者分段中…', 68);
           const trRes = await callAudioTranscribeModels(audioPart, apiKey);
           if (!trRes.ok || !trRes.text) {
             throw new Error(trRes.error || '音檔轉錄失敗');
           }
           audioTrState.rawTranscript = trRes.text;
+          audioTrState.segments = parseTranscriptToSegments(trRes.text);
+          audioTrState.editingSpeaker = null;
 
-          if (audioTrState.outputMode === 'structured') {
-            setAudioTrProgress(`已由 ${trRes.model} 完成轉錄，正在整理結構化筆記…`, 88);
-            audioTrState.resultNodes = await structureTranscriptToRemNoteNodes(trRes.text);
-          } else {
-            audioTrState.resultNodes = convertRawTranscriptToNodes(trRes.text, audioTrState.fileName);
-          }
-
-          setAudioTrProgress(`✅ 完成！（使用 ${trRes.model} · 共 ${audioTrState.resultNodes.length} 筆大綱）`, 100);
-          renderAudioTrPreview(audioTrState.resultNodes);
+          setAudioTrProgress(`✅ 轉錄完成（${trRes.model} · 共 ${audioTrState.segments.length} 段，點講者標籤可直接改名）`, 100);
           playTickChime();
         } catch (e) {
           setAudioTrProgress(`❌ ${e?.message || '轉錄發生錯誤'}`, 0, true);
         } finally {
           audioTrState.busy = false;
-          if ($('trRunBtn')) $('trRunBtn').disabled = !audioTrState.blob;
+          updateAudioTrRunBarVisibility();
+          renderAudioTrCanvas();
         }
       }
 
-      function insertAudioTrResultIntoNote() {
-        const noteId = audioTrState.noteId || activeNoteDocId || activeLightboxNoteId;
-        const nodesToInsert = audioTrState.resultNodes;
-        if (!noteId || !Array.isArray(nodesToInsert) || !nodesToInsert.length) return;
-        const note = notes.find(n => n.id === noteId);
-        if (!note) return;
-        flushAllOutlinerDomToState(noteId);
+      function ensureTargetNoteForAudioInsert() {
+        const existingId = audioTrState.noteId || activeNoteDocId || activeLightboxNoteId;
+        if (existingId) {
+          const found = notes.find(n => n.id === existingId);
+          if (found) return { note: found, createdNew: false };
+        }
+        const nowIso = new Date().toISOString();
+        const baseName = String(audioTrState.fileName || '').replace(/\.[^.]+$/, '').trim();
+        const title = baseName ? `🎙 ${baseName}` : `🎙 音檔轉錄筆記 (${nowIso.slice(0, 10)})`;
+        const newNote = normalizeNote({
+          id: uid('note'),
+          type: 'memo',
+          title,
+          content: '',
+          createdAt: nowIso,
+          updatedAt: nowIso,
+          steps: []
+        });
+        notes.unshift(newNote);
+        audioTrState.noteId = newNote.id;
+        return { note: newNote, createdNew: true };
+      }
+
+      function writeAudioNodesToNote(nodesToInsert) {
+        if (!Array.isArray(nodesToInsert) || !nodesToInsert.length) return;
+        const { note, createdNew } = ensureTargetNoteForAudioInsert();
+        const noteId = note.id;
+        if (!createdNew) flushAllOutlinerDomToState(noteId);
         if (!Array.isArray(note.steps)) note.steps = [];
 
         const cloned = nodesToInsert.map(n => normalizeStepNode({ ...n, id: generateUniqueStepId('step') }, n.style || 'bullet'));
-        const anchorIdx = wfActiveStepId ? note.steps.findIndex(s => s.id === wfActiveStepId) : -1;
+        const anchorIdx = (!createdNew && wfActiveStepId) ? note.steps.findIndex(s => s.id === wfActiveStepId) : -1;
         if (anchorIdx >= 0) {
           const anchor = note.steps[anchorIdx];
           if ((anchor.type || 'text') === 'text' && !String(anchor.text || '').trim()) {
@@ -32292,10 +32920,65 @@ ${transcriptText.slice(0, 28000)}`;
         }
         note.updatedAt = new Date().toISOString();
         wfActiveStepId = cloned[cloned.length - 1]?.id || null;
-        commitLocalChange({ noteId, skipRender: true });
-        renderLightboxStepsOutliner(noteId, wfActiveStepId ? { stepId: wfActiveStepId, caret: 'end' } : null);
+        commitLocalChange({ noteId, skipRender: !createdNew });
+        if (createdNew) {
+          if (typeof openNoteDoc === 'function') openNoteDoc(noteId);
+          else renderCurrentView();
+        } else {
+          renderLightboxStepsOutliner(noteId, wfActiveStepId ? { stepId: wfActiveStepId, caret: 'end' } : null);
+        }
         showToast(t('audioTrInsertedToast')(cloned.length), 'api');
         closeAudioTranscribeModal();
+      }
+
+      async function copyAudioTrTranscript() {
+        if (!audioTrState.segments.length) return;
+        const text = formatAudioTrSegmentsAsText();
+        try {
+          if (navigator.clipboard?.writeText) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+          showToast('✅ 已複製逐字稿到剪貼簿', 'api');
+        } catch (e) {
+          showToast('❌ 複製失敗', 'api');
+        }
+      }
+
+      function insertAudioTrRawToNote() {
+        if (!audioTrState.segments.length || audioTrState.busy) return;
+        const nodes = convertSegmentsToRawNodes(audioTrState.segments, audioTrState.fileName);
+        writeAudioNodesToNote(nodes);
+      }
+
+      async function organizeAndInsertAudioTrToNote() {
+        if (!audioTrState.segments.length || audioTrState.busy) return;
+        const apiKey = getStoredGeminiKey();
+        if (!apiKey) {
+          setAudioTrProgress('請先至 Settings 設定 Gemini API Key 才能使用 AI 整理', 0, true);
+          return;
+        }
+        audioTrState.busy = true;
+        renderAudioTrCanvas();
+        setAudioTrProgress('✦ 正在呼叫主模型將逐字稿整理成 RemNote 樹狀大綱…', 82);
+        try {
+          const formatted = formatAudioTrSegmentsAsText();
+          const structuredNodes = await structureTranscriptToRemNoteNodes(formatted);
+          audioTrState.busy = false;
+          writeAudioNodesToNote(structuredNodes);
+        } catch (e) {
+          audioTrState.busy = false;
+          renderAudioTrCanvas();
+          setAudioTrProgress(`❌ AI 整理失敗：${e?.message || '請稍後再試'}`, 0, true);
+        }
       }
 
       // Close Slash Menu & Export dropdown on outside click
