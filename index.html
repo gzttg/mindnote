@@ -3728,7 +3728,8 @@
         display: block;
         max-width: 100%;
         max-height: 240px;
-        width: auto; height: auto;
+        width: auto;
+        height: auto;
         object-fit: contain;
         cursor: zoom-in;
         border-radius: 10px;
@@ -3844,7 +3845,7 @@
         height: 30px; padding: 0 9px; border-radius: 9px;
         border: 1px solid transparent; background: transparent;
         color: #334155; font-size: 12.5px; font-weight: 600;
-        display: inline-flex; align-items: center; gap: 4px;
+        display: inline-flex; align-items: center; gap: 5px;
         cursor: pointer; white-space: nowrap; flex-shrink: 0;
         transition: background-color .15s ease, color .15s ease, border-color .15s ease;
       }
@@ -3861,7 +3862,8 @@
         display: flex; flex-direction: column; align-items: center; gap: 10px;
       }
       .media-lightbox-img {
-        max-width: 92vw; max-height: 80vh;
+        max-width: 100%; max-height: 80vh;
+        width: auto; height: auto;
         border-radius: 12px; box-shadow: 0 20px 60px rgba(0, 0, 0, .45);
         object-fit: contain; background: #0F172A;
       }
@@ -4218,9 +4220,27 @@
         display: flex; align-items: center; gap: 13px; min-width: 0; flex: 1;
       }
       .setting-row-icon {
-        width: 36px; height: 36px; border-radius: 10px;
-        background: #F8FAFC; border: 1px solid #E2E8F0; color: #334155;
+        width: 38px; height: 38px; border-radius: 11px;
+        background: #FFFFFF;
+        border: 1px solid rgba(15, 23, 42, .08);
+        box-shadow: 0 2px 6px rgba(15, 23, 42, .06);
+        color: #334155;
         display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+      }
+      .ai-compact-utils {
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px dashed #E2E8F0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .ai-compact-legend-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
       }
       .setting-row-text { min-width: 0; flex: 1; }
       .setting-row-title {
@@ -9281,8 +9301,8 @@
           chatModelDesc: '負責聊天、讀 PDF、課表與公車匯入',
           liveModelTitle: '即時語音（Live）',
           liveModelDesc: '預設優先 gemini-live-1（備援 gemini-4-live）',
-          transcribeModelTitle: '語音轉文字（輸入框麥克風）',
-          transcribeModelDesc: '可選自動辨識、一般 AI 辨識或純瀏覽器內建語音',
+          transcribeModelTitle: '語音輸入與筆記錄音',
+          transcribeModelDesc: '負責輸入框麥克風聽寫與卡片音檔轉逐字稿（支援中英混合）',
           sttModeAuto: '自動（推薦）',
           sttModeGemini: '一般 AI 辨識',
           sttModeBrowser: '瀏覽器內建語音（0 配額）',
@@ -9770,8 +9790,8 @@
           chatModelDesc: '负责聊天、读 PDF、课表与公交导入',
           liveModelTitle: '实时语音（Live）',
           liveModelDesc: '默认优先 gemini-live-1（备用 gemini-4-live）',
-          transcribeModelTitle: '语音转文字（输入框麦克风）',
-          transcribeModelDesc: '可选自动识别、一般 AI 识别或纯浏览器内置语音',
+          transcribeModelTitle: '语音输入与笔记录音',
+          transcribeModelDesc: '负责输入框麦克风听写与卡片音频转逐字稿（支持中英混合）',
           sttModeAuto: '自动（推荐）',
           sttModeGemini: '一般 AI 识别',
           sttModeBrowser: '浏览器内置语音（0 配额）',
@@ -10259,8 +10279,8 @@
           chatModelDesc: 'Chat, PDF parsing, timetable & bus import',
           liveModelTitle: 'Live Voice',
           liveModelDesc: 'Defaults to gemini-live-1 (fallback: gemini-4-live)',
-          transcribeModelTitle: 'Voice to Text (Input Mic)',
-          transcribeModelDesc: 'Choose Auto, Gemini AI, or Browser-only dictation',
+          transcribeModelTitle: 'Voice & Audio Transcribe',
+          transcribeModelDesc: 'Input mic dictation & card audio-to-notes (multilingual)',
           sttModeAuto: 'Auto (Recommended)',
           sttModeGemini: 'Gemini AI Dictation',
           sttModeBrowser: 'Browser Built-in (0 Quota)',
@@ -11078,7 +11098,7 @@
         return mediaDbPromise;
       }
 
-      async function compressImageToBlob(fileOrBlob, maxDim = 1400, quality = 0.8) {
+      async function compressImageToBlob(fileOrBlob, maxEdge = 2400, quality = 0.92) {
         if (!fileOrBlob) throw new Error('No image blob');
         const bitmapUrl = URL.createObjectURL(fileOrBlob);
         try {
@@ -11091,7 +11111,7 @@
           const origW = img.naturalWidth || img.width || 1;
           const origH = img.naturalHeight || img.height || 1;
           const longest = Math.max(origW, origH);
-          const scale = longest > maxDim ? (maxDim / longest) : 1;
+          const scale = longest > maxEdge ? (maxEdge / longest) : 1;
           const width = Math.max(1, Math.round(origW * scale));
           const height = Math.max(1, Math.round(origH * scale));
 
@@ -11121,7 +11141,7 @@
       }
 
       async function saveMediaImage(fileOrBlob, forcedMediaId = null) {
-        const compressed = await compressImageToBlob(fileOrBlob, 1400, 0.8);
+        const compressed = await compressImageToBlob(fileOrBlob, 2400, 0.92);
         const id = (forcedMediaId && String(forcedMediaId).replace(/[^a-zA-Z0-9_-]/g, ''))
           || `img_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
         const record = {
@@ -12073,7 +12093,7 @@
       const getGhGistId = () => String(localStorage.getItem(GH_GIST_ID_KEY) || '').trim();
       const getGhMediaRepo = () => sanitizeGhRepo(localStorage.getItem(GH_MEDIA_REPO_KEY));
       const getGhMediaToken = () => sanitizeGhToken(localStorage.getItem(GH_MEDIA_TOKEN_KEY));
-      const getEffectiveMediaToken = () => getGhMediaToken() || getGhToken();
+      const getEffectiveMediaToken = () => getGhToken() || getGhMediaToken();
       const isGhAutoSyncEnabled = () => localStorage.getItem(GH_AUTO_SYNC_KEY) !== '0';
       const getGhLastSyncIso = () => String(localStorage.getItem(GH_LAST_SYNC_KEY) || '').trim();
 
@@ -13461,20 +13481,16 @@
       const getStoredGeminiKey = () => sanitizeApiKey(localStorage.getItem('mindnote_gemini_api_key'));
 
       function isFlagshipOnlyEnabled() {
-        const raw = localStorage.getItem(MODEL_FLAGSHIP_ONLY_KEY);
-        return raw === null ? true : raw !== '0';
+        return true;
       }
-      function setFlagshipOnlyEnabled(val) {
-        try { localStorage.setItem(MODEL_FLAGSHIP_ONLY_KEY, val ? '1' : '0'); } catch (e) {}
+      function setFlagshipOnlyEnabled() {
         if (currentTab === 'settings') renderCurrentView();
       }
 
       function isHideExperimentalEnabled() {
-        const raw = localStorage.getItem(MODEL_HIDE_EXP_KEY);
-        return raw === null ? true : raw !== '0';
+        return true;
       }
-      function setHideExperimentalEnabled(val) {
-        try { localStorage.setItem(MODEL_HIDE_EXP_KEY, val ? '1' : '0'); } catch (e) {}
+      function setHideExperimentalEnabled() {
         if (typeof syncLiveQuickModelSelect === 'function') syncLiveQuickModelSelect();
         if (currentTab === 'settings') renderCurrentView();
       }
@@ -14076,7 +14092,7 @@
       function getStoredTranscribeModel() {
         const raw = (localStorage.getItem(MODEL_TRANSCRIBE_KEY) || '').replace(/^models\//i, '').trim();
         const cls = classifyGeminiModel(raw);
-        if (raw && cls.category === 'transcribe') return raw;
+        if (raw && (cls.category === 'transcribe' || cls.category === 'chat')) return raw;
         const fallback = pickDefaultTranscribeModel(getTranscribeSelectableModels());
         localStorage.setItem(MODEL_TRANSCRIBE_KEY, fallback);
         return fallback;
@@ -14260,7 +14276,8 @@
             ? savedChat : pickDefaultChatModel(restList);
           const liveModel = (savedLive && classifyGeminiModel(savedLive).category === 'live' && liveList.includes(savedLive))
             ? savedLive : pickDefaultLiveModel(liveList, metaMap);
-          const transcribeModel = (savedTranscribe && classifyGeminiModel(savedTranscribe).category === 'transcribe' && transcribeList.includes(savedTranscribe))
+          const savedTrCat = savedTranscribe ? classifyGeminiModel(savedTranscribe).category : 'ignore';
+          const transcribeModel = (savedTranscribe && ((savedTrCat === 'transcribe' && transcribeList.includes(savedTranscribe)) || (savedTrCat === 'chat' && restList.includes(savedTranscribe))))
             ? savedTranscribe : pickDefaultTranscribeModel(transcribeList, metaMap);
 
           localStorage.setItem('mindnote_model_lite', liteModel);
@@ -15660,11 +15677,6 @@
       }
 
       async function calibrateVoiceWithGemini(blob, mimeType, targetInputId, baseText) {
-        const sttMode = getVoiceSttMode();
-        if (sttMode === 'browser') {
-          updateUnifiedVoiceUi('idle');
-          return;
-        }
         if (!getStoredGeminiKey() || !blob || blob.size < 400) {
           updateUnifiedVoiceUi('idle');
           return;
@@ -15689,31 +15701,18 @@
             ]
           }];
 
-          let res = { ok: false, text: '', model: '' };
-          if (sttMode === 'gemini') {
+          // Prioritize the unified Voice & Audio Transcribe model selected in Settings, then fallback to primary multimodal chat model
+          let res = await callGeminiWithFallback(
+            contents,
+            { temperature: 0.1, maxOutputTokens: 1024 },
+            { silent: true, timeoutMs: 28000, role: 'transcribe' }
+          );
+          if (!res.ok || !cleanTranscribedText(res.text)) {
             res = await callGeminiWithFallback(
               contents,
               { temperature: 0.1, maxOutputTokens: 1024 },
               { silent: true, timeoutMs: 30000, role: 'chat' }
             );
-          } else {
-            // Auto (recommended): try dedicated transcribe model first, then fallback to multimodal chat/lite model;
-            // if all fail, preserve the browser SpeechRecognition transcript already in the input box.
-            const storedTr = typeof getStoredTranscribeModel === 'function' ? getStoredTranscribeModel() : '';
-            if (storedTr && !/live/i.test(storedTr)) {
-              res = await callGeminiWithFallback(
-                contents,
-                { temperature: 0.1, maxOutputTokens: 1024 },
-                { silent: true, timeoutMs: 28000, role: 'transcribe' }
-              );
-            }
-            if (!res.ok || !cleanTranscribedText(res.text)) {
-              res = await callGeminiWithFallback(
-                contents,
-                { temperature: 0.1, maxOutputTokens: 1024 },
-                { silent: true, timeoutMs: 30000, role: 'chat' }
-              );
-            }
           }
 
           if (res.ok) {
@@ -15740,7 +15739,7 @@
       async function toggleUnifiedVoice(targetInputId = 'quickPromptInput', btnId = 'voiceBtn') {
         if (voiceState.transcribing) return;
 
-        // If currently recording, stop and trigger Track B Gemini calibration (unless browser-only mode)
+        // If currently recording, stop and trigger Track B Gemini calibration
         if (voiceState.recording) {
           const wasSameBtn = voiceState.btnId === btnId;
           voiceState.recording = false;
@@ -15763,9 +15762,8 @@
         const targetEl = $(targetInputId);
         if (!targetEl) return;
 
-        const sttMode = getVoiceSttMode();
         const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-        const shouldRecordAudio = sttMode !== 'browser' && Boolean(getStoredGeminiKey());
+        const shouldRecordAudio = Boolean(getStoredGeminiKey());
         const canRecord = shouldRecordAudio && Boolean(navigator.mediaDevices?.getUserMedia && typeof window.MediaRecorder !== 'undefined');
         if (!SpeechRec && !canRecord) return;
 
@@ -23134,8 +23132,9 @@
       const SETTINGS_ICON = {
         key: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>',
         lite: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
-        chat: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2Z"/></svg>',
-        live: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="9" x2="5" y2="15"/><line x1="9.5" y1="6" x2="9.5" y2="18"/><line x1="14.5" y1="4" x2="14.5" y2="20"/><line x1="19" y1="9" x2="19" y2="15"/></svg>',
+        chat: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><defs><linearGradient id="g-ai-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#4285F4"/><stop offset="35%" stop-color="#EA4335"/><stop offset="70%" stop-color="#FBBC05"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2Z" fill="url(#g-ai-grad)"/></svg>',
+        live: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="4.5" y1="9" x2="4.5" y2="15" stroke="#4285F4"/><line x1="9.5" y1="5" x2="9.5" y2="19" stroke="#EA4335"/><line x1="14.5" y1="3.5" x2="14.5" y2="20.5" stroke="#FBBC05"/><line x1="19.5" y1="8.5" x2="19.5" y2="15.5" stroke="#34A853"/></svg>',
+        transcribe: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3" fill="#4285F4" stroke="#4285F4" stroke-width="1.2"/><path d="M5.5 11.5a6.5 6.5 0 0 0 6.5 6.5" stroke="#FBBC05"/><path d="M18.5 11.5a6.5 6.5 0 0 1-6.5 6.5" stroke="#EA4335"/><line x1="12" y1="18" x2="12" y2="21.5" stroke="#34A853"/><line x1="9" y1="21.5" x2="15" y2="21.5" stroke="#34A853"/></svg>',
         chevRight: '<svg class="mobile-setting-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>',
         check: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>'
       };
@@ -23149,7 +23148,9 @@
         }
         if (role === 'transcribe') {
           const currentTrModel = getStoredTranscribeModel();
-          return sortModelsForRole([...new Set([currentTrModel, ...getTranscribeSelectableModels()])], 'transcribe');
+          const dedicatedTr = getTranscribeSelectableModels();
+          const multimodalFallbacks = getSelectableModels();
+          return sortModelsForRole([...new Set([currentTrModel, ...dedicatedTr, ...multimodalFallbacks])], 'transcribe');
         }
         const baseList = getSelectableModels();
         const current = role === 'chat' ? getStoredChatModel() : getStoredLiteModel();
@@ -23168,49 +23169,26 @@
         if (!sheet || !bodyEl) return;
 
         const wasOpen = sheet.classList.contains('open');
-        activeMobileSubpage = type;
+        const normalizedType = type === 'sttMode' ? 'transcribe' : type;
+        activeMobileSubpage = normalizedType;
         if (backLabel) backLabel.textContent = t('backLabel');
 
-        if (type === 'sttMode') {
-          if (titleEl) titleEl.textContent = t('transcribeModelTitle');
-          const curMode = getVoiceSttMode();
-          const modes = [
-            { id: 'auto', label: t('sttModeAuto'), desc: t('sttModeDescAuto') },
-            { id: 'gemini', label: t('sttModeGemini'), desc: t('sttModeDescGemini') },
-            { id: 'browser', label: t('sttModeBrowser'), desc: t('sttModeDescBrowser') }
-          ];
-          bodyEl.innerHTML = `
-            <div class="mobile-subpage-card" role="listbox">
-              ${modes.map(m => {
-                const isSel = m.id === curMode;
-                return `
-                  <button type="button" class="mobile-subpage-option ${isSel ? 'selected' : ''}" role="option" aria-selected="${isSel}" onclick="setVoiceSttMode('${m.id}'); closeMobileSettingsSubpage(false);">
-                    <span style="min-width:0; flex:1; text-align:left;">
-                      <span class="custom-select-val" style="display:block;">${esc(m.label)}</span>
-                      <span style="display:block; font-size:11.5px; color:#64748B; margin-top:2px; line-height:1.35;">${esc(m.desc)}</span>
-                    </span>
-                    <span class="mobile-subpage-option-right">
-                      ${isSel ? `<span class="mobile-subpage-check">${SETTINGS_ICON.check}</span>` : ''}
-                    </span>
-                  </button>`;
-              }).join('')}
-            </div>`;
-        } else if (type === 'lite' || type === 'chat' || type === 'live' || type === 'transcribe') {
+        if (normalizedType === 'lite' || normalizedType === 'chat' || normalizedType === 'live' || normalizedType === 'transcribe') {
           const titleMap = {
             lite: t('liteModelTitle'),
             chat: t('chatModelTitle'),
             live: t('liveModelTitle'),
             transcribe: t('transcribeModelTitle')
           };
-          if (titleEl) titleEl.textContent = titleMap[type] || '';
-          const selected = getStoredModel(type);
-          const options = getModelOptionsForRole(type);
+          if (titleEl) titleEl.textContent = titleMap[normalizedType] || '';
+          const selected = getStoredModel(normalizedType);
+          const options = getModelOptionsForRole(normalizedType);
           bodyEl.innerHTML = `
             <div class="mobile-subpage-card" role="listbox">
               ${options.map(m => {
                 const isSel = m === selected;
                 return `
-                  <button type="button" class="mobile-subpage-option ${isSel ? 'selected' : ''}" role="option" aria-selected="${isSel}" onclick="selectMobileModelOption('${type}', '${esc(m)}')">
+                  <button type="button" class="mobile-subpage-option ${isSel ? 'selected' : ''}" role="option" aria-selected="${isSel}" onclick="selectMobileModelOption('${normalizedType}', '${esc(m)}')">
                     <span class="custom-select-val">${esc(m)}${renderModelExperimentalTagHtml(m)}</span>
                     <span class="mobile-subpage-option-right">
                       ${renderModelStatusRingHtml(m)}
@@ -23219,7 +23197,7 @@
                   </button>`;
               }).join('')}
             </div>`;
-        } else if (type === 'livePrefs') {
+        } else if (normalizedType === 'livePrefs') {
           if (titleEl) titleEl.textContent = t('livePrefTitle');
           const k = getStoredGeminiKey();
           if (k) fetchAvailableVoices(k, { silent: true });
@@ -23291,18 +23269,13 @@
       function renderSettingsView(container) {
         const currentKey = getStoredGeminiKey();
         const currentFontScale = getStoredFontScale();
-        const currentLiteModel = getStoredLiteModel();
         const currentChatModel = getStoredChatModel();
         const currentLiveModel = getStoredLiveModel();
         const currentTranscribeModel = getStoredTranscribeModel();
-        const currentSttMode = getVoiceSttMode();
-        const liteOptions = getModelOptionsForRole('lite');
         const chatOptions = getModelOptionsForRole('chat');
         const liveOptions = getModelOptionsForRole('live');
         const transcribeOptions = getModelOptionsForRole('transcribe');
         const liveIsNative = isNativeLiveModel(currentLiveModel);
-        const flagshipOnly = isFlagshipOnlyEnabled();
-        const hideExp = isHideExperimentalEnabled();
         const hiddenSet = loadHiddenModelsSet();
         const hiddenCount = hiddenSet.size;
         const statusMap = loadModelStatusMap();
@@ -23311,7 +23284,7 @@
           ? (verifyProgress.total > 0 ? t('testingProgress')(verifyProgress.done, verifyProgress.total) : t('testingSyncModels'))
           : t('testSyncModels');
 
-        const hasVerifiedModel = [currentLiteModel, currentChatModel, currentLiveModel].some(m => getModelStatus(m).status === 'ok');
+        const hasVerifiedModel = [currentChatModel, currentLiveModel, currentTranscribeModel].some(m => getModelStatus(m).status === 'ok');
         const keyBadgeText = !currentKey
           ? t('apiKeyUnset')
           : (hasVerifiedModel || settingsApiStatus?.type === 'ok' ? t('apiKeyVerified') : t('apiKeyConfigured'));
@@ -23320,7 +23293,6 @@
         const ghToken = getGhToken();
         const ghGistId = getGhGistId();
         const ghMediaRepo = getGhMediaRepo();
-        const ghMediaToken = getGhMediaToken();
         const ghAuto = isGhAutoSyncEnabled();
         const ghLastSync = formatSyncTimeDisplay(getGhLastSyncIso());
         const ghStatus = getEffectiveCloudStatus();
@@ -23386,7 +23358,7 @@
 
               <input type="hidden" id="geminiLiveModelInput" value="${esc(currentLiveModel)}">
 
-              <!-- Minimalist Main View: Only 3 Plain-Language Items -->
+              <!-- Flattened Minimalist 3-Row AI Model Config -->
               <div class="gemini-api-children-area">
                 <!-- Desktop (min-width: 769px): Clean 3-Item Tree -->
                 <div class="desktop-api-settings gemini-models-tree">
@@ -23430,21 +23402,17 @@
                     </div>
                   </div>
 
-                  <!-- 3. Voice to Text (Input Mic) 3-Way Plain-Language Selector -->
+                  <!-- 3. Voice & Audio Transcribe (Unified Input Mic + Card Audio Notes) -->
                   <div class="setting-row-card">
                     <div class="setting-row-left">
-                      <span class="setting-row-icon" aria-hidden="true">🎙️</span>
+                      <span class="setting-row-icon">${SETTINGS_ICON.transcribe}</span>
                       <div class="setting-row-text">
                         <div class="setting-row-title">${esc(t('transcribeModelTitle'))}</div>
-                        <div class="setting-row-sub">${esc(getVoiceSttModeDesc(currentSttMode))}</div>
+                        <div class="setting-row-sub">${esc(t('transcribeModelDesc'))}</div>
                       </div>
                     </div>
                     <div class="setting-row-control">
-                      <select id="voiceSttModeSelect" class="stt-mode-select" aria-label="${esc(t('transcribeModelTitle'))}" onchange="setVoiceSttMode(this.value)">
-                        <option value="auto" ${currentSttMode === 'auto' ? 'selected' : ''}>${esc(t('sttModeAuto'))}</option>
-                        <option value="gemini" ${currentSttMode === 'gemini' ? 'selected' : ''}>${esc(t('sttModeGemini'))}</option>
-                        <option value="browser" ${currentSttMode === 'browser' ? 'selected' : ''}>${esc(t('sttModeBrowser'))}</option>
-                      </select>
+                      ${renderCustomModelSelect('transcribe', currentTranscribeModel, transcribeOptions)}
                     </div>
                   </div>
                 </div>
@@ -23480,11 +23448,12 @@
                     </span>
                     ${SETTINGS_ICON.chevRight}
                   </button>
-                  <button type="button" class="mobile-setting-item" onclick="openMobileSettingsSubpage('sttMode')">
+                  <button type="button" class="mobile-setting-item" onclick="openMobileSettingsSubpage('transcribe')">
                     <span class="mobile-setting-item-left">
                       <span class="mobile-setting-item-title">${esc(t('transcribeModelTitle'))}</span>
                       <span class="mobile-setting-item-val">
-                        <span class="val-text">${esc(getVoiceSttModeLabel(currentSttMode))}</span>
+                        <span class="val-text">${esc(currentTranscribeModel)}</span>
+                        ${renderMobileModelStatusDot(currentTranscribeModel)}
                       </span>
                     </span>
                     ${SETTINGS_ICON.chevRight}
@@ -23493,34 +23462,15 @@
 
                 ${settingsApiStatus ? `<div class="api-status-box ${settingsApiStatus.type}" style="margin-top:10px;">${esc(settingsApiStatus.text)}</div>` : ''}
 
-                <!-- Collapsible Advanced Settings Accordion (Closed by Default) -->
-                <details class="settings-advanced-details" id="settingsAdvancedDetails">
-                  <summary class="settings-advanced-summary">
-                    <span><span class="settings-adv-arrow" aria-hidden="true">▸</span> ${esc(t('advSettingsSummary'))}</span>
-                  </summary>
-                  <div class="settings-advanced-body">
-                    <!-- Model Filter Toggles + Hollow-Ring Status Legend + Refresh/Verify Actions -->
-                    <div class="model-filter-bar" style="margin-bottom:0; background:#FFFFFF;">
-                      <div class="model-filter-toggles">
-                        <label class="chat-switch" style="font-size:12px; color:var(--on-surface);">
-                          <input type="checkbox" ${flagshipOnly ? 'checked' : ''} onchange="setFlagshipOnlyEnabled(this.checked)">
-                          <span class="chat-switch-track"></span>
-                          <span>${esc(t('flagshipOnlyToggle'))}</span>
-                        </label>
-                        <label class="chat-switch" style="font-size:12px; color:var(--on-surface);">
-                          <input type="checkbox" ${hideExp ? 'checked' : ''} onchange="setHideExperimentalEnabled(this.checked)">
-                          <span class="chat-switch-track"></span>
-                          <span>${esc(t('hideExperimentalToggle'))}</span>
-                        </label>
-                      </div>
-                      <div class="model-status-legend" aria-label="Status Legend">
-                        <span><span class="model-status-ring status-ready"></span>${esc(t('statusOkLabel'))}</span>
-                        <span><span class="model-status-ring status-rate-limit"></span>${esc(t('statusRateLimitLabel')(0))}</span>
-                        <span><span class="model-status-ring status-untested"></span>${esc(t('statusIdleLabel'))}</span>
-                        <span><span class="model-status-ring status-unavailable"></span>${esc(t('statusUnavailableLabel'))}</span>
-                      </div>
+                <!-- Compact Bottom Utility Area -->
+                <div class="ai-compact-utils">
+                  <div class="ai-compact-legend-row">
+                    <div class="model-status-legend" aria-label="Status Legend">
+                      <span><span class="model-status-ring status-ready"></span>${esc(t('statusOkLabel'))}</span>
+                      <span><span class="model-status-ring status-rate-limit"></span>${esc(t('statusRateLimitLabel')(0))}</span>
+                      <span><span class="model-status-ring status-untested"></span>${esc(t('statusIdleLabel'))}</span>
+                      <span><span class="model-status-ring status-unavailable"></span>${esc(t('statusUnavailableLabel'))}</span>
                     </div>
-
                     <div class="model-actions-row" style="margin-bottom:0;">
                       <button type="button" class="btn-refresh-icon" onclick="refreshModelListOnly()" ${isRefreshingModels || isTestingSync ? 'disabled' : ''}>
                         ${isRefreshingModels ? ICON.spinner : ''}<span>${esc(isRefreshingModels ? t('refreshingModels') : t('refreshModelsList'))}</span>
@@ -23528,135 +23478,44 @@
                       <button type="button" class="btn btn-tonal sm" onclick="verifyAndAutoSelectModels()" ${isTestingSync || isRefreshingModels ? 'disabled' : ''}>
                         ${isTestingSync ? ICON.spinner : ''}<span>${esc(testBtnLabel)}</span>
                       </button>
-                      ${hiddenCount > 0 ? `<button type="button" class="btn btn-text xs" onclick="restoreHiddenGeminiModels()" style="margin-left:auto;">${esc(t('restoreHiddenModels')(hiddenCount))}</button>` : ''}
-                    </div>
-
-                    <!-- Fast Utility Model (Optional Override) -->
-                    <div class="setting-row-card" style="padding:12px 14px;">
-                      <div class="setting-row-left">
-                        <span class="setting-row-icon">${SETTINGS_ICON.lite}</span>
-                        <div class="setting-row-text">
-                          <div class="setting-row-title">${esc(t('liteModelTitle'))}</div>
-                          <div class="setting-row-sub">${esc(t('liteModelDesc'))}</div>
-                        </div>
-                      </div>
-                      <div class="setting-row-control">
-                        ${renderCustomModelSelect('lite', currentLiteModel, liteOptions)}
-                      </div>
-                    </div>
-
-                    <!-- Dedicated Transcribe Model Override -->
-                    <div class="setting-row-card" style="padding:12px 14px;">
-                      <div class="setting-row-left">
-                        <span class="setting-row-icon" aria-hidden="true">🎧</span>
-                        <div class="setting-row-text">
-                          <div class="setting-row-title">Transcribe Model</div>
-                          <div class="setting-row-sub">gemini-transcribe-1</div>
-                        </div>
-                      </div>
-                      <div class="setting-row-control">
-                        ${renderCustomModelSelect('transcribe', currentTranscribeModel, transcribeOptions)}
-                      </div>
-                    </div>
-
-                    <!-- Manual Model ID Override & Quick gemini-live-1 Injection -->
-                    <div class="manual-model-box" style="margin-top:0; background:#FFFFFF;">
-                      <div class="manual-model-head">
-                        <span>🧩 ${esc(t('manualModelTitle'))}</span>
-                        ${currentLiveModel !== 'gemini-live-1' ? `<button type="button" class="btn btn-text xs" style="padding:2px 8px;" onclick="applyManualModelId('live', 'gemini-live-1')">${esc(t('injectLive1Btn'))}</button>` : ''}
-                      </div>
-                      <div class="manual-model-row">
-                        <select id="manualModelRoleSelect" class="manual-model-role-select" aria-label="Target Role">
-                          <option value="live">Live (${esc(t('liveModelTitle'))})</option>
-                          <option value="chat">Chat (${esc(t('chatModelTitle'))})</option>
-                          <option value="lite">Lite (${esc(t('liteModelTitle'))})</option>
-                          <option value="transcribe">Transcribe</option>
-                        </select>
-                        <input type="text" id="manualModelIdInput" class="modal-input manual-model-input" placeholder="${esc(t('manualModelPh'))}" autocomplete="off" spellcheck="false" onkeydown="if(event.key==='Enter'){event.preventDefault();applyManualModelId();}">
-                        <button type="button" class="btn btn-tonal sm" onclick="applyManualModelId()">${esc(t('manualModelApply'))}</button>
-                      </div>
-                    </div>
-
-                    ${(unavailableModels.length > 0 || hiddenCount > 0) ? `
-                      <div class="settings-adv-hidden-box">
-                        <div class="row gap8" style="justify-content:space-between; align-items:center;">
-                          <span style="font-size:12.5px; font-weight:700; color:#334155;">${esc(t('advHiddenTitle'))}</span>
-                          ${hiddenCount > 0 ? `<button type="button" class="btn btn-text xs" onclick="restoreHiddenGeminiModels()">${esc(t('restoreHiddenModels')(hiddenCount))}</button>` : ''}
-                        </div>
-                        ${unavailableModels.length > 0 ? `
-                          <div class="settings-adv-hidden-list">
-                            ${unavailableModels.map(m => `
-                              <span class="settings-adv-hidden-chip">
-                                <span class="model-status-ring status-unavailable"></span>
-                                <span>${esc(m)}</span>
-                                <button type="button" onclick="hideGeminiModel('${esc(m)}', event)" title="${esc(t('hideModelBtn'))}">✕</button>
-                              </span>
-                            `).join('')}
-                          </div>
-                        ` : ''}
-                      </div>
-                    ` : ''}
-
-                    <!-- Optional Fallback Search API Key (Tavily) -->
-                    <div class="tavily-fallback-box" style="margin-top:0; background:#FFFFFF;">
-                      <div class="api-key-hero-head" style="margin-bottom:6px;">
-                        <div class="api-key-hero-title" style="font-size:13.5px;">
-                          <span class="api-key-hero-icon" aria-hidden="true">🌐</span>
-                          <span>${esc(t('tavilyTitle'))}</span>
-                          <span class="tavily-opt-badge">${esc(t('tavilyBadgeOpt'))}</span>
-                        </div>
-                        ${getStoredTavilyKey() ? `<span class="api-key-status-badge ok">${esc(t('apiKeyConfigured'))}</span>` : ''}
-                      </div>
-                      <div class="secret-input-wrap" style="margin-bottom:8px;">
-                        <input type="${getSecretInputType('mnCfgFieldC')}" id="mnCfgFieldC" name="mn_cfg_c" value="${esc(getStoredTavilyKey())}" class="modal-input ${getSecretMaskedClass('mnCfgFieldC')}" placeholder="tvly-…"
-                              autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false"
-                              data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
-                        ${renderSecretToggleBtnHtml('mnCfgFieldC')}
-                      </div>
-                      <p class="hint" style="margin:0 0 8px; font-size:12px; line-height:1.5;">${esc(t('tavilyDesc'))}</p>
-                      <div class="row gap8 wrap" style="align-items:center;">
-                        <button type="button" class="btn btn-tonal sm" onclick="saveTavilyApiKey()">${esc(t('saveSettings'))}</button>
-                        ${getStoredTavilyKey() ? `<button type="button" class="btn btn-danger-text sm" onclick="clearTavilyApiKey()">${esc(t('clearKey'))}</button>` : ''}
-                        <a class="sync-link-chip" style="margin:0 0 0 auto;" href="https://app.tavily.com/home" target="_blank" rel="noopener noreferrer">
-                          <span>↗</span><span>${esc(t('tavilyGetKeyLink'))}</span>
-                        </a>
-                      </div>
-                    </div>
-
-                    <!-- Optional Dedicated Token for Media Private Repo -->
-                    <div class="settings-adv-media-box">
-                      <div class="api-key-hero-head" style="margin-bottom:6px;">
-                        <div class="api-key-hero-title" style="font-size:13px;">
-                          <span class="api-key-hero-icon" aria-hidden="true">🔑</span>
-                          <span>${esc(t('advMediaTokenTitle'))}</span>
-                        </div>
-                        ${ghMediaToken ? `<span class="api-key-status-badge ok">${esc(t('apiKeyConfigured'))}</span>` : ''}
-                      </div>
-                      <div class="secret-input-wrap" style="margin-bottom:8px;">
-                        <input type="${getSecretInputType('mnCfgFieldD')}" id="mnCfgFieldD" name="mn_cfg_d" value="${esc(ghMediaToken)}" class="modal-input ${getSecretMaskedClass('mnCfgFieldD')}" placeholder="ghp_… / github_pat_…"
-                              autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false"
-                              data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
-                        ${renderSecretToggleBtnHtml('mnCfgFieldD')}
-                      </div>
-                      <p class="hint" style="margin:0 0 8px; font-size:12px; line-height:1.5;">${esc(t('advMediaTokenNote'))}</p>
-                      <div class="row gap8 wrap" style="align-items:center;">
-                        <button type="button" class="btn btn-tonal sm" onclick="saveGitHubMediaToken()">${esc(t('saveSettings'))}</button>
-                        ${ghMediaToken ? `<button type="button" class="btn btn-danger-text sm" onclick="clearGitHubMediaToken()">${esc(t('clearKey'))}</button>` : ''}
-                      </div>
-                    </div>
-
-                    <!-- Local IndexedDB Image Storage Manager -->
-                    <div class="settings-adv-media-box">
-                      <div class="row gap8 wrap" style="justify-content:space-between; align-items:center;">
-                        <div>
-                          <div style="font-size:13px; font-weight:700; color:#0F172A;">🖼 ${esc(t('advMediaTitle'))}</div>
-                          <div id="advMediaStatsText" style="font-size:12px; color:#64748B; margin-top:3px;">${esc(t('advMediaStats')(0, '0.00'))}</div>
-                        </div>
-                        <button type="button" class="btn btn-outlined sm" onclick="cleanupOrphanMediaImages()">${esc(t('advMediaCleanupBtn'))}</button>
-                      </div>
+                      ${hiddenCount > 0 ? `<button type="button" class="btn btn-text xs" onclick="restoreHiddenGeminiModels()">${esc(t('restoreHiddenModels')(hiddenCount))}</button>` : ''}
                     </div>
                   </div>
-                </details>
+
+                  ${unavailableModels.length > 0 ? `
+                    <div class="settings-adv-hidden-box" style="margin:0;">
+                      <div class="row gap8" style="justify-content:space-between; align-items:center;">
+                        <span style="font-size:12px; font-weight:700; color:#475569;">${esc(t('advHiddenTitle'))}</span>
+                      </div>
+                      <div class="settings-adv-hidden-list">
+                        ${unavailableModels.map(m => `
+                          <span class="settings-adv-hidden-chip">
+                            <span class="model-status-ring status-unavailable"></span>
+                            <span>${esc(m)}</span>
+                            <button type="button" onclick="hideGeminiModel('${esc(m)}', event)" title="${esc(t('hideModelBtn'))}">✕</button>
+                          </span>
+                        `).join('')}
+                      </div>
+                    </div>
+                  ` : ''}
+
+                  <!-- Compact Single-Line Manual Model ID -->
+                  <div class="manual-model-box" style="margin-top:0; padding:10px 12px; background:#FFFFFF;">
+                    <div class="manual-model-head" style="margin-bottom:6px;">
+                      <span style="font-size:12px; color:#475569;">${esc(t('manualModelTitle'))}</span>
+                      ${currentLiveModel !== 'gemini-live-1' ? `<button type="button" class="btn btn-text xs" style="padding:2px 8px;" onclick="applyManualModelId('live', 'gemini-live-1')">${esc(t('injectLive1Btn'))}</button>` : ''}
+                    </div>
+                    <div class="manual-model-row">
+                      <select id="manualModelRoleSelect" class="manual-model-role-select" aria-label="Target Role">
+                        <option value="chat">Chat (${esc(t('chatModelTitle'))})</option>
+                        <option value="live">Live (${esc(t('liveModelTitle'))})</option>
+                        <option value="transcribe">Transcribe (${esc(t('transcribeModelTitle'))})</option>
+                      </select>
+                      <input type="text" id="manualModelIdInput" class="modal-input manual-model-input" placeholder="${esc(t('manualModelPh'))}" autocomplete="off" spellcheck="false" onkeydown="if(event.key==='Enter'){event.preventDefault();applyManualModelId();}">
+                      <button type="button" class="btn btn-tonal sm" onclick="applyManualModelId()">${esc(t('manualModelApply'))}</button>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </section>
@@ -23718,6 +23577,17 @@
               ${ghToken ? `<button type="button" class="btn btn-danger-text sm" onclick="clearGitHubToken()">${esc(t('syncClearToken'))}</button>` : ''}
             </div>
             ${ghSyncLastError ? `<div class="api-status-box err">❌ ${esc(ghSyncLastError)}</div>` : ''}
+
+            <!-- Local IndexedDB Image Storage Manager -->
+            <div class="settings-adv-media-box" style="margin-top:14px;">
+              <div class="row gap8 wrap" style="justify-content:space-between; align-items:center;">
+                <div>
+                  <div style="font-size:13px; font-weight:700; color:#0F172A;">🖼 ${esc(t('advMediaTitle'))}</div>
+                  <div id="advMediaStatsText" style="font-size:12px; color:#64748B; margin-top:3px;">${esc(t('advMediaStats')(0, '0.00'))}</div>
+                </div>
+                <button type="button" class="btn btn-outlined sm" onclick="cleanupOrphanMediaImages()">${esc(t('advMediaCleanupBtn'))}</button>
+              </div>
+            </div>
           </section>
 
           <section class="panel">
@@ -23825,7 +23695,7 @@
         localStorage.setItem('mindnote_model_live', liveModel);
         localStorage.setItem('mindnote_model_transcribe', transcribeModel);
         settingsApiStatus = null;
-        showToast(`✅ ${liteModel} / ${chatModel}`, 'api');
+        showToast(`✅ ${chatModel} · ${liveModel}`, 'api');
         renderCurrentView();
         renderChatDrawer();
         if (val) {
@@ -24671,14 +24541,14 @@
               onmousedown="event.preventDefault()" onpointerdown="event.preventDefault()"
               onclick="triggerDocInsertImage()"
               title="${esc(t('docInsertImgBtn'))}" aria-label="${esc(t('docInsertImgBtn'))}">
-              <span aria-hidden="true">🖼</span><span class="doc-fmt-act-lbl">${esc(t('docInsertImgBtn'))}</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" stroke="#4285F4"/><circle cx="8.5" cy="8.5" r="1.8" fill="#FBBC05"/><path d="M21 15.5l-5-5-8.5 8.5" stroke="#34A853" stroke-width="2.1"/><path d="M13 18l-3.2-3.2L5.5 19" stroke="#EA4335" stroke-width="2"/></svg><span class="doc-fmt-act-lbl">${esc(t('docInsertImgBtn'))}</span>
             </button>
 
             <button type="button" class="doc-fmt-action-btn"
               onmousedown="event.preventDefault()" onpointerdown="event.preventDefault()"
               onclick="openAudioTranscribeModal()"
               title="${esc(t('docAudioTrBtn'))}" aria-label="${esc(t('docAudioTrBtn'))}">
-              <span aria-hidden="true">🎙</span><span class="doc-fmt-act-lbl">${esc(t('docAudioTrBtn'))}</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3" fill="#4285F4" stroke="#4285F4" stroke-width="1.2"/><path d="M5.5 11.5a6.5 6.5 0 0 0 6.5 6.5" stroke="#FBBC05"/><path d="M18.5 11.5a6.5 6.5 0 0 1-6.5 6.5" stroke="#EA4335"/><line x1="12" y1="18" x2="12" y2="21.5" stroke="#34A853"/><line x1="9" y1="21.5" x2="15" y2="21.5" stroke="#34A853"/></svg><span class="doc-fmt-act-lbl">${esc(t('docAudioTrBtn'))}</span>
             </button>
 
             <div class="doc-shortcut-wrap ${docShortcutPopoverPinned ? 'is-pinned' : ''}" id="docShortcutWrap">
@@ -32665,10 +32535,10 @@
         const list = [];
         const pushUnique = (id) => {
           const clean = String(id || '').replace(/^models\//i, '').trim();
-          if (clean && !/live/i.test(clean) && !list.includes(clean)) list.push(clean);
+          if (clean && (!/live/i.test(clean) || /transcribe/i.test(clean)) && !list.includes(clean)) list.push(clean);
         };
-        pushUnique('gemini-transcribe-1');
         if (typeof getStoredTranscribeModel === 'function') pushUnique(getStoredTranscribeModel());
+        pushUnique('gemini-transcribe-1');
         if (typeof getStoredChatModel === 'function') pushUnique(getStoredChatModel());
         if (typeof getStoredLiteModel === 'function') pushUnique(getStoredLiteModel());
         return list;
