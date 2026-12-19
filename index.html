@@ -7556,21 +7556,89 @@
       .sem-label-mobile, .add-label-mobile { display: none; }
       .sem-label-desktop, .add-label-desktop { display: inline; }
 
-      /* Course Subtabs Row & Inline Course Meta / Icon-Only Edit Action */
+      /* Course 3-Tab Sliding Underline Bar & Inline Course Meta */
+      .course-subnav-bar,
       .course-subtabs-row {
-        display: flex; align-items: center; justify-content: space-between;
-        flex-wrap: wrap; gap: 10px; margin-bottom: 16px;
-        max-width: 100%; box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        border-bottom: 1.5px solid #F1F5F9;
+        margin-bottom: 20px;
+        padding-bottom: 0;
+        max-width: 100%;
+        box-sizing: border-box;
       }
-      .course-subtabs {
-        display: inline-flex; align-items: center; gap: 4px;
-        padding: 4px; background: #F1F5F9; border-radius: 12px; margin-bottom: 0;
-        max-width: 100%; flex-shrink: 0;
+      .course-tabs-group {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        min-width: 0;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+      .course-tabs-group::-webkit-scrollbar { display: none; }
+      .course-tab-btn {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 10px 2px 12px;
+        border: none;
+        background: transparent;
+        font-family: inherit;
+        font-size: 15px;
+        font-weight: 600;
+        color: #64748B;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: color 0.16s ease;
+      }
+      .course-tab-btn:hover { color: #0F172A; }
+      .course-tab-btn.active { color: #0F172A; }
+      .course-tab-btn::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -1.5px;
+        height: 2.5px;
+        border-radius: 2px 2px 0 0;
+        background: #2563EB;
+        transform: scaleX(0);
+        transform-origin: center;
+        transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .course-tab-btn.active::after { transform: scaleX(1); }
+      .course-tab-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        opacity: 0.85;
+        transition: opacity 0.16s ease, transform 0.16s ease;
+      }
+      .course-tab-btn.active .course-tab-icon { opacity: 1; }
+      .course-tab-count {
+        font-size: 12px;
+        font-weight: 600;
+        padding: 1px 7px;
+        border-radius: 999px;
+        background: #F1F5F9;
+        color: #64748B;
+        font-variant-numeric: tabular-nums;
+        transition: background 0.16s ease, color 0.16s ease;
+      }
+      .course-tab-btn.active .course-tab-count {
+        background: #DBEAFE;
+        color: #1D4ED8;
       }
       .course-subtabs-right {
         display: inline-flex; align-items: center; justify-content: flex-end; gap: 8px;
-        margin-left: auto; min-width: 0; max-width: 100%; flex: 1 1 160px;
-        overflow: hidden; box-sizing: border-box;
+        margin-left: auto; min-width: 0; max-width: 48%; flex: 0 1 auto;
+        overflow: hidden; box-sizing: border-box; padding-bottom: 6px;
       }
       .course-inline-meta {
         font-size: 12px; color: #94A3B8; font-variant-numeric: tabular-nums;
@@ -7589,15 +7657,217 @@
       .course-edit-ghost-btn:hover {
         background: #F1F5F9; border-color: #CBD5E1; color: #0F172A;
       }
-      .course-subtab-btn {
-        border: none; background: transparent; color: #64748B;
-        padding: 7px 14px; border-radius: 9px; font-size: 13px; font-weight: 600; font-family: inherit;
-        cursor: pointer; white-space: nowrap; flex-shrink: 0; word-break: keep-all;
-        transition: background .16s var(--ease), color .16s var(--ease), box-shadow .16s var(--ease);
+
+      /* Course-Level Notes Canvas & Bidirectional Notes ↔ Syllabus Link UI */
+      .course-notes-canvas {
+        width: 100%;
+        max-width: 880px;
+        margin: 0 auto;
+        padding-bottom: 48px;
+        box-sizing: border-box;
       }
-      .course-subtab-btn:hover { color: #0F172A; }
-      .course-subtab-btn.active {
-        background: #FFFFFF; color: #0B1F44; box-shadow: 0 1px 3px rgba(15,23,42,.08);
+      .course-notes-canvas .doc-outliner-host {
+        min-height: 220px;
+      }
+      .course-notes-canvas .doc-blank-clickzone {
+        min-height: 120px;
+      }
+      .note-crumb-link-zone {
+        display: inline-flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-left: auto;
+        max-width: 100%;
+      }
+      .notes-row-links {
+        display: inline-flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 5px;
+        flex-shrink: 1;
+        min-width: 0;
+      }
+      .link-pill-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 3px 9px;
+        border-radius: 999px;
+        background: #EFF6FF;
+        color: #2563EB;
+        border: 1px solid #DBEAFE;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1.3;
+        cursor: pointer;
+        max-width: 220px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease, color 0.15s ease;
+      }
+      .link-pill-chip:hover {
+        background: #DBEAFE;
+        border-color: #93C5FD;
+        color: #1D4ED8;
+        transform: translateY(-1px);
+      }
+      .link-pill-chip-text {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .link-week-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        height: 27px;
+        padding: 0 9px;
+        border-radius: 999px;
+        border: 1px dashed #CBD5E1;
+        background: #FFFFFF;
+        color: #64748B;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      }
+      .link-week-btn:hover {
+        background: #EFF6FF;
+        border-color: #93C5FD;
+        border-style: solid;
+        color: #2563EB;
+      }
+      .syllabus-linked-notes-row {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 7px 14px 9px 48px;
+        background: #F8FAFC;
+        border-top: 1px solid #F1F5F9;
+      }
+      @keyframes weekPulseGlow {
+        0%   { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.36); border-color: #3B82F6; background-color: #EFF6FF; }
+        50%  { box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.14); border-color: #2563EB; background-color: #EFF6FF; }
+        100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+      }
+      .syllabus-week-highlight {
+        animation: weekPulseGlow 1.5s ease-out;
+        opacity: 1 !important;
+        filter: none !important;
+      }
+
+      /* Bidirectional Course Link Popover (Notes <-> Syllabus) */
+      .course-link-popover {
+        position: fixed;
+        z-index: 9500;
+        width: 288px;
+        max-width: calc(100vw - 24px);
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 14px;
+        box-shadow: 0 14px 36px rgba(15, 23, 42, 0.16), 0 2px 8px rgba(15, 23, 42, 0.06);
+        padding: 10px;
+        display: none;
+        flex-direction: column;
+        gap: 8px;
+        box-sizing: border-box;
+      }
+      .course-link-popover.is-open { display: flex; }
+      .course-link-pop-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 2px 4px 6px;
+        border-bottom: 1px solid #F1F5F9;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: #334155;
+      }
+      .course-link-pop-close {
+        width: 24px;
+        height: 24px;
+        border: none;
+        border-radius: 7px;
+        background: transparent;
+        color: #64748B;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+      }
+      .course-link-pop-close:hover { background: #F1F5F9; color: #0F172A; }
+      .course-link-pop-list {
+        max-height: 240px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        padding-right: 2px;
+      }
+      .course-link-pop-item {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 7px 9px;
+        border-radius: 9px;
+        cursor: pointer;
+        font-size: 13px;
+        color: #1E293B;
+        transition: background 0.12s ease;
+        user-select: none;
+      }
+      .course-link-pop-item:hover { background: #F8FAFC; }
+      .course-link-pop-item.is-checked { background: #EFF6FF; color: #1D4ED8; font-weight: 600; }
+      .course-link-pop-item input[type="checkbox"] {
+        width: 15px;
+        height: 15px;
+        accent-color: #2563EB;
+        flex-shrink: 0;
+        cursor: pointer;
+      }
+      .course-link-pop-item-txt {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .course-link-pop-empty {
+        padding: 12px 8px;
+        text-align: center;
+        font-size: 12.5px;
+        color: #94A3B8;
+      }
+      .course-link-pop-create-btn {
+        width: 100%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 8px 12px;
+        border-radius: 10px;
+        border: 1px solid #BFDBFE;
+        background: #EFF6FF;
+        color: #1D4ED8;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.15s ease, border-color 0.15s ease;
+      }
+      .course-link-pop-create-btn:hover {
+        background: #DBEAFE;
+        border-color: #93C5FD;
       }
       .worktag-filter-row {
         display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 14px;
@@ -9027,17 +9297,30 @@
         .add-label-mobile {
           display: inline !important;
         }
+        .course-subnav-bar,
         .course-subtabs-row {
           gap: 8px; margin-bottom: 14px; flex-wrap: nowrap;
         }
+        .course-tabs-group {
+          gap: 16px;
+          max-width: calc(100% - 42px);
+        }
+        .course-tab-btn {
+          font-size: 14px;
+          padding: 9px 1px 11px;
+        }
         .course-subtabs-right {
-          flex: 0 1 auto; min-width: 0;
+          flex: 0 0 auto; min-width: 0; padding-bottom: 4px;
         }
         .course-inline-meta { display: none; }
-        .course-subtabs {
-          max-width: calc(100% - 44px); overflow-x: auto; scrollbar-width: none;
+        .syllabus-linked-notes-row {
+          padding: 6px 10px 8px 34px;
         }
-        .course-subtabs::-webkit-scrollbar { display: none; }
+        .note-crumb-link-zone {
+          margin-left: 0;
+          width: 100%;
+          padding-top: 4px;
+        }
         .syllabus-week-header {
           padding: 9px 10px; gap: 6px 7px; flex-wrap: wrap;
         }
@@ -9783,6 +10066,7 @@
     <input type="file" id="docInsertImgInput" accept="image/*" multiple style="display:none" onchange="handleDocInsertImageFiles(this.files); this.value='';">
     <input type="file" id="docReuploadImgInput" accept="image/*" style="display:none" onchange="handleDocReuploadImageFile(this.files[0]); this.value='';">
     <div id="wfSlashMenu" class="wf-slash-menu" role="listbox" aria-label="Slash Commands" onmousedown="event.preventDefault()"></div>
+    <div id="courseLinkPopover" class="course-link-popover" role="dialog" aria-label="Link Notes and Syllabus" onclick="event.stopPropagation()"></div>
 
     <!-- ================= Fullscreen Media Lightbox Modal ================= -->
     <div id="mediaLightboxModal" class="modal-overlay" onclick="closeMediaLightbox()">
@@ -9958,7 +10242,7 @@
               <button type="button" class="attach-menu-item" onclick="closeAllAttachMenus(); $('chatFileInput').click();">
                 <span>📄</span><span data-i18n="attachFile">文件 / PDF / 音檔</span>
               </button>
-              <button type="button" class="attach-menu-item" onclick="closeAllAttachMenus(); openAudioTranscribeModal(activeNoteDocId || activeLightboxNoteId || null);">
+              <button type="button" class="attach-menu-item" onclick="closeAllAttachMenus(); openAudioTranscribeModal(getActiveOutlinerOwnerId());">
                 <span>🎙️</span><span>音檔轉錄畫布（Transcribe）</span>
               </button>
             </div>
@@ -10461,7 +10745,16 @@
           addCourseChip: '＋ 新增科目',
           catFilterPh: '篩選卡片…',
           courseTabWork: '課業任務',
-          courseTabSyllabus: '課綱與大綱筆記',
+          courseTabSyllabus: '課綱',
+          courseTabNotes: '筆記',
+          linkWeekBtn: '綁定週次',
+          linkWeekPopTitle: '綁定對應課綱週次',
+          linkWeekEmpty: '尚無課綱週次',
+          syllabusLinkNoteBtn: '+ 筆記',
+          syllabusLinkExistingTitle: '綁定既有筆記',
+          syllabusCreateWeekNoteBtn: '建立本週新筆記並綁定',
+          syllabusNoDocsYet: '此課程尚無筆記，可點下方直接建立',
+          notesCourseEmptySub: '建立資料夾與筆記文件，並可隨時雙向綁定課綱週次',
           courseAddWork: '＋ 新增課業',
           courseEditBtn: '編輯科目',
           workTagAll: '全部',
@@ -10967,7 +11260,16 @@
           addCourseChip: '＋ 新增科目',
           catFilterPh: '筛选卡片…',
           courseTabWork: '课业任务',
-          courseTabSyllabus: '课纲与大纲笔记',
+          courseTabSyllabus: '课纲',
+          courseTabNotes: '笔记',
+          linkWeekBtn: '绑定周次',
+          linkWeekPopTitle: '绑定对应课纲周次',
+          linkWeekEmpty: '暂无课纲周次',
+          syllabusLinkNoteBtn: '+ 笔记',
+          syllabusLinkExistingTitle: '绑定既有笔记',
+          syllabusCreateWeekNoteBtn: '创建本周新笔记并绑定',
+          syllabusNoDocsYet: '此课程暂无笔记，可点下方直接创建',
+          notesCourseEmptySub: '创建文件夹与笔记文档，并可随时双向绑定课纲周次',
           courseAddWork: '＋ 新增课业',
           courseEditBtn: '编辑科目',
           workTagAll: '全部',
@@ -11473,7 +11775,16 @@
           addCourseChip: '+ Add Course',
           catFilterPh: 'Filter cards…',
           courseTabWork: 'Coursework',
-          courseTabSyllabus: 'Syllabus & Outline',
+          courseTabSyllabus: 'Syllabus',
+          courseTabNotes: 'Notes',
+          linkWeekBtn: 'Link Week',
+          linkWeekPopTitle: 'Link Syllabus Weeks',
+          linkWeekEmpty: 'No syllabus weeks yet',
+          syllabusLinkNoteBtn: '+ Note',
+          syllabusLinkExistingTitle: 'Link Existing Note',
+          syllabusCreateWeekNoteBtn: 'Create & Link Week Note',
+          syllabusNoDocsYet: 'No course notes yet — create one below',
+          notesCourseEmptySub: 'Organize lecture notes into folders & link them to syllabus weeks',
           courseAddWork: '+ Add Coursework',
           courseEditBtn: 'Edit Course',
           workTagAll: 'All',
@@ -11833,7 +12144,12 @@
               })
               .sort((a, b) => a.week - b.week)
           : [];
-        const ts = Number(c?.updatedAt);
+        const rawTs = c?.updatedAt;
+        const ts = typeof rawTs === 'number'
+          ? rawTs
+          : (typeof rawTs === 'string' && rawTs.trim()
+              ? (Number.isFinite(Number(rawTs)) ? Number(rawTs) : Date.parse(rawTs))
+              : NaN);
         return {
           id: safeId,
           name: String(c?.name || 'Untitled Course').trim() || 'Untitled Course',
@@ -11842,6 +12158,7 @@
           color: /^#[0-9a-fA-F]{3,6}$/.test(String(c?.color || '')) ? String(c.color) : COURSE_PALETTE[idx % COURSE_PALETTE.length],
           sessions,
           syllabus,
+          notesTree: normalizeNotesTree(c?.notesTree),
           updatedAt: Number.isFinite(ts) && ts > 0 ? ts : Date.now(),
           deleted: Boolean(c?.deleted)
         };
@@ -12295,6 +12612,10 @@
             });
             collectMediaIdsFromNotesTree(n.notesTree, referenced);
           });
+          (courses || []).forEach(c => {
+            if (!c || c.deleted) return;
+            collectMediaIdsFromNotesTree(c.notesTree, referenced);
+          });
           const db = await openMediaDb();
           const all = await new Promise((resolve, reject) => {
             const tx = db.transaction(MEDIA_STORE_NAME, 'readonly');
@@ -12334,17 +12655,26 @@
         closeModal('mediaLightboxModal');
       }
 
+      function normalizeLinkedWeeks(rawWeeks) {
+        if (!Array.isArray(rawWeeks)) return [];
+        return [...new Set(
+          rawWeeks.map(w => Math.round(Number(w))).filter(w => Number.isFinite(w) && w > 0)
+        )].sort((a, b) => a - b);
+      }
+
       function normalizeNotesTree(rawTree, depth = 0) {
         if (!Array.isArray(rawTree) || depth > 12) return [];
         return rawTree.filter(item => item && typeof item === 'object').map(item => {
           const isFolder = item.type === 'folder';
           const safeId = String(item.id || uid(isFolder ? 'fld' : 'doc')).replace(/[^a-zA-Z0-9_-]/g, '') || uid(isFolder ? 'fld' : 'doc');
+          const linkedWeeks = normalizeLinkedWeeks(item.linkedWeeks);
           if (isFolder) {
             return {
               id: safeId,
               type: 'folder',
               name: String(item.name || 'New Folder').trim() || 'New Folder',
               collapsed: Boolean(item.collapsed),
+              linkedWeeks,
               children: normalizeNotesTree(item.children, depth + 1)
             };
           }
@@ -12352,9 +12682,48 @@
             id: safeId,
             type: 'doc',
             name: String(item.name || 'Untitled Document').trim() || 'Untitled Document',
+            linkedWeeks,
             steps: Array.isArray(item.steps) ? item.steps.map(s => normalizeStepNode(s, 'bullet')) : []
           };
         });
+      }
+
+      function collectNotesTreeIds(tree, outSet = new Set()) {
+        if (!Array.isArray(tree)) return outSet;
+        tree.forEach(item => {
+          if (!item) return;
+          if (item.id) outSet.add(item.id);
+          if (item.type === 'folder' && Array.isArray(item.children)) {
+            collectNotesTreeIds(item.children, outSet);
+          }
+        });
+        return outSet;
+      }
+
+      function migrateCardNotesToCourses(cards, courseList) {
+        if (!Array.isArray(cards) || !Array.isArray(courseList)) return false;
+        let migrated = false;
+        for (const card of cards) {
+          if (!card || !card.courseId || !Array.isArray(card.notesTree) || card.notesTree.length === 0) continue;
+          const course = courseList.find(c => c && !c.deleted && c.id === card.courseId);
+          if (!course) continue;
+          if (!Array.isArray(course.notesTree)) course.notesTree = [];
+          const existingIds = collectNotesTreeIds(course.notesTree);
+          for (const node of card.notesTree) {
+            if (node && !existingIds.has(node.id)) {
+              const normArr = normalizeNotesTree([node]);
+              if (normArr[0]) {
+                course.notesTree.push(normArr[0]);
+                collectNotesTreeIds([normArr[0]], existingIds);
+              }
+            }
+          }
+          card.notesTree = [];
+          card.updatedAt = new Date().toISOString();
+          course.updatedAt = Date.now();
+          migrated = true;
+        }
+        return migrated;
       }
 
       function countNotesTreeDocs(tree) {
@@ -13007,8 +13376,14 @@
       function commitLocalChange(options = {}) {
         const opts = (options && typeof options === 'object') ? options : {};
         if (opts.noteId) {
-          const nowIso = new Date().toISOString();
-          notes = notes.map(n => n.id === opts.noteId ? { ...n, updatedAt: nowIso } : n);
+          if (String(opts.noteId).startsWith('course:')) {
+            const cid = String(opts.noteId).slice(7);
+            const nowMs = Date.now();
+            courses = courses.map(c => c && c.id === cid ? { ...c, updatedAt: nowMs } : c);
+          } else {
+            const nowIso = new Date().toISOString();
+            notes = notes.map(n => n.id === opts.noteId ? { ...n, updatedAt: nowIso } : n);
+          }
         }
         const triggerSync = opts.triggerSync !== false;
         try {
@@ -13060,6 +13435,9 @@
           || ae.closest('.wf-node-row')
           || ae.closest('.outline-node-row')
           || ae.id === 'docTitleInput'
+          || ae.id === 'notesSubDocTitleInput'
+          || ae.classList?.contains('note-crumb-current')
+          || ae.classList?.contains('notes-tree-rename-input')
         );
       }
 
@@ -13102,36 +13480,44 @@
         }
       }
 
-      async function syncPendingImagesToRepo(noteList) {
+      async function syncPendingImagesToRepo(noteList, courseList = null) {
         const repo = getGhMediaRepo();
         const mediaToken = getEffectiveMediaToken();
-        if (!repo || !mediaToken || !Array.isArray(noteList)) {
+        if (!repo || !mediaToken || (!Array.isArray(noteList) && !Array.isArray(courseList))) {
           return { uploaded: 0, failed: 0, total: 0 };
         }
         const pending = [];
-        const scanSteps = async (noteObj, stepArr) => {
+        const scanSteps = async (ownerObj, stepArr, isCourse = false) => {
           if (!Array.isArray(stepArr)) return;
           for (const s of stepArr) {
             if (s && s.type === 'image' && s.mediaId && !s.synced) {
               const rec = await getMediaImage(s.mediaId);
               if (rec && rec.blob) {
-                pending.push({ note: noteObj, step: s, blob: rec.blob });
+                pending.push({ owner: ownerObj, isCourse, step: s, blob: rec.blob });
               }
             }
           }
         };
-        const scanTree = async (noteObj, tree) => {
+        const scanTree = async (ownerObj, tree, isCourse = false) => {
           if (!Array.isArray(tree)) return;
           for (const item of tree) {
             if (!item) continue;
-            if (item.type === 'doc') await scanSteps(noteObj, item.steps);
-            else if (item.type === 'folder') await scanTree(noteObj, item.children);
+            if (item.type === 'doc') await scanSteps(ownerObj, item.steps, isCourse);
+            else if (item.type === 'folder') await scanTree(ownerObj, item.children, isCourse);
           }
         };
-        for (const n of noteList) {
-          if (!n || n.isOptimistic) continue;
-          await scanSteps(n, n.steps);
-          await scanTree(n, n.notesTree);
+        if (Array.isArray(noteList)) {
+          for (const n of noteList) {
+            if (!n || n.isOptimistic) continue;
+            await scanSteps(n, n.steps, false);
+            await scanTree(n, n.notesTree, false);
+          }
+        }
+        if (Array.isArray(courseList)) {
+          for (const c of courseList) {
+            if (!c || c.deleted) continue;
+            await scanTree(c, c.notesTree, true);
+          }
         }
         if (!pending.length) return { uploaded: 0, failed: 0, total: 0 };
 
@@ -13143,7 +13529,8 @@
           try {
             await uploadImageToRepo(item.step.mediaId, item.blob, repo, mediaToken);
             item.step.synced = true;
-            item.note.updatedAt = new Date().toISOString();
+            if (item.isCourse) item.owner.updatedAt = Date.now();
+            else item.owner.updatedAt = new Date().toISOString();
             uploaded++;
           } catch (e) {
             item.step.synced = false;
@@ -13475,8 +13862,11 @@
           ghSyncDeferredAfterEdit = true;
           return { ok: false, reason: 'editing_locked' };
         }
-        if (typeof activeNoteDocId !== 'undefined' && activeNoteDocId && typeof flushAllOutlinerDomToState === 'function') {
-          flushAllOutlinerDomToState(activeNoteDocId);
+        const activeOwnerFlushId = typeof getActiveOutlinerOwnerId === 'function'
+          ? getActiveOutlinerOwnerId()
+          : (typeof activeNoteDocId !== 'undefined' ? activeNoteDocId : null);
+        if (activeOwnerFlushId && typeof flushAllOutlinerDomToState === 'function') {
+          flushAllOutlinerDomToState(activeOwnerFlushId);
         }
 
         ghSyncInFlight = true;
@@ -13531,7 +13921,8 @@
 
           // 3. First-time creation of private Gist
           if (!gistObj) {
-            const imgRes = await syncPendingImagesToRepo(localReal);
+            migrateCardNotesToCourses(localReal, localCourses);
+            const imgRes = await syncPendingImagesToRepo(localReal, localCourses);
             const initialPayload = {
               version: 4,
               updatedAt: new Date().toISOString(),
@@ -13560,6 +13951,7 @@
             if (imgRes.uploaded > 0) {
               const optimistic = notes.filter(n => n && n.isOptimistic);
               notes = [...optimistic, ...localReal];
+              courses = localCourses;
               commitLocalChange({ triggerSync: false });
             }
             localStorage.setItem(GH_LAST_SYNC_KEY, new Date().toISOString());
@@ -13607,8 +13999,11 @@
           const mergedTt = mergeTimetableConfigs(localTt, remoteTt);
           const mergedBus = mergeBusSystemsList(localBus, remoteBus);
 
-          // 5.5 Dual-channel media sync: upload any unsynced local images to Private Repo
-          const imgSyncRes = await syncPendingImagesToRepo(merged.notes);
+          // Auto-migrate any legacy card-level notesTree pulled from another device into Course level
+          migrateCardNotesToCourses(merged.notes, mergedCourses);
+
+          // 5.5 Dual-channel media sync: upload any unsynced local images (Cards + Course Notes) to Private Repo
+          const imgSyncRes = await syncPendingImagesToRepo(merged.notes, mergedCourses);
 
           const localSig = buildSyncSignature(localReal, localDel, localCourses, localTt, localBus);
           const remoteSig = buildSyncSignature(remoteNotes, remoteDeleted, remoteCourses, remoteTt, remoteBus);
@@ -13675,8 +14070,11 @@
           } else if (manual) {
             showSyncFloatPill(t('syncDonePill'), 'synced', 1800);
           }
-          if (activeNoteDocId && typeof hydrateOutlinerImages === 'function') {
-            hydrateOutlinerImages(activeNoteDocId);
+          const activeOutlinerTarget = typeof getActiveOutlinerOwnerId === 'function'
+            ? getActiveOutlinerOwnerId()
+            : activeNoteDocId;
+          if (activeOutlinerTarget && typeof hydrateOutlinerImages === 'function') {
+            hydrateOutlinerImages(activeOutlinerTarget);
           }
           if (manual) playTickChime();
           return { ok: true };
@@ -14069,6 +14467,10 @@
           previousViewState = null;
           exitNoteDocumentViewState(false);
         }
+        if (typeof flushCourseNotesOutlinerIfActive === 'function') {
+          flushCourseNotesOutlinerIfActive();
+        }
+        if (typeof closeCourseLinkPopover === 'function') closeCourseLinkPopover();
         const prevTab = currentTab;
         if (prevTab === 'settings' && tab !== 'settings') {
           if (typeof stopVoicePreview === 'function') stopVoicePreview();
@@ -14244,7 +14646,7 @@
           const isAudio = mime.startsWith('audio/') || ['m4a', 'mp3', 'wav', 'ogg', 'webm', 'aac', 'flac', 'mp4'].includes(ext) && !mime.startsWith('video/');
           if (isAudio && !openedAudioCanvas) {
             openedAudioCanvas = true;
-            openAudioTranscribeModal(activeNoteDocId || activeLightboxNoteId || null, file);
+            openAudioTranscribeModal(getActiveOutlinerOwnerId(), file);
             continue;
           }
           if (list.length >= 6) break;
@@ -17632,8 +18034,16 @@
       // ==========================================
       let academicCourseBarObserver = null;
 
+      const COURSE_TAB_ICONS = {
+        coursework: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3" fill="#EFF6FF" stroke="#3B82F6"/><path d="M8 2v4M16 2v4M3 10h18" stroke="#2563EB"/><path d="M8.5 15l2.2 2.2 4.8-4.8" stroke="#1D4ED8"/></svg>',
+        syllabus: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3" fill="#F0FDF4" stroke="#10B981"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#059669"/></svg>',
+        notes: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="#FEFCE8" stroke="#F59E0B"/><path d="M14 2v6h6" stroke="#D97706"/><path d="M8 13h8M8 17h5" stroke="#B45309"/></svg>'
+      };
+
       function selectAcademicCourse(courseId) {
         const nextId = courseId || 'all';
+        if (typeof flushCourseNotesOutlinerIfActive === 'function') flushCourseNotesOutlinerIfActive();
+        if (typeof closeCourseLinkPopover === 'function') closeCourseLinkPopover();
         if (currentTab === 'academic') {
           if (selectedAcademicCourseId === 'all' && nextId !== 'all') {
             pushViewHistory('academic-course');
@@ -17647,6 +18057,12 @@
             }
           }
         }
+        if (selectedAcademicCourseId !== nextId) {
+          activeNotesFolderId = null;
+          activeSubDocId = null;
+          editingNotesTreeNodeId = null;
+          activeLightboxNoteId = null;
+        }
         selectedAcademicCourseId = nextId;
         academicWorkTagFilter = 'all';
         haptic(6);
@@ -17654,9 +18070,35 @@
       }
 
       function setAcademicSubTab(subTab) {
-        academicSubTab = subTab === 'syllabus' ? 'syllabus' : 'coursework';
+        const nextTab = (subTab === 'syllabus' || subTab === 'notes') ? subTab : 'coursework';
+        if (typeof flushCourseNotesOutlinerIfActive === 'function') flushCourseNotesOutlinerIfActive();
+        if (typeof closeCourseLinkPopover === 'function') closeCourseLinkPopover();
+        if (academicSubTab === 'notes' && nextTab === 'notes') {
+          if (activeSubDocId && selectedAcademicCourseId !== 'all') {
+            closeNotesSubDocument(`course:${selectedAcademicCourseId}`);
+            return;
+          }
+          if (activeNotesFolderId && selectedAcademicCourseId !== 'all') {
+            navigateNotesCrumb(`course:${selectedAcademicCourseId}`, null);
+            return;
+          }
+        }
+        if (nextTab !== 'notes') {
+          activeLightboxNoteId = null;
+        }
+        academicSubTab = nextTab;
         haptic(6);
         renderAcademicView($('viewArea'));
+      }
+
+      function setActiveCourseTab(courseId, tab) {
+        if (courseId && selectedAcademicCourseId !== courseId) {
+          selectedAcademicCourseId = courseId;
+          activeNotesFolderId = null;
+          activeSubDocId = null;
+          editingNotesTreeNodeId = null;
+        }
+        setAcademicSubTab(tab);
       }
 
       function setAcademicWorkTagFilter(tag) {
@@ -17667,12 +18109,17 @@
 
       function openCourseInAcademic(courseId) {
         if (!getCourseById(courseId)) return;
+        if (typeof flushCourseNotesOutlinerIfActive === 'function') flushCourseNotesOutlinerIfActive();
+        if (typeof closeCourseLinkPopover === 'function') closeCourseLinkPopover();
         if (!(currentTab === 'academic' && selectedAcademicCourseId === courseId)) {
           pushViewHistory('course-jump');
         }
         selectedAcademicCourseId = courseId;
         academicSubTab = 'coursework';
         academicWorkTagFilter = 'all';
+        activeNotesFolderId = null;
+        activeSubDocId = null;
+        editingNotesTreeNodeId = null;
         switchNavTab('academic', { preserveHistory: true });
       }
 
@@ -18005,8 +18452,11 @@
               const dateRange = getWeekDateRange(w.week, timetableConfig.semesterStartDate);
               const isPast = isPastSemesterWeek(w.week);
               const isCurrent = currentWeek !== null ? (w.week === currentWeek) : Boolean(dateRange?.isCurrent);
+              const linkedDocs = typeof getCourseNoteDocsLinkedToWeek === 'function'
+                ? getCourseNoteDocsLinkedToWeek(course, w.week)
+                : [];
               return `
-                <div class="syllabus-week-card ${expanded ? 'expanded' : ''} ${isCurrent ? 'is-current-week' : ''} ${isPast ? 'is-past-week' : ''}">
+                <div class="syllabus-week-card ${expanded ? 'expanded' : ''} ${isCurrent ? 'is-current-week' : ''} ${isPast ? 'is-past-week' : ''}" data-syllabus-week="${esc(course.id)}-${w.week}">
                   <div class="syllabus-week-header" onclick="toggleSyllabusWeek('${esc(course.id)}', ${w.week})">
                     <button type="button" class="syllabus-chevron-btn" onclick="event.stopPropagation(); toggleSyllabusWeek('${esc(course.id)}', ${w.week})" aria-label="Toggle Week ${w.week}">
                       ${ICON.chevR}
@@ -18020,10 +18470,21 @@
                           autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other"
                           onclick="event.stopPropagation()"
                           oninput="onSyllabusTopicInput('${esc(course.id)}', ${w.week}, this.value)">
-                    <div class="week-expand-spacer" aria-hidden="true">
+                    <div class="week-expand-spacer">
                       ${filledCount ? `<span class="syllabus-week-count">${filledCount}</span>` : ''}
+                      <button type="button" class="link-week-btn" onclick="event.stopPropagation(); openSyllabusLinkNotePopover('${esc(course.id)}', ${w.week}, this, event)" title="${esc(t('syllabusLinkExistingTitle'))}">
+                        <span aria-hidden="true">🔗</span><span>${esc(t('syllabusLinkNoteBtn'))}</span>
+                      </button>
                     </div>
                   </div>
+                  ${linkedDocs.length > 0 ? `
+                    <div class="syllabus-linked-notes-row" onclick="event.stopPropagation()">
+                      ${linkedDocs.map(doc => `
+                        <button type="button" class="link-pill-chip" onclick="jumpFromSyllabusToNoteDoc('${esc(course.id)}', '${esc(doc.id)}')" title="${esc(doc.name)}">
+                          <span aria-hidden="true">${doc.type === 'folder' ? '📁' : '📄'}</span>
+                          <span class="link-pill-chip-text">${esc(doc.name)}</span>
+                        </button>`).join('')}
+                    </div>` : ''}
                   ${expanded ? `
                     <div class="outline-body">
                       <div class="outline-list">
@@ -18295,6 +18756,8 @@
             })}
           </div>`;
 
+        const courseNotesDocCount = countNotesTreeDocs(selectedCourse.notesTree);
+
         container.innerHTML = `
           <div class="page-head">
             <div class="cat-hero cat-academic">
@@ -18320,13 +18783,21 @@
               </div>`}
           </div>
           ${capsuleHtml}
-          <div class="course-subtabs-row">
-            <div class="course-subtabs" role="tablist">
-              <button type="button" class="course-subtab-btn academic-tab-btn ${academicSubTab === 'coursework' ? 'active' : ''}" onclick="setAcademicSubTab('coursework')">
-                ${esc(t('courseTabWork'))} (${courseNotesAll.length})
+          <div class="course-subnav-bar">
+            <div class="course-tabs-group" role="tablist">
+              <button type="button" class="course-tab-btn academic-tab-btn ${academicSubTab === 'coursework' ? 'active' : ''}" role="tab" aria-selected="${academicSubTab === 'coursework' ? 'true' : 'false'}" onclick="setAcademicSubTab('coursework')">
+                <span class="course-tab-icon">${COURSE_TAB_ICONS.coursework}</span>
+                <span>${esc(t('courseTabWork'))}</span>
+                <span class="course-tab-count" data-course-tab-count="coursework">${courseNotesAll.length}</span>
               </button>
-              <button type="button" class="course-subtab-btn academic-tab-btn ${academicSubTab === 'syllabus' ? 'active' : ''}" onclick="setAcademicSubTab('syllabus')">
-                ${esc(t('courseTabSyllabus'))}
+              <button type="button" class="course-tab-btn academic-tab-btn ${academicSubTab === 'syllabus' ? 'active' : ''}" role="tab" aria-selected="${academicSubTab === 'syllabus' ? 'true' : 'false'}" onclick="setAcademicSubTab('syllabus')">
+                <span class="course-tab-icon">${COURSE_TAB_ICONS.syllabus}</span>
+                <span>${esc(t('courseTabSyllabus'))}</span>
+              </button>
+              <button type="button" class="course-tab-btn academic-tab-btn ${academicSubTab === 'notes' ? 'active' : ''}" role="tab" aria-selected="${academicSubTab === 'notes' ? 'true' : 'false'}" onclick="setAcademicSubTab('notes')">
+                <span class="course-tab-icon">${COURSE_TAB_ICONS.notes}</span>
+                <span>${esc(t('courseTabNotes'))}</span>
+                <span class="course-tab-count" data-course-tab-count="notes">${courseNotesDocCount}</span>
               </button>
             </div>
             <div class="course-subtabs-right">
@@ -18334,8 +18805,15 @@
               <button type="button" class="course-edit-ghost-btn course-action-btn" onclick="openCourseModal('${esc(selectedCourse.id)}')" title="${esc(t('courseEditBtn'))}" aria-label="${esc(t('courseEditBtn'))}">${ICON.edit}</button>
             </div>
           </div>
-          ${academicSubTab === 'coursework' ? courseworkHtml : renderCourseSyllabusHtml(selectedCourse)}`;
+          ${academicSubTab === 'coursework'
+            ? courseworkHtml
+            : academicSubTab === 'syllabus'
+              ? renderCourseSyllabusHtml(selectedCourse)
+              : `<div id="courseNotesHost" class="course-notes-canvas"></div>`}`;
         bindAcademicCourseBarObserver();
+        if (academicSubTab === 'notes' && typeof renderCourseNotesHost === 'function') {
+          renderCourseNotesHost(selectedCourse.id);
+        }
       }
 
       // Calendar View
@@ -24866,6 +25344,7 @@
               if (d.timetableConfig && typeof d.timetableConfig === 'object') timetableConfig = normalizeTimetableConfig(d.timetableConfig);
               if (Array.isArray(d.busSystems)) busSystems = d.busSystems.filter(Boolean).map((s, i) => normalizeBusSystem(s, i));
               else if (Array.isArray(d.busSchedules)) busSystems = migrateLegacyBusSchedulesToSystems(d.busSchedules);
+              migrateCardNotesToCourses(notes, courses);
               commitLocalChange();
               showToast('✅ Imported', 'api');
             }
@@ -25075,24 +25554,77 @@
         step.html = (sanitized && sanitized !== esc(plain)) ? sanitized : '';
       }
 
-      // Shared Outliner Context Resolver: seamlessly targets either Card Action Steps or an open Notes Document
+      // Shared Outliner Context Resolver: seamlessly targets either Card Action Steps or an open Course Notes Document
       let activeCardDocTab = 'steps';
       let activeNotesFolderId = null;
       let activeSubDocId = null;
       let editingNotesTreeNodeId = null;
       let notesDragState = { noteId: null, nodeId: null, overNodeId: null, dropMode: null };
 
-      function getOutlinerContext(noteId) {
-        const note = notes.find(n => n.id === noteId);
+      function isCourseOwnerId(ownerId) {
+        return typeof ownerId === 'string' && ownerId.startsWith('course:');
+      }
+
+      function getCourseIdFromOwnerId(ownerId) {
+        return isCourseOwnerId(ownerId) ? ownerId.slice(7) : '';
+      }
+
+      function getNotesTreeOwner(ownerId) {
+        if (!ownerId) return null;
+        if (isCourseOwnerId(ownerId)) {
+          const course = getCourseById(getCourseIdFromOwnerId(ownerId));
+          if (!course) return null;
+          if (!Array.isArray(course.notesTree)) course.notesTree = [];
+          return course;
+        }
+        const note = notes.find(n => n.id === ownerId);
         if (!note) return null;
-        if (!Array.isArray(note.steps)) note.steps = [];
         if (!Array.isArray(note.notesTree)) note.notesTree = [];
-        if (activeNoteDocId === noteId && activeCardDocTab === 'notes' && activeSubDocId) {
-          const found = findNotesTreeNodeWithPath(note.notesTree, activeSubDocId);
+        return note;
+      }
+
+      function touchNotesTreeOwner(ownerId, ownerObj) {
+        if (!ownerObj) return;
+        if (isCourseOwnerId(ownerId)) ownerObj.updatedAt = Date.now();
+        else ownerObj.updatedAt = new Date().toISOString();
+      }
+
+      function getActiveOutlinerOwnerId() {
+        if (typeof activeNoteDocId !== 'undefined' && activeNoteDocId) return activeNoteDocId;
+        if (currentTab === 'academic' && academicSubTab === 'notes' && selectedAcademicCourseId !== 'all' && activeSubDocId) {
+          return `course:${selectedAcademicCourseId}`;
+        }
+        return activeLightboxNoteId || null;
+      }
+
+      function flushCourseNotesOutlinerIfActive() {
+        if (typeof activeNoteDocId !== 'undefined' && activeNoteDocId) return;
+        if (currentTab === 'academic' && academicSubTab === 'notes' && selectedAcademicCourseId !== 'all' && activeSubDocId) {
+          const ownerId = `course:${selectedAcademicCourseId}`;
+          flushAllOutlinerDomToState(ownerId);
+          flushWfSave();
+          flushDocFieldSave();
+          closeWfSlashMenu();
+          wfClearMultiSelection(ownerId);
+          wfCancelReorderDrag();
+        }
+      }
+
+      function getOutlinerContext(noteId) {
+        if (!noteId) return null;
+        if (isCourseOwnerId(noteId)) {
+          const course = getCourseById(getCourseIdFromOwnerId(noteId));
+          if (!course) return null;
+          if (!Array.isArray(course.notesTree)) course.notesTree = [];
+          if (!activeSubDocId) return null;
+          const found = findNotesTreeNodeWithPath(course.notesTree, activeSubDocId);
           if (found && found.node && found.node.type === 'doc') {
             if (!Array.isArray(found.node.steps)) found.node.steps = [];
             return {
-              note,
+              isCourse: true,
+              course,
+              note: course,
+              ownerId: noteId,
               steps: found.node.steps,
               subDoc: found.node,
               subDocTrail: found.trail,
@@ -25100,9 +25632,16 @@
               scopeKey: `${noteId}::doc::${found.node.id}`
             };
           }
+          return null;
         }
+        const note = notes.find(n => n.id === noteId);
+        if (!note) return null;
+        if (!Array.isArray(note.steps)) note.steps = [];
         return {
+          isCourse: false,
+          course: null,
           note,
+          ownerId: noteId,
           steps: note.steps,
           subDoc: null,
           subDocTrail: [],
@@ -25146,7 +25685,7 @@
 
       // Full-canvas DOM -> State flush: guarantees every rendered .outliner-row
       // writes its latest text/HTML back into memory before any mutation or re-render.
-      function flushAllOutlinerDomToState(noteId = (activeNoteDocId || activeLightboxNoteId), opts = {}) {
+      function flushAllOutlinerDomToState(noteId = getActiveOutlinerOwnerId(), opts = {}) {
         if (!noteId) return false;
         const box = $('lightboxStepsBox');
         const wrap = $('wfOutlineWrap');
@@ -25442,7 +25981,7 @@
           clearTimeout(wfSaveTimer);
           wfSaveTimer = null;
         }
-        const targetId = wfPendingSaveNoteId || activeNoteDocId || activeLightboxNoteId;
+        const targetId = wfPendingSaveNoteId || getActiveOutlinerOwnerId();
         const domChanged = targetId ? flushAllOutlinerDomToState(targetId) : false;
         if (wfPendingSaveNoteId || domChanged) {
           const saveId = wfPendingSaveNoteId || targetId;
@@ -25560,7 +26099,7 @@
         if (noteId) updateDocFormatToolbarState(noteId);
       }
 
-      function wfClearMultiSelection(noteId = activeNoteDocId || activeLightboxNoteId) {
+      function wfClearMultiSelection(noteId = getActiveOutlinerOwnerId()) {
         const hadAny = selectedStepIds.size > 0;
         selectedStepIds.clear();
         selectionAnchorId = null;
@@ -26025,7 +26564,7 @@
       }
 
       function docFormatBold() {
-        const noteId = activeNoteDocId || activeLightboxNoteId;
+        const noteId = getActiveOutlinerOwnerId();
         if (!noteId) return;
         flushAllOutlinerDomToState(noteId);
 
@@ -26092,7 +26631,7 @@
       }
 
       function docFormatColor(hex, opts = {}) {
-        const noteId = activeNoteDocId || activeLightboxNoteId;
+        const noteId = getActiveOutlinerOwnerId();
         if (!noteId) return;
         flushAllOutlinerDomToState(noteId);
         const cleanHex = wfNormalizeColorHex(hex) || '#111827';
@@ -26168,7 +26707,7 @@
       }
 
       function docFormatFontFamily(fontKey) {
-        const noteId = activeNoteDocId || activeLightboxNoteId;
+        const noteId = getActiveOutlinerOwnerId();
         if (!noteId) return;
         flushAllOutlinerDomToState(noteId);
         const meta = wfGetFontFamilyMeta(fontKey);
@@ -26222,7 +26761,7 @@
       }
 
       function docFormatFontSize(sizePx) {
-        const noteId = activeNoteDocId || activeLightboxNoteId;
+        const noteId = getActiveOutlinerOwnerId();
         if (!noteId) return;
         flushAllOutlinerDomToState(noteId);
         const safeSize = wfNormalizeFontSize(sizePx);
@@ -26276,7 +26815,7 @@
       }
 
       function docFormatNodeStyle(style) {
-        const noteId = activeNoteDocId || activeLightboxNoteId;
+        const noteId = getActiveOutlinerOwnerId();
         if (!noteId) return;
         if (style !== 'bullet' && style !== 'checkbox' && style !== 'none') return;
         flushAllOutlinerDomToState(noteId);
@@ -26723,10 +27262,10 @@
         updateDocFormatToolbarState(noteId);
       }
 
-      function wfHandleBlur(noteId = (activeNoteDocId || activeLightboxNoteId), el = null) {
+      function wfHandleBlur(noteId = getActiveOutlinerOwnerId(), el = null) {
         // Clear any stuck IME flag on the blurred row and immediately (0ms) flush DOM -> memory
         if (el && wfComposingEl === el) wfComposingEl = null;
-        const targetNoteId = noteId || activeNoteDocId || activeLightboxNoteId;
+        const targetNoteId = noteId || getActiveOutlinerOwnerId();
         if (targetNoteId) {
           if (el && el.dataset) {
             const plain = wfGetPlainText(el);
@@ -27304,7 +27843,7 @@
       }
 
       async function handleDocInsertImageFiles(fileList) {
-        const noteId = activeNoteDocId || activeLightboxNoteId;
+        const noteId = getActiveOutlinerOwnerId();
         if (!noteId || !fileList || !fileList.length) return;
         const imgFiles = Array.from(fileList).filter(f => String(f.type || '').startsWith('image/'));
         if (!imgFiles.length) return;
@@ -27317,15 +27856,15 @@
         pendingReuploadMediaTarget = null;
         try {
           const saved = await saveMediaImage(file, mediaId);
-          const note = notes.find(n => n.id === noteId);
-          const step = findStepAcrossNote(note, stepId);
-          if (note && step) {
+          const owner = getNotesTreeOwner(noteId);
+          const step = findStepAcrossNote(owner, stepId);
+          if (owner && step) {
             step.synced = false;
-            note.updatedAt = new Date().toISOString();
+            touchNotesTreeOwner(noteId, owner);
             commitLocalChange({ noteId, skipRender: true });
           }
           showToast(t('imgSavedToast')(Math.max(1, Math.round(saved.size / 1024))), 'api');
-          if ((activeNoteDocId || activeLightboxNoteId) === noteId) {
+          if (getActiveOutlinerOwnerId() === noteId) {
             hydrateOutlinerImages(noteId);
           }
         } catch (e) {
@@ -27521,7 +28060,7 @@
       }
 
       function executeWfSlashCommand(cmdId) {
-        const noteId = wfSlashState.noteId || activeNoteDocId || activeLightboxNoteId;
+        const noteId = wfSlashState.noteId || getActiveOutlinerOwnerId();
         const stepId = wfSlashState.stepId || wfActiveStepId;
         closeWfSlashMenu();
         if (!noteId) return;
@@ -27715,7 +28254,7 @@
       }
 
       function wfMobileAction(action, value = '') {
-        const noteId = activeNoteDocId || activeLightboxNoteId;
+        const noteId = getActiveOutlinerOwnerId();
         if (!noteId) return;
         flushAllOutlinerDomToState(noteId);
 
@@ -27783,7 +28322,8 @@
       }
 
       document.addEventListener('selectionchange', () => {
-        if (!activeNoteDocId || wfDragSelect.isMulti || selectedStepIds.size > 0) return;
+        const ownerId = getActiveOutlinerOwnerId();
+        if (!ownerId || wfDragSelect.isMulti || selectedStepIds.size > 0) return;
         const sel = window.getSelection();
         if (!sel || sel.rangeCount === 0) return;
         const anchorEl = sel.anchorNode?.nodeType === Node.ELEMENT_NODE
@@ -27791,7 +28331,7 @@
           : sel.anchorNode?.parentElement;
         if (anchorEl?.closest?.('.wf-node-input')) {
           wfSaveActiveSelection();
-          updateDocFormatToolbarState(activeNoteDocId);
+          updateDocFormatToolbarState(ownerId);
         }
       });
 
@@ -27863,7 +28403,8 @@
       }
 
       document.addEventListener('pointerdown', e => {
-        if (!activeNoteDocId) return;
+        const ownerId = getActiveOutlinerOwnerId();
+        if (!ownerId) return;
         if (e.pointerType === 'mouse' && e.button !== 0) return;
         const slot = e.target?.closest?.('#wfOutlineCanvas .wf-marker-slot');
         if (!slot) return;
@@ -27875,7 +28416,7 @@
           timer: setTimeout(wfActivateReorderDrag, 250),
           active: false,
           pointerId: e.pointerId,
-          noteId: activeNoteDocId,
+          noteId: ownerId,
           stepId,
           startX: e.clientX,
           startY: e.clientY,
@@ -27979,8 +28520,8 @@
               }
               remaining.splice(insertIdx, 0, ...movedItems);
               setOutlinerSteps(noteId, remaining);
-              oCtx.note.updatedAt = new Date().toISOString();
-              commitLocalChange({ noteId: oCtx.note.id, skipRender: true });
+              touchNotesTreeOwner(noteId, oCtx.note);
+              commitLocalChange({ noteId, skipRender: true });
               haptic(8);
             }
           }
@@ -27994,7 +28535,8 @@
 
       // Mouse Drag & Shift+Click Multi-Node Selection Listeners
       document.addEventListener('mousedown', e => {
-        if (!activeNoteDocId || e.button !== 0) return;
+        const ownerId = getActiveOutlinerOwnerId();
+        if (!ownerId || e.button !== 0) return;
         const row = e.target?.closest?.('#wfOutlineCanvas .wf-node-row');
         if (!row) return;
         if (e.target.closest('button, input, select, a, .wf-marker-slot')) return;
@@ -28008,20 +28550,21 @@
           if (document.activeElement?.closest?.('.wf-node-input')) {
             document.activeElement.blur();
           }
-          wfSelectStepRange(activeNoteDocId, anchor, stepId);
+          wfSelectStepRange(ownerId, anchor, stepId);
           wfJustFinishedMultiDrag = true;
           setTimeout(() => { wfJustFinishedMultiDrag = false; }, 80);
           return;
         }
 
         if (selectedStepIds.size > 0) {
-          wfClearMultiSelection(activeNoteDocId);
+          wfClearMultiSelection(ownerId);
         }
         wfDragSelect = { active: true, startStepId: stepId, isMulti: false };
       });
 
       document.addEventListener('mousemove', e => {
-        if (!wfDragSelect.active || !activeNoteDocId) return;
+        const ownerId = getActiveOutlinerOwnerId();
+        if (!wfDragSelect.active || !ownerId) return;
         let hoveredRow = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('#wfOutlineCanvas .wf-node-row');
         if (!hoveredRow) {
           const rows = Array.from(document.querySelectorAll('#wfOutlineCanvas .wf-node-row'));
@@ -28051,13 +28594,13 @@
             if (canvas) canvas.classList.add('is-multi-selecting');
             if (document.activeElement?.closest?.('.wf-node-input')) {
               const curEl = document.activeElement;
-              const curCtx = wfEnsureStep(activeNoteDocId, curEl.dataset.stepId);
+              const curCtx = wfEnsureStep(ownerId, curEl.dataset.stepId);
               if (curCtx) wfSyncStepFromDom(curCtx.step, curEl);
               curEl.blur();
             }
           }
           window.getSelection()?.removeAllRanges();
-          wfSelectStepRange(activeNoteDocId, wfDragSelect.startStepId, hoveredId);
+          wfSelectStepRange(ownerId, wfDragSelect.startStepId, hoveredId);
         }
       });
 
@@ -28074,8 +28617,9 @@
       });
 
       document.addEventListener('copy', e => {
-        if (!activeNoteDocId || selectedStepIds.size === 0) return;
-        wfBatchCopySelected(activeNoteDocId, e);
+        const ownerId = getActiveOutlinerOwnerId();
+        if (!ownerId || selectedStepIds.size === 0) return;
+        wfBatchCopySelected(ownerId, e);
       });
 
       document.addEventListener('click', e => {
@@ -28086,9 +28630,10 @@
         if (docShortcutPopoverPinned && !e.target?.closest?.('#docShortcutWrap')) {
           closeDocShortcutPopover();
         }
-        if (!wfJustFinishedMultiDrag && activeNoteDocId && selectedStepIds.size > 0) {
+        const ownerId = getActiveOutlinerOwnerId();
+        if (!wfJustFinishedMultiDrag && ownerId && selectedStepIds.size > 0) {
           if (!e.target?.closest?.('#docFormatToolbar, #wfMobileToolbar, #wfOutlineCanvas .wf-node-row')) {
-            wfClearMultiSelection(activeNoteDocId);
+            wfClearMultiSelection(ownerId);
           }
         }
       });
@@ -28504,110 +29049,325 @@
         trash: '<svg width="14.5" height="14.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>'
       };
 
-      function renderCardSubTabsHtml(note) {
-        const nid = esc(note.id);
-        const docCount = countNotesTreeDocs(note.notesTree);
-        const stepsCount = Array.isArray(note.steps) ? note.steps.length : 0;
+      // ==========================================
+      // 9.3 Course-Level RemNote Notes Tree & Bidirectional Notes <-> Syllabus Linking
+      // ==========================================
+      let courseLinkPopoverState = { open: false, mode: null, courseId: null, nodeId: null, weekNum: null, anchorEl: null };
+
+      function syncCardSubTabIndicator() {}
+      function updateCardSubTabsDom() {}
+
+      function updateCourseNotesTabCountDom(courseId) {
+        const course = getCourseById(courseId);
+        if (!course) return;
+        const badge = document.querySelector('[data-course-tab-count="notes"]');
+        if (badge) badge.textContent = String(countNotesTreeDocs(course.notesTree));
+      }
+
+      function refreshNotesHost(ownerId, focusTarget = null) {
+        if (isCourseOwnerId(ownerId)) {
+          const cid = getCourseIdFromOwnerId(ownerId);
+          updateCourseNotesTabCountDom(cid);
+          renderCourseNotesHost(cid, focusTarget);
+        } else if (ownerId) {
+          renderDocSubViewHost(ownerId, focusTarget);
+        }
+      }
+
+      function collectAllCourseNoteDocs(tree, trail = [], out = []) {
+        if (!Array.isArray(tree)) return out;
+        for (const item of tree) {
+          if (!item) continue;
+          if (item.type === 'doc') {
+            out.push({ node: item, trail: [...trail] });
+          } else if (item.type === 'folder' && Array.isArray(item.children)) {
+            collectAllCourseNoteDocs(item.children, [...trail, item.name], out);
+          }
+        }
+        return out;
+      }
+
+      function getCourseNoteDocsLinkedToWeek(course, weekNum) {
+        const targetW = Math.round(Number(weekNum));
+        if (!course || !Array.isArray(course.notesTree) || !Number.isFinite(targetW) || targetW <= 0) return [];
+        const matched = [];
+        const walk = (nodes) => {
+          if (!Array.isArray(nodes)) return;
+          for (const item of nodes) {
+            if (!item) continue;
+            if (Array.isArray(item.linkedWeeks) && item.linkedWeeks.includes(targetW)) {
+              matched.push(item);
+            }
+            if (item.type === 'folder' && Array.isArray(item.children)) {
+              walk(item.children);
+            }
+          }
+        };
+        walk(course.notesTree);
+        return matched;
+      }
+
+      function getSyllabusWeekLabel(course, weekNum, short = false) {
+        const wk = (course?.syllabus || []).find(w => Number(w.week) === Number(weekNum));
+        const topic = String(wk?.topic || '').trim();
+        if (short) {
+          return topic ? `W${weekNum} · ${topic}` : `W${weekNum}`;
+        }
+        return topic ? `Week ${weekNum} · ${topic}` : `Week ${weekNum}`;
+      }
+
+      function closeCourseLinkPopover() {
+        const pop = $('courseLinkPopover');
+        if (pop) {
+          pop.classList.remove('is-open');
+          pop.innerHTML = '';
+        }
+        courseLinkPopoverState = { open: false, mode: null, courseId: null, nodeId: null, weekNum: null, anchorEl: null };
+      }
+
+      function positionCourseLinkPopover(pop, anchorEl) {
+        if (!pop || !anchorEl) return;
+        pop.classList.add('is-open');
+        const rect = anchorEl.getBoundingClientRect();
+        const popW = Math.min(288, window.innerWidth - 24);
+        pop.style.width = `${popW}px`;
+        const popH = pop.offsetHeight || 260;
+        let left = rect.right - popW;
+        if (left < 12) left = Math.max(12, rect.left);
+        if (left + popW > window.innerWidth - 12) left = Math.max(12, window.innerWidth - popW - 12);
+        let top = rect.bottom + 6;
+        if (top + popH > window.innerHeight - 16) {
+          top = Math.max(12, rect.top - popH - 6);
+        }
+        pop.style.left = `${Math.round(left)}px`;
+        pop.style.top = `${Math.round(top)}px`;
+      }
+
+      function renderNoteLinkWeekPopoverContent(course, node) {
+        const configuredWeeks = Math.min(24, Math.max(1, Math.round(Number(timetableConfig.totalWeeks) || 16)));
+        const allWeeks = ensureCourseSyllabusWeeks(course, configuredWeeks);
+        const linkedSet = new Set(normalizeLinkedWeeks(node.linkedWeeks));
+        const cid = esc(course.id);
+        const nid = esc(node.id);
         return `
-          <div class="doc-subtabs-bar card-mode-tabs" role="tablist" aria-label="Card workspace views">
-            <button type="button" class="doc-subtab-btn card-mode-tab ${activeCardDocTab === 'steps' ? 'is-active active' : ''}" data-subtab="steps" role="tab" aria-selected="${activeCardDocTab === 'steps'}" onclick="switchCardDocTab('${nid}', 'steps')">
-              <span class="doc-subtab-icon">${NOTES_TREE_ICON.stepsTab}</span>
-              <span>${esc(t('cardSubTabSteps'))}</span>
-              <span class="doc-subtab-count" data-subtab-count="steps">${stepsCount > 0 ? `(${stepsCount})` : ''}</span>
-            </button>
-            <button type="button" class="doc-subtab-btn card-mode-tab ${activeCardDocTab === 'notes' ? 'is-active active' : ''}" data-subtab="notes" role="tab" aria-selected="${activeCardDocTab === 'notes'}" onclick="switchCardDocTab('${nid}', 'notes')">
-              <span class="doc-subtab-icon">${NOTES_TREE_ICON.notesTab}</span>
-              <span>${esc(t('cardSubTabNotes'))}</span>
-              <span class="doc-subtab-count" data-subtab-count="notes">${docCount > 0 ? `(${docCount})` : ''}</span>
-            </button>
-            <span class="doc-subtabs-indicator" aria-hidden="true"></span>
+          <div class="course-link-pop-head">
+            <span>🔗 ${esc(t('linkWeekPopTitle'))}</span>
+            <button type="button" class="course-link-pop-close" onclick="closeCourseLinkPopover()" aria-label="Close">✕</button>
+          </div>
+          <div class="course-link-pop-list">
+            ${allWeeks.length > 0 ? allWeeks.map(w => {
+              const checked = linkedSet.has(w.week);
+              const label = getSyllabusWeekLabel(course, w.week, false);
+              return `
+                <label class="course-link-pop-item ${checked ? 'is-checked' : ''}">
+                  <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleNoteLinkedWeek('${cid}', '${nid}', ${w.week}, false)">
+                  <span class="course-link-pop-item-txt" title="${esc(label)}">${esc(label)}</span>
+                </label>`;
+            }).join('') : `<div class="course-link-pop-empty">${esc(t('linkWeekEmpty'))}</div>`}
           </div>`;
       }
 
-      function syncCardSubTabIndicator(instant = false) {
-        const bar = $('docSubTabsWrap')?.querySelector('.doc-subtabs-bar');
-        if (!bar) return;
-        const ind = bar.querySelector('.doc-subtabs-indicator');
-        const activeBtn = bar.querySelector('.doc-subtab-btn.is-active');
-        if (!ind || !activeBtn) return;
-        const applyPos = () => {
-          const left = activeBtn.offsetLeft || 0;
-          const width = activeBtn.offsetWidth || 0;
-          if (!width) return;
-          if (instant) {
-            ind.style.transition = 'none';
-            ind.style.width = `${width}px`;
-            ind.style.transform = `translateX(${left}px)`;
-            ind.classList.add('is-ready');
-            void ind.offsetWidth;
-            ind.style.transition = '';
-          } else {
-            ind.style.width = `${width}px`;
-            ind.style.transform = `translateX(${left}px)`;
-            ind.classList.add('is-ready');
-          }
-        };
-        if (instant) requestAnimationFrame(applyPos);
-        else applyPos();
-      }
-
-      function updateCardSubTabsDom(noteId) {
-        const wrap = $('docSubTabsWrap');
-        const note = notes.find(n => n.id === noteId);
-        if (!wrap || !note) return;
-        const bar = wrap.querySelector('.doc-subtabs-bar');
-        if (!bar) {
-          wrap.innerHTML = renderCardSubTabsHtml(note);
-          syncCardSubTabIndicator(true);
+      function openNoteLinkWeekPopover(courseId, nodeId, anchorEl, ev) {
+        if (ev) ev.stopPropagation();
+        const course = getCourseById(courseId);
+        if (!course) return;
+        const found = findNotesTreeNodeWithPath(course.notesTree || [], nodeId);
+        if (!found || !found.node) return;
+        if (courseLinkPopoverState.open && courseLinkPopoverState.mode === 'note-to-week' && courseLinkPopoverState.courseId === courseId && courseLinkPopoverState.nodeId === nodeId) {
+          closeCourseLinkPopover();
           return;
         }
-        const docCount = countNotesTreeDocs(note.notesTree);
-        const stepsCount = Array.isArray(note.steps) ? note.steps.length : 0;
-        bar.querySelectorAll('.doc-subtab-btn').forEach(btn => {
-          const isAct = btn.dataset.subtab === activeCardDocTab;
-          btn.classList.toggle('is-active', isAct);
-          btn.classList.toggle('active', isAct);
-          btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
-        });
-        const stepsBadge = bar.querySelector('[data-subtab-count="steps"]');
-        if (stepsBadge) stepsBadge.textContent = stepsCount > 0 ? `(${stepsCount})` : '';
-        const notesBadge = bar.querySelector('[data-subtab-count="notes"]');
-        if (notesBadge) notesBadge.textContent = docCount > 0 ? `(${docCount})` : '';
-        syncCardSubTabIndicator(false);
+        const pop = $('courseLinkPopover');
+        if (!pop) return;
+        courseLinkPopoverState = { open: true, mode: 'note-to-week', courseId, nodeId, weekNum: null, anchorEl };
+        pop.innerHTML = renderNoteLinkWeekPopoverContent(course, found.node);
+        positionCourseLinkPopover(pop, anchorEl);
       }
 
-      function switchCardDocTab(noteId, tab) {
-        const nextTab = tab === 'notes' ? 'notes' : 'steps';
-        if (activeCardDocTab === nextTab) {
-          if (nextTab === 'notes') {
-            if (activeSubDocId) {
-              closeNotesSubDocument(noteId);
-            } else if (activeNotesFolderId) {
-              navigateNotesCrumb(noteId, null);
+      function renderSyllabusLinkNotePopoverContent(course, weekNum) {
+        const docs = collectAllCourseNoteDocs(course.notesTree || []);
+        const cid = esc(course.id);
+        const wkNum = Math.round(Number(weekNum));
+        const wkLabel = getSyllabusWeekLabel(course, wkNum, true);
+        return `
+          <div class="course-link-pop-head">
+            <span>🔗 ${esc(wkLabel)} · ${esc(t('syllabusLinkExistingTitle'))}</span>
+            <button type="button" class="course-link-pop-close" onclick="closeCourseLinkPopover()" aria-label="Close">✕</button>
+          </div>
+          <div class="course-link-pop-list">
+            ${docs.length > 0 ? docs.map(({ node, trail }) => {
+              const checked = Array.isArray(node.linkedWeeks) && node.linkedWeeks.includes(wkNum);
+              const prefix = trail.length ? `${trail.join(' / ')} / ` : '';
+              return `
+                <label class="course-link-pop-item ${checked ? 'is-checked' : ''}">
+                  <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleNoteLinkedWeek('${cid}', '${esc(node.id)}', ${wkNum}, true)">
+                  <span class="course-link-pop-item-txt" title="${esc(prefix + node.name)}">📄 ${esc(prefix + node.name)}</span>
+                </label>`;
+            }).join('') : `<div class="course-link-pop-empty">${esc(t('syllabusNoDocsYet'))}</div>`}
+          </div>
+          <button type="button" class="course-link-pop-create-btn" onclick="createAndLinkWeekNoteDoc('${cid}', ${wkNum})">
+            <span aria-hidden="true">＋</span><span>${esc(t('syllabusCreateWeekNoteBtn'))}</span>
+          </button>`;
+      }
+
+      function openSyllabusLinkNotePopover(courseId, weekNum, anchorEl, ev) {
+        if (ev) ev.stopPropagation();
+        const course = getCourseById(courseId);
+        if (!course) return;
+        const wkNum = Math.round(Number(weekNum));
+        if (courseLinkPopoverState.open && courseLinkPopoverState.mode === 'week-to-note' && courseLinkPopoverState.courseId === courseId && courseLinkPopoverState.weekNum === wkNum) {
+          closeCourseLinkPopover();
+          return;
+        }
+        const pop = $('courseLinkPopover');
+        if (!pop) return;
+        courseLinkPopoverState = { open: true, mode: 'week-to-note', courseId, nodeId: null, weekNum: wkNum, anchorEl };
+        pop.innerHTML = renderSyllabusLinkNotePopoverContent(course, wkNum);
+        positionCourseLinkPopover(pop, anchorEl);
+      }
+
+      function toggleNoteLinkedWeek(courseId, nodeId, weekNum, fromSyllabus = false) {
+        const course = getCourseById(courseId);
+        if (!course) return;
+        const found = findNotesTreeNodeWithPath(course.notesTree || [], nodeId);
+        if (!found || !found.node) return;
+        const wk = Math.round(Number(weekNum));
+        if (!Number.isFinite(wk) || wk <= 0) return;
+        const current = normalizeLinkedWeeks(found.node.linkedWeeks);
+        const idx = current.indexOf(wk);
+        if (idx >= 0) current.splice(idx, 1);
+        else current.push(wk);
+        found.node.linkedWeeks = normalizeLinkedWeeks(current);
+        course.updatedAt = Date.now();
+        commitLocalChange({ skipRender: true });
+        haptic(5);
+
+        const pop = $('courseLinkPopover');
+        if (fromSyllabus) {
+          renderAcademicView($('viewArea'));
+          if (pop && courseLinkPopoverState.open && courseLinkPopoverState.mode === 'week-to-note') {
+            pop.innerHTML = renderSyllabusLinkNotePopoverContent(course, wk);
+            const newAnchor = document.querySelector(`[data-syllabus-week="${CSS.escape(`${courseId}-${wk}`)}"] .link-week-btn`);
+            if (newAnchor) {
+              courseLinkPopoverState.anchorEl = newAnchor;
+              positionCourseLinkPopover(pop, newAnchor);
             }
           }
-          return;
+        } else {
+          renderCourseNotesHost(courseId);
+          if (pop && courseLinkPopoverState.open && courseLinkPopoverState.mode === 'note-to-week') {
+            pop.innerHTML = renderNoteLinkWeekPopoverContent(course, found.node);
+          }
         }
-        flushAllOutlinerDomToState(noteId);
-        flushWfSave();
-        closeWfSlashMenu();
-        wfClearMultiSelection(noteId);
+      }
+
+      function createAndLinkWeekNoteDoc(courseId, weekNum) {
+        const course = getCourseById(courseId);
+        if (!course) return null;
+        closeCourseLinkPopover();
+        if (!Array.isArray(course.notesTree)) course.notesTree = [];
+        const wkNum = Math.round(Number(weekNum));
+        const baseName = getSyllabusWeekLabel(course, wkNum, false);
+        const docName = getUniqueDefaultDocName(course.notesTree, baseName);
+        const newDoc = {
+          id: uid('doc'),
+          type: 'doc',
+          name: docName,
+          linkedWeeks: Number.isFinite(wkNum) && wkNum > 0 ? [wkNum] : [],
+          steps: []
+        };
+        course.notesTree.push(newDoc);
+        course.updatedAt = Date.now();
+        commitLocalChange({ skipRender: true });
+        haptic(8);
+        jumpFromSyllabusToNoteDoc(courseId, newDoc.id);
+        return newDoc;
+      }
+
+      function expandSyllabusWeek(courseId, weekNum) {
+        expandedSyllabusWeeks[`${courseId}:${Math.round(Number(weekNum))}`] = true;
+      }
+
+      function jumpFromNoteToSyllabusWeek(courseId, weekNum) {
+        const wkNum = Math.round(Number(weekNum));
+        if (!courseId || !Number.isFinite(wkNum)) return;
+        flushCourseNotesOutlinerIfActive();
+        closeCourseLinkPopover();
+        selectedAcademicCourseId = courseId;
+        academicSubTab = 'syllabus';
+        expandSyllabusWeek(courseId, wkNum);
+        if (currentTab !== 'academic') {
+          currentTab = 'academic';
+          document.body.dataset.tab = 'academic';
+          document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.tab === 'academic'));
+          updateNavIndicator(true);
+        }
+        renderAcademicView($('viewArea'));
+        haptic(6);
+
+        setTimeout(() => {
+          const targetEl = document.querySelector(`[data-syllabus-week="${CSS.escape(`${courseId}-${wkNum}`)}"]`);
+          if (targetEl) {
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            targetEl.classList.remove('syllabus-week-highlight');
+            void targetEl.offsetWidth;
+            targetEl.classList.add('syllabus-week-highlight');
+            setTimeout(() => targetEl.classList.remove('syllabus-week-highlight'), 1600);
+          }
+        }, 60);
+      }
+
+      function openCourseNoteDocument(courseId, docId) {
+        const course = getCourseById(courseId);
+        if (!course) return;
+        const found = findNotesTreeNodeWithPath(course.notesTree || [], docId);
+        if (!found || !found.node) return;
+        if (found.node.type === 'folder') {
+          activeNotesFolderId = found.node.id;
+          activeSubDocId = null;
+        } else {
+          activeNotesFolderId = Array.isArray(found.trail) && found.trail.length > 0
+            ? found.trail[found.trail.length - 1].id
+            : null;
+          activeSubDocId = found.node.id;
+        }
+        editingNotesTreeNodeId = null;
         wfActiveStepId = null;
         wfSavedRange = null;
         wfSavedStepId = null;
-        editingNotesTreeNodeId = null;
-        activeCardDocTab = nextTab;
-        if (nextTab === 'notes') {
-          const note = notes.find(n => n.id === noteId);
-          if (activeSubDocId && (!note || !findNotesTreeNodeWithPath(note.notesTree || [], activeSubDocId))) {
+        renderCourseNotesHost(courseId);
+      }
+
+      function jumpFromSyllabusToNoteDoc(courseId, docId) {
+        if (!courseId || !docId) return;
+        closeCourseLinkPopover();
+        selectedAcademicCourseId = courseId;
+        academicSubTab = 'notes';
+        if (currentTab !== 'academic') {
+          currentTab = 'academic';
+          document.body.dataset.tab = 'academic';
+          document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.tab === 'academic'));
+          updateNavIndicator(true);
+        }
+        const course = getCourseById(courseId);
+        const found = course ? findNotesTreeNodeWithPath(course.notesTree || [], docId) : null;
+        if (found && found.node) {
+          if (found.node.type === 'folder') {
+            activeNotesFolderId = found.node.id;
             activeSubDocId = null;
-          }
-          if (activeNotesFolderId && (!note || !findNotesTreeNodeWithPath(note.notesTree || [], activeNotesFolderId))) {
-            activeNotesFolderId = null;
+          } else {
+            activeNotesFolderId = Array.isArray(found.trail) && found.trail.length > 0
+              ? found.trail[found.trail.length - 1].id
+              : null;
+            activeSubDocId = found.node.id;
           }
         }
-        updateCardSubTabsDom(noteId);
-        renderDocSubViewHost(noteId);
+        renderAcademicView($('viewArea'));
+        haptic(6);
+        requestAnimationFrame(() => {
+          const host = $('courseNotesHost');
+          if (host) host.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
       }
 
       function getUniqueDefaultDocName(siblings, baseName = 'Documents') {
@@ -28648,12 +29408,12 @@
         });
       }
 
-      function onNotesNodeDragStart(e, noteId, nodeId) {
+      function onNotesNodeDragStart(e, ownerId, nodeId) {
         if (editingNotesTreeNodeId === nodeId) {
           e.preventDefault();
           return;
         }
-        notesDragState = { noteId, nodeId, overNodeId: null, dropMode: null };
+        notesDragState = { noteId: ownerId, nodeId, overNodeId: null, dropMode: null };
         try {
           e.dataTransfer.effectAllowed = 'move';
           e.dataTransfer.setData('text/plain', nodeId);
@@ -28662,12 +29422,12 @@
         requestAnimationFrame(() => row && row.classList.add('is-dragging'));
       }
 
-      function onNotesNodeDragOver(e, noteId, targetId, isTargetFolder) {
+      function onNotesNodeDragOver(e, ownerId, targetId, isTargetFolder) {
         const dragId = notesDragState.nodeId;
-        if (!dragId || notesDragState.noteId !== noteId) return;
-        const note = notes.find(n => n.id === noteId);
-        if (!note) return;
-        if (isDescendantOrSelf(note.notesTree || [], dragId, targetId)) return;
+        if (!dragId || notesDragState.noteId !== ownerId) return;
+        const owner = getNotesTreeOwner(ownerId);
+        if (!owner) return;
+        if (isDescendantOrSelf(owner.notesTree || [], dragId, targetId)) return;
 
         e.preventDefault();
         try { e.dataTransfer.dropEffect = 'move'; } catch (err) {}
@@ -28696,7 +29456,7 @@
         }
       }
 
-      function onNotesNodeDrop(e, noteId, targetId, isTargetFolder) {
+      function onNotesNodeDrop(e, ownerId, targetId, isTargetFolder) {
         e.preventDefault();
         e.stopPropagation();
         const dragId = notesDragState.nodeId || (e.dataTransfer ? e.dataTransfer.getData('text/plain') : '');
@@ -28704,7 +29464,7 @@
         clearNotesDragHighlights();
         notesDragState = { noteId: null, nodeId: null, overNodeId: null, dropMode: null };
         if (!dragId || dragId === targetId) return;
-        moveNotesTreeNode(noteId, dragId, targetId, mode);
+        moveNotesTreeNode(ownerId, dragId, targetId, mode);
       }
 
       function onNotesNodeDragEnd() {
@@ -28712,12 +29472,12 @@
         notesDragState = { noteId: null, nodeId: null, overNodeId: null, dropMode: null };
       }
 
-      function onNotesCrumbDragOver(e, noteId, targetFolderId) {
+      function onNotesCrumbDragOver(e, ownerId, targetFolderId) {
         const dragId = notesDragState.nodeId;
-        if (!dragId || notesDragState.noteId !== noteId) return;
-        const note = notes.find(n => n.id === noteId);
-        if (!note) return;
-        if (targetFolderId && isDescendantOrSelf(note.notesTree || [], dragId, targetFolderId)) return;
+        if (!dragId || notesDragState.noteId !== ownerId) return;
+        const owner = getNotesTreeOwner(ownerId);
+        if (!owner) return;
+        if (targetFolderId && isDescendantOrSelf(owner.notesTree || [], dragId, targetFolderId)) return;
         e.preventDefault();
         try { e.dataTransfer.dropEffect = 'move'; } catch (err) {}
         document.querySelectorAll('.notes-tree-row.is-drop-before, .notes-tree-row.is-drop-after, .notes-tree-row.is-drop-inside').forEach(el => {
@@ -28735,7 +29495,7 @@
         }
       }
 
-      function onNotesCrumbDrop(e, noteId, targetFolderId) {
+      function onNotesCrumbDrop(e, ownerId, targetFolderId) {
         e.preventDefault();
         e.stopPropagation();
         const dragId = notesDragState.nodeId || (e.dataTransfer ? e.dataTransfer.getData('text/plain') : '');
@@ -28743,34 +29503,34 @@
         notesDragState = { noteId: null, nodeId: null, overNodeId: null, dropMode: null };
         if (!dragId) return;
         if (targetFolderId) {
-          moveNotesTreeNode(noteId, dragId, targetFolderId, 'inside');
+          moveNotesTreeNode(ownerId, dragId, targetFolderId, 'inside');
         } else {
-          moveNotesTreeNode(noteId, dragId, null, 'into-root');
+          moveNotesTreeNode(ownerId, dragId, null, 'into-root');
         }
       }
 
-      function moveNotesTreeNode(noteId, dragId, targetId, mode) {
-        const note = notes.find(n => n.id === noteId);
-        if (!note || !Array.isArray(note.notesTree)) return false;
+      function moveNotesTreeNode(ownerId, dragId, targetId, mode) {
+        const owner = getNotesTreeOwner(ownerId);
+        if (!owner || !Array.isArray(owner.notesTree)) return false;
         if (!dragId) return false;
-        if (targetId && isDescendantOrSelf(note.notesTree, dragId, targetId)) return false;
+        if (targetId && isDescendantOrSelf(owner.notesTree, dragId, targetId)) return false;
 
-        const dragFound = findNotesTreeNodeWithPath(note.notesTree, dragId);
+        const dragFound = findNotesTreeNodeWithPath(owner.notesTree, dragId);
         if (!dragFound || !dragFound.node) return false;
 
         if (mode === 'into-root') {
-          if (dragFound.parentArray === note.notesTree) return false;
+          if (dragFound.parentArray === owner.notesTree) return false;
           const [dragNode] = dragFound.parentArray.splice(dragFound.index, 1);
-          note.notesTree.push(dragNode);
+          owner.notesTree.push(dragNode);
         } else {
-          const targetCheck = findNotesTreeNodeWithPath(note.notesTree, targetId);
+          const targetCheck = findNotesTreeNodeWithPath(owner.notesTree, targetId);
           if (!targetCheck || !targetCheck.node) return false;
           if (mode === 'inside' && targetCheck.node.type !== 'folder') return false;
 
           const [dragNode] = dragFound.parentArray.splice(dragFound.index, 1);
-          const targetFound = findNotesTreeNodeWithPath(note.notesTree, targetId);
+          const targetFound = findNotesTreeNodeWithPath(owner.notesTree, targetId);
           if (!targetFound || !targetFound.node) {
-            note.notesTree.push(dragNode);
+            owner.notesTree.push(dragNode);
           } else if (mode === 'inside') {
             if (!Array.isArray(targetFound.node.children)) targetFound.node.children = [];
             targetFound.node.children.push(dragNode);
@@ -28781,57 +29541,56 @@
           }
         }
 
-        note.updatedAt = new Date().toISOString();
-        commitLocalChange({ noteId, skipRender: true });
-        updateCardSubTabsDom(noteId);
-        renderDocSubViewHost(noteId);
+        touchNotesTreeOwner(ownerId, owner);
+        commitLocalChange({ noteId: ownerId, skipRender: true });
+        refreshNotesHost(ownerId);
         return true;
       }
 
-      function enterNotesFolder(noteId, folderId) {
-        const note = notes.find(n => n.id === noteId);
-        if (!note) return;
+      function enterNotesFolder(ownerId, folderId) {
+        const owner = getNotesTreeOwner(ownerId);
+        if (!owner) return;
+        closeCourseLinkPopover();
         if (folderId) {
-          const found = findNotesTreeNodeWithPath(note.notesTree || [], folderId);
+          const found = findNotesTreeNodeWithPath(owner.notesTree || [], folderId);
           if (!found || !found.node || found.node.type !== 'folder') return;
         }
         editingNotesTreeNodeId = null;
-        activeCardDocTab = 'notes';
         activeSubDocId = null;
         activeNotesFolderId = folderId || null;
-        renderDocSubViewHost(noteId);
+        refreshNotesHost(ownerId);
       }
 
-      function navigateNotesCrumb(noteId, folderId) {
+      function navigateNotesCrumb(ownerId, folderId) {
+        closeCourseLinkPopover();
         if (activeSubDocId) {
-          flushAllOutlinerDomToState(noteId);
+          flushAllOutlinerDomToState(ownerId);
           flushWfSave();
           flushDocFieldSave();
           closeWfSlashMenu();
-          wfClearMultiSelection(noteId);
+          wfClearMultiSelection(ownerId);
           activeSubDocId = null;
+          activeLightboxNoteId = null;
           wfActiveStepId = null;
           wfSavedRange = null;
           wfSavedStepId = null;
         }
         editingNotesTreeNodeId = null;
-        activeCardDocTab = 'notes';
         activeNotesFolderId = folderId || null;
-        updateCardSubTabsDom(noteId);
-        renderDocSubViewHost(noteId);
+        refreshNotesHost(ownerId);
       }
 
-      function navigateNotesFolderUp(noteId) {
-        const note = notes.find(n => n.id === noteId);
-        if (!note || !activeNotesFolderId) {
-          navigateNotesCrumb(noteId, null);
+      function navigateNotesFolderUp(ownerId) {
+        const owner = getNotesTreeOwner(ownerId);
+        if (!owner || !activeNotesFolderId) {
+          navigateNotesCrumb(ownerId, null);
           return;
         }
-        const found = findNotesTreeNodeWithPath(note.notesTree || [], activeNotesFolderId);
+        const found = findNotesTreeNodeWithPath(owner.notesTree || [], activeNotesFolderId);
         const parentFolder = found && Array.isArray(found.trail) && found.trail.length > 0
           ? found.trail[found.trail.length - 1]
           : null;
-        navigateNotesCrumb(noteId, parentFolder ? parentFolder.id : null);
+        navigateNotesCrumb(ownerId, parentFolder ? parentFolder.id : null);
       }
 
       function onNotesCrumbTitlePaste(e) {
@@ -28851,22 +29610,22 @@
         }
       }
 
-      function onNotesCrumbTitleInput(noteId, nodeId, el) {
-        const note = notes.find(n => n.id === noteId);
-        if (!note || !el) return;
-        const found = findNotesTreeNodeWithPath(note.notesTree || [], nodeId);
+      function onNotesCrumbTitleInput(ownerId, nodeId, el) {
+        const owner = getNotesTreeOwner(ownerId);
+        if (!owner || !el) return;
+        const found = findNotesTreeNodeWithPath(owner.notesTree || [], nodeId);
         if (!found || !found.node) return;
         const fallback = found.node.type === 'folder' ? t('notesDefaultFolderName') : 'Documents';
         const raw = String(el.textContent || '').replace(/[\r\n]+/g, ' ').trim();
         found.node.name = raw || fallback;
-        note.updatedAt = new Date().toISOString();
-        scheduleDocFieldSave(noteId);
+        touchNotesTreeOwner(ownerId, owner);
+        scheduleDocFieldSave(ownerId);
       }
 
-      function onNotesCrumbTitleBlur(noteId, nodeId, el) {
-        const note = notes.find(n => n.id === noteId);
-        if (note && el) {
-          const found = findNotesTreeNodeWithPath(note.notesTree || [], nodeId);
+      function onNotesCrumbTitleBlur(ownerId, nodeId, el) {
+        const owner = getNotesTreeOwner(ownerId);
+        if (owner && el) {
+          const found = findNotesTreeNodeWithPath(owner.notesTree || [], nodeId);
           if (found && found.node) {
             const fallback = found.node.type === 'folder' ? t('notesDefaultFolderName') : 'Documents';
             const clean = String(el.textContent || '').replace(/[\r\n]+/g, ' ').trim() || fallback;
@@ -28877,7 +29636,7 @@
         flushDocFieldSave();
       }
 
-      function onNotesCrumbTitleKeydown(e, noteId, nodeId, el, isDoc) {
+      function onNotesCrumbTitleKeydown(e, ownerId, nodeId, el, isDoc) {
         if (e.isComposing || e.keyCode === 229) return;
         if (e.key === 'Enter') {
           e.preventDefault();
@@ -28892,13 +29651,30 @@
         }
       }
 
-      function renderNotesTreeRowsHtml(noteId, items, depth = 0) {
+      function renderLinkedWeeksChipsHtml(course, linkedWeeks) {
+        const wks = normalizeLinkedWeeks(linkedWeeks);
+        if (!course || !wks.length) return '';
+        const cid = esc(course.id);
+        return wks.map(wk => {
+          const lbl = getSyllabusWeekLabel(course, wk, true);
+          return `
+            <button type="button" class="link-pill-chip" onclick="event.stopPropagation(); jumpFromNoteToSyllabusWeek('${cid}', ${wk})" title="${esc(getSyllabusWeekLabel(course, wk, false))}">
+              <span aria-hidden="true">📅</span>
+              <span class="link-pill-chip-text">${esc(lbl)}</span>
+            </button>`;
+        }).join('');
+      }
+
+      function renderNotesTreeRowsHtml(ownerId, items, depth = 0, courseObj = null) {
         if (!Array.isArray(items) || !items.length) return '';
-        const nid = esc(noteId);
+        const nid = esc(ownerId);
+        const course = courseObj || (isCourseOwnerId(ownerId) ? getCourseById(getCourseIdFromOwnerId(ownerId)) : null);
+        const cid = course ? esc(course.id) : '';
         return items.map(item => {
           if (!item) return '';
           const itemId = esc(item.id);
           const isEditing = editingNotesTreeNodeId === item.id;
+          const chipsHtml = (!isEditing && course) ? renderLinkedWeeksChipsHtml(course, item.linkedWeeks) : '';
           if (item.type === 'folder') {
             const isCollapsed = Boolean(item.collapsed);
             const children = Array.isArray(item.children) ? item.children : [];
@@ -28924,15 +29700,17 @@
                        onkeydown="onNotesRenameKeydown(event, '${nid}', '${itemId}', this)"
                        onblur="commitRenameNotesTreeNode('${nid}', '${itemId}', this.value)">`
                   : `<span class="notes-tree-name">${esc(item.name)}</span>`}
+                ${chipsHtml ? `<span class="notes-row-links" onclick="event.stopPropagation()">${chipsHtml}</span>` : ''}
                 ${!isEditing && childCount > 0 ? `<span class="notes-tree-meta">${esc(t('notesFolderItemsCount')(childCount))}</span>` : ''}
                 <span class="notes-tree-actions" onclick="event.stopPropagation()">
+                  ${course ? `<button type="button" class="notes-tree-act-btn" onclick="openNoteLinkWeekPopover('${cid}','${itemId}', this, event)" title="${esc(t('linkWeekBtn'))}" aria-label="${esc(t('linkWeekBtn'))}">🔗</button>` : ''}
                   <button type="button" class="notes-tree-act-btn" onclick="createNotesTreeNode('${nid}','doc','${itemId}')" title="${esc(t('notesAddChildDocTip'))}" aria-label="${esc(t('notesAddChildDocTip'))}">${NOTES_TREE_ICON.addPlus}</button>
                   <button type="button" class="notes-tree-act-btn" onclick="createNotesTreeNode('${nid}','folder','${itemId}')" title="${esc(t('notesAddChildFolderTip'))}" aria-label="${esc(t('notesAddChildFolderTip'))}">${NOTES_TREE_ICON.addFolder}</button>
                   <button type="button" class="notes-tree-act-btn" onclick="startRenameNotesTreeNode('${nid}','${itemId}')" title="${esc(t('notesRenameTip'))}" aria-label="${esc(t('notesRenameTip'))}">${NOTES_TREE_ICON.rename}</button>
                   <button type="button" class="notes-tree-act-btn is-del" onclick="deleteNotesTreeNode('${nid}','${itemId}')" title="${esc(t('notesDeleteTip'))}" aria-label="${esc(t('notesDeleteTip'))}">${NOTES_TREE_ICON.trash}</button>
                 </span>
               </div>
-              ${!isCollapsed ? renderNotesTreeRowsHtml(noteId, children, depth + 1) : ''}`;
+              ${!isCollapsed ? renderNotesTreeRowsHtml(ownerId, children, depth + 1, course) : ''}`;
           }
           const blockCount = Array.isArray(item.steps) ? item.steps.length : 0;
           return `
@@ -28953,8 +29731,10 @@
                      onkeydown="onNotesRenameKeydown(event, '${nid}', '${itemId}', this)"
                      onblur="commitRenameNotesTreeNode('${nid}', '${itemId}', this.value)">`
                 : `<span class="notes-tree-name">${esc(item.name)}</span>`}
+              ${chipsHtml ? `<span class="notes-row-links" onclick="event.stopPropagation()">${chipsHtml}</span>` : ''}
               ${!isEditing && blockCount > 0 ? `<span class="notes-tree-meta">${esc(t('notesDocLinesCount')(blockCount))}</span>` : ''}
               <span class="notes-tree-actions" onclick="event.stopPropagation()">
+                ${course ? `<button type="button" class="notes-tree-act-btn" onclick="openNoteLinkWeekPopover('${cid}','${itemId}', this, event)" title="${esc(t('linkWeekBtn'))}" aria-label="${esc(t('linkWeekBtn'))}">🔗</button>` : ''}
                 <button type="button" class="notes-tree-act-btn" onclick="startRenameNotesTreeNode('${nid}','${itemId}')" title="${esc(t('notesRenameTip'))}" aria-label="${esc(t('notesRenameTip'))}">${NOTES_TREE_ICON.rename}</button>
                 <button type="button" class="notes-tree-act-btn is-del" onclick="deleteNotesTreeNode('${nid}','${itemId}')" title="${esc(t('notesDeleteTip'))}" aria-label="${esc(t('notesDeleteTip'))}">${NOTES_TREE_ICON.trash}</button>
               </span>
@@ -28962,9 +29742,11 @@
         }).join('');
       }
 
-      function renderNotesFolderCrumbHtml(noteId, folderNode, trail = []) {
-        const nid = esc(noteId);
+      function renderNotesFolderCrumbHtml(ownerId, folderNode, trail = [], courseObj = null) {
+        const nid = esc(ownerId);
         const fid = esc(folderNode.id);
+        const course = courseObj || (isCourseOwnerId(ownerId) ? getCourseById(getCourseIdFromOwnerId(ownerId)) : null);
+        const cid = course ? esc(course.id) : '';
         const trailHtml = (Array.isArray(trail) ? trail : []).map(f => {
           const ancId = esc(f.id);
           return `<span class="note-crumb-sep">›</span><button type="button" class="note-crumb-item"
@@ -28987,12 +29769,20 @@
               onblur="onNotesCrumbTitleBlur('${nid}','${fid}', this)"
               onpaste="onNotesCrumbTitlePaste(event)"
               onkeydown="onNotesCrumbTitleKeydown(event, '${nid}','${fid}', this, false)">${esc(folderNode.name || t('notesDefaultFolderName'))}</span>
+            ${course ? `
+              <span class="note-crumb-link-zone">
+                ${renderLinkedWeeksChipsHtml(course, folderNode.linkedWeeks)}
+                <button type="button" class="link-week-btn" onclick="openNoteLinkWeekPopover('${cid}', '${fid}', this, event)" title="${esc(t('linkWeekPopTitle'))}">
+                  <span aria-hidden="true">🔗</span><span>${esc(t('linkWeekBtn'))}</span>
+                </button>
+              </span>` : ''}
           </nav>`;
       }
 
-      function renderNotesTreePanelHtml(note) {
-        const nid = esc(note.id);
-        const tree = Array.isArray(note.notesTree) ? note.notesTree : [];
+      function renderNotesTreePanelHtml(ownerId, ownerObj) {
+        const nid = esc(ownerId);
+        const course = isCourseOwnerId(ownerId) ? ownerObj : null;
+        const tree = Array.isArray(ownerObj?.notesTree) ? ownerObj.notesTree : [];
         let currentFolderFound = null;
         if (activeNotesFolderId) {
           const found = findNotesTreeNodeWithPath(tree, activeNotesFolderId);
@@ -29008,7 +29798,7 @@
 
         return `
           <div class="notes-tree-panel">
-            ${currentFolder ? renderNotesFolderCrumbHtml(note.id, currentFolder, currentFolderFound.trail) : ''}
+            ${currentFolder ? renderNotesFolderCrumbHtml(ownerId, currentFolder, currentFolderFound.trail, course) : ''}
             <div class="notes-tree-toolbar">
               <div class="notes-tree-toolbar-actions">
                 <button type="button" class="notes-tree-btn" onclick="createNotesTreeNode('${nid}', 'folder', ${parentArg})">
@@ -29020,10 +29810,10 @@
               </div>
             </div>
             ${listItems.length > 0
-              ? `<div class="notes-tree-list" role="tree">${renderNotesTreeRowsHtml(note.id, listItems, 0)}</div>`
+              ? `<div class="notes-tree-list" role="tree">${renderNotesTreeRowsHtml(ownerId, listItems, 0, course)}</div>`
               : `<div class="notes-tree-empty">
                    <div class="notes-tree-empty-title">${esc(t('notesEmptyTitle'))}</div>
-                   <div class="notes-tree-empty-sub">${esc(t('notesEmptySub'))}</div>
+                   <div class="notes-tree-empty-sub">${esc(course ? t('notesCourseEmptySub') : t('notesEmptySub'))}</div>
                    <div class="row gap8" style="justify-content:center; flex-wrap:wrap;">
                      <button type="button" class="notes-tree-btn" onclick="createNotesTreeNode('${nid}', 'folder', ${parentArg})">${NOTES_TREE_ICON.folderSm}<span>+ ${esc(t('notesNewFolderBtn'))}</span></button>
                      <button type="button" class="notes-tree-btn is-primary" onclick="createNotesTreeNode('${nid}', 'doc', ${parentArg})">${NOTES_TREE_ICON.docSm}<span>+ ${esc(t('notesNewDocBtn'))}</span></button>
@@ -29032,9 +29822,11 @@
           </div>`;
       }
 
-      function renderNotesDocCrumbHtml(noteId, subDoc, trail = []) {
-        const nid = esc(noteId);
+      function renderNotesDocCrumbHtml(ownerId, subDoc, trail = [], courseObj = null) {
+        const nid = esc(ownerId);
         const did = esc(subDoc.id);
+        const course = courseObj || (isCourseOwnerId(ownerId) ? getCourseById(getCourseIdFromOwnerId(ownerId)) : null);
+        const cid = course ? esc(course.id) : '';
         const trailHtml = (Array.isArray(trail) ? trail : []).map(f => {
           const fid = esc(f.id);
           return `<span class="note-crumb-sep">›</span><button type="button" class="note-crumb-item" onclick="navigateNotesCrumb('${nid}', '${fid}')">${esc(f.name)}</button>`;
@@ -29049,7 +29841,43 @@
               onblur="onNotesCrumbTitleBlur('${nid}','${did}', this)"
               onpaste="onNotesCrumbTitlePaste(event)"
               onkeydown="onNotesCrumbTitleKeydown(event, '${nid}','${did}', this, true)">${esc(subDoc.name || 'Documents')}</span>
+            ${course ? `
+              <span class="note-crumb-link-zone">
+                ${renderLinkedWeeksChipsHtml(course, subDoc.linkedWeeks)}
+                <button type="button" class="link-week-btn" onclick="openNoteLinkWeekPopover('${cid}', '${did}', this, event)" title="${esc(t('linkWeekPopTitle'))}">
+                  <span aria-hidden="true">🔗</span><span>${esc(t('linkWeekBtn'))}</span>
+                </button>
+              </span>` : ''}
           </nav>`;
+      }
+
+      function renderCourseNotesHost(courseId, focusTarget = null) {
+        const host = $('courseNotesHost');
+        const course = getCourseById(courseId);
+        if (!host || !course) return;
+        const ownerId = `course:${course.id}`;
+        const eid = esc(ownerId);
+
+        if (activeSubDocId) {
+          const found = findNotesTreeNodeWithPath(course.notesTree || [], activeSubDocId);
+          if (found && found.node && found.node.type === 'doc') {
+            host.innerHTML = `
+              ${renderNotesDocCrumbHtml(ownerId, found.node, found.trail, course)}
+              <div id="lightboxStepsBox" class="doc-outliner-host"></div>
+              <div class="doc-blank-clickzone" onclick="handleDocBlankAreaClick('${eid}', event)"></div>`;
+            renderLightboxStepsOutliner(ownerId, focusTarget);
+            return;
+          }
+          activeSubDocId = null;
+        }
+        activeLightboxNoteId = null;
+        host.innerHTML = renderNotesTreePanelHtml(ownerId, course);
+        if (editingNotesTreeNodeId) {
+          requestAnimationFrame(() => {
+            const inp = $('notesTreeRenameInput');
+            if (inp) { inp.focus(); inp.select(); }
+          });
+        }
       }
 
       function renderDocSubViewHost(noteId, focusTarget = null) {
@@ -29057,49 +29885,25 @@
         const note = notes.find(n => n.id === noteId);
         if (!host || !note) return;
         const nid = esc(note.id);
-
-        if (activeCardDocTab === 'notes') {
-          if (activeSubDocId) {
-            const found = findNotesTreeNodeWithPath(note.notesTree || [], activeSubDocId);
-            if (found && found.node && found.node.type === 'doc') {
-              host.innerHTML = `
-                ${renderNotesDocCrumbHtml(note.id, found.node, found.trail)}
-                <div id="lightboxStepsBox" class="doc-outliner-host"></div>
-                <div class="doc-blank-clickzone" onclick="handleDocBlankAreaClick('${nid}', event)"></div>`;
-              renderLightboxStepsOutliner(note.id, focusTarget);
-              return;
-            }
-            activeSubDocId = null;
-          }
-          host.innerHTML = renderNotesTreePanelHtml(note);
-          if (editingNotesTreeNodeId) {
-            requestAnimationFrame(() => {
-              const inp = $('notesTreeRenameInput');
-              if (inp) { inp.focus(); inp.select(); }
-            });
-          }
-          return;
-        }
-
         host.innerHTML = `
           <div id="lightboxStepsBox" class="doc-outliner-host"></div>
           <div class="doc-blank-clickzone" onclick="handleDocBlankAreaClick('${nid}', event)"></div>`;
         renderLightboxStepsOutliner(note.id, focusTarget);
       }
 
-      function createNotesTreeNode(noteId, type = 'doc', parentFolderId = null) {
-        const note = notes.find(n => n.id === noteId);
-        if (!note) return null;
-        if (!Array.isArray(note.notesTree)) note.notesTree = [];
+      function createNotesTreeNode(ownerId, type = 'doc', parentFolderId = null) {
+        const owner = getNotesTreeOwner(ownerId);
+        if (!owner) return null;
+        if (!Array.isArray(owner.notesTree)) owner.notesTree = [];
         const isFolder = type === 'folder';
         const effectiveParentId = parentFolderId !== undefined && parentFolderId !== null
           ? parentFolderId
           : activeNotesFolderId;
 
-        let targetArray = note.notesTree;
+        let targetArray = owner.notesTree;
         let targetFolderNode = null;
         if (effectiveParentId) {
-          const found = findNotesTreeNodeWithPath(note.notesTree, effectiveParentId);
+          const found = findNotesTreeNodeWithPath(owner.notesTree, effectiveParentId);
           if (found && found.node && found.node.type === 'folder') {
             if (!Array.isArray(found.node.children)) found.node.children = [];
             targetFolderNode = found.node;
@@ -29108,47 +29912,45 @@
         }
 
         const newNode = isFolder
-          ? { id: uid('fld'), type: 'folder', name: t('notesDefaultFolderName'), collapsed: false, children: [] }
-          : { id: uid('doc'), type: 'doc', name: getUniqueDefaultDocName(targetArray, 'Documents'), steps: [] };
+          ? { id: uid('fld'), type: 'folder', name: t('notesDefaultFolderName'), collapsed: false, linkedWeeks: [], children: [] }
+          : { id: uid('doc'), type: 'doc', name: getUniqueDefaultDocName(targetArray, 'Documents'), linkedWeeks: [], steps: [] };
 
         if (targetFolderNode && parentFolderId && parentFolderId !== activeNotesFolderId) {
           targetFolderNode.collapsed = false;
         }
         targetArray.push(newNode);
 
-        note.updatedAt = new Date().toISOString();
-        commitLocalChange({ noteId, skipRender: true });
-        updateCardSubTabsDom(noteId);
+        touchNotesTreeOwner(ownerId, owner);
+        commitLocalChange({ noteId: ownerId, skipRender: true });
 
-        activeCardDocTab = 'notes';
         activeSubDocId = null;
         editingNotesTreeNodeId = isFolder ? newNode.id : null;
-        renderDocSubViewHost(noteId);
+        refreshNotesHost(ownerId);
         return newNode;
       }
 
-      function toggleNotesFolderCollapse(noteId, folderId) {
-        const note = notes.find(n => n.id === noteId);
-        if (!note) return;
-        const found = findNotesTreeNodeWithPath(note.notesTree || [], folderId);
+      function toggleNotesFolderCollapse(ownerId, folderId) {
+        const owner = getNotesTreeOwner(ownerId);
+        if (!owner) return;
+        const found = findNotesTreeNodeWithPath(owner.notesTree || [], folderId);
         if (!found || !found.node || found.node.type !== 'folder') return;
         found.node.collapsed = !found.node.collapsed;
-        note.updatedAt = new Date().toISOString();
-        commitLocalChange({ noteId, skipRender: true });
-        renderDocSubViewHost(noteId);
+        touchNotesTreeOwner(ownerId, owner);
+        commitLocalChange({ noteId: ownerId, skipRender: true });
+        refreshNotesHost(ownerId);
       }
 
-      function openNotesSubDocument(noteId, docId, opts = {}) {
-        const note = notes.find(n => n.id === noteId);
-        if (!note) return;
-        const found = findNotesTreeNodeWithPath(note.notesTree || [], docId);
+      function openNotesSubDocument(ownerId, docId, opts = {}) {
+        const owner = getNotesTreeOwner(ownerId);
+        if (!owner) return;
+        const found = findNotesTreeNodeWithPath(owner.notesTree || [], docId);
         if (!found || !found.node || found.node.type !== 'doc') return;
-        flushAllOutlinerDomToState(noteId);
+        closeCourseLinkPopover();
+        flushAllOutlinerDomToState(ownerId);
         flushWfSave();
         closeWfSlashMenu();
-        wfClearMultiSelection(noteId);
+        wfClearMultiSelection(ownerId);
         editingNotesTreeNodeId = null;
-        activeCardDocTab = 'notes';
         activeNotesFolderId = Array.isArray(found.trail) && found.trail.length > 0
           ? found.trail[found.trail.length - 1].id
           : null;
@@ -29156,8 +29958,7 @@
         wfActiveStepId = null;
         wfSavedRange = null;
         wfSavedStepId = null;
-        updateCardSubTabsDom(noteId);
-        renderDocSubViewHost(noteId);
+        refreshNotesHost(ownerId);
         if (opts.focusTitle) {
           requestAnimationFrame(() => {
             const el = $('notesSubDocTitleInput');
@@ -29177,58 +29978,61 @@
         }
       }
 
-      function closeNotesSubDocument(noteId = activeNoteDocId) {
-        if (!noteId) return;
-        flushAllOutlinerDomToState(noteId);
+      function closeNotesSubDocument(ownerId = getActiveOutlinerOwnerId()) {
+        if (!ownerId) return;
+        closeCourseLinkPopover();
+        flushAllOutlinerDomToState(ownerId);
         flushWfSave();
         flushDocFieldSave();
         closeWfSlashMenu();
-        wfClearMultiSelection(noteId);
+        wfClearMultiSelection(ownerId);
         activeSubDocId = null;
+        activeLightboxNoteId = null;
         wfActiveStepId = null;
         wfSavedRange = null;
         wfSavedStepId = null;
-        updateCardSubTabsDom(noteId);
-        renderDocSubViewHost(noteId);
+        refreshNotesHost(ownerId);
       }
 
-      function startRenameNotesTreeNode(noteId, nodeId) {
+      function startRenameNotesTreeNode(ownerId, nodeId) {
+        closeCourseLinkPopover();
         editingNotesTreeNodeId = nodeId;
-        renderDocSubViewHost(noteId);
+        refreshNotesHost(ownerId);
       }
 
-      function onNotesRenameKeydown(e, noteId, nodeId, inputEl) {
+      function onNotesRenameKeydown(e, ownerId, nodeId, inputEl) {
         if (e.isComposing || e.keyCode === 229) return;
         if (e.key === 'Enter') {
           e.preventDefault();
-          commitRenameNotesTreeNode(noteId, nodeId, inputEl.value);
+          commitRenameNotesTreeNode(ownerId, nodeId, inputEl.value);
         } else if (e.key === 'Escape') {
           e.preventDefault();
           editingNotesTreeNodeId = null;
-          renderDocSubViewHost(noteId);
+          refreshNotesHost(ownerId);
         }
       }
 
-      function commitRenameNotesTreeNode(noteId, nodeId, rawName) {
+      function commitRenameNotesTreeNode(ownerId, nodeId, rawName) {
         if (editingNotesTreeNodeId !== nodeId) return;
         editingNotesTreeNodeId = null;
-        const note = notes.find(n => n.id === noteId);
-        if (!note) return;
-        const found = findNotesTreeNodeWithPath(note.notesTree || [], nodeId);
+        const owner = getNotesTreeOwner(ownerId);
+        if (!owner) return;
+        const found = findNotesTreeNodeWithPath(owner.notesTree || [], nodeId);
         if (found && found.node) {
           const fallback = found.node.type === 'folder' ? t('notesDefaultFolderName') : 'Documents';
           found.node.name = String(rawName || '').trim() || fallback;
-          note.updatedAt = new Date().toISOString();
-          commitLocalChange({ noteId, skipRender: true });
+          touchNotesTreeOwner(ownerId, owner);
+          commitLocalChange({ noteId: ownerId, skipRender: true });
         }
-        renderDocSubViewHost(noteId);
+        refreshNotesHost(ownerId);
       }
 
-      async function deleteNotesTreeNode(noteId, nodeId) {
-        const note = notes.find(n => n.id === noteId);
-        if (!note) return;
-        const found = findNotesTreeNodeWithPath(note.notesTree || [], nodeId);
+      async function deleteNotesTreeNode(ownerId, nodeId) {
+        const owner = getNotesTreeOwner(ownerId);
+        if (!owner) return;
+        const found = findNotesTreeNodeWithPath(owner.notesTree || [], nodeId);
         if (!found || !found.node) return;
+        closeCourseLinkPopover();
         const confirmed = typeof askConfirm === 'function'
           ? await askConfirm(t('notesDeleteTip'), t('notesDeleteConfirm')(found.node.name), t('del'))
           : true;
@@ -29240,26 +30044,26 @@
         mediaToDel.forEach(mid => deleteMediaImage(mid));
 
         found.parentArray.splice(found.index, 1);
-        if (activeSubDocId === nodeId || (found.node.type === 'folder' && activeSubDocId && !findNotesTreeNodeWithPath(note.notesTree, activeSubDocId))) {
+        if (activeSubDocId === nodeId || (found.node.type === 'folder' && activeSubDocId && !findNotesTreeNodeWithPath(owner.notesTree, activeSubDocId))) {
           activeSubDocId = null;
+          activeLightboxNoteId = null;
         }
-        if (activeNotesFolderId === nodeId || (found.node.type === 'folder' && activeNotesFolderId && !findNotesTreeNodeWithPath(note.notesTree, activeNotesFolderId))) {
+        if (activeNotesFolderId === nodeId || (found.node.type === 'folder' && activeNotesFolderId && !findNotesTreeNodeWithPath(owner.notesTree, activeNotesFolderId))) {
           activeNotesFolderId = null;
         }
-        note.updatedAt = new Date().toISOString();
-        commitLocalChange({ noteId, skipRender: true });
-        updateCardSubTabsDom(noteId);
-        renderDocSubViewHost(noteId);
+        touchNotesTreeOwner(ownerId, owner);
+        commitLocalChange({ noteId: ownerId, skipRender: true });
+        refreshNotesHost(ownerId);
       }
 
-      function onNotesSubDocTitleInput(noteId, docId, value) {
-        const note = notes.find(n => n.id === noteId);
-        if (!note) return;
-        const found = findNotesTreeNodeWithPath(note.notesTree || [], docId);
+      function onNotesSubDocTitleInput(ownerId, docId, value) {
+        const owner = getNotesTreeOwner(ownerId);
+        if (!owner) return;
+        const found = findNotesTreeNodeWithPath(owner.notesTree || [], docId);
         if (!found || !found.node) return;
         found.node.name = String(value || '').trim() || 'Documents';
-        note.updatedAt = new Date().toISOString();
-        scheduleDocFieldSave(noteId);
+        touchNotesTreeOwner(ownerId, owner);
+        scheduleDocFieldSave(ownerId);
       }
 
       function renderNoteDocumentView(container, noteId) {
@@ -29346,10 +30150,6 @@
                     ${renderDocAttrRowHtml(note)}
                   </div>
                 </div>
-
-                <div id="docSubTabsWrap" class="doc-subtabs-wrap">
-                  ${renderCardSubTabsHtml(note)}
-                </div>
               </div>
 
               <div id="docPreviewMeta" style="${docMetaEditorOpen ? 'display:none;' : ''}">
@@ -29371,7 +30171,6 @@
         requestAnimationFrame(() => {
           docAutoResizeTitle($('docTitleInput'));
           wfResizeAllInputs();
-          syncCardSubTabIndicator(true);
         });
       }
 
@@ -33726,46 +34525,47 @@
 
       // Keyboard shortcuts
       window.addEventListener('keydown', e => {
-        if (activeNoteDocId && (e.ctrlKey || e.metaKey) && !e.altKey && (e.key === '/' || e.code === 'Slash')) {
+        const outlinerOwnerId = getActiveOutlinerOwnerId();
+        if (outlinerOwnerId && (e.ctrlKey || e.metaKey) && !e.altKey && (e.key === '/' || e.code === 'Slash')) {
           e.preventDefault();
           toggleDocShortcutPopover();
           return;
         }
 
         // Batch Keyboard Operations when Multi-Node Selection is active
-        if (activeNoteDocId && selectedStepIds.size > 0 && !document.querySelector('.modal-overlay.open')) {
+        if (outlinerOwnerId && selectedStepIds.size > 0 && !document.querySelector('.modal-overlay.open')) {
           if (e.key === 'Escape') {
             e.preventDefault();
             if (activeDocToolbarMenu || docShortcutPopoverPinned) {
               closeAllDocToolbarMenus();
             } else {
-              wfClearMultiSelection(activeNoteDocId);
+              wfClearMultiSelection(outlinerOwnerId);
             }
             return;
           }
           if (e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
             e.preventDefault();
-            wfStepMultiSelectionByArrow(activeNoteDocId, e.key === 'ArrowUp' ? -1 : 1);
+            wfStepMultiSelectionByArrow(outlinerOwnerId, e.key === 'ArrowUp' ? -1 : 1);
             return;
           }
           if (!e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
             e.preventDefault();
-            const vis = wfGetVisibleStepIds(activeNoteDocId);
+            const vis = wfGetVisibleStepIds(outlinerOwnerId);
             const cur = selectionFocusId && vis.includes(selectionFocusId) ? selectionFocusId : vis[0];
             const idx = vis.indexOf(cur);
             const nextId = vis[Math.max(0, Math.min(vis.length - 1, idx + (e.key === 'ArrowUp' ? -1 : 1)))];
-            wfClearMultiSelection(activeNoteDocId);
+            wfClearMultiSelection(outlinerOwnerId);
             if (nextId) wfFocusRow(nextId);
             return;
           }
           if (e.key === 'Tab') {
             e.preventDefault();
-            wfBatchIndent(activeNoteDocId, e.shiftKey ? -1 : 1);
+            wfBatchIndent(outlinerOwnerId, e.shiftKey ? -1 : 1);
             return;
           }
           if (e.key === 'Backspace' || e.key === 'Delete') {
             e.preventDefault();
-            wfBatchDeleteSelected(activeNoteDocId);
+            wfBatchDeleteSelected(outlinerOwnerId);
             return;
           }
           if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key.toLowerCase() === 'b' || e.code === 'KeyB')) {
@@ -33775,18 +34575,18 @@
           }
           if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key.toLowerCase() === 'c' || e.code === 'KeyC')) {
             e.preventDefault();
-            wfBatchCopySelected(activeNoteDocId);
+            wfBatchCopySelected(outlinerOwnerId);
             return;
           }
           if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
             e.preventDefault();
-            wfBatchToggleCheckbox(activeNoteDocId);
+            wfBatchToggleCheckbox(outlinerOwnerId);
             return;
           }
           if ((e.altKey && !e.ctrlKey && !e.metaKey && (e.code === 'KeyO' || e.key.toLowerCase() === 'o'))
             || ((e.ctrlKey || e.metaKey) && !e.altKey && (e.code === 'Period' || e.key === '.'))) {
             e.preventDefault();
-            wfBatchCycleStyle(activeNoteDocId);
+            wfBatchCycleStyle(outlinerOwnerId);
             return;
           }
         }
@@ -33811,6 +34611,7 @@
         }
 
         if (e.key === 'Escape') {
+          if (courseLinkPopoverState?.open) { closeCourseLinkPopover(); return; }
           if (activeDocToolbarMenu || docShortcutPopoverPinned) { closeAllDocToolbarMenus(); return; }
           if ($('docMoreWrap')?.classList.contains('is-open')) { closeDocMoreMenu(); return; }
           if ($('docExportWrap')?.classList.contains('is-open')) { $('docExportWrap').classList.remove('is-open'); return; }
@@ -33838,7 +34639,7 @@
           return;
         }
         if (isTypingFocused || e.ctrlKey || e.metaKey || e.altKey || document.querySelector('.modal-overlay.open')) return;
-        if (activeNoteDocId) return;
+        if (activeNoteDocId || outlinerOwnerId) return;
         if (e.key === '/') { e.preventDefault(); $('quickPromptInput').focus(); }
         else if (e.key.toLowerCase() === 'n') { e.preventDefault(); openNewModal(); }
       });
@@ -34069,6 +34870,10 @@
           previousViewState = null;
           exitNoteDocumentViewState(true);
         }
+        if (typeof flushCourseNotesOutlinerIfActive === 'function') {
+          flushCourseNotesOutlinerIfActive();
+        }
+        if (typeof closeCourseLinkPopover === 'function') closeCourseLinkPopover();
         if (st.tab) currentTab = st.tab;
         if (st.scheduleSubTab) scheduleSubTab = st.scheduleSubTab;
         if (st.selectedAcademicCourseId !== undefined) selectedAcademicCourseId = st.selectedAcademicCourseId;
@@ -34112,7 +34917,12 @@
 
         if (overlayHistoryDepth > 0) overlayHistoryDepth--;
 
-        // 0. 關閉展開的附件選單或自製模型下拉選單
+        // 0. 關閉展開的附件選單、自製模型下拉選單或週次綁定彈窗
+        if (courseLinkPopoverState?.open) {
+          closeCourseLinkPopover();
+          try { history.pushState({ mindnoteGuard: true }, '', location.href); } catch (e) {}
+          return;
+        }
         if (document.querySelector('.custom-select.open')) {
           closeAllCustomSelects();
           try { history.pushState({ mindnoteGuard: true }, '', location.href); } catch (e) {}
@@ -34150,20 +34960,25 @@
           return;
         }
 
-        // 2.5 若目前正在檢視全頁筆記文件：若在 Notes 子文件內先退回資料夾，若在資料夾內先退回上一層，否則返回來源頁
+        // 2.5 若目前正在檢視全頁卡片文件，返回來源頁
         if (activeNoteDocId) {
-          if (activeCardDocTab === 'notes' && activeSubDocId) {
-            closeNotesSubDocument(activeNoteDocId);
-            try { history.pushState({ mindnoteGuard: true }, '', location.href); } catch (e) {}
-            return;
-          }
-          if (activeCardDocTab === 'notes' && activeNotesFolderId) {
-            navigateNotesFolderUp(activeNoteDocId);
-            try { history.pushState({ mindnoteGuard: true }, '', location.href); } catch (e) {}
-            return;
-          }
           closeNoteDocumentView(true);
           return;
+        }
+
+        // 2.6 若目前在課程 Notes 子文件或子資料夾內，先逐層退回
+        if (currentTab === 'academic' && academicSubTab === 'notes' && selectedAcademicCourseId !== 'all') {
+          const courseOwnerId = `course:${selectedAcademicCourseId}`;
+          if (activeSubDocId) {
+            closeNotesSubDocument(courseOwnerId);
+            try { history.pushState({ mindnoteGuard: true }, '', location.href); } catch (e) {}
+            return;
+          }
+          if (activeNotesFolderId) {
+            navigateNotesFolderUp(courseOwnerId);
+            try { history.pushState({ mindnoteGuard: true }, '', location.href); } catch (e) {}
+            return;
+          }
         }
 
         // 2.75 若有跨頁跳轉歷史（例如 Schedule 課表 -> 課程工作區），精準退回上一視圖
@@ -34276,7 +35091,7 @@
         audioTrState.recStatus = 'idle';
       }
 
-      function openAudioTranscribeModal(noteId = (activeNoteDocId || activeLightboxNoteId || null), preloadedFile = null) {
+      function openAudioTranscribeModal(noteId = getActiveOutlinerOwnerId(), preloadedFile = null) {
         closeWfSlashMenu();
         stopAudioTrRecorderStreams();
         audioTrState.noteId = noteId || null;
@@ -34906,10 +35721,17 @@ ${transcriptText.slice(0, 28000)}`;
       }
 
       function ensureTargetNoteForAudioInsert() {
-        const existingId = audioTrState.noteId || activeNoteDocId || activeLightboxNoteId;
+        const existingId = audioTrState.noteId || getActiveOutlinerOwnerId();
         if (existingId) {
-          const found = notes.find(n => n.id === existingId);
-          if (found) return { note: found, createdNew: false };
+          if (isCourseOwnerId(existingId)) {
+            const oCtx = getOutlinerContext(existingId);
+            if (oCtx && oCtx.course && oCtx.subDoc) {
+              return { ownerId: existingId, ownerObj: oCtx.course, isCourse: true, createdNew: false };
+            }
+          } else {
+            const found = notes.find(n => n.id === existingId);
+            if (found) return { ownerId: found.id, ownerObj: found, isCourse: false, createdNew: false };
+          }
         }
         const nowIso = new Date().toISOString();
         const baseName = String(audioTrState.fileName || '').replace(/\.[^.]+$/, '').trim();
@@ -34925,16 +35747,15 @@ ${transcriptText.slice(0, 28000)}`;
         });
         notes.unshift(newNote);
         audioTrState.noteId = newNote.id;
-        return { note: newNote, createdNew: true };
+        return { ownerId: newNote.id, ownerObj: newNote, isCourse: false, createdNew: true };
       }
 
       function writeAudioNodesToNote(nodesToInsert) {
         if (!Array.isArray(nodesToInsert) || !nodesToInsert.length) return;
-        const { note, createdNew } = ensureTargetNoteForAudioInsert();
-        const noteId = note.id;
-        if (!createdNew) flushAllOutlinerDomToState(noteId);
-        const oCtx = getOutlinerContext(noteId);
-        const targetSteps = oCtx ? oCtx.steps : (Array.isArray(note.steps) ? note.steps : (note.steps = []));
+        const { ownerId, ownerObj, createdNew } = ensureTargetNoteForAudioInsert();
+        if (!createdNew) flushAllOutlinerDomToState(ownerId);
+        const oCtx = getOutlinerContext(ownerId);
+        const targetSteps = oCtx ? oCtx.steps : (Array.isArray(ownerObj.steps) ? ownerObj.steps : (ownerObj.steps = []));
 
         const cloned = nodesToInsert.map(n => normalizeStepNode({ ...n, id: generateUniqueStepId('step') }, n.style || 'bullet'));
         const anchorIdx = (!createdNew && wfActiveStepId) ? targetSteps.findIndex(s => s.id === wfActiveStepId) : -1;
@@ -34948,14 +35769,14 @@ ${transcriptText.slice(0, 28000)}`;
         } else {
           targetSteps.push(...cloned);
         }
-        note.updatedAt = new Date().toISOString();
+        touchNotesTreeOwner(ownerId, ownerObj);
         wfActiveStepId = cloned[cloned.length - 1]?.id || null;
-        commitLocalChange({ noteId, skipRender: !createdNew });
+        commitLocalChange({ noteId: ownerId, skipRender: !createdNew });
         if (createdNew) {
-          if (typeof openNoteDoc === 'function') openNoteDoc(noteId);
+          if (typeof openNoteDoc === 'function') openNoteDoc(ownerId);
           else renderCurrentView();
         } else {
-          renderLightboxStepsOutliner(noteId, wfActiveStepId ? { stepId: wfActiveStepId, caret: 'end' } : null);
+          renderLightboxStepsOutliner(ownerId, wfActiveStepId ? { stepId: wfActiveStepId, caret: 'end' } : null);
         }
         showToast(t('audioTrInsertedToast')(cloned.length), 'api');
         closeAudioTranscribeModal();
@@ -35011,11 +35832,15 @@ ${transcriptText.slice(0, 28000)}`;
         }
       }
 
-      // Close Slash Menu & Export dropdown on outside click
+      // Close Slash Menu, Course Link Popover & Export dropdown on outside click
       document.addEventListener('click', (ev) => {
         const slashMenu = $('wfSlashMenu');
         if (wfSlashState.open && slashMenu && !slashMenu.contains(ev.target) && !ev.target.closest?.('.wf-node-input')) {
           closeWfSlashMenu();
+        }
+        const linkPop = $('courseLinkPopover');
+        if (courseLinkPopoverState?.open && linkPop && !linkPop.contains(ev.target) && !ev.target.closest?.('.link-week-btn') && !ev.target.closest?.('.notes-tree-act-btn')) {
+          closeCourseLinkPopover();
         }
         const expWrap = $('docExportWrap');
         if (expWrap && expWrap.classList.contains('is-open') && !expWrap.contains(ev.target)) {
@@ -35028,13 +35853,19 @@ ${transcriptText.slice(0, 28000)}`;
       });
 
       window.addEventListener('resize', () => {
-        if (activeNoteDocId) syncCardSubTabIndicator(true);
+        if (courseLinkPopoverState?.open && courseLinkPopoverState.anchorEl) {
+          const pop = $('courseLinkPopover');
+          if (pop) positionCourseLinkPopover(pop, courseLinkPopoverState.anchorEl);
+        }
       });
 
       // Boot & Liquid-Mercury Nav Indicator Sync
       function boot() {
         applyFontScale();
         try { localStorage.removeItem('mindnote_live_web_search'); } catch (e) {}
+        if (migrateCardNotesToCourses(notes, courses)) {
+          commitLocalChange({ skipRender: true });
+        }
         initSingleFilePwa();
         initExitBackGuard();
         initFormTimePickerOptions();
