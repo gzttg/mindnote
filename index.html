@@ -3425,6 +3425,315 @@
         margin: 18px 0 12px;
         flex-shrink: 0;
       }
+
+      /* Card Dual Segmented Sub-Tabs: Action Steps + Notes */
+      .doc-subtabs-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin: 16px 0 14px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #F1F5F9;
+        flex-wrap: wrap;
+      }
+      .doc-subtabs-bar {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px;
+        background: #F1F5F9;
+        border: 1px solid #E2E8F0;
+        border-radius: 12px;
+      }
+      .doc-subtab-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 14px;
+        border: none;
+        border-radius: 9px;
+        background: transparent;
+        color: #64748B;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color .16s ease, color .16s ease, box-shadow .16s ease;
+      }
+      .doc-subtab-btn:hover {
+        color: #0F172A;
+      }
+      .doc-subtab-btn.is-active {
+        background: #FFFFFF;
+        color: #0F172A;
+        box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+      }
+      .doc-subtab-count {
+        font-size: 11.5px;
+        font-weight: 600;
+        color: #64748B;
+        font-variant-numeric: tabular-nums;
+      }
+      .doc-subtab-btn.is-active .doc-subtab-count {
+        color: #2563EB;
+      }
+      .doc-subview-host {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+      }
+
+      /* RemNote-Style Notes Folder & Document Tree */
+      .notes-tree-panel {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .notes-tree-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 2px;
+      }
+      .notes-tree-toolbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .notes-tree-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 12px;
+        border-radius: 10px;
+        border: 1px solid #E2E8F0;
+        background: #FFFFFF;
+        color: #1E293B;
+        font-size: 12.5px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color .15s ease, border-color .15s ease, box-shadow .15s ease;
+      }
+      .notes-tree-btn:hover {
+        background: #F4F7FC;
+        border-color: #CBD5E1;
+      }
+      .notes-tree-btn.is-primary {
+        background: #EEF4FF;
+        border-color: #C7D7FE;
+        color: #1D4ED8;
+      }
+      .notes-tree-btn.is-primary:hover {
+        background: #E0EAFF;
+        border-color: #93C5FD;
+      }
+      .notes-tree-list {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .notes-tree-row {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 38px;
+        padding: 5px 10px 5px calc(10px + var(--tree-depth, 0) * 20px);
+        border-radius: 10px;
+        cursor: pointer;
+        user-select: none;
+        transition: background-color .14s ease;
+      }
+      .notes-tree-row:hover {
+        background: #F4F7FC;
+      }
+      .notes-tree-chev {
+        width: 20px;
+        height: 20px;
+        border: none;
+        background: transparent;
+        color: #94A3B8;
+        font-size: 11px;
+        border-radius: 6px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        cursor: pointer;
+        transition: color .14s ease, background-color .14s ease;
+      }
+      .notes-tree-chev:hover {
+        color: #334155;
+        background: rgba(15, 23, 42, 0.06);
+      }
+      .notes-tree-chev.is-spacer {
+        pointer-events: none;
+        opacity: 0;
+      }
+      .notes-tree-icon {
+        width: 20px;
+        height: 20px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .notes-tree-icon.is-folder { color: #3B82F6; }
+      .notes-tree-icon.is-doc { color: #64748B; }
+      .notes-tree-name {
+        flex: 1;
+        min-width: 0;
+        font-size: 14px;
+        font-weight: 500;
+        color: #0F172A;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .notes-tree-row.is-folder .notes-tree-name {
+        font-weight: 600;
+      }
+      .notes-tree-meta {
+        font-size: 11.5px;
+        color: #94A3B8;
+        margin-right: 4px;
+        flex-shrink: 0;
+        font-variant-numeric: tabular-nums;
+      }
+      .notes-tree-rename-input {
+        flex: 1;
+        min-width: 0;
+        height: 28px;
+        padding: 2px 8px;
+        border: 1.5px solid #3B82F6;
+        border-radius: 7px;
+        background: #FFFFFF;
+        color: #0F172A;
+        font-size: 13.5px;
+        font-weight: 500;
+        outline: none;
+      }
+      .notes-tree-actions {
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+        opacity: 0;
+        transition: opacity .14s ease;
+        flex-shrink: 0;
+      }
+      .notes-tree-row:hover .notes-tree-actions,
+      .notes-tree-row:focus-within .notes-tree-actions {
+        opacity: 1;
+      }
+      @media (hover: none) {
+        .notes-tree-actions { opacity: 1; }
+      }
+      .notes-tree-act-btn {
+        width: 26px;
+        height: 26px;
+        border: none;
+        border-radius: 7px;
+        background: transparent;
+        color: #64748B;
+        font-size: 12px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background-color .14s ease, color .14s ease;
+      }
+      .notes-tree-act-btn:hover {
+        background: rgba(15, 23, 42, 0.07);
+        color: #0F172A;
+      }
+      .notes-tree-act-btn.is-del:hover {
+        background: #FEE2E2;
+        color: #DC2626;
+      }
+      .notes-tree-empty {
+        padding: 36px 20px;
+        text-align: center;
+        border: 1.5px dashed #E2E8F0;
+        border-radius: 14px;
+        background: #FAFCFF;
+        color: #64748B;
+      }
+      .notes-tree-empty-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: #334155;
+        margin-bottom: 6px;
+      }
+      .notes-tree-empty-sub {
+        font-size: 12.5px;
+        color: #64748B;
+        margin-bottom: 14px;
+      }
+
+      /* Notes Document Editor Breadcrumb Header */
+      .notes-doc-crumb-bar {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+        padding: 8px 12px;
+        margin-bottom: 12px;
+        background: #F4F7FC;
+        border: 1px solid #E2E8F0;
+        border-radius: 12px;
+      }
+      .notes-doc-back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 4px 10px;
+        border: none;
+        border-radius: 8px;
+        background: #FFFFFF;
+        color: #1D4ED8;
+        font-size: 12.5px;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+        transition: background-color .14s ease;
+      }
+      .notes-doc-back-btn:hover {
+        background: #EEF4FF;
+      }
+      .notes-doc-crumb-sep {
+        color: #94A3B8;
+        font-size: 12px;
+      }
+      .notes-doc-crumb-folder {
+        font-size: 12.5px;
+        font-weight: 500;
+        color: #475569;
+        padding: 2px 6px;
+        border-radius: 6px;
+      }
+      .notes-doc-title-input {
+        flex: 1 1 180px;
+        min-width: 120px;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        background: transparent;
+        color: #0F172A;
+        font-size: 14.5px;
+        font-weight: 700;
+        padding: 4px 8px;
+        outline: none;
+        transition: background-color .15s ease, border-color .15s ease;
+      }
+      .notes-doc-title-input:hover {
+        background: rgba(255, 255, 255, 0.7);
+      }
+      .notes-doc-title-input:focus {
+        background: #FFFFFF;
+        border-color: #93C5FD;
+      }
+
       .doc-outliner-host {
         display: flex;
         flex-direction: column;
@@ -4176,29 +4485,11 @@
         display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
       }
 
-      /* Desktop Windows 11 Horizontal Setting Rows — Indented Tree under Parent API Key */
-      .desktop-api-settings {
-        display: flex; flex-direction: column; gap: 10px;
+      /* Desktop Settings: Unified 3-Module API Stack (Zero Tree Connectors) */
+      .desktop-api-settings,
+      .api-modules-stack {
+        display: flex; flex-direction: column; gap: 12px;
         margin-bottom: 16px;
-      }
-      .desktop-api-settings.gemini-models-tree {
-        position: relative;
-        border-left: 2px solid #E0E7FF;
-        padding-left: 20px;
-        margin-left: 8px;
-      }
-      .desktop-api-settings.gemini-models-tree > .setting-row-card {
-        position: relative;
-      }
-      .desktop-api-settings.gemini-models-tree > .setting-row-card::before {
-        content: "";
-        position: absolute;
-        left: -22px;
-        top: 28px;
-        width: 20px;
-        height: 2px;
-        background: #E0E7FF;
-        pointer-events: none;
       }
       .gemini-parent-footer {
         padding-top: 14px;
@@ -4210,22 +4501,104 @@
         background: #FFFFFF;
         border: 1px solid #E2E8F0;
         border-radius: 14px;
-        transition: border-color .18s ease, box-shadow .18s ease;
+        transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease;
       }
       .setting-row-card:hover {
         border-color: #CBD5E1;
         box-shadow: 0 2px 8px rgba(15, 23, 42, .03);
       }
+      .setting-row-card.api-module-card {
+        background: #F4F7FC;
+        border: 1px solid #E2E8F0;
+        border-radius: 14px;
+      }
+      .setting-row-card.api-module-card:hover {
+        background: #EEF4FF;
+        border-color: #CBD5E1;
+        box-shadow: 0 4px 14px rgba(66, 133, 244, 0.08);
+      }
+      .setting-row-card.api-module-card:has(.custom-select.open) {
+        position: relative;
+        z-index: 85;
+      }
+      .setting-row-card.api-module-card .live-voice-embedded-trigger {
+        border-top-color: rgba(148, 163, 184, 0.22);
+      }
+      .setting-row-card.api-module-card .live-voice-embedded-trigger:hover {
+        background: rgba(255, 255, 255, 0.55);
+      }
+      .setting-row-card.api-module-card .live-voice-embedded-body {
+        border-top-color: rgba(148, 163, 184, 0.22);
+      }
       .setting-row-left {
         display: flex; align-items: center; gap: 13px; min-width: 0; flex: 1;
       }
       .setting-row-icon {
-        width: 38px; height: 38px; border-radius: 11px;
+        width: 40px; height: 40px; border-radius: 12px;
         background: #FFFFFF;
-        border: 1px solid rgba(15, 23, 42, .08);
+        border: 1px solid rgba(15, 23, 42, .07);
         box-shadow: 0 2px 6px rgba(15, 23, 42, .06);
         color: #334155;
         display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+        transition: transform .22s ease, box-shadow .22s ease;
+      }
+      .api-module-card:hover .setting-row-icon {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 10px rgba(66, 133, 244, 0.14);
+      }
+
+      /* Google 4-Color Animated API Module Icons */
+      .icon-ai .ai-star-main,
+      .icon-ai .ai-spark-1,
+      .icon-ai .ai-spark-2,
+      .icon-live .live-bar,
+      .icon-voice .mic-wave {
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+      @keyframes aiStarBreathe {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+      }
+      @keyframes aiSparkleSpin {
+        0% { transform: scale(0.85) rotate(0deg); opacity: 0.72; }
+        50% { transform: scale(1.22) rotate(90deg); opacity: 1; }
+        100% { transform: scale(0.85) rotate(180deg); opacity: 0.72; }
+      }
+      @keyframes liveWave {
+        0%, 100% { transform: scaleY(0.58); }
+        50% { transform: scaleY(1.28); }
+      }
+      @keyframes micWaveSeq {
+        0%, 100% { opacity: 0.28; transform: translateX(0) scale(0.92); }
+        50% { opacity: 1; transform: translateX(1.2px) scale(1.06); }
+      }
+      .module-ai:hover .icon-ai .ai-star-main {
+        animation: aiStarBreathe 1.4s ease-in-out infinite;
+      }
+      .module-ai:hover .icon-ai .ai-spark-1 {
+        animation: aiSparkleSpin 1.6s ease-in-out infinite;
+      }
+      .module-ai:hover .icon-ai .ai-spark-2 {
+        animation: aiSparkleSpin 1.6s ease-in-out 0.35s infinite;
+      }
+      .module-live:hover .icon-live .live-bar-1 {
+        animation: liveWave 0.72s ease-in-out 0s infinite;
+      }
+      .module-live:hover .icon-live .live-bar-2 {
+        animation: liveWave 0.72s ease-in-out 0.14s infinite;
+      }
+      .module-live:hover .icon-live .live-bar-3 {
+        animation: liveWave 0.72s ease-in-out 0.28s infinite;
+      }
+      .module-live:hover .icon-live .live-bar-4 {
+        animation: liveWave 0.72s ease-in-out 0.42s infinite;
+      }
+      .module-voice:hover .icon-voice .mic-wave-1 {
+        animation: micWaveSeq 1.05s ease-in-out 0s infinite;
+      }
+      .module-voice:hover .icon-voice .mic-wave-2 {
+        animation: micWaveSeq 1.05s ease-in-out 0.24s infinite;
       }
       .ai-compact-utils {
         margin-top: 14px;
@@ -9317,6 +9690,22 @@
           advHiddenTitle: '不可用 / 已隱藏模型管理',
           docInsertImgBtn: '插入圖片',
           docAudioTrBtn: '音檔轉筆記',
+          cardSubTabSteps: 'Action Steps',
+          cardSubTabNotes: '筆記 Notes',
+          notesNewFolderBtn: '新增資料夾',
+          notesNewDocBtn: '新增文件',
+          notesDefaultFolderName: '新資料夾',
+          notesDefaultDocName: '未命名文件',
+          notesEmptyTitle: '尚未建立任何筆記文件',
+          notesEmptySub: '像 RemNote 一樣用資料夾與多層文件整理課堂重點、圖片與語音筆記',
+          notesBackToTree: 'Notes',
+          notesDocTitlePh: '文件標題…',
+          notesAddChildFolderTip: '新增子資料夾',
+          notesAddChildDocTip: '新增文件',
+          notesRenameTip: '重新命名',
+          notesDeleteTip: '刪除',
+          notesDeleteConfirm: (name) => `確定要刪除「${name}」嗎？（若為資料夾將一併刪除內部項目）`,
+          notesDocLinesCount: (n) => `${n} 行`,
           docExportBtn: '匯出',
           docExportMd: '匯出 Markdown (.md)',
           docExportCopyText: '複製純文字大綱',
@@ -9806,6 +10195,22 @@
           advHiddenTitle: '不可用 / 已隐藏模型管理',
           docInsertImgBtn: '插入图片',
           docAudioTrBtn: '音频转笔记',
+          cardSubTabSteps: 'Action Steps',
+          cardSubTabNotes: '笔记 Notes',
+          notesNewFolderBtn: '新建文件夹',
+          notesNewDocBtn: '新建文档',
+          notesDefaultFolderName: '新文件夹',
+          notesDefaultDocName: '未命名文档',
+          notesEmptyTitle: '尚未创建任何笔记文档',
+          notesEmptySub: '像 RemNote 一样用文件夹与多层文档整理课堂重点、图片与语音笔记',
+          notesBackToTree: 'Notes',
+          notesDocTitlePh: '文档标题…',
+          notesAddChildFolderTip: '新建子文件夹',
+          notesAddChildDocTip: '新建文档',
+          notesRenameTip: '重命名',
+          notesDeleteTip: '删除',
+          notesDeleteConfirm: (name) => `确定要删除“${name}”吗？（若为文件夹将一并删除内部项目）`,
+          notesDocLinesCount: (n) => `${n} 行`,
           docExportBtn: '导出',
           docExportMd: '导出 Markdown (.md)',
           docExportCopyText: '复制纯文本大纲',
@@ -10295,6 +10700,22 @@
           advHiddenTitle: 'Unavailable / Hidden Models',
           docInsertImgBtn: 'Image',
           docAudioTrBtn: 'Audio Notes',
+          cardSubTabSteps: 'Action Steps',
+          cardSubTabNotes: 'Notes',
+          notesNewFolderBtn: 'New Folder',
+          notesNewDocBtn: 'New Document',
+          notesDefaultFolderName: 'New Folder',
+          notesDefaultDocName: 'Untitled Document',
+          notesEmptyTitle: 'No note documents yet',
+          notesEmptySub: 'Organize lecture notes, images, and transcripts with nested folders and documents',
+          notesBackToTree: 'Notes',
+          notesDocTitlePh: 'Document title…',
+          notesAddChildFolderTip: 'New subfolder',
+          notesAddChildDocTip: 'New document',
+          notesRenameTip: 'Rename',
+          notesDeleteTip: 'Delete',
+          notesDeleteConfirm: (name) => `Delete "${name}"? (Deleting a folder also removes its contents.)`,
+          notesDocLinesCount: (n) => `${n} blocks`,
           docExportBtn: 'Export',
           docExportMd: 'Export Markdown (.md)',
           docExportCopyText: 'Copy Plain Outline',
@@ -11353,6 +11774,18 @@
         el.textContent = t('advMediaStats')(st.count, st.mb);
       }
 
+      function collectMediaIdsFromNotesTree(tree, outSet) {
+        if (!Array.isArray(tree)) return;
+        tree.forEach(item => {
+          if (!item || typeof item !== 'object') return;
+          if (item.type === 'doc' && Array.isArray(item.steps)) {
+            item.steps.forEach(s => { if (s && s.mediaId) outSet.add(s.mediaId); });
+          } else if (item.type === 'folder' && Array.isArray(item.children)) {
+            collectMediaIdsFromNotesTree(item.children, outSet);
+          }
+        });
+      }
+
       async function cleanupOrphanMediaImages() {
         try {
           const referenced = new Set();
@@ -11361,6 +11794,7 @@
             (n.steps || []).forEach(s => {
               if (s && s.mediaId) referenced.add(s.mediaId);
             });
+            collectMediaIdsFromNotesTree(n.notesTree, referenced);
           });
           const db = await openMediaDb();
           const all = await new Promise((resolve, reject) => {
@@ -11401,6 +11835,56 @@
         closeModal('mediaLightboxModal');
       }
 
+      function normalizeNotesTree(rawTree, depth = 0) {
+        if (!Array.isArray(rawTree) || depth > 12) return [];
+        return rawTree.filter(item => item && typeof item === 'object').map(item => {
+          const isFolder = item.type === 'folder';
+          const safeId = String(item.id || uid(isFolder ? 'fld' : 'doc')).replace(/[^a-zA-Z0-9_-]/g, '') || uid(isFolder ? 'fld' : 'doc');
+          if (isFolder) {
+            return {
+              id: safeId,
+              type: 'folder',
+              name: String(item.name || 'New Folder').trim() || 'New Folder',
+              collapsed: Boolean(item.collapsed),
+              children: normalizeNotesTree(item.children, depth + 1)
+            };
+          }
+          return {
+            id: safeId,
+            type: 'doc',
+            name: String(item.name || 'Untitled Document').trim() || 'Untitled Document',
+            steps: Array.isArray(item.steps) ? item.steps.map(s => normalizeStepNode(s, 'bullet')) : []
+          };
+        });
+      }
+
+      function countNotesTreeDocs(tree) {
+        if (!Array.isArray(tree)) return 0;
+        let total = 0;
+        for (const item of tree) {
+          if (!item) continue;
+          if (item.type === 'doc') total++;
+          else if (item.type === 'folder' && Array.isArray(item.children)) total += countNotesTreeDocs(item.children);
+        }
+        return total;
+      }
+
+      function findNotesTreeNodeWithPath(tree, targetId, trail = []) {
+        if (!Array.isArray(tree) || !targetId) return null;
+        for (let i = 0; i < tree.length; i++) {
+          const item = tree[i];
+          if (!item) continue;
+          if (item.id === targetId) {
+            return { node: item, parentArray: tree, index: i, trail };
+          }
+          if (item.type === 'folder' && Array.isArray(item.children)) {
+            const found = findNotesTreeNodeWithPath(item.children, targetId, [...trail, { id: item.id, name: item.name }]);
+            if (found) return found;
+          }
+        }
+        return null;
+      }
+
       function normalizeNote(n) {
         const safeId = String(n?.id || uid('note')).replace(/[^a-zA-Z0-9_-]/g, '') || uid('note');
         // Migrate legacy 'flow' notes smoothly into 'memo'
@@ -11421,7 +11905,8 @@
           courseId: String(n?.courseId || '').trim(),
           workTag: String(n?.workTag || '').trim(),
           tags: Array.isArray(n?.tags) ? n.tags.map(String) : [],
-          steps: Array.isArray(n?.steps) ? n.steps.map(s => normalizeStepNode(s, 'checkbox')) : []
+          steps: Array.isArray(n?.steps) ? n.steps.map(s => normalizeStepNode(s, 'checkbox')) : [],
+          notesTree: normalizeNotesTree(n?.notesTree)
         };
       }
 
@@ -12125,16 +12610,29 @@
           return { uploaded: 0, failed: 0, total: 0 };
         }
         const pending = [];
-        for (const n of noteList) {
-          if (!n || n.isOptimistic || !Array.isArray(n.steps)) continue;
-          for (const s of n.steps) {
+        const scanSteps = async (noteObj, stepArr) => {
+          if (!Array.isArray(stepArr)) return;
+          for (const s of stepArr) {
             if (s && s.type === 'image' && s.mediaId && !s.synced) {
               const rec = await getMediaImage(s.mediaId);
               if (rec && rec.blob) {
-                pending.push({ note: n, step: s, blob: rec.blob });
+                pending.push({ note: noteObj, step: s, blob: rec.blob });
               }
             }
           }
+        };
+        const scanTree = async (noteObj, tree) => {
+          if (!Array.isArray(tree)) return;
+          for (const item of tree) {
+            if (!item) continue;
+            if (item.type === 'doc') await scanSteps(noteObj, item.steps);
+            else if (item.type === 'folder') await scanTree(noteObj, item.children);
+          }
+        };
+        for (const n of noteList) {
+          if (!n || n.isOptimistic) continue;
+          await scanSteps(n, n.steps);
+          await scanTree(n, n.notesTree);
         }
         if (!pending.length) return { uploaded: 0, failed: 0, total: 0 };
 
@@ -13863,13 +14361,15 @@
           if (s === 'gemini-4-carbon') return 12000;
           if (s === 'gemini-4-neon') return 11500;
           if (s === 'gemini-4-hydrogen') return 11000;
+          if (s === 'gemini-helium') return 10800;
           if (s === 'gemini-3.8-flash') return 10200;
           if (s === 'gemini-3.6-flash') return 9800;
           if (s === 'gemini-3-flash-preview') return 9400;
           let tier = 2500;
           if (/carbon|ultra/i.test(s)) tier = 8000;
           else if (/neon|(?:^|[-_.])pro(?:$|[-_.])/i.test(s)) tier = 7000;
-          else if (/hydrogen/i.test(s)) tier = 6500;
+          else if (/hydrogen|helium/i.test(s)) tier = 6800;
+          else if (/^gemini-[a-z]{4,}(?:$|[-_.])/i.test(s) && !/^gemini-(?:flash|lite|pro|nano|exp)/i.test(s)) tier = 6200;
           else if (/flash/i.test(s) && !/lite/i.test(s)) tier = 5000;
           else if (/lite/i.test(s)) tier = 3500;
           return tier + ver * 250 + stableBonus;
@@ -13878,12 +14378,14 @@
         // mode === 'lite'
         if (s === 'gemini-3.5-flash-lite') return 11500;
         if (s === 'gemini-4-hydrogen') return 11000;
+        if (s === 'gemini-helium') return 10800;
         if (s === 'gemini-3.8-flash') return 10600;
         if (s === 'gemini-3.6-flash') return 10100;
         if (s === 'gemini-3-flash-preview') return 9700;
         let tier = 2000;
         if (/flash-lite/i.test(s)) tier = 7000;
-        else if (/hydrogen/i.test(s)) tier = 6500;
+        else if (/hydrogen|helium/i.test(s)) tier = 6600;
+        else if (/^gemini-[a-z]{4,}(?:$|[-_.])/i.test(s) && !/^gemini-(?:flash|lite|pro|nano|exp)/i.test(s)) tier = 6100;
         else if (/lite/i.test(s)) tier = 6000;
         else if (/flash/i.test(s)) tier = 5200;
         else if (/neon|(?:^|[-_.])pro(?:$|[-_.])/i.test(s)) tier = 3800;
@@ -13923,18 +14425,13 @@
         return cached.length ? cached : [...DEFAULT_MODEL_LIST, ...DEFAULT_LIVE_FALLBACK_MODELS, ...DEFAULT_TRANSCRIBE_FALLBACK_MODELS];
       }
 
-      // Collapse older 2.x models and duplicate -latest / -001 / dated preview aliases when Flagship-Only toggle is ON
+      // Deduplicate redundant aliases (-latest / -001 / dated previews) without ever truncating or dropping non-numbered codename models (e.g. gemini-helium)
       function filterFlagshipChatModels(list, pinnedIds = []) {
         if (!Array.isArray(list) || !list.length) return [];
         const pinnedSet = new Set(pinnedIds.filter(Boolean));
-        const hasGen3Or4 = list.some(m => /^gemini-[3-9](?:\.\d+)?-/i.test(m));
+        let working = [...new Set(list)];
 
-        // 1. Remove older 2.x/1.x when 3.x/4.x models exist (unless pinned/currently selected)
-        let working = hasGen3Or4
-          ? list.filter(m => pinnedSet.has(m) || !/^gemini-[12](?:\.\d+)?-/i.test(m))
-          : [...list];
-
-        // 2. Collapse redundant aliases (-latest, -001, -002, dated -preview-XX-XXXX) if canonical base or newer sibling exists
+        // Collapse redundant aliases (-latest, -001, -002, dated -preview-XX-XXXX) only when canonical sibling exists
         const lowerSet = new Set(working.map(m => m.toLowerCase()));
         working = working.filter(m => {
           if (pinnedSet.has(m)) return true;
@@ -13955,13 +14452,8 @@
           return true;
         });
 
-        // 3. Keep crisp flagship set (up to 6 top-ranked models, always preserving pinned IDs)
         const ranked = sortModelsForRole(working, 'chat');
-        const out = [];
-        for (const m of ranked) {
-          if (out.length < 6 || pinnedSet.has(m)) out.push(m);
-        }
-        return out.length ? out : list.slice(0, 6);
+        return ranked.length ? ranked : [...new Set(list)];
       }
 
       function getSelectableModels(opts = {}) {
@@ -14188,7 +14680,7 @@
         try {
           do {
             pageCount++;
-            const url = 'https://generativelanguage.googleapis.com/v1beta/models?pageSize=100'
+            const url = `https://generativelanguage.googleapis.com/v1beta/models?pageSize=100&key=${encodeURIComponent(key)}`
               + (pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : '');
             const controller = new AbortController();
             const timer = setTimeout(() => controller.abort(), 14000);
@@ -14196,8 +14688,7 @@
             try {
               res = await fetch(url, {
                 method: 'GET',
-                signal: controller.signal,
-                headers: { 'x-goog-api-key': key }
+                signal: controller.signal
               });
               data = await res.json().catch(() => ({}));
             } finally {
@@ -14225,8 +14716,8 @@
               else if (cls.category === 'transcribe') collectedTranscribe.push(cls.id);
               else if (cls.category === 'chat') collectedChat.push(cls.id);
             }
-            pageToken = typeof data.nextPageToken === 'string' ? data.nextPageToken : '';
-          } while (pageToken && pageCount < 12);
+            pageToken = typeof data.nextPageToken === 'string' ? data.nextPageToken.trim() : '';
+          } while (pageToken && pageCount < 50);
 
           // Ensure default next-gen Live & Transcribe entries have metadata even if v1beta/models rollout lags
           for (const defLive of ['gemini-live-1', 'gemini-4-live']) {
@@ -23132,9 +23623,9 @@
       const SETTINGS_ICON = {
         key: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>',
         lite: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
-        chat: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><defs><linearGradient id="g-ai-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#4285F4"/><stop offset="35%" stop-color="#EA4335"/><stop offset="70%" stop-color="#FBBC05"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2Z" fill="url(#g-ai-grad)"/></svg>',
-        live: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="4.5" y1="9" x2="4.5" y2="15" stroke="#4285F4"/><line x1="9.5" y1="5" x2="9.5" y2="19" stroke="#EA4335"/><line x1="14.5" y1="3.5" x2="14.5" y2="20.5" stroke="#FBBC05"/><line x1="19.5" y1="8.5" x2="19.5" y2="15.5" stroke="#34A853"/></svg>',
-        transcribe: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3" fill="#4285F4" stroke="#4285F4" stroke-width="1.2"/><path d="M5.5 11.5a6.5 6.5 0 0 0 6.5 6.5" stroke="#FBBC05"/><path d="M18.5 11.5a6.5 6.5 0 0 1-6.5 6.5" stroke="#EA4335"/><line x1="12" y1="18" x2="12" y2="21.5" stroke="#34A853"/><line x1="9" y1="21.5" x2="15" y2="21.5" stroke="#34A853"/></svg>',
+        chat: '<svg class="icon-ai" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><defs><linearGradient id="g-ai-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#4285F4"/><stop offset="35%" stop-color="#EA4335"/><stop offset="70%" stop-color="#FBBC05"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path class="ai-star-main" d="M11 3L13.3 8.7L19 11L13.3 13.3L11 19L8.7 13.3L3 11L8.7 8.7Z" fill="url(#g-ai-grad)"/><path class="ai-spark-1" d="M19 3L19.8 5.2L22 6L19.8 6.8L19 9L18.2 6.8L16 6L18.2 5.2Z" fill="#FBBC05"/><path class="ai-spark-2" d="M18.5 15.5L19.1 17.1L20.7 17.7L19.1 18.3L18.5 19.9L17.9 18.3L16.3 17.7L17.9 17.1Z" fill="#34A853"/></svg>',
+        live: '<svg class="icon-live" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><line class="live-bar live-bar-1" x1="4.5" y1="9" x2="4.5" y2="15" stroke="#4285F4"/><line class="live-bar live-bar-2" x1="9.5" y1="5" x2="9.5" y2="19" stroke="#EA4335"/><line class="live-bar live-bar-3" x1="14.5" y1="3.5" x2="14.5" y2="20.5" stroke="#FBBC05"/><line class="live-bar live-bar-4" x1="19.5" y1="8.5" x2="19.5" y2="15.5" stroke="#34A853"/></svg>',
+        transcribe: '<svg class="icon-voice" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.8" width="5.6" height="10.4" rx="2.8" fill="#4285F4" stroke="#4285F4" stroke-width="1.1"/><path d="M4 11.2a5.8 5.8 0 0 0 5.8 5.8" stroke="#FBBC05"/><path d="M15.6 11.2a5.8 5.8 0 0 1-5.8 5.8" stroke="#EA4335"/><line x1="9.8" y1="17" x2="9.8" y2="20.8" stroke="#34A853"/><line x1="7" y1="20.8" x2="12.6" y2="20.8" stroke="#34A853"/><path class="mic-wave mic-wave-1" d="M17.4 7.6a3.6 3.6 0 0 1 0 5.2" stroke="#4285F4" stroke-width="1.9"/><path class="mic-wave mic-wave-2" d="M19.8 5.4a6.4 6.4 0 0 1 0 9.6" stroke="#34A853" stroke-width="1.9"/></svg>',
         chevRight: '<svg class="mobile-setting-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>',
         check: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>'
       };
@@ -23360,10 +23851,10 @@
 
               <!-- Flattened Minimalist 3-Row AI Model Config -->
               <div class="gemini-api-children-area">
-                <!-- Desktop (min-width: 769px): Clean 3-Item Tree -->
-                <div class="desktop-api-settings gemini-models-tree">
+                <!-- Desktop (min-width: 769px): Unified 3-Module API Stack -->
+                <div class="desktop-api-settings api-modules-stack">
                   <!-- 1. AI Chat & Files -->
-                  <div class="setting-row-card">
+                  <div class="setting-row-card api-module-card module-ai">
                     <div class="setting-row-left">
                       <span class="setting-row-icon">${SETTINGS_ICON.chat}</span>
                       <div class="setting-row-text">
@@ -23377,7 +23868,7 @@
                   </div>
 
                   <!-- 2. Live Voice (+ Embedded Voice & Pace) -->
-                  <div id="desktopLiveModelCard" class="setting-row-card setting-row-card-live ${desktopLivePrefsExpanded ? 'expanded' : ''}">
+                  <div id="desktopLiveModelCard" class="setting-row-card api-module-card module-live setting-row-card-live ${desktopLivePrefsExpanded ? 'expanded' : ''}">
                     <div class="setting-row-card-top">
                       <div class="setting-row-left">
                         <span class="setting-row-icon">${SETTINGS_ICON.live}</span>
@@ -23403,7 +23894,7 @@
                   </div>
 
                   <!-- 3. Voice & Audio Transcribe (Unified Input Mic + Card Audio Notes) -->
-                  <div class="setting-row-card">
+                  <div class="setting-row-card api-module-card module-voice">
                     <div class="setting-row-left">
                       <span class="setting-row-icon">${SETTINGS_ICON.transcribe}</span>
                       <div class="setting-row-text">
@@ -23935,21 +24426,90 @@
         step.html = (sanitized && sanitized !== esc(plain)) ? sanitized : '';
       }
 
+      // Shared Outliner Context Resolver: seamlessly targets either Card Action Steps or an open Notes Document
+      let activeCardDocTab = 'steps';
+      let activeSubDocId = null;
+      let editingNotesTreeNodeId = null;
+
+      function getOutlinerContext(noteId) {
+        const note = notes.find(n => n.id === noteId);
+        if (!note) return null;
+        if (!Array.isArray(note.steps)) note.steps = [];
+        if (!Array.isArray(note.notesTree)) note.notesTree = [];
+        if (activeNoteDocId === noteId && activeCardDocTab === 'notes' && activeSubDocId) {
+          const found = findNotesTreeNodeWithPath(note.notesTree, activeSubDocId);
+          if (found && found.node && found.node.type === 'doc') {
+            if (!Array.isArray(found.node.steps)) found.node.steps = [];
+            return {
+              note,
+              steps: found.node.steps,
+              subDoc: found.node,
+              subDocTrail: found.trail,
+              isSubDoc: true,
+              scopeKey: `${noteId}::doc::${found.node.id}`
+            };
+          }
+        }
+        return {
+          note,
+          steps: note.steps,
+          subDoc: null,
+          subDocTrail: [],
+          isSubDoc: false,
+          scopeKey: `${noteId}::steps`
+        };
+      }
+
+      function setOutlinerSteps(noteId, nextSteps) {
+        const oCtx = getOutlinerContext(noteId);
+        if (!oCtx) return null;
+        const arr = Array.isArray(nextSteps) ? nextSteps : [];
+        if (oCtx.isSubDoc && oCtx.subDoc) {
+          oCtx.subDoc.steps = arr;
+        } else {
+          oCtx.note.steps = arr;
+        }
+        return oCtx;
+      }
+
+      function findStepAcrossNote(note, stepId) {
+        if (!note || !stepId) return null;
+        const direct = (note.steps || []).find(s => s.id === stepId);
+        if (direct) return direct;
+        const walk = (tree) => {
+          if (!Array.isArray(tree)) return null;
+          for (const item of tree) {
+            if (!item) continue;
+            if (item.type === 'doc' && Array.isArray(item.steps)) {
+              const hit = item.steps.find(s => s.id === stepId);
+              if (hit) return hit;
+            } else if (item.type === 'folder' && Array.isArray(item.children)) {
+              const hit = walk(item.children);
+              if (hit) return hit;
+            }
+          }
+          return null;
+        };
+        return walk(note.notesTree);
+      }
+
       // Full-canvas DOM -> State flush: guarantees every rendered .outliner-row
       // writes its latest text/HTML back into memory before any mutation or re-render.
-      function flushAllOutlinerDomToState(noteId = (activeNoteDocId || activeLightboxNoteId)) {
+      function flushAllOutlinerDomToState(noteId = (activeNoteDocId || activeLightboxNoteId), opts = {}) {
         if (!noteId) return false;
         const box = $('lightboxStepsBox');
         const wrap = $('wfOutlineWrap');
         if (!box || (wrap && wrap.dataset.noteId && wrap.dataset.noteId !== noteId)) return false;
-        const note = notes.find(n => n.id === noteId);
-        if (!note) return false;
-        if (!Array.isArray(note.steps)) note.steps = [];
+        const oCtx = getOutlinerContext(noteId);
+        if (!oCtx) return false;
+        if (wrap && wrap.dataset.scopeKey && wrap.dataset.scopeKey !== oCtx.scopeKey) return false;
+        const { note, steps } = oCtx;
+        const skipEl = opts?.skipEl || null;
         const rows = box.querySelectorAll('.outliner-row, .wf-node-row');
         let changed = false;
         rows.forEach(row => {
           const el = row.querySelector('.wf-node-input[data-step-id]');
-          if (!el) return;
+          if (!el || (skipEl && el === skipEl)) return;
           const stepId = el.dataset.stepId;
           const isElComposing = (el === wfComposingEl);
           const plain = wfGetPlainText(el);
@@ -23966,7 +24526,7 @@
             if (ctx.step.text !== prevText || ctx.step.html !== prevHtml) changed = true;
             return;
           }
-          const step = note.steps.find(s => s.id === stepId);
+          const step = steps.find(s => s.id === stepId);
           if (!step) return;
           const prevText = step.text;
           const prevHtml = step.html;
@@ -24065,6 +24625,7 @@
         });
       }
 
+      // Non-destructive beforeRange / afterRange caret split (never mutates live DOM via extractContents)
       function wfSplitContentEditableAtCaret(el) {
         const sel = window.getSelection();
         if (!sel || sel.rangeCount === 0 || !el.contains(sel.getRangeAt(0).startContainer)) {
@@ -24078,25 +24639,34 @@
           };
         }
         const curRange = sel.getRangeAt(0);
-        if (!curRange.collapsed) {
-          curRange.deleteContents();
-        }
-        const tailRange = document.createRange();
-        tailRange.setStart(curRange.endContainer, curRange.endOffset);
-        tailRange.setEnd(el, el.childNodes.length);
-        const extractedFrag = tailRange.extractContents();
+        const beforeRange = document.createRange();
+        beforeRange.selectNodeContents(el);
+        beforeRange.setEnd(curRange.startContainer, curRange.startOffset);
 
-        const afterHost = document.createElement('div');
-        afterHost.appendChild(extractedFrag);
-        const afterText = (afterHost.textContent || '').replace(/\r\n/g, '\n').replace(/\u200B/g, '');
-        const afterHtmlRaw = afterText ? wfSanitizeInlineHtml(afterHost.innerHTML) : '';
-        const afterHtml = (afterHtmlRaw && afterHtmlRaw !== esc(afterText)) ? afterHtmlRaw : '';
+        const afterRange = document.createRange();
+        afterRange.selectNodeContents(el);
+        afterRange.setStart(curRange.endContainer, curRange.endOffset);
 
-        const beforeText = wfGetPlainText(el);
-        const beforeHtmlRaw = beforeText ? wfSanitizeInlineHtml(el.innerHTML) : '';
-        const beforeHtml = (beforeHtmlRaw && beforeHtmlRaw !== esc(beforeText)) ? beforeHtmlRaw : '';
+        const extractPart = (r) => {
+          const host = document.createElement('div');
+          host.appendChild(r.cloneContents());
+          const rawText = (host.textContent || r.toString() || '')
+            .replace(/\r\n/g, '\n')
+            .replace(/\u200B/g, '');
+          const cleanText = rawText === '\n' ? '' : (rawText.endsWith('\n') ? rawText.slice(0, -1) : rawText);
+          const rawHtml = cleanText ? wfSanitizeInlineHtml(host.innerHTML) : '';
+          const cleanHtml = (rawHtml && rawHtml !== esc(cleanText)) ? rawHtml : '';
+          return { text: cleanText, html: cleanHtml };
+        };
 
-        return { beforeText, beforeHtml, afterText, afterHtml };
+        const before = extractPart(beforeRange);
+        const after = extractPart(afterRange);
+        return {
+          beforeText: before.text,
+          beforeHtml: before.html,
+          afterText: after.text,
+          afterHtml: after.html
+        };
       }
 
       function wfSaveActiveSelection() {
@@ -24261,9 +24831,9 @@
       }
 
       function updateLightboxStepsHeader(noteId) {
-        const note = notes.find(n => n.id === noteId);
-        if (!note) return;
-        const st = getStepProgressStats(note.steps);
+        const oCtx = getOutlinerContext(noteId);
+        if (!oCtx) return;
+        const st = getStepProgressStats(oCtx.steps);
         const countEl = $('wfHeaderCount');
         if (countEl) {
           countEl.innerHTML = renderWfCountCapsuleInner(st);
@@ -24300,18 +24870,18 @@
       }
 
       function wfGetVisibleStepIds(noteId) {
-        const note = notes.find(n => n.id === noteId);
-        if (!note || !Array.isArray(note.steps) || note.steps.length === 0) return [];
-        const meta = computeWorkflowMeta(note.steps);
-        return note.steps.filter((_, idx) => meta[idx]?.visible).map(s => s.id);
+        const oCtx = getOutlinerContext(noteId);
+        if (!oCtx || oCtx.steps.length === 0) return [];
+        const meta = computeWorkflowMeta(oCtx.steps);
+        return oCtx.steps.filter((_, idx) => meta[idx]?.visible).map(s => s.id);
       }
 
       function wfGetSelectedSteps(noteId) {
-        const note = notes.find(n => n.id === noteId);
-        if (!note || !Array.isArray(note.steps) || selectedStepIds.size === 0) return null;
-        const matched = note.steps.filter(s => selectedStepIds.has(s.id));
+        const oCtx = getOutlinerContext(noteId);
+        if (!oCtx || selectedStepIds.size === 0) return null;
+        const matched = oCtx.steps.filter(s => selectedStepIds.has(s.id));
         if (matched.length === 0) return null;
-        return { note, steps: matched };
+        return { note: oCtx.note, steps: matched, allSteps: oCtx.steps, oCtx };
       }
 
       function wfSyncMultiSelectDom(noteId) {
@@ -24659,9 +25229,9 @@
       function updateWfMobileToolbarState(noteId) {
         const bar = $('wfMobileToolbar');
         if (!bar) return;
-        const note = notes.find(n => n.id === noteId);
+        const oCtx = getOutlinerContext(noteId);
         const selPack = wfGetSelectedSteps(noteId);
-        const refStep = selPack ? selPack.steps[0] : (note?.steps || []).find(s => s.id === wfActiveStepId);
+        const refStep = selPack ? selPack.steps[0] : (oCtx?.steps || []).find(s => s.id === wfActiveStepId);
         const curStyle = refStep ? (refStep.style || 'checkbox') : 'bullet';
         bar.querySelectorAll('[data-mtb-style]').forEach(btn => {
           btn.classList.toggle('active', btn.dataset.mtbStyle === curStyle);
@@ -24671,9 +25241,9 @@
       function updateDocFormatToolbarState(noteId) {
         const tb = $('docFormatToolbar');
         if (!tb) return;
-        const note = notes.find(n => n.id === noteId);
+        const oCtx = getOutlinerContext(noteId);
         const selPack = wfGetSelectedSteps(noteId);
-        const refStep = selPack ? selPack.steps[0] : (note?.steps || []).find(s => s.id === wfActiveStepId);
+        const refStep = selPack ? selPack.steps[0] : (oCtx?.steps || []).find(s => s.id === wfActiveStepId);
         const curStyle = refStep ? (refStep.style || 'checkbox') : 'bullet';
         const curSize = refStep ? wfNormalizeFontSize(refStep.fontSize) : 17;
         const curFontMeta = wfGetFontFamilyMeta(refStep?.fontFamily);
@@ -25073,7 +25643,7 @@
         flushAllOutlinerDomToState(noteId);
         const selPack = wfGetSelectedSteps(noteId);
         if (!selPack) return false;
-        const { note, steps } = selPack;
+        const { note, steps, allSteps } = selPack;
         let changed = false;
         if (delta < 0) {
           steps.forEach(step => {
@@ -25084,11 +25654,11 @@
           });
         } else {
           steps.forEach(step => {
-            const idx = note.steps.indexOf(step);
-            const maxIndent = idx > 0 ? Math.min(3, (Number(note.steps[idx - 1].indent) || 0) + 1) : 0;
+            const idx = allSteps.indexOf(step);
+            const maxIndent = idx > 0 ? Math.min(3, (Number(allSteps[idx - 1].indent) || 0) + 1) : 0;
             if ((Number(step.indent) || 0) < maxIndent) {
               step.indent = (Number(step.indent) || 0) + 1;
-              if (idx > 0 && note.steps[idx - 1].collapsed) note.steps[idx - 1].collapsed = false;
+              if (idx > 0 && allSteps[idx - 1].collapsed) allSteps[idx - 1].collapsed = false;
               changed = true;
             }
           });
@@ -25106,7 +25676,7 @@
         flushAllOutlinerDomToState(noteId);
         const selPack = wfGetSelectedSteps(noteId);
         if (!selPack) return false;
-        const { note, steps } = selPack;
+        const { note, steps, allSteps, oCtx } = selPack;
         let celebrate = false;
         const hasNonCheckbox = steps.some(s => (s.style || 'checkbox') !== 'checkbox');
         if (hasNonCheckbox) {
@@ -25124,8 +25694,8 @@
             s.completed = nextDone;
           });
           haptic(8); playTickChime();
-          const st = getStepProgressStats(note.steps);
-          celebrate = nextDone && st.hasCheckboxes && st.done === st.total && !note.completed;
+          const st = getStepProgressStats(allSteps);
+          celebrate = !oCtx?.isSubDoc && nextDone && st.hasCheckboxes && st.done === st.total && !note.completed;
         }
         note.updatedAt = new Date().toISOString();
         commitLocalChange({ noteId, skipRender: true });
@@ -25176,20 +25746,21 @@
         flushAllOutlinerDomToState(noteId);
         const selPack = wfGetSelectedSteps(noteId);
         if (!selPack) return false;
-        const { note } = selPack;
-        const firstIdx = note.steps.findIndex(s => selectedStepIds.has(s.id));
-        const removedSteps = note.steps.filter(s => selectedStepIds.has(s.id));
+        const { note, allSteps } = selPack;
+        const firstIdx = allSteps.findIndex(s => selectedStepIds.has(s.id));
+        const removedSteps = allSteps.filter(s => selectedStepIds.has(s.id));
         removedSteps.forEach(s => {
           if (s && s.type === 'image' && s.mediaId) deleteMediaImage(s.mediaId);
         });
-        note.steps = note.steps.filter(s => !selectedStepIds.has(s.id));
+        const remainingSteps = allSteps.filter(s => !selectedStepIds.has(s.id));
+        setOutlinerSteps(noteId, remainingSteps);
         selectedStepIds.clear();
         selectionAnchorId = null;
         selectionFocusId = null;
         note.updatedAt = new Date().toISOString();
         haptic(6);
         commitLocalChange({ noteId, skipRender: true });
-        const fallbackStep = note.steps[Math.max(0, firstIdx - 1)] || note.steps[0];
+        const fallbackStep = remainingSteps[Math.max(0, firstIdx - 1)] || remainingSteps[0];
         const nextFocusId = fallbackStep ? fallbackStep.id : '__draft__';
         wfActiveStepId = nextFocusId;
         renderLightboxStepsOutliner(noteId, { stepId: nextFocusId, caret: fallbackStep ? 'end' : 0 });
@@ -25198,10 +25769,10 @@
 
       function renderLightboxStepsOutliner(noteId, focusTarget = null) {
         const box = $('lightboxStepsBox');
-        const note = notes.find(n => n.id === noteId);
-        if (!box || !note) return;
+        const oCtx = getOutlinerContext(noteId);
+        if (!box || !oCtx) return;
+        const { note, steps, isSubDoc, subDoc, scopeKey } = oCtx;
 
-        const steps = Array.isArray(note.steps) ? note.steps : [];
         // Prune any stale IDs in selectedStepIds that no longer exist
         if (selectedStepIds.size > 0) {
           const validIds = new Set(steps.map(s => s.id));
@@ -25218,7 +25789,12 @@
         const meta = computeWorkflowMeta(renderList);
         const isAiBusy = wfAiGeneratingNoteId === noteId;
         const existingWrap = $('wfOutlineWrap');
-        const canPatchInPlace = Boolean(existingWrap && existingWrap.dataset.noteId === noteId && $('wfOutlineCanvas'));
+        const canPatchInPlace = Boolean(
+          existingWrap
+          && existingWrap.dataset.noteId === noteId
+          && existingWrap.dataset.scopeKey === scopeKey
+          && $('wfOutlineCanvas')
+        );
         const isEditing = Boolean(wfActiveStepId && (focusTarget || existingWrap?.classList.contains('is-editing')));
 
         const rowsHtml = renderList.map((s, idx) => {
@@ -25346,6 +25922,7 @@
         }).join('');
 
         const isAllDone = Boolean(stats.hasCheckboxes && stats.total > 0 && stats.done === stats.total);
+        const outlineHeadLabel = isSubDoc ? esc(subDoc?.name || t('notesDefaultDocName')) : t('stepProgress');
         wfComposingEl = null;
 
         if (canPatchInPlace) {
@@ -25353,16 +25930,16 @@
           updateLightboxStepsHeader(noteId);
           const aiSlot = $('wfAiLoadingSlot');
           if (aiSlot) {
-            aiSlot.innerHTML = isAiBusy ? `<div class="wf-ai-loading-bar">${ICON.spinner}<span>${esc(t('wfAiPlanning'))}</span></div>` : '';
+            aiSlot.innerHTML = (!isSubDoc && isAiBusy) ? `<div class="wf-ai-loading-bar">${ICON.spinner}<span>${esc(t('wfAiPlanning'))}</span></div>` : '';
           }
           const canvas = $('wfOutlineCanvas');
           if (canvas) canvas.innerHTML = rowsHtml;
         } else {
           box.innerHTML = `
-            <div class="wf-outline-wrap cat-${note.type} ${isEditing ? 'is-editing' : ''}" id="wfOutlineWrap" data-note-id="${esc(noteId)}">
+            <div class="wf-outline-wrap cat-${note.type} ${isEditing ? 'is-editing' : ''}" id="wfOutlineWrap" data-note-id="${esc(noteId)}" data-scope-key="${esc(scopeKey)}">
               <div class="wf-outline-head-bar">
                 <div class="wf-outline-head">
-                  <span>${t('stepProgress')}</span>
+                  <span id="wfHeaderScopeLabel">${outlineHeadLabel}</span>
                   <span id="wfHeaderCount" class="wf-outline-count ${isAllDone ? 'is-all-done' : ''}">${renderWfCountCapsuleInner(stats)}</span>
                   <span id="wfMultiSelBadge" class="wf-multi-sel-badge ${selectedStepIds.size > 0 ? 'is-visible' : ''}">${selectedStepIds.size > 0 ? esc(t('wfSelectedCount')(selectedStepIds.size)) : ''}</span>
                 </div>
@@ -25370,7 +25947,7 @@
                   ${renderDocFormatToolbarHtml()}
                 </div>
               </div>
-              <div id="wfAiLoadingSlot">${isAiBusy ? `<div class="wf-ai-loading-bar">${ICON.spinner}<span>${esc(t('wfAiPlanning'))}</span></div>` : ''}</div>
+              <div id="wfAiLoadingSlot">${(!isSubDoc && isAiBusy) ? `<div class="wf-ai-loading-bar">${ICON.spinner}<span>${esc(t('wfAiPlanning'))}</span></div>` : ''}</div>
               <div class="wf-outline-canvas" id="wfOutlineCanvas"
                 ondragover="wfHandleCanvasDragOver(event)"
                 ondragleave="wfHandleCanvasDragLeave(event)"
@@ -25404,11 +25981,11 @@
       }
 
       function wfEnsureStep(noteId, stepId, initialOverrides = {}) {
-        const note = notes.find(n => n.id === noteId);
-        if (!note) return null;
-        if (!Array.isArray(note.steps)) note.steps = [];
+        const oCtx = getOutlinerContext(noteId);
+        if (!oCtx) return null;
+        const { note, steps } = oCtx;
         if (stepId === '__draft__') {
-          if (note.steps.length === 0) {
+          if (steps.length === 0) {
             const fresh = {
               id: generateUniqueStepId('step'),
               text: '',
@@ -25424,15 +26001,15 @@
               collapsed: false,
               ...initialOverrides
             };
-            note.steps.push(fresh);
+            steps.push(fresh);
             wfActiveStepId = fresh.id;
-            return { note, steps: note.steps, index: 0, step: fresh, created: true };
+            return { note, steps, index: 0, step: fresh, created: true, oCtx };
           }
-          return { note, steps: note.steps, index: 0, step: note.steps[0], created: false };
+          return { note, steps, index: 0, step: steps[0], created: false, oCtx };
         }
-        const index = note.steps.findIndex(s => s.id === stepId);
+        const index = steps.findIndex(s => s.id === stepId);
         if (index === -1) return null;
-        return { note, steps: note.steps, index, step: note.steps[index], created: false };
+        return { note, steps, index, step: steps[index], created: false, oCtx };
       }
 
       function wfFocusRow(stepId) {
@@ -25685,13 +26262,19 @@
           return;
         }
 
-        // Enter -> flush ALL rows first, then split rich text cleanly at cursor and inherit style & indent
+        // Enter -> strictly flush sibling rows first (never touching active DOM/selection),
+        // then split via non-destructive beforeRange/afterRange and place caret at offset 0 of new row
         if (e.key === 'Enter' && !e.shiftKey && !e.altKey) {
           e.preventDefault();
           closeWfSlashMenu();
-          flushAllOutlinerDomToState(noteId);
+          flushAllOutlinerDomToState(noteId, { skipEl: el });
           const ctx = wfEnsureStep(noteId, el.dataset.stepId);
           if (!ctx) return;
+          if (ctx.created) {
+            el.dataset.stepId = ctx.step.id;
+            const row = el.closest('.wf-node-row');
+            if (row) row.dataset.stepRowId = ctx.step.id;
+          }
           const { beforeText, beforeHtml, afterText, afterHtml } = wfSplitContentEditableAtCaret(el);
           ctx.step.text = beforeText;
           ctx.step.html = beforeHtml;
@@ -25759,7 +26342,7 @@
           return;
         }
 
-        // Backspace at line start -> special block -> checkbox -> bullet -> none -> outdent -> delete empty line
+        // Backspace at line start -> special block -> checkbox -> bullet -> none -> outdent -> delete or merge onto previous line
         if (e.key === 'Backspace' && wfIsSelectionCollapsedInEl(el) && wfGetCaretCharOffset(el) === 0) {
           flushAllOutlinerDomToState(noteId);
           const ctx = wfEnsureStep(noteId, el.dataset.stepId);
@@ -25802,24 +26385,42 @@
             renderLightboxStepsOutliner(noteId, { stepId: ctx.step.id, caret: 0 });
             return;
           }
-          if (style === 'none' && ctx.step.indent === 0 && ctx.step.text.length === 0) {
-            e.preventDefault();
+          if (style === 'none' && ctx.step.indent === 0) {
             const meta = computeWorkflowMeta(ctx.steps);
             const visibleIndices = meta.filter(m => m.visible).map(m => m.index);
             const visPos = visibleIndices.indexOf(ctx.index);
-            const prevStepId = visPos > 0 ? ctx.steps[visibleIndices[visPos - 1]].id : null;
-            ctx.steps.splice(ctx.index, 1);
-            ctx.note.updatedAt = new Date().toISOString();
-            commitLocalChange({ noteId, skipRender: true });
-            if (prevStepId) {
-              wfActiveStepId = prevStepId;
-              renderLightboxStepsOutliner(noteId, { stepId: prevStepId, caret: 'end' });
-            } else {
-              const nextFocus = ctx.steps[0] ? ctx.steps[0].id : '__draft__';
-              wfActiveStepId = nextFocus;
-              renderLightboxStepsOutliner(noteId, { stepId: nextFocus, caret: 0 });
+            const prevStep = visPos > 0 ? ctx.steps[visibleIndices[visPos - 1]] : null;
+            if (ctx.step.text.length === 0) {
+              e.preventDefault();
+              const prevStepId = prevStep ? prevStep.id : null;
+              ctx.steps.splice(ctx.index, 1);
+              ctx.note.updatedAt = new Date().toISOString();
+              commitLocalChange({ noteId, skipRender: true });
+              if (prevStepId) {
+                wfActiveStepId = prevStepId;
+                renderLightboxStepsOutliner(noteId, { stepId: prevStepId, caret: 'end' });
+              } else {
+                const nextFocus = ctx.steps[0] ? ctx.steps[0].id : '__draft__';
+                wfActiveStepId = nextFocus;
+                renderLightboxStepsOutliner(noteId, { stepId: nextFocus, caret: 0 });
+              }
+              return;
             }
-            return;
+            if (prevStep && (prevStep.type || 'text') === 'text') {
+              e.preventDefault();
+              const joinOffset = (prevStep.text || '').length;
+              const prevHtml = prevStep.html ? wfSanitizeInlineHtml(prevStep.html) : esc(prevStep.text || '');
+              const curHtml = ctx.step.html ? wfSanitizeInlineHtml(ctx.step.html) : esc(ctx.step.text || '');
+              prevStep.text = (prevStep.text || '') + (ctx.step.text || '');
+              const mergedHtml = wfSanitizeInlineHtml(prevHtml + curHtml);
+              prevStep.html = (mergedHtml && mergedHtml !== esc(prevStep.text)) ? mergedHtml : '';
+              ctx.steps.splice(ctx.index, 1);
+              ctx.note.updatedAt = new Date().toISOString();
+              wfActiveStepId = prevStep.id;
+              commitLocalChange({ noteId, skipRender: true });
+              renderLightboxStepsOutliner(noteId, { stepId: prevStep.id, caret: joinOffset });
+              return;
+            }
           }
         }
 
@@ -25863,12 +26464,12 @@
       function wfToggleCollapse(noteId, stepId) {
         if (Date.now() < wfSuppressMarkerClickUntil) return;
         flushAllOutlinerDomToState(noteId);
-        const note = notes.find(n => n.id === noteId);
-        if (!note || !Array.isArray(note.steps)) return;
-        const step = note.steps.find(s => s.id === stepId);
+        const oCtx = getOutlinerContext(noteId);
+        if (!oCtx) return;
+        const step = oCtx.steps.find(s => s.id === stepId);
         if (!step) return;
         step.collapsed = !step.collapsed;
-        note.updatedAt = new Date().toISOString();
+        oCtx.note.updatedAt = new Date().toISOString();
         haptic(4);
         commitLocalChange({ noteId, skipRender: true });
         renderLightboxStepsOutliner(noteId);
@@ -25877,16 +26478,16 @@
       function wfToggleCheckbox(noteId, stepId) {
         if (Date.now() < wfSuppressMarkerClickUntil) return;
         flushAllOutlinerDomToState(noteId);
-        const note = notes.find(n => n.id === noteId);
-        if (!note || !Array.isArray(note.steps)) return;
-        const step = note.steps.find(s => s.id === stepId);
+        const oCtx = getOutlinerContext(noteId);
+        if (!oCtx) return;
+        const step = oCtx.steps.find(s => s.id === stepId);
         if (!step) return;
         const nextDone = !(step.done ?? step.completed);
         step.done = nextDone;
         step.completed = nextDone;
-        note.updatedAt = new Date().toISOString();
-        const st = getStepProgressStats(note.steps);
-        const allDone = nextDone && st.hasCheckboxes && st.done === st.total && !note.completed;
+        oCtx.note.updatedAt = new Date().toISOString();
+        const st = getStepProgressStats(oCtx.steps);
+        const allDone = !oCtx.isSubDoc && nextDone && st.hasCheckboxes && st.done === st.total && !oCtx.note.completed;
         haptic(8); playTickChime(); commitLocalChange({ noteId, skipRender: true });
         renderLightboxStepsOutliner(noteId);
         if (allDone) { burst(); playSuccessChime(); }
@@ -25913,18 +26514,18 @@
       function wfDeleteNode(noteId, stepId) {
         if (stepId === '__draft__') return;
         flushAllOutlinerDomToState(noteId);
-        const note = notes.find(n => n.id === noteId);
-        if (!note || !Array.isArray(note.steps)) return;
-        const idx = note.steps.findIndex(s => s.id === stepId);
+        const oCtx = getOutlinerContext(noteId);
+        if (!oCtx) return;
+        const idx = oCtx.steps.findIndex(s => s.id === stepId);
         if (idx === -1) return;
-        const [removed] = note.steps.splice(idx, 1);
+        const [removed] = oCtx.steps.splice(idx, 1);
         if (removed?.mediaId) {
           deleteMediaImage(removed.mediaId);
         }
         selectedStepIds.delete(stepId);
-        note.updatedAt = new Date().toISOString();
+        oCtx.note.updatedAt = new Date().toISOString();
         commitLocalChange({ noteId, skipRender: true });
-        const fallbackStep = note.steps[Math.max(0, idx - 1)];
+        const fallbackStep = oCtx.steps[Math.max(0, idx - 1)];
         renderLightboxStepsOutliner(noteId, fallbackStep ? { stepId: fallbackStep.id, caret: 'end' } : null);
       }
 
@@ -25933,35 +26534,35 @@
       // ==========================================
       function wfToggleCalloutTone(noteId, stepId) {
         flushAllOutlinerDomToState(noteId);
-        const note = notes.find(n => n.id === noteId);
-        const step = note?.steps?.find(s => s.id === stepId);
+        const oCtx = getOutlinerContext(noteId);
+        const step = oCtx?.steps?.find(s => s.id === stepId);
         if (!step) return;
         step.calloutTone = step.calloutTone === 'amber' ? 'blue' : 'amber';
-        note.updatedAt = new Date().toISOString();
+        oCtx.note.updatedAt = new Date().toISOString();
         commitLocalChange({ noteId, skipRender: true });
         renderLightboxStepsOutliner(noteId, { stepId, caret: 'end' });
       }
 
       function wfInsertTextLineAfter(noteId, stepId) {
         flushAllOutlinerDomToState(noteId);
-        const note = notes.find(n => n.id === noteId);
-        if (!note || !Array.isArray(note.steps)) return;
-        const idx = note.steps.findIndex(s => s.id === stepId);
-        const insertAt = idx >= 0 ? idx + 1 : note.steps.length;
-        const fresh = normalizeStepNode({ type: 'text', text: '', style: 'bullet', indent: idx >= 0 ? (note.steps[idx].indent || 0) : 0 }, 'bullet');
-        note.steps.splice(insertAt, 0, fresh);
-        note.updatedAt = new Date().toISOString();
+        const oCtx = getOutlinerContext(noteId);
+        if (!oCtx) return;
+        const idx = oCtx.steps.findIndex(s => s.id === stepId);
+        const insertAt = idx >= 0 ? idx + 1 : oCtx.steps.length;
+        const fresh = normalizeStepNode({ type: 'text', text: '', style: 'bullet', indent: idx >= 0 ? (oCtx.steps[idx].indent || 0) : 0 }, 'bullet');
+        oCtx.steps.splice(insertAt, 0, fresh);
+        oCtx.note.updatedAt = new Date().toISOString();
         wfActiveStepId = fresh.id;
         commitLocalChange({ noteId, skipRender: true });
         renderLightboxStepsOutliner(noteId, { stepId: fresh.id, caret: 0 });
       }
 
       function wfUpdateImageCaption(noteId, stepId, caption) {
-        const note = notes.find(n => n.id === noteId);
-        const step = note?.steps?.find(s => s.id === stepId);
+        const oCtx = getOutlinerContext(noteId);
+        const step = oCtx?.steps?.find(s => s.id === stepId);
         if (!step) return;
         step.caption = String(caption || '');
-        note.updatedAt = new Date().toISOString();
+        oCtx.note.updatedAt = new Date().toISOString();
         const stage = $('lightboxStepsBox')?.querySelector(`.wf-image-stage[data-step-id="${CSS.escape(stepId)}"]`);
         if (stage) stage.dataset.caption = step.caption;
         scheduleWfSave(noteId);
@@ -25970,14 +26571,14 @@
       async function hydrateOutlinerImages(noteId) {
         const box = $('lightboxStepsBox');
         if (!box) return;
-        const note = notes.find(n => n.id === noteId);
+        const oCtx = getOutlinerContext(noteId);
         const hasRepo = Boolean(getGhMediaRepo() && getEffectiveMediaToken());
         const stages = Array.from(box.querySelectorAll('.wf-image-stage[data-media-id]'));
         for (const stage of stages) {
           const mediaId = stage.dataset.mediaId;
           const stepId = stage.dataset.stepId;
           const caption = stage.dataset.caption || '';
-          const stepObj = note?.steps?.find(s => s.id === stepId);
+          const stepObj = oCtx?.steps?.find(s => s.id === stepId);
           const url = await resolveNoteImageUrl(mediaId);
           if (!stage.isConnected) continue;
           if (url) {
@@ -26031,7 +26632,7 @@
         try {
           const saved = await saveMediaImage(file, mediaId);
           const note = notes.find(n => n.id === noteId);
-          const step = note?.steps?.find(s => s.id === stepId);
+          const step = findStepAcrossNote(note, stepId);
           if (note && step) {
             step.synced = false;
             note.updatedAt = new Date().toISOString();
@@ -26047,18 +26648,18 @@
       }
 
       async function wfInsertImageBlobs(noteId, fileArray, anchorStepId = null) {
-        const note = notes.find(n => n.id === noteId);
-        if (!note || !Array.isArray(fileArray) || !fileArray.length) return;
+        const oCtx = getOutlinerContext(noteId);
+        if (!oCtx || !Array.isArray(fileArray) || !fileArray.length) return;
+        const { note, steps } = oCtx;
         flushAllOutlinerDomToState(noteId);
-        if (!Array.isArray(note.steps)) note.steps = [];
 
-        let anchorIdx = anchorStepId ? note.steps.findIndex(s => s.id === anchorStepId) : -1;
-        let baseIndent = anchorIdx >= 0 ? (note.steps[anchorIdx].indent || 0) : 0;
+        let anchorIdx = anchorStepId ? steps.findIndex(s => s.id === anchorStepId) : -1;
+        let baseIndent = anchorIdx >= 0 ? (steps[anchorIdx].indent || 0) : 0;
         let replaceEmptyAnchor = false;
-        if (anchorIdx >= 0 && (note.steps[anchorIdx].type || 'text') === 'text' && !String(note.steps[anchorIdx].text || '').trim()) {
+        if (anchorIdx >= 0 && (steps[anchorIdx].type || 'text') === 'text' && !String(steps[anchorIdx].text || '').trim()) {
           replaceEmptyAnchor = true;
         }
-        let insertAt = anchorIdx >= 0 ? (replaceEmptyAnchor ? anchorIdx : anchorIdx + 1) : note.steps.length;
+        let insertAt = anchorIdx >= 0 ? (replaceEmptyAnchor ? anchorIdx : anchorIdx + 1) : steps.length;
         let lastInsertedId = null;
 
         for (let i = 0; i < fileArray.length; i++) {
@@ -26075,9 +26676,9 @@
               synced: false
             }, 'none');
             if (replaceEmptyAnchor && i === 0) {
-              note.steps.splice(insertAt, 1, imgNode);
+              steps.splice(insertAt, 1, imgNode);
             } else {
-              note.steps.splice(insertAt, 0, imgNode);
+              steps.splice(insertAt, 0, imgNode);
             }
             insertAt++;
             lastInsertedId = imgNode.id;
@@ -26089,9 +26690,9 @@
 
         if (lastInsertedId) {
           // Ensure an editable line exists right after the inserted image so typing flows naturally
-          if (!note.steps[insertAt] || (note.steps[insertAt].type || 'text') !== 'text') {
+          if (!steps[insertAt] || (steps[insertAt].type || 'text') !== 'text') {
             const nextLine = normalizeStepNode({ type: 'text', text: '', indent: baseIndent, style: 'bullet' }, 'bullet');
-            note.steps.splice(insertAt, 0, nextLine);
+            steps.splice(insertAt, 0, nextLine);
             wfActiveStepId = nextLine.id;
           }
           note.updatedAt = new Date().toISOString();
@@ -26317,12 +26918,14 @@
 
       function buildNoteExportText(note, format = 'markdown') {
         if (!note) return '';
+        const oCtx = getOutlinerContext(note.id);
+        const isSubDoc = Boolean(oCtx && oCtx.isSubDoc && oCtx.subDoc);
         const lines = [];
-        const title = String(note.title || 'Untitled').trim();
+        const title = String(isSubDoc ? (oCtx.subDoc.name || 'Untitled Document') : (note.title || 'Untitled')).trim();
         lines.push(format === 'markdown' ? `# ${title}` : title);
         lines.push('');
 
-        const steps = Array.isArray(note.steps) ? note.steps : [];
+        const steps = Array.isArray(oCtx?.steps) ? oCtx.steps : (Array.isArray(note.steps) ? note.steps : []);
         for (const s of steps) {
           if (!s) continue;
           const indent = Math.max(0, Math.min(3, Number(s.indent) || 0));
@@ -26439,14 +27042,15 @@
             activeEl.innerHTML = '';
             return;
           }
-          const note = notes.find(n => n.id === noteId);
-          if (!note) return;
-          const idx = (note.steps || []).findIndex(s => s.id === stepId);
+          const oCtx = getOutlinerContext(noteId);
+          if (!oCtx) return;
+          const idx = oCtx.steps.findIndex(s => s.id === stepId);
           if (idx === -1) return;
-          note.steps.splice(idx, 1);
-          note.updatedAt = new Date().toISOString();
+          const [removed] = oCtx.steps.splice(idx, 1);
+          if (removed?.mediaId) deleteMediaImage(removed.mediaId);
+          oCtx.note.updatedAt = new Date().toISOString();
           commitLocalChange({ noteId, skipRender: true });
-          const nextId = note.steps[Math.max(0, idx - 1)]?.id || '__draft__';
+          const nextId = oCtx.steps[Math.max(0, idx - 1)]?.id || '__draft__';
           wfActiveStepId = nextId;
           renderLightboxStepsOutliner(noteId, { stepId: nextId, caret: 'end' });
           return;
@@ -26523,22 +27127,23 @@
 
       function wfActivateReorderDrag() {
         wfReorderDrag.timer = null;
-        const note = notes.find(n => n.id === wfReorderDrag.noteId);
-        if (!note || !Array.isArray(note.steps)) {
+        const oCtx = getOutlinerContext(wfReorderDrag.noteId);
+        if (!oCtx) {
           wfCancelReorderDrag();
           return;
         }
-        const idx = note.steps.findIndex(s => s.id === wfReorderDrag.stepId);
+        const steps = oCtx.steps;
+        const idx = steps.findIndex(s => s.id === wfReorderDrag.stepId);
         if (idx === -1) {
           wfCancelReorderDrag();
           return;
         }
-        const meta = computeWorkflowMeta(note.steps);
-        const step = note.steps[idx];
+        const meta = computeWorkflowMeta(steps);
+        const step = steps[idx];
         const blockIds = [step.id];
         if (step.collapsed && meta[idx]?.hasChildren) {
           for (let k = 1; k <= meta[idx].descendantCount; k++) {
-            if (note.steps[idx + k]) blockIds.push(note.steps[idx + k].id);
+            if (steps[idx + k]) blockIds.push(steps[idx + k].id);
           }
         }
         wfReorderDrag.active = true;
@@ -26648,11 +27253,11 @@
         const { noteId, dragBlockIds, targetStepId, position } = wfReorderDrag;
         if (noteId) flushAllOutlinerDomToState(noteId);
         if (commit && noteId && targetStepId && position && dragBlockIds.length > 0) {
-          const note = notes.find(n => n.id === noteId);
-          if (note && Array.isArray(note.steps)) {
+          const oCtx = getOutlinerContext(noteId);
+          if (oCtx && Array.isArray(oCtx.steps)) {
             const blockSet = new Set(dragBlockIds);
-            const movedItems = note.steps.filter(s => blockSet.has(s.id));
-            const remaining = note.steps.filter(s => !blockSet.has(s.id));
+            const movedItems = oCtx.steps.filter(s => blockSet.has(s.id));
+            const remaining = oCtx.steps.filter(s => !blockSet.has(s.id));
             const targetIdx = remaining.findIndex(s => s.id === targetStepId);
             if (movedItems.length > 0 && targetIdx !== -1) {
               let insertIdx = targetIdx;
@@ -26674,9 +27279,9 @@
                 });
               }
               remaining.splice(insertIdx, 0, ...movedItems);
-              note.steps = remaining;
-              note.updatedAt = new Date().toISOString();
-              commitLocalChange({ noteId: note.id, skipRender: true });
+              setOutlinerSteps(noteId, remaining);
+              oCtx.note.updatedAt = new Date().toISOString();
+              commitLocalChange({ noteId: oCtx.note.id, skipRender: true });
               haptic(8);
             }
           }
@@ -26851,6 +27456,9 @@
         copilotState = null;
         activeNoteDocId = null;
         activeLightboxNoteId = null;
+        activeCardDocTab = 'steps';
+        activeSubDocId = null;
+        editingNotesTreeNodeId = null;
         wfActiveStepId = null;
         wfSavedRange = null;
         wfSavedStepId = null;
@@ -26896,6 +27504,9 @@
 
         activeNoteDocId = id;
         activeLightboxNoteId = id;
+        activeCardDocTab = 'steps';
+        activeSubDocId = null;
+        editingNotesTreeNodeId = null;
         wfActiveStepId = null;
         wfSavedRange = null;
         wfSavedStepId = null;
@@ -27175,6 +27786,364 @@
         }
       }
 
+      // ---- Card Dual Sub-Tabs (Action Steps + RemNote Notes Folder & Document System) ----
+      const NOTES_TREE_ICON = {
+        folder: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>',
+        folderOpen: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>',
+        doc: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
+        stepsTab: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+        notesTab: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>'
+      };
+
+      function renderCardSubTabsHtml(note) {
+        const nid = esc(note.id);
+        const docCount = countNotesTreeDocs(note.notesTree);
+        const stepsCount = Array.isArray(note.steps) ? note.steps.length : 0;
+        return `
+          <div class="doc-subtabs-bar" role="tablist" aria-label="Card workspace views">
+            <button type="button" class="doc-subtab-btn ${activeCardDocTab === 'steps' ? 'is-active' : ''}" role="tab" aria-selected="${activeCardDocTab === 'steps'}" onclick="switchCardDocTab('${nid}', 'steps')">
+              ${NOTES_TREE_ICON.stepsTab}
+              <span>${esc(t('cardSubTabSteps'))}</span>
+              ${stepsCount > 0 ? `<span class="doc-subtab-count">(${stepsCount})</span>` : ''}
+            </button>
+            <button type="button" class="doc-subtab-btn ${activeCardDocTab === 'notes' ? 'is-active' : ''}" role="tab" aria-selected="${activeCardDocTab === 'notes'}" onclick="switchCardDocTab('${nid}', 'notes')">
+              ${NOTES_TREE_ICON.notesTab}
+              <span>${esc(t('cardSubTabNotes'))}</span>
+              ${docCount > 0 ? `<span class="doc-subtab-count">(${docCount})</span>` : ''}
+            </button>
+          </div>`;
+      }
+
+      function updateCardSubTabsDom(noteId) {
+        const wrap = $('docSubTabsWrap');
+        const note = notes.find(n => n.id === noteId);
+        if (!wrap || !note) return;
+        wrap.innerHTML = renderCardSubTabsHtml(note);
+      }
+
+      function switchCardDocTab(noteId, tab) {
+        const nextTab = tab === 'notes' ? 'notes' : 'steps';
+        if (activeCardDocTab === nextTab) {
+          if (nextTab === 'notes' && activeSubDocId) {
+            closeNotesSubDocument(noteId);
+          }
+          return;
+        }
+        flushAllOutlinerDomToState(noteId);
+        flushWfSave();
+        closeWfSlashMenu();
+        wfClearMultiSelection(noteId);
+        wfActiveStepId = null;
+        wfSavedRange = null;
+        wfSavedStepId = null;
+        editingNotesTreeNodeId = null;
+        activeCardDocTab = nextTab;
+        if (nextTab === 'notes' && activeSubDocId) {
+          const note = notes.find(n => n.id === noteId);
+          if (!note || !findNotesTreeNodeWithPath(note.notesTree || [], activeSubDocId)) {
+            activeSubDocId = null;
+          }
+        }
+        updateCardSubTabsDom(noteId);
+        renderDocSubViewHost(noteId);
+      }
+
+      function renderNotesTreeRowsHtml(noteId, items, depth = 0) {
+        if (!Array.isArray(items) || !items.length) return '';
+        const nid = esc(noteId);
+        return items.map(item => {
+          if (!item) return '';
+          const itemId = esc(item.id);
+          const isEditing = editingNotesTreeNodeId === item.id;
+          if (item.type === 'folder') {
+            const isCollapsed = Boolean(item.collapsed);
+            const children = Array.isArray(item.children) ? item.children : [];
+            const childCount = children.length;
+            return `
+              <div class="notes-tree-row is-folder" style="--tree-depth:${depth};" data-tree-node-id="${itemId}"
+                   onclick="${isEditing ? '' : `toggleNotesFolderCollapse('${nid}','${itemId}')`}">
+                <button type="button" class="notes-tree-chev" onclick="event.stopPropagation(); toggleNotesFolderCollapse('${nid}','${itemId}')" aria-label="Toggle folder">${isCollapsed ? '▸' : '▾'}</button>
+                <span class="notes-tree-icon is-folder">${isCollapsed ? NOTES_TREE_ICON.folder : NOTES_TREE_ICON.folderOpen}</span>
+                ${isEditing
+                  ? `<input type="text" class="notes-tree-rename-input" id="notesTreeRenameInput" value="${esc(item.name)}"
+                       onclick="event.stopPropagation()"
+                       onkeydown="onNotesRenameKeydown(event, '${nid}', '${itemId}', this)"
+                       onblur="commitRenameNotesTreeNode('${nid}', '${itemId}', this.value)">`
+                  : `<span class="notes-tree-name">${esc(item.name)}</span>`}
+                ${!isEditing && childCount > 0 ? `<span class="notes-tree-meta">${childCount}</span>` : ''}
+                <span class="notes-tree-actions" onclick="event.stopPropagation()">
+                  <button type="button" class="notes-tree-act-btn" onclick="createNotesTreeNode('${nid}','doc','${itemId}')" title="${esc(t('notesAddChildDocTip'))}" aria-label="${esc(t('notesAddChildDocTip'))}">+</button>
+                  <button type="button" class="notes-tree-act-btn" onclick="createNotesTreeNode('${nid}','folder','${itemId}')" title="${esc(t('notesAddChildFolderTip'))}" aria-label="${esc(t('notesAddChildFolderTip'))}">📁</button>
+                  <button type="button" class="notes-tree-act-btn" onclick="startRenameNotesTreeNode('${nid}','${itemId}')" title="${esc(t('notesRenameTip'))}" aria-label="${esc(t('notesRenameTip'))}">✎</button>
+                  <button type="button" class="notes-tree-act-btn is-del" onclick="deleteNotesTreeNode('${nid}','${itemId}')" title="${esc(t('notesDeleteTip'))}" aria-label="${esc(t('notesDeleteTip'))}">🗑</button>
+                </span>
+              </div>
+              ${!isCollapsed ? renderNotesTreeRowsHtml(noteId, children, depth + 1) : ''}`;
+          }
+          const blockCount = Array.isArray(item.steps) ? item.steps.length : 0;
+          return `
+            <div class="notes-tree-row is-doc" style="--tree-depth:${depth};" data-tree-node-id="${itemId}"
+                 onclick="${isEditing ? '' : `openNotesSubDocument('${nid}','${itemId}')`}">
+              <span class="notes-tree-chev is-spacer" aria-hidden="true">▸</span>
+              <span class="notes-tree-icon is-doc">${NOTES_TREE_ICON.doc}</span>
+              ${isEditing
+                ? `<input type="text" class="notes-tree-rename-input" id="notesTreeRenameInput" value="${esc(item.name)}"
+                     onclick="event.stopPropagation()"
+                     onkeydown="onNotesRenameKeydown(event, '${nid}', '${itemId}', this)"
+                     onblur="commitRenameNotesTreeNode('${nid}', '${itemId}', this.value)">`
+                : `<span class="notes-tree-name">${esc(item.name)}</span>`}
+              ${!isEditing && blockCount > 0 ? `<span class="notes-tree-meta">${esc(t('notesDocLinesCount')(blockCount))}</span>` : ''}
+              <span class="notes-tree-actions" onclick="event.stopPropagation()">
+                <button type="button" class="notes-tree-act-btn" onclick="startRenameNotesTreeNode('${nid}','${itemId}')" title="${esc(t('notesRenameTip'))}" aria-label="${esc(t('notesRenameTip'))}">✎</button>
+                <button type="button" class="notes-tree-act-btn is-del" onclick="deleteNotesTreeNode('${nid}','${itemId}')" title="${esc(t('notesDeleteTip'))}" aria-label="${esc(t('notesDeleteTip'))}">🗑</button>
+              </span>
+            </div>`;
+        }).join('');
+      }
+
+      function renderNotesTreePanelHtml(note) {
+        const nid = esc(note.id);
+        const tree = Array.isArray(note.notesTree) ? note.notesTree : [];
+        return `
+          <div class="notes-tree-panel">
+            <div class="notes-tree-toolbar">
+              <div class="notes-tree-toolbar-actions">
+                <button type="button" class="notes-tree-btn" onclick="createNotesTreeNode('${nid}', 'folder', null)">
+                  ${NOTES_TREE_ICON.folder}<span>+ ${esc(t('notesNewFolderBtn'))}</span>
+                </button>
+                <button type="button" class="notes-tree-btn is-primary" onclick="createNotesTreeNode('${nid}', 'doc', null)">
+                  ${NOTES_TREE_ICON.doc}<span>+ ${esc(t('notesNewDocBtn'))}</span>
+                </button>
+              </div>
+            </div>
+            ${tree.length > 0
+              ? `<div class="notes-tree-list" role="tree">${renderNotesTreeRowsHtml(note.id, tree, 0)}</div>`
+              : `<div class="notes-tree-empty">
+                   <div class="notes-tree-empty-title">${esc(t('notesEmptyTitle'))}</div>
+                   <div class="notes-tree-empty-sub">${esc(t('notesEmptySub'))}</div>
+                   <div class="row gap8" style="justify-content:center; flex-wrap:wrap;">
+                     <button type="button" class="notes-tree-btn" onclick="createNotesTreeNode('${nid}', 'folder', null)">${NOTES_TREE_ICON.folder}<span>+ ${esc(t('notesNewFolderBtn'))}</span></button>
+                     <button type="button" class="notes-tree-btn is-primary" onclick="createNotesTreeNode('${nid}', 'doc', null)">${NOTES_TREE_ICON.doc}<span>+ ${esc(t('notesNewDocBtn'))}</span></button>
+                   </div>
+                 </div>`}
+          </div>`;
+      }
+
+      function renderNotesDocCrumbHtml(noteId, subDoc, trail = []) {
+        const nid = esc(noteId);
+        const did = esc(subDoc.id);
+        const trailHtml = (Array.isArray(trail) ? trail : []).map(f =>
+          `<span class="notes-doc-crumb-sep">/</span><span class="notes-doc-crumb-folder">${esc(f.name)}</span>`
+        ).join('');
+        return `
+          <div class="notes-doc-crumb-bar">
+            <button type="button" class="notes-doc-back-btn" onclick="closeNotesSubDocument('${nid}')">
+              <span>←</span><span>${esc(t('notesBackToTree'))}</span>
+            </button>
+            ${trailHtml}
+            <span class="notes-doc-crumb-sep">/</span>
+            <input type="text" id="notesSubDocTitleInput" class="notes-doc-title-input"
+              value="${esc(subDoc.name || '')}"
+              placeholder="${esc(t('notesDocTitlePh'))}"
+              autocomplete="off" spellcheck="false"
+              oninput="onNotesSubDocTitleInput('${nid}','${did}', this.value)"
+              onblur="flushDocFieldSave()"
+              onkeydown="if(event.key==='Enter'){event.preventDefault(); const firstRow=$('lightboxStepsBox')?.querySelector('.wf-node-input'); if(firstRow){firstRow.focus(); wfSetCaretCharOffset(firstRow,0);}}">
+          </div>`;
+      }
+
+      function renderDocSubViewHost(noteId, focusTarget = null) {
+        const host = $('docSubViewHost');
+        const note = notes.find(n => n.id === noteId);
+        if (!host || !note) return;
+        const nid = esc(note.id);
+
+        if (activeCardDocTab === 'notes') {
+          if (activeSubDocId) {
+            const found = findNotesTreeNodeWithPath(note.notesTree || [], activeSubDocId);
+            if (found && found.node && found.node.type === 'doc') {
+              host.innerHTML = `
+                ${renderNotesDocCrumbHtml(note.id, found.node, found.trail)}
+                <div id="lightboxStepsBox" class="doc-outliner-host"></div>
+                <div class="doc-blank-clickzone" onclick="handleDocBlankAreaClick('${nid}', event)"></div>`;
+              renderLightboxStepsOutliner(note.id, focusTarget);
+              return;
+            }
+            activeSubDocId = null;
+          }
+          host.innerHTML = renderNotesTreePanelHtml(note);
+          if (editingNotesTreeNodeId) {
+            requestAnimationFrame(() => {
+              const inp = $('notesTreeRenameInput');
+              if (inp) { inp.focus(); inp.select(); }
+            });
+          }
+          return;
+        }
+
+        host.innerHTML = `
+          <div id="lightboxStepsBox" class="doc-outliner-host"></div>
+          <div class="doc-blank-clickzone" onclick="handleDocBlankAreaClick('${nid}', event)"></div>`;
+        renderLightboxStepsOutliner(note.id, focusTarget);
+      }
+
+      function createNotesTreeNode(noteId, type = 'doc', parentFolderId = null) {
+        const note = notes.find(n => n.id === noteId);
+        if (!note) return null;
+        if (!Array.isArray(note.notesTree)) note.notesTree = [];
+        const isFolder = type === 'folder';
+        const newNode = isFolder
+          ? { id: uid('fld'), type: 'folder', name: t('notesDefaultFolderName'), collapsed: false, children: [] }
+          : { id: uid('doc'), type: 'doc', name: t('notesDefaultDocName'), steps: [] };
+
+        if (parentFolderId) {
+          const found = findNotesTreeNodeWithPath(note.notesTree, parentFolderId);
+          if (found && found.node && found.node.type === 'folder') {
+            if (!Array.isArray(found.node.children)) found.node.children = [];
+            found.node.collapsed = false;
+            found.node.children.push(newNode);
+          } else {
+            note.notesTree.push(newNode);
+          }
+        } else {
+          note.notesTree.push(newNode);
+        }
+
+        note.updatedAt = new Date().toISOString();
+        commitLocalChange({ noteId, skipRender: true });
+        updateCardSubTabsDom(noteId);
+
+        if (isFolder) {
+          editingNotesTreeNodeId = newNode.id;
+          activeCardDocTab = 'notes';
+          activeSubDocId = null;
+          renderDocSubViewHost(noteId);
+        } else {
+          openNotesSubDocument(noteId, newNode.id, { focusTitle: true });
+        }
+        return newNode;
+      }
+
+      function toggleNotesFolderCollapse(noteId, folderId) {
+        const note = notes.find(n => n.id === noteId);
+        if (!note) return;
+        const found = findNotesTreeNodeWithPath(note.notesTree || [], folderId);
+        if (!found || !found.node || found.node.type !== 'folder') return;
+        found.node.collapsed = !found.node.collapsed;
+        note.updatedAt = new Date().toISOString();
+        commitLocalChange({ noteId, skipRender: true });
+        renderDocSubViewHost(noteId);
+      }
+
+      function openNotesSubDocument(noteId, docId, opts = {}) {
+        const note = notes.find(n => n.id === noteId);
+        if (!note) return;
+        const found = findNotesTreeNodeWithPath(note.notesTree || [], docId);
+        if (!found || !found.node || found.node.type !== 'doc') return;
+        flushAllOutlinerDomToState(noteId);
+        flushWfSave();
+        closeWfSlashMenu();
+        wfClearMultiSelection(noteId);
+        editingNotesTreeNodeId = null;
+        activeCardDocTab = 'notes';
+        activeSubDocId = docId;
+        wfActiveStepId = null;
+        wfSavedRange = null;
+        wfSavedStepId = null;
+        updateCardSubTabsDom(noteId);
+        renderDocSubViewHost(noteId);
+        if (opts.focusTitle) {
+          requestAnimationFrame(() => {
+            const inp = $('notesSubDocTitleInput');
+            if (inp) { inp.focus(); inp.select(); }
+          });
+        }
+      }
+
+      function closeNotesSubDocument(noteId = activeNoteDocId) {
+        if (!noteId) return;
+        flushAllOutlinerDomToState(noteId);
+        flushWfSave();
+        flushDocFieldSave();
+        closeWfSlashMenu();
+        wfClearMultiSelection(noteId);
+        activeSubDocId = null;
+        wfActiveStepId = null;
+        wfSavedRange = null;
+        wfSavedStepId = null;
+        updateCardSubTabsDom(noteId);
+        renderDocSubViewHost(noteId);
+      }
+
+      function startRenameNotesTreeNode(noteId, nodeId) {
+        editingNotesTreeNodeId = nodeId;
+        renderDocSubViewHost(noteId);
+      }
+
+      function onNotesRenameKeydown(e, noteId, nodeId, inputEl) {
+        if (e.isComposing || e.keyCode === 229) return;
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          commitRenameNotesTreeNode(noteId, nodeId, inputEl.value);
+        } else if (e.key === 'Escape') {
+          e.preventDefault();
+          editingNotesTreeNodeId = null;
+          renderDocSubViewHost(noteId);
+        }
+      }
+
+      function commitRenameNotesTreeNode(noteId, nodeId, rawName) {
+        if (editingNotesTreeNodeId !== nodeId) return;
+        editingNotesTreeNodeId = null;
+        const note = notes.find(n => n.id === noteId);
+        if (!note) return;
+        const found = findNotesTreeNodeWithPath(note.notesTree || [], nodeId);
+        if (found && found.node) {
+          const fallback = found.node.type === 'folder' ? t('notesDefaultFolderName') : t('notesDefaultDocName');
+          found.node.name = String(rawName || '').trim() || fallback;
+          note.updatedAt = new Date().toISOString();
+          commitLocalChange({ noteId, skipRender: true });
+        }
+        renderDocSubViewHost(noteId);
+      }
+
+      async function deleteNotesTreeNode(noteId, nodeId) {
+        const note = notes.find(n => n.id === noteId);
+        if (!note) return;
+        const found = findNotesTreeNodeWithPath(note.notesTree || [], nodeId);
+        if (!found || !found.node) return;
+        const confirmed = typeof showConfirm === 'function'
+          ? await showConfirm(t('notesDeleteTip'), t('notesDeleteConfirm')(found.node.name))
+          : true;
+        if (!confirmed) return;
+
+        // Clean up any IndexedDB images owned exclusively by deleted documents
+        const mediaToDel = new Set();
+        collectMediaIdsFromNotesTree([found.node], mediaToDel);
+        mediaToDel.forEach(mid => deleteMediaImage(mid));
+
+        found.parentArray.splice(found.index, 1);
+        if (activeSubDocId === nodeId || (found.node.type === 'folder' && activeSubDocId && !findNotesTreeNodeWithPath(note.notesTree, activeSubDocId))) {
+          activeSubDocId = null;
+        }
+        note.updatedAt = new Date().toISOString();
+        commitLocalChange({ noteId, skipRender: true });
+        updateCardSubTabsDom(noteId);
+        renderDocSubViewHost(noteId);
+      }
+
+      function onNotesSubDocTitleInput(noteId, docId, value) {
+        const note = notes.find(n => n.id === noteId);
+        if (!note) return;
+        const found = findNotesTreeNodeWithPath(note.notesTree || [], docId);
+        if (!found || !found.node) return;
+        found.node.name = String(value || '').trim() || t('notesDefaultDocName');
+        const lbl = $('wfHeaderScopeLabel');
+        if (lbl) lbl.textContent = found.node.name;
+        note.updatedAt = new Date().toISOString();
+        scheduleDocFieldSave(noteId);
+      }
+
       function renderNoteDocumentView(container, noteId) {
         const note = notes.find(n => n.id === noteId);
         if (!container || !note) return;
@@ -27245,16 +28214,16 @@
                 ${renderDocMetaPanelHtml(note)}
               </section>
 
-              <div class="doc-divider" aria-hidden="true"></div>
+              <div id="docSubTabsWrap" class="doc-subtabs-wrap">
+                ${renderCardSubTabsHtml(note)}
+              </div>
 
-              <div id="lightboxStepsBox" class="doc-outliner-host"></div>
-
-              <div class="doc-blank-clickzone" onclick="handleDocBlankAreaClick('${nid}', event)"></div>
+              <div id="docSubViewHost" class="doc-subview-host"></div>
             </article>
           </div>
         `;
 
-        renderLightboxStepsOutliner(note.id);
+        renderDocSubViewHost(note.id);
         requestAnimationFrame(() => {
           docAutoResizeTitle($('docTitleInput'));
           wfResizeAllInputs();
@@ -27268,17 +28237,17 @@
           wfClearMultiSelection(noteId);
           return;
         }
-        const note = notes.find(n => n.id === noteId);
-        if (!note) return;
+        const oCtx = getOutlinerContext(noteId);
+        if (!oCtx) return;
+        const { note, steps } = oCtx;
         const inputs = Array.from($('lightboxStepsBox')?.querySelectorAll('.wf-node-input') || []);
         const lastInput = inputs[inputs.length - 1];
-        if (lastInput && (!note.steps?.length || !wfGetPlainText(lastInput).trim())) {
+        if (lastInput && (!steps.length || !wfGetPlainText(lastInput).trim())) {
           lastInput.focus();
           wfSetCaretCharOffset(lastInput, 'end');
           return;
         }
         flushAllOutlinerDomToState(noteId);
-        if (!Array.isArray(note.steps)) note.steps = [];
         const newStep = {
           id: generateUniqueStepId('step'),
           text: '',
@@ -27293,7 +28262,7 @@
           completed: false,
           collapsed: false
         };
-        note.steps.push(newStep);
+        steps.push(newStep);
         note.updatedAt = new Date().toISOString();
         wfActiveStepId = newStep.id;
         commitLocalChange({ noteId, skipRender: true });
@@ -32012,8 +32981,13 @@
           return;
         }
 
-        // 2.5 若目前正在檢視全頁筆記文件，返回來源頁
+        // 2.5 若目前正在檢視全頁筆記文件：若在 Notes 子文件內先退回 Notes 樹狀清單，否則返回來源頁
         if (activeNoteDocId) {
+          if (activeCardDocTab === 'notes' && activeSubDocId) {
+            closeNotesSubDocument(activeNoteDocId);
+            try { history.pushState({ mindnoteGuard: true }, '', location.href); } catch (e) {}
+            return;
+          }
           closeNoteDocumentView(true);
           return;
         }
@@ -32785,19 +33759,20 @@ ${transcriptText.slice(0, 28000)}`;
         const { note, createdNew } = ensureTargetNoteForAudioInsert();
         const noteId = note.id;
         if (!createdNew) flushAllOutlinerDomToState(noteId);
-        if (!Array.isArray(note.steps)) note.steps = [];
+        const oCtx = getOutlinerContext(noteId);
+        const targetSteps = oCtx ? oCtx.steps : (Array.isArray(note.steps) ? note.steps : (note.steps = []));
 
         const cloned = nodesToInsert.map(n => normalizeStepNode({ ...n, id: generateUniqueStepId('step') }, n.style || 'bullet'));
-        const anchorIdx = (!createdNew && wfActiveStepId) ? note.steps.findIndex(s => s.id === wfActiveStepId) : -1;
+        const anchorIdx = (!createdNew && wfActiveStepId) ? targetSteps.findIndex(s => s.id === wfActiveStepId) : -1;
         if (anchorIdx >= 0) {
-          const anchor = note.steps[anchorIdx];
+          const anchor = targetSteps[anchorIdx];
           if ((anchor.type || 'text') === 'text' && !String(anchor.text || '').trim()) {
-            note.steps.splice(anchorIdx, 1, ...cloned);
+            targetSteps.splice(anchorIdx, 1, ...cloned);
           } else {
-            note.steps.splice(anchorIdx + 1, 0, ...cloned);
+            targetSteps.splice(anchorIdx + 1, 0, ...cloned);
           }
         } else {
-          note.steps.push(...cloned);
+          targetSteps.push(...cloned);
         }
         note.updatedAt = new Date().toISOString();
         wfActiveStepId = cloned[cloned.length - 1]?.id || null;
