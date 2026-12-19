@@ -452,30 +452,263 @@
       #syncCloudMobileBtn { display: none; }
 
       /* GitHub Gist Sync Panel Helpers */
-      .sync-link-chip {
-        display: inline-flex; align-items: center; gap: 6px;
-        font-size: 12.5px; font-weight: 600; color: var(--primary);
-        background: #EEF4FF; border: 1px solid rgba(11, 87, 208, .18);
-        padding: 6px 12px; border-radius: 12px; text-decoration: none;
-        margin: 2px 0 12px;
-        transition: background-color .2s ease, transform .25s var(--spring);
+      /* GitHub Cloud Sync — Main Auth Zone + 3 Branch Sub-Cards */
+      .github-sync-card {
+        padding: 20px 22px;
       }
-      .sync-link-chip:hover { background: #E0ECFF; transform: translateY(-1px); }
-      .sync-meta-box {
-        display: flex; flex-direction: column; gap: 6px;
-        padding: 10px 12px; border-radius: 13px;
-        background: var(--surface); border: 1px solid rgba(15, 23, 42, .07);
-        font-size: 12px; color: var(--on-surface-variant);
-        margin-bottom: 12px;
+      .sync-header-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
       }
-      .sync-meta-line {
-        display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      .sync-title-group {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
       }
-      .sync-gist-code {
+      .sync-main-icon,
+      .sync-branch-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .sync-main-title {
+        font-size: 16px;
+        font-weight: 700;
+        color: #0F172A;
+        line-height: 1.25;
+      }
+      .sync-main-sub {
+        font-size: 12.5px;
+        color: #64748B;
+        margin-top: 2px;
+        line-height: 1.35;
+      }
+      .sync-status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 5px 12px;
+        border-radius: 999px;
+        background: #F0FDF4;
+        color: #15803D;
+        font-size: 12.5px;
+        font-weight: 600;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+      .sync-status-pill.is-unconfigured {
+        background: #F1F5F9;
+        color: #64748B;
+      }
+      .sync-status-pill.is-syncing {
+        background: #EFF6FF;
+        color: #1D4ED8;
+      }
+      .sync-status-pill.is-error {
+        background: #FEF2F2;
+        color: #DC2626;
+      }
+      .sync-token-section {
+        display: flex;
+        flex-direction: column;
+      }
+      .sync-label-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #334155;
+      }
+      .sync-label-row .muted {
+        font-weight: 500;
+        color: #64748B;
+      }
+      .sync-helper-link {
+        font-size: 12.5px;
+        font-weight: 600;
+        color: #2563EB;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .sync-helper-link:hover {
+        text-decoration: underline;
+      }
+      .sync-divider {
+        height: 1px;
+        background: #F1F5F9;
+        margin: 18px 0 14px;
+      }
+      .sync-branches-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .sync-branch-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+        padding: 13px 16px;
+        background: #F4F7FC;
+        border: 1px solid #E2E8F0;
+        border-radius: 14px;
+        transition: background 0.2s ease, border-color 0.2s ease;
+      }
+      .sync-branch-card:hover {
+        background: #EEF4FF;
+        border-color: #CBD5E1;
+      }
+      .sync-branch-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+        flex: 1 1 220px;
+      }
+      .sync-branch-info {
+        min-width: 0;
+        flex: 1;
+      }
+      .sync-branch-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: #0F172A;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        flex-wrap: wrap;
+        line-height: 1.3;
+      }
+      .branch-tag {
+        font-size: 11px;
+        font-weight: 600;
+        color: #475569;
+        background: #E2E8F0;
+        padding: 2px 7px;
+        border-radius: 6px;
+        line-height: 1.25;
+      }
+      .sync-branch-sub {
+        font-size: 12.5px;
+        color: #64748B;
+        margin-top: 3px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        line-height: 1.4;
+      }
+      .gist-id-chip {
         font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        font-size: 11.5px; color: var(--on-surface);
-        background: rgba(15, 23, 42, .05); padding: 2px 7px; border-radius: 6px;
-        max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+        font-size: 11.5px;
+        color: #334155;
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        padding: 1.5px 7px;
+        border-radius: 6px;
+        max-width: 190px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .text-link-btn {
+        border: none;
+        background: transparent;
+        padding: 2px 4px;
+        color: #64748B;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        border-radius: 5px;
+        transition: color 0.15s ease, background-color 0.15s ease;
+      }
+      .text-link-btn:hover {
+        color: #DC2626;
+        background: rgba(220, 38, 38, 0.08);
+      }
+      .sync-branch-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-left: auto;
+        flex-shrink: 0;
+      }
+      .toggle-hint {
+        font-size: 12.5px;
+        font-weight: 600;
+        color: #475569;
+        white-space: nowrap;
+      }
+      .sync-inline-input {
+        width: 235px;
+        max-width: 100%;
+        padding: 7px 12px;
+        border-radius: 10px;
+        border: 1px solid #CBD5E1;
+        background: #FFFFFF;
+        font-family: inherit;
+        font-size: 13px;
+        color: #0F172A;
+        outline: none;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      }
+      .sync-inline-input:focus {
+        border-color: #2563EB;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+      }
+      .btn-subtle-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 7px 14px;
+        border-radius: 999px;
+        border: 1px solid #CBD5E1;
+        background: #FFFFFF;
+        color: #334155;
+        font-family: inherit;
+        font-size: 12.5px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      }
+      .btn-subtle-pill:hover {
+        background: #F8FAFC;
+        border-color: #94A3B8;
+        color: #0F172A;
+      }
+      @media (max-width: 640px) {
+        .sync-branch-right {
+          width: 100%;
+          margin-left: 0;
+          justify-content: flex-end;
+        }
+        .sync-branch-right.repo-input-wrap {
+          justify-content: space-between;
+        }
+        .sync-branch-right.repo-input-wrap .sync-inline-input {
+          flex: 1;
+          width: auto;
+        }
       }
       .live-mode-tag {
         display: inline-flex; align-items: center; gap: 4px;
@@ -1523,10 +1756,11 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
+        min-width: 0;
         max-width: 100%;
         padding: 4px 10px;
         border-radius: 999px;
-        font-size: 13.5px;
+        font-size: 13px;
         font-weight: 700;
         line-height: 1.25;
         letter-spacing: -0.005em;
@@ -1538,7 +1772,8 @@
       }
       .card-course-hero-pill.is-compact {
         font-size: 12px;
-        padding: 3px 8px;
+        padding: 2.5px 8.5px;
+        max-width: 160px;
       }
       .card-course-hero-pill.is-unassigned {
         color: #64748B;
@@ -1909,6 +2144,12 @@
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
         border-bottom: none;
+      }
+      .wf-outline-head-bar.is-subdoc-bar {
+        padding-top: 2px;
+      }
+      .wf-outline-head-bar.is-subdoc-bar .wf-outline-head:empty {
+        display: none;
       }
       .wf-outline-head {
         display: inline-flex;
@@ -3159,6 +3400,19 @@
         flex-direction: column;
         flex: 1 1 auto;
       }
+      /* Card Header Bar: Left = Course + Title + Metadata, Right = Action Steps | Notes Segmented Switcher */
+      .doc-header-bar {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 4px;
+      }
+      .doc-header-main {
+        flex: 1 1 300px;
+        min-width: 0;
+      }
       /* Layer 1: Course Hero Capsule above Title */
       .doc-course-hero {
         display: flex;
@@ -3426,22 +3680,37 @@
         flex-shrink: 0;
       }
 
-      /* Card Dual Segmented Sub-Tabs: Action Steps + Notes */
+      .doc-header-divider {
+        height: 1px;
+        background: #F1F5F9;
+        margin: 14px 0 14px;
+        flex-shrink: 0;
+      }
+
+      /* Card Dual Segmented Sub-Tabs: Action Steps + Notes (Top-Right of Card Header) */
       .doc-subtabs-wrap {
         display: flex;
         align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        margin: 16px 0 14px;
-        padding-bottom: 12px;
-        border-bottom: 1px solid #F1F5F9;
-        flex-wrap: wrap;
+        justify-content: flex-end;
+        margin-left: auto;
+        align-self: flex-start;
+        flex-shrink: 0;
+      }
+      @media (max-width: 640px) {
+        .doc-header-bar {
+          gap: 12px;
+        }
+        .doc-subtabs-wrap {
+          margin-left: 0;
+          width: 100%;
+          justify-content: flex-start;
+        }
       }
       .doc-subtabs-bar {
         display: inline-flex;
         align-items: center;
-        gap: 4px;
-        padding: 4px;
+        gap: 3px;
+        padding: 3.5px;
         background: #F1F5F9;
         border: 1px solid #E2E8F0;
         border-radius: 12px;
@@ -3450,23 +3719,38 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        padding: 7px 14px;
+        padding: 6.5px 12px;
         border: none;
-        border-radius: 9px;
+        border-radius: 8.5px;
         background: transparent;
         color: #64748B;
+        font-family: inherit;
         font-size: 13px;
         font-weight: 600;
         cursor: pointer;
+        white-space: nowrap;
         transition: background-color .16s ease, color .16s ease, box-shadow .16s ease;
       }
       .doc-subtab-btn:hover {
         color: #0F172A;
       }
+      .doc-subtab-btn .doc-subtab-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #64748B;
+        transition: color .16s ease;
+      }
+      .doc-subtab-btn:hover .doc-subtab-icon {
+        color: #334155;
+      }
       .doc-subtab-btn.is-active {
         background: #FFFFFF;
         color: #0F172A;
         box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+      }
+      .doc-subtab-btn.is-active .doc-subtab-icon {
+        color: #2563EB;
       }
       .doc-subtab-count {
         font-size: 11.5px;
@@ -3487,7 +3771,7 @@
       .notes-tree-panel {
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: 8px;
       }
       .notes-tree-toolbar {
         display: flex;
@@ -3495,7 +3779,7 @@
         justify-content: space-between;
         gap: 10px;
         flex-wrap: wrap;
-        margin-bottom: 2px;
+        margin-bottom: 4px;
       }
       .notes-tree-toolbar-actions {
         display: flex;
@@ -3507,47 +3791,96 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        padding: 7px 12px;
-        border-radius: 10px;
-        border: 1px solid #E2E8F0;
-        background: #FFFFFF;
-        color: #1E293B;
+        padding: 6.5px 13px;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        background: #F1F5F9;
+        color: #334155;
+        font-family: inherit;
         font-size: 12.5px;
         font-weight: 600;
         cursor: pointer;
-        transition: background-color .15s ease, border-color .15s ease, box-shadow .15s ease;
+        transition: background-color .15s ease, color .15s ease, transform .12s ease;
       }
       .notes-tree-btn:hover {
-        background: #F4F7FC;
-        border-color: #CBD5E1;
+        background: #E2E8F0;
+        color: #0F172A;
+      }
+      .notes-tree-btn:active {
+        transform: scale(0.98);
       }
       .notes-tree-btn.is-primary {
-        background: #EEF4FF;
-        border-color: #C7D7FE;
+        background: #EFF6FF;
+        border-color: transparent;
         color: #1D4ED8;
       }
       .notes-tree-btn.is-primary:hover {
-        background: #E0EAFF;
-        border-color: #93C5FD;
+        background: #DBEAFE;
+        color: #1E40AF;
       }
       .notes-tree-list {
         display: flex;
         flex-direction: column;
-        gap: 2px;
+        gap: 1px;
       }
       .notes-tree-row {
         display: flex;
         align-items: center;
-        gap: 6px;
+        gap: 5px;
         min-height: 38px;
-        padding: 5px 10px 5px calc(10px + var(--tree-depth, 0) * 20px);
+        padding: 4px 10px 4px calc(4px + var(--tree-depth, 0) * 20px);
         border-radius: 10px;
+        border-top: 2px solid transparent;
+        border-bottom: 2px solid transparent;
         cursor: pointer;
         user-select: none;
-        transition: background-color .14s ease;
+        transition: background-color .14s ease, opacity .14s ease, outline-color .14s ease;
       }
       .notes-tree-row:hover {
         background: #F4F7FC;
+      }
+      .notes-tree-row.is-dragging {
+        opacity: 0.42;
+      }
+      .notes-tree-row.is-drop-before {
+        border-top-color: #2563EB;
+      }
+      .notes-tree-row.is-drop-after {
+        border-bottom-color: #2563EB;
+      }
+      .notes-tree-row.is-drop-inside {
+        background: #EFF6FF !important;
+        outline: 1.5px dashed #3B82F6;
+        outline-offset: -1.5px;
+      }
+      .notes-tree-drag-handle {
+        width: 16px;
+        height: 22px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #94A3B8;
+        font-size: 12px;
+        letter-spacing: -1px;
+        line-height: 1;
+        opacity: 0;
+        cursor: grab;
+        flex-shrink: 0;
+        transition: opacity .14s ease, color .14s ease;
+      }
+      .notes-tree-row:hover .notes-tree-drag-handle,
+      .notes-tree-row:focus-within .notes-tree-drag-handle {
+        opacity: 0.72;
+      }
+      .notes-tree-drag-handle:hover {
+        opacity: 1 !important;
+        color: #475569;
+      }
+      .notes-tree-drag-handle:active {
+        cursor: grabbing;
+      }
+      @media (hover: none) {
+        .notes-tree-drag-handle { opacity: 0.45; }
       }
       .notes-tree-chev {
         width: 20px;
@@ -3579,9 +3912,15 @@
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
+        transition: transform .15s ease;
       }
       .notes-tree-icon.is-folder { color: #3B82F6; }
       .notes-tree-icon.is-doc { color: #64748B; }
+      .notes-tree-row.is-folder .notes-folder-ico-open { display: none; }
+      .notes-tree-row.is-folder.is-expanded .notes-folder-ico-closed,
+      .notes-tree-row.is-folder:hover .notes-folder-ico-closed { display: none; }
+      .notes-tree-row.is-folder.is-expanded .notes-folder-ico-open,
+      .notes-tree-row.is-folder:hover .notes-folder-ico-open { display: inline-flex; }
       .notes-tree-name {
         flex: 1;
         min-width: 0;
@@ -3653,7 +3992,7 @@
         color: #DC2626;
       }
       .notes-tree-empty {
-        padding: 36px 20px;
+        padding: 34px 20px;
         text-align: center;
         border: 1.5px dashed #E2E8F0;
         border-radius: 14px;
@@ -3672,66 +4011,84 @@
         margin-bottom: 14px;
       }
 
-      /* Notes Document Editor Breadcrumb Header */
-      .notes-doc-crumb-bar {
+      /* Borderless Inline Note Breadcrumb Bar (Folder View & Sub-Document View) */
+      .note-breadcrumb-bar {
         display: flex;
         align-items: center;
-        gap: 6px;
         flex-wrap: wrap;
-        padding: 8px 12px;
+        gap: 4px;
+        min-height: 28px;
+        padding: 2px 0 8px;
         margin-bottom: 12px;
-        background: #F4F7FC;
-        border: 1px solid #E2E8F0;
-        border-radius: 12px;
+        border-bottom: 1px solid #F1F5F9;
+        font-size: 13px;
+        color: #64748B;
       }
-      .notes-doc-back-btn {
+      .note-crumb-back {
         display: inline-flex;
         align-items: center;
-        gap: 5px;
-        padding: 4px 10px;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
         border: none;
-        border-radius: 8px;
-        background: #FFFFFF;
-        color: #1D4ED8;
-        font-size: 12.5px;
-        font-weight: 600;
+        border-radius: 6px;
+        background: transparent;
+        color: #64748B;
+        font-size: 14px;
+        line-height: 1;
         cursor: pointer;
-        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
-        transition: background-color .14s ease;
+        flex-shrink: 0;
+        transition: background-color 0.14s ease, color 0.14s ease;
       }
-      .notes-doc-back-btn:hover {
-        background: #EEF4FF;
+      .note-crumb-back:hover {
+        background: #F1F5F9;
+        color: #0F172A;
       }
-      .notes-doc-crumb-sep {
-        color: #94A3B8;
-        font-size: 12px;
-      }
-      .notes-doc-crumb-folder {
-        font-size: 12.5px;
+      .note-crumb-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 2px 6px;
+        border: none;
+        border-radius: 6px;
+        background: transparent;
+        color: #64748B;
+        font-family: inherit;
+        font-size: 13px;
         font-weight: 500;
-        color: #475569;
+        cursor: pointer;
+        transition: background 0.15s, color 0.15s;
+      }
+      .note-crumb-item:hover {
+        background: #F1F5F9;
+        color: #0F172A;
+      }
+      .note-crumb-item.is-drop-inside {
+        background: #EFF6FF;
+        color: #1D4ED8;
+        outline: 1.5px dashed #3B82F6;
+      }
+      .note-crumb-sep {
+        color: #CBD5E1;
+        font-size: 13px;
+        user-select: none;
+      }
+      .note-crumb-current {
+        color: #0F172A;
+        font-weight: 600;
+        font-size: 13px;
         padding: 2px 6px;
         border-radius: 6px;
-      }
-      .notes-doc-title-input {
-        flex: 1 1 180px;
-        min-width: 120px;
-        border: 1px solid transparent;
-        border-radius: 8px;
-        background: transparent;
-        color: #0F172A;
-        font-size: 14.5px;
-        font-weight: 700;
-        padding: 4px 8px;
         outline: none;
-        transition: background-color .15s ease, border-color .15s ease;
+        min-width: 36px;
+        cursor: text;
+        transition: background-color 0.15s ease;
       }
-      .notes-doc-title-input:hover {
-        background: rgba(255, 255, 255, 0.7);
+      .note-crumb-current:hover {
+        background: #F8FAFC;
       }
-      .notes-doc-title-input:focus {
-        background: #FFFFFF;
-        border-color: #93C5FD;
+      .note-crumb-current:focus {
+        background: #EFF6FF;
       }
 
       .doc-outliner-host {
@@ -4549,38 +4906,40 @@
 
       /* Google 4-Color Animated API Module Icons */
       .icon-ai .ai-star-main,
-      .icon-ai .ai-spark-1,
-      .icon-ai .ai-spark-2,
+      .icon-ai .ai-sparkles,
       .icon-live .live-bar,
-      .icon-voice .mic-wave {
+      .icon-voice .voice-wave {
         transform-box: fill-box;
         transform-origin: center;
       }
-      @keyframes aiStarBreathe {
-        0%, 100% { transform: scale(1); }
-        50% { transform: scale(1.1); }
+
+      /* 1. AI 模型：中央星放大呼吸 + Google 四色依序循環 + 周圍四顆星旋轉閃爍 */
+      @keyframes aiStarBreatheStrong {
+        0%, 100% { transform: scale(1) rotate(0deg); }
+        50%      { transform: scale(1.16) rotate(12deg); }
       }
-      @keyframes aiSparkleSpin {
-        0% { transform: scale(0.85) rotate(0deg); opacity: 0.72; }
-        50% { transform: scale(1.22) rotate(90deg); opacity: 1; }
-        100% { transform: scale(0.85) rotate(180deg); opacity: 0.72; }
+      @keyframes aiColorCycle {
+        0%, 100% { fill: #4285F4; }
+        25%      { fill: #EA4335; }
+        50%      { fill: #FBBC05; }
+        75%      { fill: #34A853; }
       }
+      @keyframes aiSparkleSpinStrong {
+        0%   { transform: rotate(0deg) scale(0.88); opacity: 0.7; }
+        50%  { transform: rotate(90deg) scale(1.12); opacity: 1; }
+        100% { transform: rotate(180deg) scale(0.88); opacity: 0.7; }
+      }
+      .module-ai:hover .icon-ai .ai-star-main {
+        animation: aiStarBreatheStrong 1.2s ease-in-out infinite, aiColorCycle 2.4s ease-in-out infinite;
+      }
+      .module-ai:hover .icon-ai .ai-sparkles {
+        animation: aiSparkleSpinStrong 2.2s ease-in-out infinite;
+      }
+
+      /* 2. Live 即時語音：4 條音波上下躍動 */
       @keyframes liveWave {
         0%, 100% { transform: scaleY(0.58); }
         50% { transform: scaleY(1.28); }
-      }
-      @keyframes micWaveSeq {
-        0%, 100% { opacity: 0.28; transform: translateX(0) scale(0.92); }
-        50% { opacity: 1; transform: translateX(1.2px) scale(1.06); }
-      }
-      .module-ai:hover .icon-ai .ai-star-main {
-        animation: aiStarBreathe 1.4s ease-in-out infinite;
-      }
-      .module-ai:hover .icon-ai .ai-spark-1 {
-        animation: aiSparkleSpin 1.6s ease-in-out infinite;
-      }
-      .module-ai:hover .icon-ai .ai-spark-2 {
-        animation: aiSparkleSpin 1.6s ease-in-out 0.35s infinite;
       }
       .module-live:hover .icon-live .live-bar-1 {
         animation: liveWave 0.72s ease-in-out 0s infinite;
@@ -4594,12 +4953,19 @@
       .module-live:hover .icon-live .live-bar-4 {
         animation: liveWave 0.72s ease-in-out 0.42s infinite;
       }
-      .module-voice:hover .icon-voice .mic-wave-1 {
-        animation: micWaveSeq 1.05s ease-in-out 0s infinite;
+
+      /* 3. 語音轉文字：上方 4 條聲波高振幅輪番跳動 */
+      @keyframes micWaveStrong {
+        0%, 100% { transform: scaleY(0.4); opacity: 0.5; }
+        50%      { transform: scaleY(1.45); opacity: 1; }
       }
-      .module-voice:hover .icon-voice .mic-wave-2 {
-        animation: micWaveSeq 1.05s ease-in-out 0.24s infinite;
+      .module-voice:hover .icon-voice .voice-wave {
+        transform-origin: center bottom;
       }
+      .module-voice:hover .icon-voice .w1 { animation: micWaveStrong 0.65s ease-in-out 0s infinite; }
+      .module-voice:hover .icon-voice .w2 { animation: micWaveStrong 0.65s ease-in-out 0.12s infinite; }
+      .module-voice:hover .icon-voice .w3 { animation: micWaveStrong 0.65s ease-in-out 0.24s infinite; }
+      .module-voice:hover .icon-voice .w4 { animation: micWaveStrong 0.65s ease-in-out 0.36s infinite; }
       .ai-compact-utils {
         margin-top: 14px;
         padding-top: 12px;
@@ -6210,6 +6576,14 @@
         .doc-page-canvas {
           padding: 16px 12px 140px;
           max-width: none;
+        }
+        .doc-header-bar {
+          gap: 12px;
+        }
+        .doc-subtabs-wrap {
+          margin-left: 0;
+          width: 100%;
+          justify-content: flex-start;
         }
         .doc-page-view .doc-title-input,
         .doc-title-input {
@@ -11767,11 +12141,22 @@
         }
       }
 
+      function formatLocalMediaStatsText(count, mb) {
+        const hasRepo = Boolean(getGhMediaRepo());
+        if (currentLang === 'en') {
+          return `${count} local ${count === 1 ? 'image' : 'images'} · ${mb} MB · ${hasRepo ? 'Synced with Repo' : 'Local only'}`;
+        }
+        if (currentLang === 'zh-CN') {
+          return `共 ${count} 张本地图片 · ${mb} MB · ${hasRepo ? '已同步至 Repo' : '仅存于本机'}`;
+        }
+        return `共 ${count} 張本地圖片 · ${mb} MB · ${hasRepo ? '已同步至 Repo' : '僅存於本機'}`;
+      }
+
       async function refreshLocalMediaStatsUi() {
         const el = $('advMediaStatsText');
         if (!el) return;
         const st = await getMediaStorageStats();
-        el.textContent = t('advMediaStats')(st.count, st.mb);
+        el.textContent = formatLocalMediaStatsText(st.count, st.mb);
       }
 
       function collectMediaIdsFromNotesTree(tree, outSet) {
@@ -16639,19 +17024,14 @@
         const workTag = isAcademic ? String(n.workTag || '').trim() : '';
         const isPastCoursework = !extraClass && isAcademicTab && isPastCourseworkNote(n);
 
-        // Layer 1 (Top Row Left): In Academic tab hide redundant • Academic chip & elevate Course Hero Capsule
+        // Layer 1 (Top Row Left): Show colored Course Capsule directly whenever bound to a course (consistent across Today Flow & Academic)
         let topLeftBadgeHtml = '';
-        if (isAcademicTab) {
-          if (course) {
-            topLeftBadgeHtml = `<span class="card-course-hero-pill" style="--course-color:${esc(courseColor)};background:${hexToRgba(courseColor, 0.13)};color:${esc(courseColor)};"><span class="card-course-hero-dot" style="background:${esc(courseColor)};"></span><span class="card-course-hero-name">${esc(course.name)}</span></span>`;
-          } else {
-            topLeftBadgeHtml = `<span class="card-course-hero-pill is-unassigned"><span class="card-course-hero-name">${esc(t('courseUnassigned'))}</span></span>`;
-          }
+        if (course) {
+          topLeftBadgeHtml = `<span class="card-course-hero-pill" style="--course-color:${esc(courseColor)};background:${hexToRgba(courseColor, 0.13)};color:${esc(courseColor)};"><span class="card-course-hero-dot" style="background:${esc(courseColor)};"></span><span class="card-course-hero-name">${esc(course.name)}</span></span>`;
+        } else if (isAcademicTab) {
+          topLeftBadgeHtml = `<span class="card-course-hero-pill is-unassigned"><span class="card-course-hero-name">${esc(t('courseUnassigned'))}</span></span>`;
         } else {
-          const compactCoursePill = course
-            ? `<span class="card-course-hero-pill is-compact" style="--course-color:${esc(courseColor)};background:${hexToRgba(courseColor, 0.13)};color:${esc(courseColor)};"><span class="card-course-hero-dot" style="background:${esc(courseColor)};"></span><span class="card-course-hero-name">${esc(course.name)}</span></span>`
-            : '';
-          topLeftBadgeHtml = `${catChip(n.type)}${compactCoursePill}`;
+          topLeftBadgeHtml = catChip(n.type);
         }
 
         // Layer 3 (Bottom Row Progress Summary): Compact single-line summary inside card footer
@@ -16851,8 +17231,9 @@
               <div class="task-row-body">
                 <div class="task-row-title task-title">${esc(n.title)}</div>
                 <div class="task-row-meta">
-                  <span class="task-cat-pill cat-${n.type}">${catLabel(n.type)}</span>
-                  ${course ? `<span class="task-course-chip"><span class="card-course-dot" style="background:${esc(course.color)}"></span><span>${esc(course.name)}</span></span>` : ''}
+                  ${course
+                    ? `<span class="card-course-hero-pill is-compact" style="--course-color:${esc(course.color || '#E11D48')};background:${hexToRgba(course.color || '#E11D48', 0.13)};color:${esc(course.color || '#E11D48')};"><span class="card-course-hero-dot" style="background:${esc(course.color || '#E11D48')};"></span><span class="card-course-hero-name">${esc(course.name)}</span></span>`
+                    : `<span class="task-cat-pill cat-${n.type}">${catLabel(n.type)}</span>`}
                   ${workTag ? `<span class="task-work-tag">${esc(workTag)}</span>` : ''}
                   ${stepStats.label ? `<span class="task-step-wrap"><span>${esc(stepStats.label)}</span>${stepStats.hasCheckboxes ? `<span class="task-mini-progress"><i style="width:${stepStats.pct}%"></i></span>` : ''}</span>` : ''}
                 </div>
@@ -23623,9 +24004,9 @@
       const SETTINGS_ICON = {
         key: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>',
         lite: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
-        chat: '<svg class="icon-ai" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><defs><linearGradient id="g-ai-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#4285F4"/><stop offset="35%" stop-color="#EA4335"/><stop offset="70%" stop-color="#FBBC05"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path class="ai-star-main" d="M11 3L13.3 8.7L19 11L13.3 13.3L11 19L8.7 13.3L3 11L8.7 8.7Z" fill="url(#g-ai-grad)"/><path class="ai-spark-1" d="M19 3L19.8 5.2L22 6L19.8 6.8L19 9L18.2 6.8L16 6L18.2 5.2Z" fill="#FBBC05"/><path class="ai-spark-2" d="M18.5 15.5L19.1 17.1L20.7 17.7L19.1 18.3L18.5 19.9L17.9 18.3L16.3 17.7L17.9 17.1Z" fill="#34A853"/></svg>',
-        live: '<svg class="icon-live" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><line class="live-bar live-bar-1" x1="4.5" y1="9" x2="4.5" y2="15" stroke="#4285F4"/><line class="live-bar live-bar-2" x1="9.5" y1="5" x2="9.5" y2="19" stroke="#EA4335"/><line class="live-bar live-bar-3" x1="14.5" y1="3.5" x2="14.5" y2="20.5" stroke="#FBBC05"/><line class="live-bar live-bar-4" x1="19.5" y1="8.5" x2="19.5" y2="15.5" stroke="#34A853"/></svg>',
-        transcribe: '<svg class="icon-voice" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.8" width="5.6" height="10.4" rx="2.8" fill="#4285F4" stroke="#4285F4" stroke-width="1.1"/><path d="M4 11.2a5.8 5.8 0 0 0 5.8 5.8" stroke="#FBBC05"/><path d="M15.6 11.2a5.8 5.8 0 0 1-5.8 5.8" stroke="#EA4335"/><line x1="9.8" y1="17" x2="9.8" y2="20.8" stroke="#34A853"/><line x1="7" y1="20.8" x2="12.6" y2="20.8" stroke="#34A853"/><path class="mic-wave mic-wave-1" d="M17.4 7.6a3.6 3.6 0 0 1 0 5.2" stroke="#4285F4" stroke-width="1.9"/><path class="mic-wave mic-wave-2" d="M19.8 5.4a6.4 6.4 0 0 1 0 9.6" stroke="#34A853" stroke-width="1.9"/></svg>',
+        chat: '<svg class="api-icon-svg icon-ai" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g class="ai-sparkles"><path class="ai-spark-1" d="M19 3L19.9 5.1L22 6L19.9 6.9L19 9L18.1 6.9L16 6L18.1 5.1Z" fill="#FBBC05"/><path class="ai-spark-2" d="M19 15L19.7 16.6L21.3 17.3L19.7 18L19 19.6L18.3 18L16.7 17.3L18.3 16.6Z" fill="#34A853"/><path class="ai-spark-3" d="M5 15L5.6 16.4L7 17L5.6 17.6L5 19L4.4 17.6L3 17L4.4 16.4Z" fill="#EA4335"/><path class="ai-spark-4" d="M5.5 3.5L6.1 4.9L7.5 5.5L6.1 6.1L5.5 7.5L4.9 6.1L3.5 5.5L4.9 4.9Z" fill="#4285F4"/></g><path class="ai-star-main" d="M12 4L14.2 9.8L20 12L14.2 14.2L12 20L9.8 14.2L4 12L9.8 9.8Z" fill="#4285F4"/></svg>',
+        live: '<svg class="api-icon-svg icon-live" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><line class="live-bar live-bar-1" x1="4.5" y1="9" x2="4.5" y2="15" stroke="#4285F4"/><line class="live-bar live-bar-2" x1="9.5" y1="5" x2="9.5" y2="19" stroke="#EA4335"/><line class="live-bar live-bar-3" x1="14.5" y1="3.5" x2="14.5" y2="20.5" stroke="#FBBC05"/><line class="live-bar live-bar-4" x1="19.5" y1="8.5" x2="19.5" y2="15.5" stroke="#34A853"/></svg>',
+        transcribe: '<svg class="api-icon-svg icon-voice" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line class="voice-wave w1" x1="6.5" y1="4.5" x2="6.5" y2="8.5" stroke="#4285F4" stroke-width="2"/><line class="voice-wave w2" x1="10" y1="2.5" x2="10" y2="8.5" stroke="#EA4335" stroke-width="2"/><line class="voice-wave w3" x1="14" y1="3" x2="14" y2="8.5" stroke="#FBBC05" stroke-width="2"/><line class="voice-wave w4" x1="17.5" y1="5" x2="17.5" y2="8.5" stroke="#34A853" stroke-width="2"/><rect x="9.5" y="10" width="5" height="6.8" rx="2.5" fill="#4285F4"/><path d="M6.8 14.5a5.2 5.2 0 0 0 10.4 0" stroke="#EA4335" stroke-width="1.9"/><line x1="12" y1="19.7" x2="12" y2="21.8" stroke="#34A853" stroke-width="2"/><line x1="9.2" y1="21.8" x2="14.8" y2="21.8" stroke="#FBBC05" stroke-width="2"/></svg>',
         chevRight: '<svg class="mobile-setting-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>',
         check: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>'
       };
@@ -24011,74 +24392,183 @@
             </div>
           </section>
 
-          <section class="panel" id="githubSyncPanel">
-            <div class="panel-head" style="margin-bottom:8px;">
-              <div class="panel-title">
-                <span style="display:inline-flex; width:22px; height:22px;">${renderCloudIconSvg(ghStatus)}</span>
-                <span>${esc(t('syncTitle'))}</span>
-              </div>
-            </div>
+          <section class="panel settings-card github-sync-card" id="githubSyncPanel">
+            ${(() => {
+              const ghLastIso = getGhLastSyncIso();
+              let shortSyncTime = '';
+              if (ghLastIso) {
+                const d = new Date(ghLastIso);
+                if (!Number.isNaN(d.getTime())) {
+                  const loc = currentLang === 'en' ? 'en-US' : currentLang === 'zh-CN' ? 'zh-CN' : 'zh-TW';
+                  const sameDay = d.toDateString() === new Date().toDateString();
+                  shortSyncTime = sameDay
+                    ? d.toLocaleTimeString(loc, { hour: 'numeric', minute: '2-digit', hour12: true })
+                    : d.toLocaleString(loc, { month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true });
+                }
+              }
+              let statusPillClass = 'is-unconfigured';
+              let statusRingClass = 'status-untested';
+              let statusPillText = currentLang === 'en' ? 'Not Connected' : currentLang === 'zh-CN' ? '未连接' : '未連線';
+              if (ghSyncInFlight) {
+                statusPillClass = 'is-syncing';
+                statusRingClass = 'status-testing';
+                statusPillText = currentLang === 'en' ? 'Syncing…' : currentLang === 'zh-CN' ? '同步中…' : '同步中…';
+              } else if (ghSyncLastError) {
+                statusPillClass = 'is-error';
+                statusRingClass = 'status-unavailable';
+                statusPillText = currentLang === 'en' ? 'Sync Error' : currentLang === 'zh-CN' ? '同步异常' : '同步異常';
+              } else if (ghToken) {
+                statusPillClass = '';
+                statusRingClass = 'status-ready';
+                const syncedWord = currentLang === 'en' ? 'Synced' : currentLang === 'zh-CN' ? '已同步' : '已同步';
+                const connectedWord = currentLang === 'en' ? 'Connected' : currentLang === 'zh-CN' ? '已连接' : '已連線';
+                statusPillText = shortSyncTime ? `${syncedWord} · ${shortSyncTime}` : connectedWord;
+              }
+              const gistChipText = ghGistId ? (ghGistId.length > 14 ? `${ghGistId.slice(0, 10)}…` : ghGistId) : t('syncUnbound');
+              const repoHasErr = Boolean(ghMediaRepo && ghSyncLastError && /repo|image|圖片|图片|media/i.test(ghSyncLastError));
+              const repoRingClass = !ghMediaRepo
+                ? 'status-untested'
+                : (repoHasErr ? 'status-unavailable' : (ghToken ? 'status-ready' : 'status-untested'));
+              const repoRingTitle = !ghMediaRepo
+                ? (currentLang === 'en' ? 'Not configured (Local only)' : '未設定（僅存於本機）')
+                : (repoHasErr ? 'Repo sync error' : (ghToken ? 'Private Repo configured' : 'Token required'));
+              const syncMainSub = currentLang === 'en'
+                ? 'Cross-device backup for notes, schedule & images'
+                : currentLang === 'zh-CN'
+                  ? '跨设备云端备份笔记、课表与高画质图片'
+                  : '跨裝置雲端備份筆記、課表與高畫質圖片';
+              const getTokenLbl = currentLang === 'en' ? 'Get Token ↗' : currentLang === 'zh-CN' ? '获取 Token ↗' : '取得 Token ↗';
+              const branch1Title = currentLang === 'en' ? 'Text & Schedule Sync' : currentLang === 'zh-CN' ? '文字与课表同步' : '文字與課表同步';
+              const branch2Title = currentLang === 'en' ? 'Note Images Sync' : currentLang === 'zh-CN' ? '笔记图片同步' : '筆記圖片同步';
+              const branch2Sub = currentLang === 'en'
+                ? 'Optional · Reuses main Token (repo scope)'
+                : currentLang === 'zh-CN'
+                  ? '选填 · 共用上方主 Token（需勾选 repo 权限）'
+                  : '選填 · 共用上方主 Token（需勾選 repo 權限）';
+              const branch3Title = currentLang === 'en' ? 'Local Image Cache' : currentLang === 'zh-CN' ? '本机图片缓存' : '本機圖片快取';
+              const autoSyncHint = currentLang === 'en' ? 'Auto-sync (2s)' : currentLang === 'zh-CN' ? '自动同步 (2s)' : '自動同步 (2s)';
+              const cleanOrphansLbl = currentLang === 'en' ? 'Clean Orphans' : currentLang === 'zh-CN' ? '清理冗余图片' : '清理多餘圖片';
 
-            <label class="field-label">${esc(t('syncTokenLabel'))}</label>
-            <div class="secret-input-wrap" style="margin-bottom:8px;">
-              <input type="${getSecretInputType('mnCfgFieldB')}" id="mnCfgFieldB" name="mn_cfg_b" value="${esc(ghToken)}" class="modal-input ${getSecretMaskedClass('mnCfgFieldB')}" placeholder="ghp_… / github_pat_…"
-                    autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false"
-                    data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
-              ${renderSecretToggleBtnHtml('mnCfgFieldB')}
-            </div>
-
-            <a class="sync-link-chip" href="https://github.com/settings/tokens/new?scopes=gist,repo&description=MindNote_Sync" target="_blank" rel="noopener noreferrer">
-              <span>↗</span><span>${esc(t('syncTokenLink'))}</span>
-            </a>
-            <p class="hint" style="margin-bottom:12px; line-height:1.5;">${esc(t('syncTokenNote'))}</p>
-
-            <label class="field-label" for="mnCfgMediaRepo">${esc(t('syncMediaRepoLabel'))}</label>
-            <input type="text" id="mnCfgMediaRepo" name="mn_cfg_media_repo" value="${esc(ghMediaRepo)}" class="modal-input" style="margin-bottom:6px;"
-                  placeholder="${esc(t('syncMediaRepoPh'))}"
-                  onkeydown="if(event.key==='Enter'){event.preventDefault();saveGitHubSyncSettings();}"
-                  autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
-            <p class="hint" style="margin-bottom:12px; line-height:1.5;">${esc(t('syncMediaRepoNote'))}</p>
-
-            <div class="sync-meta-box">
-              <div class="sync-meta-line">
-                <span>${esc(t('syncGistIdLabel'))}</span>
-                <span class="row gap6">
-                  <span class="sync-gist-code">${esc(ghGistId || t('syncUnbound'))}</span>
-                  ${ghGistId ? `<button type="button" class="btn btn-text xs" onclick="unbindGitHubGist()">${esc(t('syncUnbind'))}</button>` : ''}
-                </span>
-              </div>
-              <div class="sync-meta-line">
-                <span>${esc(t('syncLastLabel'))}</span>
-                <span style="font-weight:600; color:var(--on-surface);">${esc(ghLastSync)}</span>
-              </div>
-              <div class="sync-meta-line">
-                <label class="chat-switch" style="font-size:12px; color:var(--on-surface);">
-                  <input type="checkbox" ${ghAuto ? 'checked' : ''} onchange="toggleGhAutoSync(this.checked)">
-                  <span class="chat-switch-track"></span>
-                  <span>${esc(t('syncAutoLabel'))}</span>
-                </label>
-              </div>
-            </div>
-
-            <div class="row gap8 wrap">
-              <button type="button" class="btn btn-filled sm" onclick="saveGitHubSyncSettings()">${esc(t('syncSaveBtn'))}</button>
-              <button type="button" class="btn btn-tonal sm" onclick="syncWithGitHubGist({ manual: true })" ${!ghToken || ghSyncInFlight ? 'disabled' : ''}>
-                ${ghSyncInFlight ? ICON.spinner : ''}<span>${esc(ghSyncInFlight ? t('syncSyncingBtn') : t('syncNowBtn'))}</span>
-              </button>
-              ${ghToken ? `<button type="button" class="btn btn-danger-text sm" onclick="clearGitHubToken()">${esc(t('syncClearToken'))}</button>` : ''}
-            </div>
-            ${ghSyncLastError ? `<div class="api-status-box err">❌ ${esc(ghSyncLastError)}</div>` : ''}
-
-            <!-- Local IndexedDB Image Storage Manager -->
-            <div class="settings-adv-media-box" style="margin-top:14px;">
-              <div class="row gap8 wrap" style="justify-content:space-between; align-items:center;">
-                <div>
-                  <div style="font-size:13px; font-weight:700; color:#0F172A;">🖼 ${esc(t('advMediaTitle'))}</div>
-                  <div id="advMediaStatsText" style="font-size:12px; color:#64748B; margin-top:3px;">${esc(t('advMediaStats')(0, '0.00'))}</div>
+              return `
+                <!-- Top Main Auth Zone: GitHub Account & Token -->
+                <div class="sync-header-row">
+                  <div class="sync-title-group">
+                    <div class="sync-main-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="20" height="20" fill="#0F172A">
+                        <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.36 9.36 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="sync-main-title">GitHub Cloud Sync</div>
+                      <div class="sync-main-sub">${esc(syncMainSub)}</div>
+                    </div>
+                  </div>
+                  <div class="sync-status-pill ${statusPillClass}" id="githubSyncStatusPill">
+                    <span class="model-status-ring ${statusRingClass}"></span>
+                    <span>${esc(statusPillText)}</span>
+                  </div>
                 </div>
-                <button type="button" class="btn btn-outlined sm" onclick="cleanupOrphanMediaImages()">${esc(t('advMediaCleanupBtn'))}</button>
-              </div>
-            </div>
+
+                <div class="sync-token-section">
+                  <div class="sync-label-row">
+                    <label for="mnCfgFieldB">GitHub Personal Access Token <span class="muted">(gist + repo)</span></label>
+                    <a class="sync-helper-link" href="https://github.com/settings/tokens/new?scopes=gist,repo&description=MindNote" target="_blank" rel="noopener noreferrer">${esc(getTokenLbl)}</a>
+                  </div>
+                  <div class="secret-input-wrap" style="margin-bottom:10px;">
+                    <input type="${getSecretInputType('mnCfgFieldB')}" id="mnCfgFieldB" name="mn_cfg_b" value="${esc(ghToken)}" class="modal-input ${getSecretMaskedClass('mnCfgFieldB')}" placeholder="ghp_… / github_pat_…"
+                          autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false"
+                          data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other"
+                          onkeydown="if(event.key==='Enter'){event.preventDefault();saveGitHubSyncSettings();}">
+                    ${renderSecretToggleBtnHtml('mnCfgFieldB')}
+                  </div>
+                  <div class="row gap8 wrap">
+                    <button type="button" class="btn btn-filled sm" onclick="saveGitHubSyncSettings()">${esc(t('syncSaveBtn'))}</button>
+                    <button type="button" class="btn btn-tonal sm" onclick="syncWithGitHubGist({ manual: true })" ${!ghToken || ghSyncInFlight ? 'disabled' : ''}>
+                      ${ghSyncInFlight ? ICON.spinner : ''}<span>${esc(ghSyncInFlight ? t('syncSyncingBtn') : t('syncNowBtn'))}</span>
+                    </button>
+                    ${ghToken ? `<button type="button" class="btn btn-danger-text sm" onclick="clearGitHubToken()">${esc(t('syncClearToken'))}</button>` : ''}
+                  </div>
+                  ${ghSyncLastError ? `<div class="api-status-box err" style="margin-top:10px;">❌ ${esc(ghSyncLastError)}</div>` : ''}
+                </div>
+
+                <div class="sync-divider"></div>
+
+                <!-- Bottom 3 Branch Sub-Cards (#F4F7FC) -->
+                <div class="sync-branches-stack">
+                  <!-- Branch 1: Private Gist -->
+                  <div class="sync-branch-card">
+                    <div class="sync-branch-left">
+                      <div class="sync-branch-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+                          <path d="M6.5 18.5H17.5C19.7 18.5 21.5 16.7 21.5 14.5C21.5 12.5 20 10.8 18 10.5C17.4 7.4 14.7 5 11.5 5C8.1 5 5.3 7.6 5 11C3.3 11.4 2 12.9 2 14.8C2 16.8 3.7 18.5 5.8 18.5H6.5Z" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.7" stroke-linejoin="round"/>
+                          <path d="M9 13.5H15M9 16H13" stroke="#0EA5E9" stroke-width="1.7" stroke-linecap="round"/>
+                        </svg>
+                      </div>
+                      <div class="sync-branch-info">
+                        <div class="sync-branch-title">${esc(branch1Title)} <span class="branch-tag">Private Gist</span></div>
+                        <div class="sync-branch-sub">
+                          <code class="gist-id-chip" id="boundGistIdChip" title="${esc(ghGistId || t('syncUnbound'))}">${esc(gistChipText)}</code>
+                          ${ghGistId ? `<button type="button" class="text-link-btn" id="unbindGistBtn" onclick="unbindGitHubGist()">${esc(t('syncUnbind'))}</button>` : ''}
+                        </div>
+                      </div>
+                    </div>
+                    <div class="sync-branch-right">
+                      <span class="toggle-hint">${esc(autoSyncHint)}</span>
+                      <label class="chat-switch" aria-label="${esc(autoSyncHint)}">
+                        <input type="checkbox" ${ghAuto ? 'checked' : ''} onchange="toggleGhAutoSync(this.checked)">
+                        <span class="chat-switch-track"></span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <!-- Branch 2: Private Repo Images -->
+                  <div class="sync-branch-card">
+                    <div class="sync-branch-left">
+                      <div class="sync-branch-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+                          <rect x="3" y="4" width="18" height="16" rx="3.5" fill="#EFF6FF" stroke="#4285F4" stroke-width="1.7"/>
+                          <circle cx="8.5" cy="9" r="1.8" fill="#FBBC05"/>
+                          <path d="M5 17.5L10.2 12.3L13.5 15.6L16.2 12.9L19 17.5H5Z" fill="#34A853"/>
+                          <path d="M16.2 12.9L19 17.5H13.5L16.2 12.9Z" fill="#EA4335" fill-opacity="0.85"/>
+                        </svg>
+                      </div>
+                      <div class="sync-branch-info">
+                        <div class="sync-branch-title">${esc(branch2Title)} <span class="branch-tag">Private Repo</span></div>
+                        <div class="sync-branch-sub">${esc(branch2Sub)}</div>
+                      </div>
+                    </div>
+                    <div class="sync-branch-right repo-input-wrap">
+                      <input type="text" id="mnCfgMediaRepo" name="mn_cfg_media_repo" value="${esc(ghMediaRepo)}" class="sync-inline-input"
+                        placeholder="username/mindnote-picnote"
+                        oninput="updateMediaRepoStatusRingUi(this.value)"
+                        onkeydown="if(event.key==='Enter'){event.preventDefault();saveGitHubSyncSettings();}"
+                        autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                      <span class="model-status-ring ${repoRingClass}" id="mediaRepoStatusRing" title="${esc(repoRingTitle)}"></span>
+                    </div>
+                  </div>
+
+                  <!-- Branch 3: Local Image Cache -->
+                  <div class="sync-branch-card">
+                    <div class="sync-branch-left">
+                      <div class="sync-branch-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+                          <ellipse cx="12" cy="6.5" rx="7.5" ry="3" fill="#FEF3C7" stroke="#D97706" stroke-width="1.7"/>
+                          <path d="M4.5 6.5V12C4.5 13.66 7.86 15 12 15C16.14 15 19.5 13.66 19.5 12V6.5" stroke="#D97706" stroke-width="1.7"/>
+                          <path d="M4.5 12V17.5C4.5 19.16 7.86 20.5 12 20.5C16.14 20.5 19.5 19.16 19.5 17.5V12" stroke="#2563EB" stroke-width="1.7"/>
+                        </svg>
+                      </div>
+                      <div class="sync-branch-info">
+                        <div class="sync-branch-title">${esc(branch3Title)} <span class="branch-tag">IndexedDB</span></div>
+                        <div class="sync-branch-sub" id="advMediaStatsText">${esc(formatLocalMediaStatsText(0, '0.00'))}</div>
+                      </div>
+                    </div>
+                    <div class="sync-branch-right">
+                      <button type="button" class="btn-subtle-pill" id="cleanOrphanImagesBtn" onclick="cleanupOrphanMediaImages()">${esc(cleanOrphansLbl)}</button>
+                    </div>
+                  </div>
+                </div>
+              `;
+            })()}
           </section>
 
           <section class="panel">
@@ -24092,6 +24582,24 @@
             </div>
           </section>`;
         refreshLocalMediaStatsUi();
+      }
+
+      function updateMediaRepoStatusRingUi(rawVal) {
+        const ring = $('mediaRepoStatusRing');
+        if (!ring) return;
+        const trimmed = String(rawVal || '').trim();
+        const sanitized = sanitizeGhRepo(trimmed);
+        ring.classList.remove('status-ready', 'status-untested', 'status-unavailable');
+        if (!trimmed) {
+          ring.classList.add('status-untested');
+          ring.title = currentLang === 'en' ? 'Not configured (Local only)' : '未設定（僅存於本機）';
+        } else if (!sanitized) {
+          ring.classList.add('status-unavailable');
+          ring.title = currentLang === 'en' ? 'Invalid format (use owner/repo)' : '格式錯誤（請輸入 username/repo）';
+        } else {
+          ring.classList.add(getGhToken() ? 'status-ready' : 'status-untested');
+          ring.title = getGhToken() ? 'Private Repo configured' : 'Token required';
+        }
       }
 
       const TAVILY_KEY_STORAGE = 'mindnote_tavily_api_key';
@@ -24428,8 +24936,10 @@
 
       // Shared Outliner Context Resolver: seamlessly targets either Card Action Steps or an open Notes Document
       let activeCardDocTab = 'steps';
+      let activeNotesFolderId = null;
       let activeSubDocId = null;
       let editingNotesTreeNodeId = null;
+      let notesDragState = { noteId: null, nodeId: null, overNodeId: null, dropMode: null };
 
       function getOutlinerContext(noteId) {
         const note = notes.find(n => n.id === noteId);
@@ -25922,7 +26432,6 @@
         }).join('');
 
         const isAllDone = Boolean(stats.hasCheckboxes && stats.total > 0 && stats.done === stats.total);
-        const outlineHeadLabel = isSubDoc ? esc(subDoc?.name || t('notesDefaultDocName')) : t('stepProgress');
         wfComposingEl = null;
 
         if (canPatchInPlace) {
@@ -25935,13 +26444,16 @@
           const canvas = $('wfOutlineCanvas');
           if (canvas) canvas.innerHTML = rowsHtml;
         } else {
+          const outlineHeadInner = isSubDoc
+            ? `<span id="wfMultiSelBadge" class="wf-multi-sel-badge ${selectedStepIds.size > 0 ? 'is-visible' : ''}">${selectedStepIds.size > 0 ? esc(t('wfSelectedCount')(selectedStepIds.size)) : ''}</span>`
+            : `<span id="wfHeaderScopeLabel">${t('stepProgress')}</span>
+               <span id="wfHeaderCount" class="wf-outline-count ${isAllDone ? 'is-all-done' : ''}">${renderWfCountCapsuleInner(stats)}</span>
+               <span id="wfMultiSelBadge" class="wf-multi-sel-badge ${selectedStepIds.size > 0 ? 'is-visible' : ''}">${selectedStepIds.size > 0 ? esc(t('wfSelectedCount')(selectedStepIds.size)) : ''}</span>`;
           box.innerHTML = `
             <div class="wf-outline-wrap cat-${note.type} ${isEditing ? 'is-editing' : ''}" id="wfOutlineWrap" data-note-id="${esc(noteId)}" data-scope-key="${esc(scopeKey)}">
-              <div class="wf-outline-head-bar">
+              <div class="wf-outline-head-bar ${isSubDoc ? 'is-subdoc-bar' : ''}">
                 <div class="wf-outline-head">
-                  <span id="wfHeaderScopeLabel">${outlineHeadLabel}</span>
-                  <span id="wfHeaderCount" class="wf-outline-count ${isAllDone ? 'is-all-done' : ''}">${renderWfCountCapsuleInner(stats)}</span>
-                  <span id="wfMultiSelBadge" class="wf-multi-sel-badge ${selectedStepIds.size > 0 ? 'is-visible' : ''}">${selectedStepIds.size > 0 ? esc(t('wfSelectedCount')(selectedStepIds.size)) : ''}</span>
+                  ${outlineHeadInner}
                 </div>
                 <div class="doc-toolbar-sticky-wrap">
                   ${renderDocFormatToolbarHtml()}
@@ -27457,8 +27969,10 @@
         activeNoteDocId = null;
         activeLightboxNoteId = null;
         activeCardDocTab = 'steps';
+        activeNotesFolderId = null;
         activeSubDocId = null;
         editingNotesTreeNodeId = null;
+        notesDragState = { noteId: null, nodeId: null, overNodeId: null, dropMode: null };
         wfActiveStepId = null;
         wfSavedRange = null;
         wfSavedStepId = null;
@@ -27505,8 +28019,10 @@
         activeNoteDocId = id;
         activeLightboxNoteId = id;
         activeCardDocTab = 'steps';
+        activeNotesFolderId = null;
         activeSubDocId = null;
         editingNotesTreeNodeId = null;
+        notesDragState = { noteId: null, nodeId: null, overNodeId: null, dropMode: null };
         wfActiveStepId = null;
         wfSavedRange = null;
         wfSavedStepId = null;
@@ -27788,11 +28304,17 @@
 
       // ---- Card Dual Sub-Tabs (Action Steps + RemNote Notes Folder & Document System) ----
       const NOTES_TREE_ICON = {
-        folder: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>',
-        folderOpen: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>',
-        doc: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
-        stepsTab: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
-        notesTab: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>'
+        stepsTab: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="currentColor" fill-opacity="0.12" stroke="currentColor"/><path d="M8.5 12.2l2.4 2.4 4.8-5.1"/></svg>',
+        notesTab: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 4.5A2.5 2.5 0 0 1 8 2h9.5A2.5 2.5 0 0 1 20 4.5v15a2.5 2.5 0 0 1-2.5 2.5H8a2.5 2.5 0 0 1-2.5-2.5z" fill="currentColor" fill-opacity="0.12"/><path d="M9.5 7.5h6"/><path d="M9.5 11.5h6"/><path d="M9.5 15.5h4"/><path d="M4 7.5h2.5M4 12h2.5M4 16.5h2.5"/></svg>',
+        folder: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.2A2.2 2.2 0 0 1 5.2 5h4.1c.7 0 1.35.33 1.76.89l1.08 1.42c.41.56 1.06.89 1.76.89h4.9A2.2 2.2 0 0 1 21 10.4v7.4A2.2 2.2 0 0 1 18.8 20H5.2A2.2 2.2 0 0 1 3 17.8V7.2Z" fill="#DBEAFE"/></svg>',
+        folderOpen: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.2A2.2 2.2 0 0 1 5.2 5h3.8c.68 0 1.32.32 1.73.86l1.02 1.28c.41.54 1.05.86 1.73.86H18a2 2 0 0 1 2 2v1.2H6.5a2 2 0 0 0-1.92 1.45L3 18.2V7.2Z" fill="#DBEAFE"/><path d="M4.6 12.65A2 2 0 0 1 6.52 11.2h13.2a1.8 1.8 0 0 1 1.74 2.26l-1.26 4.8A2.2 2.2 0 0 1 18.08 20H5.2A2.2 2.2 0 0 1 3 17.8l1.6-5.15Z" fill="#BFDBFE"/></svg>',
+        doc: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7.2A2.2 2.2 0 0 0 5 5.2v13.6A2.2 2.2 0 0 0 7.2 21h9.6a2.2 2.2 0 0 0 2.2-2.2V8L14 3Z" fill="#F1F5F9"/><path d="M14 3v3.5A1.5 1.5 0 0 0 15.5 8H19" fill="#E2E8F0"/><path d="M9 12.5h6"/><path d="M9 16h4.2"/></svg>',
+        folderSm: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.2A2.2 2.2 0 0 1 5.2 5h4.1c.7 0 1.35.33 1.76.89l1.08 1.42c.41.56 1.06.89 1.76.89h4.9A2.2 2.2 0 0 1 21 10.4v7.4A2.2 2.2 0 0 1 18.8 20H5.2A2.2 2.2 0 0 1 3 17.8V7.2Z" fill="#DBEAFE"/></svg>',
+        docSm: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7.2A2.2 2.2 0 0 0 5 5.2v13.6A2.2 2.2 0 0 0 7.2 21h9.6a2.2 2.2 0 0 0 2.2-2.2V8L14 3Z" fill="currentColor" fill-opacity="0.12"/><path d="M14 3v3.5A1.5 1.5 0 0 0 15.5 8H19"/><path d="M9 12.5h6"/><path d="M9 16h4"/></svg>',
+        addPlus: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+        addFolder: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2.5h7.5A2.5 2.5 0 0 1 21 10v7.5A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5z"/><path d="M12 11v5M9.5 13.5h5"/></svg>',
+        rename: '<svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+        trash: '<svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>'
       };
 
       function renderCardSubTabsHtml(note) {
@@ -27802,12 +28324,12 @@
         return `
           <div class="doc-subtabs-bar" role="tablist" aria-label="Card workspace views">
             <button type="button" class="doc-subtab-btn ${activeCardDocTab === 'steps' ? 'is-active' : ''}" role="tab" aria-selected="${activeCardDocTab === 'steps'}" onclick="switchCardDocTab('${nid}', 'steps')">
-              ${NOTES_TREE_ICON.stepsTab}
+              <span class="doc-subtab-icon">${NOTES_TREE_ICON.stepsTab}</span>
               <span>${esc(t('cardSubTabSteps'))}</span>
               ${stepsCount > 0 ? `<span class="doc-subtab-count">(${stepsCount})</span>` : ''}
             </button>
             <button type="button" class="doc-subtab-btn ${activeCardDocTab === 'notes' ? 'is-active' : ''}" role="tab" aria-selected="${activeCardDocTab === 'notes'}" onclick="switchCardDocTab('${nid}', 'notes')">
-              ${NOTES_TREE_ICON.notesTab}
+              <span class="doc-subtab-icon">${NOTES_TREE_ICON.notesTab}</span>
               <span>${esc(t('cardSubTabNotes'))}</span>
               ${docCount > 0 ? `<span class="doc-subtab-count">(${docCount})</span>` : ''}
             </button>
@@ -27824,8 +28346,12 @@
       function switchCardDocTab(noteId, tab) {
         const nextTab = tab === 'notes' ? 'notes' : 'steps';
         if (activeCardDocTab === nextTab) {
-          if (nextTab === 'notes' && activeSubDocId) {
-            closeNotesSubDocument(noteId);
+          if (nextTab === 'notes') {
+            if (activeSubDocId) {
+              closeNotesSubDocument(noteId);
+            } else if (activeNotesFolderId) {
+              navigateNotesCrumb(noteId, null);
+            }
           }
           return;
         }
@@ -27838,14 +28364,299 @@
         wfSavedStepId = null;
         editingNotesTreeNodeId = null;
         activeCardDocTab = nextTab;
-        if (nextTab === 'notes' && activeSubDocId) {
+        if (nextTab === 'notes') {
           const note = notes.find(n => n.id === noteId);
-          if (!note || !findNotesTreeNodeWithPath(note.notesTree || [], activeSubDocId)) {
+          if (activeSubDocId && (!note || !findNotesTreeNodeWithPath(note.notesTree || [], activeSubDocId))) {
             activeSubDocId = null;
+          }
+          if (activeNotesFolderId && (!note || !findNotesTreeNodeWithPath(note.notesTree || [], activeNotesFolderId))) {
+            activeNotesFolderId = null;
           }
         }
         updateCardSubTabsDom(noteId);
         renderDocSubViewHost(noteId);
+      }
+
+      function getUniqueDefaultDocName(siblings, baseName = 'Documents') {
+        const existing = new Set(
+          (Array.isArray(siblings) ? siblings : []).map(n => String(n?.name || '').trim().toLowerCase())
+        );
+        if (!existing.has(baseName.toLowerCase())) return baseName;
+        let idx = 2;
+        while (existing.has(`${baseName} ${idx}`.toLowerCase())) idx++;
+        return `${baseName} ${idx}`;
+      }
+
+      function isDescendantOrSelf(nodes, dragId, targetId) {
+        if (!dragId || !targetId) return false;
+        if (dragId === targetId) return true;
+        const found = findNotesTreeNodeWithPath(nodes || [], dragId);
+        if (!found || !found.node || found.node.type !== 'folder') return false;
+        return Boolean(findNotesTreeNodeWithPath(found.node.children || [], targetId));
+      }
+
+      function getNotesDropMode(e, targetEl, isTargetFolder) {
+        const rect = targetEl.getBoundingClientRect();
+        const ratio = rect.height > 0 ? (e.clientY - rect.top) / rect.height : 0.5;
+        if (isTargetFolder) {
+          if (ratio <= 0.25) return 'before';
+          if (ratio >= 0.75) return 'after';
+          return 'inside';
+        }
+        return ratio <= 0.5 ? 'before' : 'after';
+      }
+
+      function clearNotesDragHighlights() {
+        document.querySelectorAll('.notes-tree-row.is-drop-before, .notes-tree-row.is-drop-after, .notes-tree-row.is-drop-inside, .notes-tree-row.is-dragging').forEach(el => {
+          el.classList.remove('is-drop-before', 'is-drop-after', 'is-drop-inside', 'is-dragging');
+        });
+        document.querySelectorAll('.note-crumb-item.is-drop-inside').forEach(el => {
+          el.classList.remove('is-drop-inside');
+        });
+      }
+
+      function onNotesNodeDragStart(e, noteId, nodeId) {
+        if (editingNotesTreeNodeId === nodeId) {
+          e.preventDefault();
+          return;
+        }
+        notesDragState = { noteId, nodeId, overNodeId: null, dropMode: null };
+        try {
+          e.dataTransfer.effectAllowed = 'move';
+          e.dataTransfer.setData('text/plain', nodeId);
+        } catch (err) {}
+        const row = e.currentTarget;
+        requestAnimationFrame(() => row && row.classList.add('is-dragging'));
+      }
+
+      function onNotesNodeDragOver(e, noteId, targetId, isTargetFolder) {
+        const dragId = notesDragState.nodeId;
+        if (!dragId || notesDragState.noteId !== noteId) return;
+        const note = notes.find(n => n.id === noteId);
+        if (!note) return;
+        if (isDescendantOrSelf(note.notesTree || [], dragId, targetId)) return;
+
+        e.preventDefault();
+        try { e.dataTransfer.dropEffect = 'move'; } catch (err) {}
+        const row = e.currentTarget;
+        const mode = getNotesDropMode(e, row, isTargetFolder);
+        if (notesDragState.overNodeId !== targetId || notesDragState.dropMode !== mode) {
+          document.querySelectorAll('.notes-tree-row.is-drop-before, .notes-tree-row.is-drop-after, .notes-tree-row.is-drop-inside').forEach(el => {
+            if (el !== row) el.classList.remove('is-drop-before', 'is-drop-after', 'is-drop-inside');
+          });
+          document.querySelectorAll('.note-crumb-item.is-drop-inside').forEach(el => el.classList.remove('is-drop-inside'));
+          row.classList.remove('is-drop-before', 'is-drop-after', 'is-drop-inside');
+          row.classList.add(mode === 'before' ? 'is-drop-before' : mode === 'after' ? 'is-drop-after' : 'is-drop-inside');
+          notesDragState.overNodeId = targetId;
+          notesDragState.dropMode = mode;
+        }
+      }
+
+      function onNotesNodeDragLeave(e) {
+        const row = e.currentTarget;
+        if (row && !row.contains(e.relatedTarget)) {
+          row.classList.remove('is-drop-before', 'is-drop-after', 'is-drop-inside');
+          if (notesDragState.overNodeId === row.dataset.treeNodeId) {
+            notesDragState.overNodeId = null;
+            notesDragState.dropMode = null;
+          }
+        }
+      }
+
+      function onNotesNodeDrop(e, noteId, targetId, isTargetFolder) {
+        e.preventDefault();
+        e.stopPropagation();
+        const dragId = notesDragState.nodeId || (e.dataTransfer ? e.dataTransfer.getData('text/plain') : '');
+        const mode = getNotesDropMode(e, e.currentTarget, isTargetFolder);
+        clearNotesDragHighlights();
+        notesDragState = { noteId: null, nodeId: null, overNodeId: null, dropMode: null };
+        if (!dragId || dragId === targetId) return;
+        moveNotesTreeNode(noteId, dragId, targetId, mode);
+      }
+
+      function onNotesNodeDragEnd() {
+        clearNotesDragHighlights();
+        notesDragState = { noteId: null, nodeId: null, overNodeId: null, dropMode: null };
+      }
+
+      function onNotesCrumbDragOver(e, noteId, targetFolderId) {
+        const dragId = notesDragState.nodeId;
+        if (!dragId || notesDragState.noteId !== noteId) return;
+        const note = notes.find(n => n.id === noteId);
+        if (!note) return;
+        if (targetFolderId && isDescendantOrSelf(note.notesTree || [], dragId, targetFolderId)) return;
+        e.preventDefault();
+        try { e.dataTransfer.dropEffect = 'move'; } catch (err) {}
+        document.querySelectorAll('.notes-tree-row.is-drop-before, .notes-tree-row.is-drop-after, .notes-tree-row.is-drop-inside').forEach(el => {
+          el.classList.remove('is-drop-before', 'is-drop-after', 'is-drop-inside');
+        });
+        document.querySelectorAll('.note-crumb-item.is-drop-inside').forEach(el => {
+          if (el !== e.currentTarget) el.classList.remove('is-drop-inside');
+        });
+        e.currentTarget.classList.add('is-drop-inside');
+      }
+
+      function onNotesCrumbDragLeave(e) {
+        if (e.currentTarget && !e.currentTarget.contains(e.relatedTarget)) {
+          e.currentTarget.classList.remove('is-drop-inside');
+        }
+      }
+
+      function onNotesCrumbDrop(e, noteId, targetFolderId) {
+        e.preventDefault();
+        e.stopPropagation();
+        const dragId = notesDragState.nodeId || (e.dataTransfer ? e.dataTransfer.getData('text/plain') : '');
+        clearNotesDragHighlights();
+        notesDragState = { noteId: null, nodeId: null, overNodeId: null, dropMode: null };
+        if (!dragId) return;
+        if (targetFolderId) {
+          moveNotesTreeNode(noteId, dragId, targetFolderId, 'inside');
+        } else {
+          moveNotesTreeNode(noteId, dragId, null, 'into-root');
+        }
+      }
+
+      function moveNotesTreeNode(noteId, dragId, targetId, mode) {
+        const note = notes.find(n => n.id === noteId);
+        if (!note || !Array.isArray(note.notesTree)) return false;
+        if (!dragId) return false;
+        if (targetId && isDescendantOrSelf(note.notesTree, dragId, targetId)) return false;
+
+        const dragFound = findNotesTreeNodeWithPath(note.notesTree, dragId);
+        if (!dragFound || !dragFound.node) return false;
+
+        if (mode === 'into-root') {
+          if (dragFound.parentArray === note.notesTree) return false;
+          const [dragNode] = dragFound.parentArray.splice(dragFound.index, 1);
+          note.notesTree.push(dragNode);
+        } else {
+          const targetCheck = findNotesTreeNodeWithPath(note.notesTree, targetId);
+          if (!targetCheck || !targetCheck.node) return false;
+          if (mode === 'inside' && targetCheck.node.type !== 'folder') return false;
+
+          const [dragNode] = dragFound.parentArray.splice(dragFound.index, 1);
+          const targetFound = findNotesTreeNodeWithPath(note.notesTree, targetId);
+          if (!targetFound || !targetFound.node) {
+            note.notesTree.push(dragNode);
+          } else if (mode === 'inside') {
+            if (!Array.isArray(targetFound.node.children)) targetFound.node.children = [];
+            targetFound.node.children.push(dragNode);
+          } else if (mode === 'before') {
+            targetFound.parentArray.splice(targetFound.index, 0, dragNode);
+          } else {
+            targetFound.parentArray.splice(targetFound.index + 1, 0, dragNode);
+          }
+        }
+
+        note.updatedAt = new Date().toISOString();
+        commitLocalChange({ noteId, skipRender: true });
+        updateCardSubTabsDom(noteId);
+        renderDocSubViewHost(noteId);
+        return true;
+      }
+
+      function enterNotesFolder(noteId, folderId) {
+        const note = notes.find(n => n.id === noteId);
+        if (!note) return;
+        if (folderId) {
+          const found = findNotesTreeNodeWithPath(note.notesTree || [], folderId);
+          if (!found || !found.node || found.node.type !== 'folder') return;
+        }
+        editingNotesTreeNodeId = null;
+        activeCardDocTab = 'notes';
+        activeSubDocId = null;
+        activeNotesFolderId = folderId || null;
+        renderDocSubViewHost(noteId);
+      }
+
+      function navigateNotesCrumb(noteId, folderId) {
+        if (activeSubDocId) {
+          flushAllOutlinerDomToState(noteId);
+          flushWfSave();
+          flushDocFieldSave();
+          closeWfSlashMenu();
+          wfClearMultiSelection(noteId);
+          activeSubDocId = null;
+          wfActiveStepId = null;
+          wfSavedRange = null;
+          wfSavedStepId = null;
+        }
+        editingNotesTreeNodeId = null;
+        activeCardDocTab = 'notes';
+        activeNotesFolderId = folderId || null;
+        updateCardSubTabsDom(noteId);
+        renderDocSubViewHost(noteId);
+      }
+
+      function navigateNotesFolderUp(noteId) {
+        const note = notes.find(n => n.id === noteId);
+        if (!note || !activeNotesFolderId) {
+          navigateNotesCrumb(noteId, null);
+          return;
+        }
+        const found = findNotesTreeNodeWithPath(note.notesTree || [], activeNotesFolderId);
+        const parentFolder = found && Array.isArray(found.trail) && found.trail.length > 0
+          ? found.trail[found.trail.length - 1]
+          : null;
+        navigateNotesCrumb(noteId, parentFolder ? parentFolder.id : null);
+      }
+
+      function onNotesCrumbTitlePaste(e) {
+        e.preventDefault();
+        const text = (e.clipboardData || window.clipboardData)?.getData('text/plain') || '';
+        const clean = text.replace(/[\r\n]+/g, ' ');
+        if (document.queryCommandSupported && document.queryCommandSupported('insertText')) {
+          document.execCommand('insertText', false, clean);
+        } else {
+          const sel = window.getSelection();
+          if (sel && sel.rangeCount) {
+            const range = sel.getRangeAt(0);
+            range.deleteContents();
+            range.insertNode(document.createTextNode(clean));
+            range.collapse(false);
+          }
+        }
+      }
+
+      function onNotesCrumbTitleInput(noteId, nodeId, el) {
+        const note = notes.find(n => n.id === noteId);
+        if (!note || !el) return;
+        const found = findNotesTreeNodeWithPath(note.notesTree || [], nodeId);
+        if (!found || !found.node) return;
+        const fallback = found.node.type === 'folder' ? t('notesDefaultFolderName') : 'Documents';
+        const raw = String(el.textContent || '').replace(/[\r\n]+/g, ' ').trim();
+        found.node.name = raw || fallback;
+        note.updatedAt = new Date().toISOString();
+        scheduleDocFieldSave(noteId);
+      }
+
+      function onNotesCrumbTitleBlur(noteId, nodeId, el) {
+        const note = notes.find(n => n.id === noteId);
+        if (note && el) {
+          const found = findNotesTreeNodeWithPath(note.notesTree || [], nodeId);
+          if (found && found.node) {
+            const fallback = found.node.type === 'folder' ? t('notesDefaultFolderName') : 'Documents';
+            const clean = String(el.textContent || '').replace(/[\r\n]+/g, ' ').trim() || fallback;
+            found.node.name = clean;
+            if (el.textContent !== clean) el.textContent = clean;
+          }
+        }
+        flushDocFieldSave();
+      }
+
+      function onNotesCrumbTitleKeydown(e, noteId, nodeId, el, isDoc) {
+        if (e.isComposing || e.keyCode === 229) return;
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          el.blur();
+          if (isDoc) {
+            const firstRow = $('lightboxStepsBox')?.querySelector('.wf-node-input');
+            if (firstRow) {
+              firstRow.focus();
+              wfSetCaretCharOffset(firstRow, 0);
+            }
+          }
+        }
       }
 
       function renderNotesTreeRowsHtml(noteId, items, depth = 0) {
@@ -27860,10 +28671,20 @@
             const children = Array.isArray(item.children) ? item.children : [];
             const childCount = children.length;
             return `
-              <div class="notes-tree-row is-folder" style="--tree-depth:${depth};" data-tree-node-id="${itemId}"
-                   onclick="${isEditing ? '' : `toggleNotesFolderCollapse('${nid}','${itemId}')`}">
-                <button type="button" class="notes-tree-chev" onclick="event.stopPropagation(); toggleNotesFolderCollapse('${nid}','${itemId}')" aria-label="Toggle folder">${isCollapsed ? '▸' : '▾'}</button>
-                <span class="notes-tree-icon is-folder">${isCollapsed ? NOTES_TREE_ICON.folder : NOTES_TREE_ICON.folderOpen}</span>
+              <div class="notes-tree-row is-folder ${!isCollapsed && childCount > 0 ? 'is-expanded' : ''}" style="--tree-depth:${depth};" data-tree-node-id="${itemId}"
+                   draggable="${isEditing ? 'false' : 'true'}"
+                   ondragstart="onNotesNodeDragStart(event, '${nid}', '${itemId}')"
+                   ondragover="onNotesNodeDragOver(event, '${nid}', '${itemId}', true)"
+                   ondragleave="onNotesNodeDragLeave(event)"
+                   ondrop="onNotesNodeDrop(event, '${nid}', '${itemId}', true)"
+                   ondragend="onNotesNodeDragEnd()"
+                   onclick="${isEditing ? '' : `enterNotesFolder('${nid}','${itemId}')`}">
+                <span class="notes-tree-drag-handle" title="Drag to reorder or move" onclick="event.stopPropagation()" aria-hidden="true">⋮⋮</span>
+                <button type="button" class="notes-tree-chev" onclick="event.stopPropagation(); toggleNotesFolderCollapse('${nid}','${itemId}')" aria-label="Toggle folder preview">${isCollapsed ? '▸' : '▾'}</button>
+                <span class="notes-tree-icon is-folder">
+                  <span class="notes-folder-ico-closed">${NOTES_TREE_ICON.folder}</span>
+                  <span class="notes-folder-ico-open">${NOTES_TREE_ICON.folderOpen}</span>
+                </span>
                 ${isEditing
                   ? `<input type="text" class="notes-tree-rename-input" id="notesTreeRenameInput" value="${esc(item.name)}"
                        onclick="event.stopPropagation()"
@@ -27872,10 +28693,10 @@
                   : `<span class="notes-tree-name">${esc(item.name)}</span>`}
                 ${!isEditing && childCount > 0 ? `<span class="notes-tree-meta">${childCount}</span>` : ''}
                 <span class="notes-tree-actions" onclick="event.stopPropagation()">
-                  <button type="button" class="notes-tree-act-btn" onclick="createNotesTreeNode('${nid}','doc','${itemId}')" title="${esc(t('notesAddChildDocTip'))}" aria-label="${esc(t('notesAddChildDocTip'))}">+</button>
-                  <button type="button" class="notes-tree-act-btn" onclick="createNotesTreeNode('${nid}','folder','${itemId}')" title="${esc(t('notesAddChildFolderTip'))}" aria-label="${esc(t('notesAddChildFolderTip'))}">📁</button>
-                  <button type="button" class="notes-tree-act-btn" onclick="startRenameNotesTreeNode('${nid}','${itemId}')" title="${esc(t('notesRenameTip'))}" aria-label="${esc(t('notesRenameTip'))}">✎</button>
-                  <button type="button" class="notes-tree-act-btn is-del" onclick="deleteNotesTreeNode('${nid}','${itemId}')" title="${esc(t('notesDeleteTip'))}" aria-label="${esc(t('notesDeleteTip'))}">🗑</button>
+                  <button type="button" class="notes-tree-act-btn" onclick="createNotesTreeNode('${nid}','doc','${itemId}')" title="${esc(t('notesAddChildDocTip'))}" aria-label="${esc(t('notesAddChildDocTip'))}">${NOTES_TREE_ICON.addPlus}</button>
+                  <button type="button" class="notes-tree-act-btn" onclick="createNotesTreeNode('${nid}','folder','${itemId}')" title="${esc(t('notesAddChildFolderTip'))}" aria-label="${esc(t('notesAddChildFolderTip'))}">${NOTES_TREE_ICON.addFolder}</button>
+                  <button type="button" class="notes-tree-act-btn" onclick="startRenameNotesTreeNode('${nid}','${itemId}')" title="${esc(t('notesRenameTip'))}" aria-label="${esc(t('notesRenameTip'))}">${NOTES_TREE_ICON.rename}</button>
+                  <button type="button" class="notes-tree-act-btn is-del" onclick="deleteNotesTreeNode('${nid}','${itemId}')" title="${esc(t('notesDeleteTip'))}" aria-label="${esc(t('notesDeleteTip'))}">${NOTES_TREE_ICON.trash}</button>
                 </span>
               </div>
               ${!isCollapsed ? renderNotesTreeRowsHtml(noteId, children, depth + 1) : ''}`;
@@ -27883,7 +28704,14 @@
           const blockCount = Array.isArray(item.steps) ? item.steps.length : 0;
           return `
             <div class="notes-tree-row is-doc" style="--tree-depth:${depth};" data-tree-node-id="${itemId}"
+                 draggable="${isEditing ? 'false' : 'true'}"
+                 ondragstart="onNotesNodeDragStart(event, '${nid}', '${itemId}')"
+                 ondragover="onNotesNodeDragOver(event, '${nid}', '${itemId}', false)"
+                 ondragleave="onNotesNodeDragLeave(event)"
+                 ondrop="onNotesNodeDrop(event, '${nid}', '${itemId}', false)"
+                 ondragend="onNotesNodeDragEnd()"
                  onclick="${isEditing ? '' : `openNotesSubDocument('${nid}','${itemId}')`}">
+              <span class="notes-tree-drag-handle" title="Drag to reorder or move" onclick="event.stopPropagation()" aria-hidden="true">⋮⋮</span>
               <span class="notes-tree-chev is-spacer" aria-hidden="true">▸</span>
               <span class="notes-tree-icon is-doc">${NOTES_TREE_ICON.doc}</span>
               ${isEditing
@@ -27894,36 +28722,81 @@
                 : `<span class="notes-tree-name">${esc(item.name)}</span>`}
               ${!isEditing && blockCount > 0 ? `<span class="notes-tree-meta">${esc(t('notesDocLinesCount')(blockCount))}</span>` : ''}
               <span class="notes-tree-actions" onclick="event.stopPropagation()">
-                <button type="button" class="notes-tree-act-btn" onclick="startRenameNotesTreeNode('${nid}','${itemId}')" title="${esc(t('notesRenameTip'))}" aria-label="${esc(t('notesRenameTip'))}">✎</button>
-                <button type="button" class="notes-tree-act-btn is-del" onclick="deleteNotesTreeNode('${nid}','${itemId}')" title="${esc(t('notesDeleteTip'))}" aria-label="${esc(t('notesDeleteTip'))}">🗑</button>
+                <button type="button" class="notes-tree-act-btn" onclick="startRenameNotesTreeNode('${nid}','${itemId}')" title="${esc(t('notesRenameTip'))}" aria-label="${esc(t('notesRenameTip'))}">${NOTES_TREE_ICON.rename}</button>
+                <button type="button" class="notes-tree-act-btn is-del" onclick="deleteNotesTreeNode('${nid}','${itemId}')" title="${esc(t('notesDeleteTip'))}" aria-label="${esc(t('notesDeleteTip'))}">${NOTES_TREE_ICON.trash}</button>
               </span>
             </div>`;
         }).join('');
       }
 
+      function renderNotesFolderCrumbHtml(noteId, folderNode, trail = []) {
+        const nid = esc(noteId);
+        const fid = esc(folderNode.id);
+        const parentCrumb = Array.isArray(trail) && trail.length > 0 ? trail[trail.length - 1] : null;
+        const backTarget = parentCrumb ? `'${esc(parentCrumb.id)}'` : 'null';
+        const trailHtml = (Array.isArray(trail) ? trail : []).map(f => {
+          const ancId = esc(f.id);
+          return `<span class="note-crumb-sep">›</span><button type="button" class="note-crumb-item"
+            onclick="navigateNotesCrumb('${nid}', '${ancId}')"
+            ondragover="onNotesCrumbDragOver(event, '${nid}', '${ancId}')"
+            ondragleave="onNotesCrumbDragLeave(event)"
+            ondrop="onNotesCrumbDrop(event, '${nid}', '${ancId}')">${esc(f.name)}</button>`;
+        }).join('');
+        return `
+          <nav class="note-breadcrumb-bar" aria-label="Folder path">
+            <button type="button" class="note-crumb-back" onclick="navigateNotesCrumb('${nid}', ${backTarget})" title="${esc(t('notesBackToTree'))}" aria-label="Back">←</button>
+            <button type="button" class="note-crumb-item"
+              onclick="navigateNotesCrumb('${nid}', null)"
+              ondragover="onNotesCrumbDragOver(event, '${nid}', null)"
+              ondragleave="onNotesCrumbDragLeave(event)"
+              ondrop="onNotesCrumbDrop(event, '${nid}', null)">${esc(t('notesBackToTree'))}</button>
+            ${trailHtml}
+            <span class="note-crumb-sep">›</span>
+            <span class="note-crumb-current" contenteditable="true" role="textbox" spellcheck="false"
+              oninput="onNotesCrumbTitleInput('${nid}','${fid}', this)"
+              onblur="onNotesCrumbTitleBlur('${nid}','${fid}', this)"
+              onpaste="onNotesCrumbTitlePaste(event)"
+              onkeydown="onNotesCrumbTitleKeydown(event, '${nid}','${fid}', this, false)">${esc(folderNode.name || t('notesDefaultFolderName'))}</span>
+          </nav>`;
+      }
+
       function renderNotesTreePanelHtml(note) {
         const nid = esc(note.id);
         const tree = Array.isArray(note.notesTree) ? note.notesTree : [];
+        let currentFolderFound = null;
+        if (activeNotesFolderId) {
+          const found = findNotesTreeNodeWithPath(tree, activeNotesFolderId);
+          if (found && found.node && found.node.type === 'folder') {
+            currentFolderFound = found;
+          } else {
+            activeNotesFolderId = null;
+          }
+        }
+        const currentFolder = currentFolderFound ? currentFolderFound.node : null;
+        const listItems = currentFolder ? (Array.isArray(currentFolder.children) ? currentFolder.children : []) : tree;
+        const parentArg = currentFolder ? `'${esc(currentFolder.id)}'` : 'null';
+
         return `
           <div class="notes-tree-panel">
+            ${currentFolder ? renderNotesFolderCrumbHtml(note.id, currentFolder, currentFolderFound.trail) : ''}
             <div class="notes-tree-toolbar">
               <div class="notes-tree-toolbar-actions">
-                <button type="button" class="notes-tree-btn" onclick="createNotesTreeNode('${nid}', 'folder', null)">
-                  ${NOTES_TREE_ICON.folder}<span>+ ${esc(t('notesNewFolderBtn'))}</span>
+                <button type="button" class="notes-tree-btn" onclick="createNotesTreeNode('${nid}', 'folder', ${parentArg})">
+                  ${NOTES_TREE_ICON.folderSm}<span>+ ${esc(t('notesNewFolderBtn'))}</span>
                 </button>
-                <button type="button" class="notes-tree-btn is-primary" onclick="createNotesTreeNode('${nid}', 'doc', null)">
-                  ${NOTES_TREE_ICON.doc}<span>+ ${esc(t('notesNewDocBtn'))}</span>
+                <button type="button" class="notes-tree-btn is-primary" onclick="createNotesTreeNode('${nid}', 'doc', ${parentArg})">
+                  ${NOTES_TREE_ICON.docSm}<span>+ ${esc(t('notesNewDocBtn'))}</span>
                 </button>
               </div>
             </div>
-            ${tree.length > 0
-              ? `<div class="notes-tree-list" role="tree">${renderNotesTreeRowsHtml(note.id, tree, 0)}</div>`
+            ${listItems.length > 0
+              ? `<div class="notes-tree-list" role="tree">${renderNotesTreeRowsHtml(note.id, listItems, 0)}</div>`
               : `<div class="notes-tree-empty">
                    <div class="notes-tree-empty-title">${esc(t('notesEmptyTitle'))}</div>
                    <div class="notes-tree-empty-sub">${esc(t('notesEmptySub'))}</div>
                    <div class="row gap8" style="justify-content:center; flex-wrap:wrap;">
-                     <button type="button" class="notes-tree-btn" onclick="createNotesTreeNode('${nid}', 'folder', null)">${NOTES_TREE_ICON.folder}<span>+ ${esc(t('notesNewFolderBtn'))}</span></button>
-                     <button type="button" class="notes-tree-btn is-primary" onclick="createNotesTreeNode('${nid}', 'doc', null)">${NOTES_TREE_ICON.doc}<span>+ ${esc(t('notesNewDocBtn'))}</span></button>
+                     <button type="button" class="notes-tree-btn" onclick="createNotesTreeNode('${nid}', 'folder', ${parentArg})">${NOTES_TREE_ICON.folderSm}<span>+ ${esc(t('notesNewFolderBtn'))}</span></button>
+                     <button type="button" class="notes-tree-btn is-primary" onclick="createNotesTreeNode('${nid}', 'doc', ${parentArg})">${NOTES_TREE_ICON.docSm}<span>+ ${esc(t('notesNewDocBtn'))}</span></button>
                    </div>
                  </div>`}
           </div>`;
@@ -27932,24 +28805,24 @@
       function renderNotesDocCrumbHtml(noteId, subDoc, trail = []) {
         const nid = esc(noteId);
         const did = esc(subDoc.id);
-        const trailHtml = (Array.isArray(trail) ? trail : []).map(f =>
-          `<span class="notes-doc-crumb-sep">/</span><span class="notes-doc-crumb-folder">${esc(f.name)}</span>`
-        ).join('');
+        const parentFolder = Array.isArray(trail) && trail.length > 0 ? trail[trail.length - 1] : null;
+        const backTarget = parentFolder ? `'${esc(parentFolder.id)}'` : 'null';
+        const trailHtml = (Array.isArray(trail) ? trail : []).map(f => {
+          const fid = esc(f.id);
+          return `<span class="note-crumb-sep">›</span><button type="button" class="note-crumb-item" onclick="navigateNotesCrumb('${nid}', '${fid}')">${esc(f.name)}</button>`;
+        }).join('');
         return `
-          <div class="notes-doc-crumb-bar">
-            <button type="button" class="notes-doc-back-btn" onclick="closeNotesSubDocument('${nid}')">
-              <span>←</span><span>${esc(t('notesBackToTree'))}</span>
-            </button>
+          <nav class="note-breadcrumb-bar" aria-label="Document path">
+            <button type="button" class="note-crumb-back" onclick="navigateNotesCrumb('${nid}', ${backTarget})" title="${esc(t('notesBackToTree'))}" aria-label="Back">←</button>
+            <button type="button" class="note-crumb-item" onclick="navigateNotesCrumb('${nid}', null)">${esc(t('notesBackToTree'))}</button>
             ${trailHtml}
-            <span class="notes-doc-crumb-sep">/</span>
-            <input type="text" id="notesSubDocTitleInput" class="notes-doc-title-input"
-              value="${esc(subDoc.name || '')}"
-              placeholder="${esc(t('notesDocTitlePh'))}"
-              autocomplete="off" spellcheck="false"
-              oninput="onNotesSubDocTitleInput('${nid}','${did}', this.value)"
-              onblur="flushDocFieldSave()"
-              onkeydown="if(event.key==='Enter'){event.preventDefault(); const firstRow=$('lightboxStepsBox')?.querySelector('.wf-node-input'); if(firstRow){firstRow.focus(); wfSetCaretCharOffset(firstRow,0);}}">
-          </div>`;
+            <span class="note-crumb-sep">›</span>
+            <span id="notesSubDocTitleInput" class="note-crumb-current" contenteditable="true" role="textbox" spellcheck="false"
+              oninput="onNotesCrumbTitleInput('${nid}','${did}', this)"
+              onblur="onNotesCrumbTitleBlur('${nid}','${did}', this)"
+              onpaste="onNotesCrumbTitlePaste(event)"
+              onkeydown="onNotesCrumbTitleKeydown(event, '${nid}','${did}', this, true)">${esc(subDoc.name || 'Documents')}</span>
+          </nav>`;
       }
 
       function renderDocSubViewHost(noteId, focusTarget = null) {
@@ -27992,35 +28865,38 @@
         if (!note) return null;
         if (!Array.isArray(note.notesTree)) note.notesTree = [];
         const isFolder = type === 'folder';
-        const newNode = isFolder
-          ? { id: uid('fld'), type: 'folder', name: t('notesDefaultFolderName'), collapsed: false, children: [] }
-          : { id: uid('doc'), type: 'doc', name: t('notesDefaultDocName'), steps: [] };
+        const effectiveParentId = parentFolderId !== undefined && parentFolderId !== null
+          ? parentFolderId
+          : activeNotesFolderId;
 
-        if (parentFolderId) {
-          const found = findNotesTreeNodeWithPath(note.notesTree, parentFolderId);
+        let targetArray = note.notesTree;
+        let targetFolderNode = null;
+        if (effectiveParentId) {
+          const found = findNotesTreeNodeWithPath(note.notesTree, effectiveParentId);
           if (found && found.node && found.node.type === 'folder') {
             if (!Array.isArray(found.node.children)) found.node.children = [];
-            found.node.collapsed = false;
-            found.node.children.push(newNode);
-          } else {
-            note.notesTree.push(newNode);
+            targetFolderNode = found.node;
+            targetArray = found.node.children;
           }
-        } else {
-          note.notesTree.push(newNode);
         }
+
+        const newNode = isFolder
+          ? { id: uid('fld'), type: 'folder', name: t('notesDefaultFolderName'), collapsed: false, children: [] }
+          : { id: uid('doc'), type: 'doc', name: getUniqueDefaultDocName(targetArray, 'Documents'), steps: [] };
+
+        if (targetFolderNode && parentFolderId && parentFolderId !== activeNotesFolderId) {
+          targetFolderNode.collapsed = false;
+        }
+        targetArray.push(newNode);
 
         note.updatedAt = new Date().toISOString();
         commitLocalChange({ noteId, skipRender: true });
         updateCardSubTabsDom(noteId);
 
-        if (isFolder) {
-          editingNotesTreeNodeId = newNode.id;
-          activeCardDocTab = 'notes';
-          activeSubDocId = null;
-          renderDocSubViewHost(noteId);
-        } else {
-          openNotesSubDocument(noteId, newNode.id, { focusTitle: true });
-        }
+        activeCardDocTab = 'notes';
+        activeSubDocId = null;
+        editingNotesTreeNodeId = isFolder ? newNode.id : null;
+        renderDocSubViewHost(noteId);
         return newNode;
       }
 
@@ -28046,6 +28922,9 @@
         wfClearMultiSelection(noteId);
         editingNotesTreeNodeId = null;
         activeCardDocTab = 'notes';
+        activeNotesFolderId = Array.isArray(found.trail) && found.trail.length > 0
+          ? found.trail[found.trail.length - 1].id
+          : null;
         activeSubDocId = docId;
         wfActiveStepId = null;
         wfSavedRange = null;
@@ -28054,8 +28933,19 @@
         renderDocSubViewHost(noteId);
         if (opts.focusTitle) {
           requestAnimationFrame(() => {
-            const inp = $('notesSubDocTitleInput');
-            if (inp) { inp.focus(); inp.select(); }
+            const el = $('notesSubDocTitleInput');
+            if (el) {
+              el.focus();
+              if (typeof el.select === 'function') {
+                el.select();
+              } else {
+                const range = document.createRange();
+                range.selectNodeContents(el);
+                const sel = window.getSelection();
+                sel?.removeAllRanges();
+                sel?.addRange(range);
+              }
+            }
           });
         }
       }
@@ -28099,7 +28989,7 @@
         if (!note) return;
         const found = findNotesTreeNodeWithPath(note.notesTree || [], nodeId);
         if (found && found.node) {
-          const fallback = found.node.type === 'folder' ? t('notesDefaultFolderName') : t('notesDefaultDocName');
+          const fallback = found.node.type === 'folder' ? t('notesDefaultFolderName') : 'Documents';
           found.node.name = String(rawName || '').trim() || fallback;
           note.updatedAt = new Date().toISOString();
           commitLocalChange({ noteId, skipRender: true });
@@ -28112,8 +29002,8 @@
         if (!note) return;
         const found = findNotesTreeNodeWithPath(note.notesTree || [], nodeId);
         if (!found || !found.node) return;
-        const confirmed = typeof showConfirm === 'function'
-          ? await showConfirm(t('notesDeleteTip'), t('notesDeleteConfirm')(found.node.name))
+        const confirmed = typeof askConfirm === 'function'
+          ? await askConfirm(t('notesDeleteTip'), t('notesDeleteConfirm')(found.node.name), t('del'))
           : true;
         if (!confirmed) return;
 
@@ -28126,6 +29016,9 @@
         if (activeSubDocId === nodeId || (found.node.type === 'folder' && activeSubDocId && !findNotesTreeNodeWithPath(note.notesTree, activeSubDocId))) {
           activeSubDocId = null;
         }
+        if (activeNotesFolderId === nodeId || (found.node.type === 'folder' && activeNotesFolderId && !findNotesTreeNodeWithPath(note.notesTree, activeNotesFolderId))) {
+          activeNotesFolderId = null;
+        }
         note.updatedAt = new Date().toISOString();
         commitLocalChange({ noteId, skipRender: true });
         updateCardSubTabsDom(noteId);
@@ -28137,9 +29030,7 @@
         if (!note) return;
         const found = findNotesTreeNodeWithPath(note.notesTree || [], docId);
         if (!found || !found.node) return;
-        found.node.name = String(value || '').trim() || t('notesDefaultDocName');
-        const lbl = $('wfHeaderScopeLabel');
-        if (lbl) lbl.textContent = found.node.name;
+        found.node.name = String(value || '').trim() || 'Documents';
         note.updatedAt = new Date().toISOString();
         scheduleDocFieldSave(noteId);
       }
@@ -28190,20 +29081,28 @@
             </header>
 
             <article class="doc-canvas doc-page-canvas">
-              <div id="docCourseHero" class="doc-course-hero">
-                ${renderDocCourseHeroHtml(note)}
-              </div>
+              <div class="doc-header-bar">
+                <div class="doc-header-main">
+                  <div id="docCourseHero" class="doc-course-hero">
+                    ${renderDocCourseHeroHtml(note)}
+                  </div>
 
-              <textarea id="docTitleInput" class="doc-title-input" rows="1"
-                placeholder="${esc(t('docTitlePh'))}"
-                autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false"
-                data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other"
-                oninput="onDocTitleInput('${nid}', this)"
-                onblur="flushDocFieldSave()"
-                onkeydown="onDocTitleKeydown(event, '${nid}')">${esc(note.title || '')}</textarea>
+                  <textarea id="docTitleInput" class="doc-title-input" rows="1"
+                    placeholder="${esc(t('docTitlePh'))}"
+                    autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false"
+                    data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other"
+                    oninput="onDocTitleInput('${nid}', this)"
+                    onblur="flushDocFieldSave()"
+                    onkeydown="onDocTitleKeydown(event, '${nid}')">${esc(note.title || '')}</textarea>
 
-              <div id="docAttrRow" class="doc-attr-row">
-                ${renderDocAttrRowHtml(note)}
+                  <div id="docAttrRow" class="doc-attr-row">
+                    ${renderDocAttrRowHtml(note)}
+                  </div>
+                </div>
+
+                <div id="docSubTabsWrap" class="doc-subtabs-wrap">
+                  ${renderCardSubTabsHtml(note)}
+                </div>
               </div>
 
               <div id="docPreviewMeta" style="${docMetaEditorOpen ? 'display:none;' : ''}">
@@ -28214,9 +29113,7 @@
                 ${renderDocMetaPanelHtml(note)}
               </section>
 
-              <div id="docSubTabsWrap" class="doc-subtabs-wrap">
-                ${renderCardSubTabsHtml(note)}
-              </div>
+              <div class="doc-header-divider"></div>
 
               <div id="docSubViewHost" class="doc-subview-host"></div>
             </article>
@@ -32981,10 +33878,15 @@
           return;
         }
 
-        // 2.5 若目前正在檢視全頁筆記文件：若在 Notes 子文件內先退回 Notes 樹狀清單，否則返回來源頁
+        // 2.5 若目前正在檢視全頁筆記文件：若在 Notes 子文件內先退回資料夾，若在資料夾內先退回上一層，否則返回來源頁
         if (activeNoteDocId) {
           if (activeCardDocTab === 'notes' && activeSubDocId) {
             closeNotesSubDocument(activeNoteDocId);
+            try { history.pushState({ mindnoteGuard: true }, '', location.href); } catch (e) {}
+            return;
+          }
+          if (activeCardDocTab === 'notes' && activeNotesFolderId) {
+            navigateNotesFolderUp(activeNoteDocId);
             try { history.pushState({ mindnoteGuard: true }, '', location.href); } catch (e) {}
             return;
           }
