@@ -2129,26 +2129,27 @@
         flex-direction: column;
         gap: 4px;
       }
-      /* Unified Sticky Outliner Header Bar: Left = ACTION STEPS + mini ring count, Right = Soft Floating Toolbar */
+      /* Unified Sticky Outliner Header Bar: Centered Soft Floating Toolbar on Desktop */
       .wf-outline-head-bar {
         position: sticky;
         top: 54px;
         z-index: 25;
         display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        padding: 6px 0 8px;
-        margin-bottom: 2px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        padding: 6px 0 10px;
+        margin-bottom: 4px;
         background: rgba(255, 255, 255, 0.94);
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
         border-bottom: none;
       }
       .wf-outline-head-bar.is-subdoc-bar {
-        padding-top: 2px;
+        top: 0;
+        padding-top: 4px;
       }
-      .wf-outline-head-bar.is-subdoc-bar .wf-outline-head:empty {
+      .wf-outline-head-bar .wf-outline-head:empty {
         display: none;
       }
       .wf-outline-head {
@@ -2208,20 +2209,22 @@
         display: inline-flex;
       }
 
-      /* Soft Dock Floating Formatting Toolbar */
+      /* Soft Dock Floating Formatting Toolbar (Centered on Desktop) */
       .doc-toolbar-sticky-wrap {
-        display: inline-flex;
+        display: flex;
         align-items: center;
-        justify-content: flex-end;
-        margin-left: auto;
+        justify-content: center;
+        width: 100%;
+        margin-left: 0;
         flex-shrink: 0;
       }
       .doc-format-toolbar {
         display: inline-flex;
         align-items: center;
-        justify-content: flex-end;
+        justify-content: center;
         gap: 6px;
         flex-shrink: 0;
+        max-width: 100%;
         height: 46px;
         min-height: 46px;
         background: #F1F5F9;
@@ -3473,7 +3476,107 @@
       .doc-page-root.is-note-done .doc-title-input {
         color: #64748B;
       }
-      /* Layer 3: Auxiliary Metadata Row (Work Tag + Clock Due Badge + Tags) */
+      /* Top-Right Card Header Meta (WorkTag + Redesigned Date/Time & Countdown Chip) */
+      .card-header-meta-right {
+        display: inline-flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-left: auto;
+        align-self: flex-start;
+        flex-shrink: 0;
+        padding-top: 2px;
+      }
+      .card-header-meta-right:empty {
+        display: none;
+      }
+      .card-type-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        height: 32px;
+        padding: 0 12px;
+        border-radius: 999px;
+        border: 1px solid #E2E8F0;
+        background: #F1F5F9;
+        color: #475569;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+      }
+      .card-type-chip:hover {
+        background: #E2E8F0;
+        border-color: #CBD5E1;
+        color: #0F172A;
+      }
+      .card-due-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 32px;
+        padding: 0 8px 0 12px;
+        border-radius: 999px;
+        border: 1px solid #E2E8F0;
+        background: #F8FAFC;
+        color: #334155;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color .15s ease, border-color .15s ease, filter .15s ease;
+      }
+      .card-due-chip:hover {
+        background: #F1F5F9;
+        border-color: #CBD5E1;
+      }
+      .card-due-chip > svg {
+        color: #64748B;
+        flex-shrink: 0;
+      }
+      .card-due-countdown {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: #EEF2FF;
+        color: #4338CA;
+        font-size: 11.5px;
+        font-weight: 700;
+        line-height: 1.2;
+      }
+      .card-due-chip.is-urgent {
+        background: #FFF5F5;
+        border-color: #FECACA;
+        color: #B91C1C;
+      }
+      .card-due-chip.is-urgent:hover {
+        background: #FEF2F2;
+        border-color: #FCA5A5;
+      }
+      .card-due-chip.is-urgent > svg {
+        color: #DC2626;
+      }
+      .card-due-chip.is-urgent .card-due-countdown {
+        background: #FEE2E2;
+        color: #DC2626;
+      }
+      @media (max-width: 640px) {
+        .card-header-meta-right {
+          margin-left: 0;
+          width: 100%;
+          justify-content: flex-start;
+        }
+      }
+
+      /* Layer 3: Auxiliary Metadata Row (#Tags) */
       .doc-attr-row {
         display: flex;
         align-items: center;
@@ -4556,7 +4659,30 @@
         cursor: pointer; white-space: nowrap; flex-shrink: 0;
         transition: background-color .15s ease, color .15s ease, border-color .15s ease;
       }
-      .doc-fmt-action-btn:hover { background: #F1F5F9; color: #0F172A; border-color: #E2E8F0; }
+      .doc-fmt-action-btn:hover { background: #FFFFFF; color: #0F172A; border-color: #E2E8F0; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.07); }
+      .doc-dictate-btn {
+        position: relative;
+      }
+      .doc-dictate-btn.recording {
+        background: #FEF2F2 !important;
+        color: #DC2626 !important;
+        border-color: #FECACA !important;
+        animation: voicePulse 1.4s ease-out infinite;
+      }
+      .doc-dictate-btn.transcribing {
+        background: #EFF6FF !important;
+        color: #2563EB !important;
+        border-color: #BFDBFE !important;
+        cursor: wait;
+      }
+      .doc-dictate-rec-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #EF4444;
+        flex-shrink: 0;
+        animation: voiceDotBlink 1s ease-in-out infinite;
+      }
 
       /* Fullscreen Media Lightbox Modal */
       #mediaLightboxModal {
@@ -6124,6 +6250,7 @@
         display: block;
       }
       .live-quick-voice-wrap {
+        position: relative;
         display: none;
         align-items: center;
         gap: 4px;
@@ -6132,29 +6259,171 @@
       .chat-drawer.is-live-active .live-quick-voice-wrap {
         display: inline-flex;
       }
-      .live-quick-voice-select {
-        appearance: none;
-        -webkit-appearance: none;
-        height: 28px;
-        padding: 0 22px 0 9px;
-        border-radius: 999px;
-        border: 1px solid rgba(59, 130, 246, 0.28);
-        background-color: rgba(59, 130, 246, 0.08);
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%232563EB' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-        background-repeat: no-repeat;
-        background-position: right 7px center;
-        color: #1D4ED8;
-        font-size: 12px;
-        font-weight: 600;
+      .live-voice-trigger-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 1px solid rgba(59, 130, 246, 0.24);
+        background: rgba(59, 130, 246, 0.08);
+        color: #2563EB;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
         cursor: pointer;
-        max-width: 106px;
-        text-overflow: ellipsis;
-        outline: none;
-        transition: background-color .18s ease, border-color .18s ease;
+        flex-shrink: 0;
+        transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.14s ease;
       }
-      .live-quick-voice-select:hover {
-        background-color: rgba(59, 130, 246, 0.14);
-        border-color: rgba(59, 130, 246, 0.45);
+      .live-voice-trigger-btn:hover,
+      .live-voice-popover-wrap.is-open .live-voice-trigger-btn {
+        background: rgba(59, 130, 246, 0.16);
+        border-color: rgba(37, 99, 235, 0.44);
+        color: #1D4ED8;
+      }
+      .live-voice-trigger-btn:active {
+        transform: scale(0.94);
+      }
+      .live-voice-popover {
+        position: absolute;
+        top: calc(100% + 8px);
+        right: 0;
+        width: 274px;
+        max-width: calc(100vw - 28px);
+        padding: 14px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(226, 232, 240, 0.95);
+        box-shadow: 0 18px 42px rgba(15, 23, 42, 0.15), 0 2px 8px rgba(15, 23, 42, 0.05);
+        z-index: 120;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-6px) scale(0.97);
+        transition: opacity 0.16s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.16s ease;
+      }
+      .live-voice-popover-wrap.is-open .live-voice-popover {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0) scale(1);
+      }
+      .live-voice-pop-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        color: #64748B;
+        margin-bottom: 8px;
+      }
+      .live-voice-pop-badge {
+        font-size: 11px;
+        font-weight: 700;
+        color: #2563EB;
+        background: #EFF6FF;
+        padding: 2px 7px;
+        border-radius: 999px;
+        font-variant-numeric: tabular-nums;
+      }
+      .live-voice-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+        margin-bottom: 14px;
+      }
+      .live-voice-chip {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        width: 100%;
+        padding: 8px 10px;
+        border-radius: 11px;
+        border: 1px solid #E2E8F0;
+        background: #F8FAFC;
+        color: #1E293B;
+        font-family: inherit;
+        text-align: left;
+        cursor: pointer;
+        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+      }
+      .live-voice-chip:hover {
+        background: #F1F5F9;
+        border-color: #CBD5E1;
+      }
+      .live-voice-chip.is-active {
+        background: #EFF6FF;
+        border-color: #3B82F6;
+        color: #1D4ED8;
+        box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.12);
+      }
+      .live-voice-chip-info {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+      .live-voice-chip-name {
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1.25;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .live-voice-chip-sub {
+        font-size: 11px;
+        font-weight: 500;
+        color: #64748B;
+        line-height: 1.25;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .live-voice-chip.is-active .live-voice-chip-sub {
+        color: #3B82F6;
+      }
+      .live-voice-chip-check {
+        font-size: 12.5px;
+        font-weight: 800;
+        color: #2563EB;
+        flex-shrink: 0;
+        opacity: 0;
+      }
+      .live-voice-chip.is-active .live-voice-chip-check {
+        opacity: 1;
+      }
+      .live-pace-segment {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 3px;
+        padding: 3px;
+        border-radius: 11px;
+        background: #F1F5F9;
+      }
+      .live-pace-btn {
+        height: 30px;
+        padding: 0;
+        border: none;
+        border-radius: 8px;
+        background: transparent;
+        color: #64748B;
+        font-family: inherit;
+        font-size: 11.5px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        cursor: pointer;
+        transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+      }
+      .live-pace-btn:hover {
+        color: #0F172A;
+      }
+      .live-pace-btn.is-active {
+        background: #FFFFFF;
+        color: #2563EB;
+        font-weight: 700;
+        box-shadow: 0 1px 4px rgba(15, 23, 42, 0.10);
       }
       .tavily-fallback-box {
         margin-top: 14px;
@@ -7658,19 +7927,455 @@
         background: #F1F5F9; border-color: #CBD5E1; color: #0F172A;
       }
 
-      /* Course-Level Notes Canvas & Bidirectional Notes ↔ Syllabus Link UI */
+      /* Course-Level Independent Notes Canvas Shell + Maximize + Bento Split View + Focus Mode */
       .course-notes-canvas {
         width: 100%;
-        max-width: 880px;
+        max-width: 940px;
         margin: 0 auto;
         padding-bottom: 48px;
         box-sizing: border-box;
+        transition: max-width 0.22s ease;
+      }
+      .course-notes-canvas.is-wide-split {
+        max-width: 100%;
       }
       .course-notes-canvas .doc-outliner-host {
         min-height: 220px;
       }
       .course-notes-canvas .doc-blank-clickzone {
         min-height: 120px;
+      }
+      .notes-canvas-shell {
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+        padding: 18px 24px 32px;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        min-height: 500px;
+        position: relative;
+        transition: box-shadow 0.2s ease, border-color 0.2s ease;
+      }
+      .notes-canvas-shell.is-maximized {
+        position: fixed;
+        inset: 12px;
+        z-index: 950;
+        min-height: calc(100vh - 24px);
+        max-height: calc(100vh - 24px);
+        margin: 0;
+        padding: 16px 24px 20px;
+        border-radius: 16px;
+        box-shadow: 0 22px 60px rgba(15, 23, 42, 0.18);
+        overflow: hidden;
+      }
+      .notes-canvas-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding-bottom: 14px;
+        margin-bottom: 16px;
+        border-bottom: 1px solid #F1F5F9;
+        flex-shrink: 0;
+      }
+      .notes-canvas-topbar .note-breadcrumb-bar {
+        flex: 1 1 auto;
+        min-width: 0;
+        padding: 0;
+        margin: 0;
+        border-bottom: none;
+        min-height: 34px;
+      }
+      .notes-canvas-root-crumb {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 16.5px;
+        font-weight: 700;
+        color: #0F172A;
+        padding: 4px 6px;
+      }
+      .notes-canvas-controls {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-left: auto;
+        flex-shrink: 0;
+      }
+      .notes-canvas-icon-btn {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        border: 1px solid #E2E8F0;
+        background: #F8FAFC;
+        color: #475569;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+      }
+      .notes-canvas-icon-btn:hover {
+        background: #F1F5F9;
+        border-color: #CBD5E1;
+        color: #0F172A;
+      }
+      .notes-canvas-icon-btn:active {
+        transform: scale(0.95);
+      }
+      .notes-canvas-icon-btn.is-active {
+        background: #EFF6FF;
+        border-color: #93C5FD;
+        color: #2563EB;
+      }
+      .split-btn-wrap {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+      }
+      .split-hover-popover {
+        position: absolute;
+        top: calc(100% + 6px);
+        right: 0;
+        min-width: 158px;
+        padding: 6px;
+        border-radius: 13px;
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid #E2E8F0;
+        box-shadow: 0 14px 36px rgba(15, 23, 42, 0.13), 0 2px 6px rgba(15, 23, 42, 0.05);
+        z-index: 60;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-4px);
+        transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
+      }
+      .split-hover-popover::before {
+        content: "";
+        position: absolute;
+        top: -8px;
+        left: 0;
+        right: 0;
+        height: 8px;
+      }
+      .split-btn-wrap:hover .split-hover-popover,
+      .split-btn-wrap:focus-within .split-hover-popover,
+      .split-btn-wrap.is-open .split-hover-popover {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+      .split-pop-item {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        width: 100%;
+        padding: 8px 10px;
+        border: none;
+        border-radius: 9px;
+        background: transparent;
+        color: #334155;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        text-align: left;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background-color 0.13s ease, color 0.13s ease;
+      }
+      .split-pop-item:hover {
+        background: #F1F5F9;
+        color: #0F172A;
+      }
+      .split-pop-item.is-active {
+        background: #EFF6FF;
+        color: #2563EB;
+      }
+      .split-pop-item.is-danger:hover {
+        background: #FEF2F2;
+        color: #DC2626;
+      }
+      .split-pop-sep {
+        height: 1px;
+        background: #F1F5F9;
+        margin: 3px 6px;
+      }
+
+      /* Split View Panes */
+      .notes-split-body {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        min-height: 0;
+      }
+      .notes-canvas-shell.is-maximized .notes-split-body:not(.is-split) {
+        overflow-y: auto;
+        padding-right: 4px;
+      }
+      .notes-split-body.is-split {
+        gap: 16px;
+      }
+      .notes-split-body.is-split.split-horizontal {
+        flex-direction: row;
+        align-items: stretch;
+      }
+      .notes-split-body.is-split.split-vertical {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .notes-split-body.is-split.split-horizontal.is-swapped {
+        flex-direction: row-reverse;
+      }
+      .notes-split-body.is-split.split-vertical.is-swapped {
+        flex-direction: column-reverse;
+      }
+      .notes-split-pane {
+        flex: 1 1 0;
+        min-width: 0;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      .notes-split-body.is-split .notes-split-pane {
+        border: 1px solid #E2E8F0;
+        border-radius: 13px;
+        padding: 14px 16px;
+        background: #FFFFFF;
+        overflow-y: auto;
+        max-height: calc(100vh - 165px);
+      }
+      .notes-split-body.is-split.split-vertical .notes-split-pane {
+        max-height: calc(50vh - 76px);
+        min-height: 240px;
+      }
+      .notes-canvas-shell.is-maximized .notes-split-body.is-split .notes-split-pane {
+        max-height: none;
+        height: 100%;
+      }
+      .notes-split-body.is-split .notes-split-pane.is-secondary {
+        background: #FAFCFF;
+      }
+      .notes-split-pane-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        padding-bottom: 10px;
+        margin-bottom: 12px;
+        border-bottom: 1px solid #E2E8F0;
+        flex-shrink: 0;
+      }
+      .notes-split-pane-tabs {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+        min-width: 0;
+        flex: 1 1 auto;
+      }
+      .notes-split-pill-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        height: 30px;
+        padding: 0 11px;
+        border-radius: 999px;
+        border: 1px solid #E2E8F0;
+        background: #FFFFFF;
+        color: #475569;
+        font-family: inherit;
+        font-size: 12.5px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+      }
+      .notes-split-pill-btn:hover {
+        background: #F1F5F9;
+        color: #0F172A;
+      }
+      .notes-split-pill-btn.is-active {
+        background: #EFF6FF;
+        border-color: #93C5FD;
+        color: #1D4ED8;
+      }
+      .notes-split-doc-select {
+        height: 30px;
+        max-width: 210px;
+        padding: 0 10px;
+        border-radius: 999px;
+        border: 1px solid #E2E8F0;
+        background: #FFFFFF;
+        color: #334155;
+        font-family: inherit;
+        font-size: 12.5px;
+        font-weight: 600;
+        cursor: pointer;
+        outline: none;
+      }
+      .notes-split-doc-select.is-active {
+        background: #EFF6FF;
+        border-color: #93C5FD;
+        color: #1D4ED8;
+      }
+      .notes-split-pane-acts {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        flex-shrink: 0;
+      }
+      .notes-split-mini-btn {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        border: 1px solid transparent;
+        background: transparent;
+        color: #64748B;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 13px;
+        transition: background-color 0.14s ease, color 0.14s ease;
+      }
+      .notes-split-mini-btn:hover {
+        background: #E2E8F0;
+        color: #0F172A;
+      }
+      .split-doc-view {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .split-doc-title-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+      .split-doc-title {
+        font-size: 17px;
+        font-weight: 700;
+        color: #0F172A;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .split-doc-line {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 4px 6px 4px calc(6px + var(--split-indent, 0) * 22px);
+        border-radius: 8px;
+        line-height: 1.6;
+        font-size: 15px;
+        color: #1E293B;
+      }
+      .split-doc-line:hover {
+        background: rgba(15, 23, 42, 0.03);
+      }
+      .split-doc-marker {
+        width: 18px;
+        height: 24px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        color: #64748B;
+        font-weight: 700;
+      }
+      .split-doc-check {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        border: 1.75px solid #94A3B8;
+        background: #FFFFFF;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        padding: 0;
+        margin-top: 4px;
+        flex-shrink: 0;
+        color: #FFFFFF;
+        font-size: 10px;
+        transition: background-color 0.14s ease, border-color 0.14s ease;
+      }
+      .split-doc-check.is-done {
+        background: #2563EB;
+        border-color: #2563EB;
+      }
+      .split-doc-text {
+        flex: 1 1 auto;
+        min-width: 0;
+        outline: none;
+        word-break: break-word;
+      }
+      .split-doc-text.is-done {
+        text-decoration: line-through;
+        color: #94A3B8;
+      }
+      .split-doc-img-wrap {
+        margin: 6px 0 6px calc(24px + var(--split-indent, 0) * 22px);
+      }
+      .split-doc-img-wrap img {
+        max-width: 100%;
+        height: auto;
+        object-fit: contain;
+        border-radius: 10px;
+        border: 1px solid #E2E8F0;
+        cursor: zoom-in;
+      }
+
+      /* Focus Mode: Hide Top Quick Capture, Academic Header & Course Pills to Elevate Notes Canvas */
+      body.notes-focus-mode #promptBar,
+      body.notes-focus-mode .academic-page-header,
+      body.notes-focus-mode .course-pills-row,
+      body.notes-focus-mode #main-container::before,
+      body.notes-focus-mode #main-container::after {
+        display: none !important;
+      }
+      body.notes-focus-mode #main-container {
+        padding-top: 14px !important;
+        padding-bottom: 24px !important;
+      }
+      body.notes-focus-mode .course-subnav-bar {
+        margin-top: 0;
+        margin-bottom: 12px;
+      }
+      body.notes-focus-mode .course-notes-canvas {
+        max-width: 100% !important;
+        padding-bottom: 12px;
+      }
+      @media (max-width: 768px) {
+        .notes-canvas-shell {
+          padding: 14px 14px 24px;
+          border-radius: 14px;
+        }
+        .notes-canvas-shell.is-maximized {
+          inset: 6px;
+          min-height: calc(100vh - 12px);
+          max-height: calc(100vh - 12px);
+          padding: 12px 12px 16px;
+        }
+        .notes-split-body.is-split.split-horizontal {
+          flex-direction: column;
+        }
+        .notes-split-body.is-split.split-horizontal.is-swapped {
+          flex-direction: column-reverse;
+        }
       }
       .note-crumb-link-zone {
         display: inline-flex;
@@ -10185,18 +10890,16 @@
           <span id="chatModelBadge" class="chat-model-label"></span>
         </div>
         <div class="chat-head-actions">
-          <div class="live-quick-voice-wrap">
-            <select id="liveQuickModelSelect" class="live-quick-voice-select live-quick-model-select" onchange="onLiveQuickModelSelectChange(this.value)" title="切換 Live 模型" aria-label="Switch Live Model">
-              <option value="gemini-live-1">gemini-live-1</option>
-              <option value="gemini-4-live">gemini-4-live</option>
-            </select>
-            <select id="liveQuickVoiceSelect" class="live-quick-voice-select" onchange="switchLiveVoiceHot(this.value)" title="即時切換語音音色" aria-label="Switch Live Voice">
-              <option value="Aoede">Aoede</option>
-              <option value="Puck">Puck</option>
-              <option value="Charon">Charon</option>
-              <option value="Kore">Kore</option>
-              <option value="Fenrir">Fenrir</option>
-            </select>
+          <div class="live-quick-voice-wrap live-voice-popover-wrap" id="liveVoicePopoverWrap">
+            <button type="button" id="liveVoicePopoverBtn" class="live-voice-trigger-btn" onclick="toggleLiveVoicePopover(event)" title="Zephyr · 1.00x" aria-label="Voice & Speaking Pace" aria-expanded="false" aria-haspopup="dialog">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="9.5" cy="7.5" r="3.5"/>
+                <path d="M3.5 19.5c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/>
+                <path d="M16.5 8.5a4 4 0 0 1 0 5"/>
+                <path d="M19.2 6a7.5 7.5 0 0 1 0 10"/>
+              </svg>
+            </button>
+            <div id="liveVoicePopover" class="live-voice-popover" role="dialog" aria-label="Voice and pace settings" onclick="event.stopPropagation()"></div>
           </div>
           <button type="button" id="chatClearBtn" class="chat-clear-icon-btn" onclick="clearChatHistory()" title="清空對話" aria-label="清空對話">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -10755,6 +11458,28 @@
           syllabusCreateWeekNoteBtn: '建立本週新筆記並綁定',
           syllabusNoDocsYet: '此課程尚無筆記，可點下方直接建立',
           notesCourseEmptySub: '建立資料夾與筆記文件，並可隨時雙向綁定課綱週次',
+          notesSplitBtnTip: '拆分視圖',
+          notesSplitHorizontal: '左右拆分',
+          notesSplitVertical: '上下拆分',
+          notesSplitSwap: '對換視窗',
+          notesSplitToggleDir: '切換方向',
+          notesSplitRestore: '恢復單視窗',
+          notesMaximizeTip: '放大畫布',
+          notesMinimizeTip: '縮小還原',
+          notesSplitSelectDoc: '切換筆記文件…',
+          notesSplitOpenMain: '在主視窗編輯',
+          notesSplitEmptyDoc: '這份筆記目前是空白的',
+          docDictateBtn: '語音轉文字',
+          docDictateTip: '語音轉文字（直接輸入至目前行）',
+          dueRemainDays: d => `剩 ${d} 天`,
+          dueRemainHours: h => `剩 ${h} 小時`,
+          dueTodayBadge: '今天到期',
+          dueOverDays: d => `已逾期 ${d} 天`,
+          dueOverHours: h => `已逾期 ${h} 小時`,
+          dueOverNow: '已逾期',
+          livePopVoiceTitle: '語音音色',
+          livePopPaceTitle: '說話語速',
+          livePaceSwitchedToast: p => `⚡ 已切換語速：${p}`,
           courseAddWork: '＋ 新增課業',
           courseEditBtn: '編輯科目',
           workTagAll: '全部',
@@ -11270,6 +11995,28 @@
           syllabusCreateWeekNoteBtn: '创建本周新笔记并绑定',
           syllabusNoDocsYet: '此课程暂无笔记，可点下方直接创建',
           notesCourseEmptySub: '创建文件夹与笔记文档，并可随时双向绑定课纲周次',
+          notesSplitBtnTip: '拆分视图',
+          notesSplitHorizontal: '左右拆分',
+          notesSplitVertical: '上下拆分',
+          notesSplitSwap: '对换窗口',
+          notesSplitToggleDir: '切换方向',
+          notesSplitRestore: '恢复单窗口',
+          notesMaximizeTip: '放大画布',
+          notesMinimizeTip: '缩小还原',
+          notesSplitSelectDoc: '切换笔记文档…',
+          notesSplitOpenMain: '在主窗口编辑',
+          notesSplitEmptyDoc: '这份笔记目前是空白的',
+          docDictateBtn: '语音转文字',
+          docDictateTip: '语音转文字（直接输入至当前行）',
+          dueRemainDays: d => `剩 ${d} 天`,
+          dueRemainHours: h => `剩 ${h} 小时`,
+          dueTodayBadge: '今天到期',
+          dueOverDays: d => `已逾期 ${d} 天`,
+          dueOverHours: h => `已逾期 ${h} 小时`,
+          dueOverNow: '已逾期',
+          livePopVoiceTitle: '语音音色',
+          livePopPaceTitle: '说话语速',
+          livePaceSwitchedToast: p => `⚡ 已切换语速：${p}`,
           courseAddWork: '＋ 新增课业',
           courseEditBtn: '编辑科目',
           workTagAll: '全部',
@@ -11785,6 +12532,28 @@
           syllabusCreateWeekNoteBtn: 'Create & Link Week Note',
           syllabusNoDocsYet: 'No course notes yet — create one below',
           notesCourseEmptySub: 'Organize lecture notes into folders & link them to syllabus weeks',
+          notesSplitBtnTip: 'Split View',
+          notesSplitHorizontal: 'Split Left / Right',
+          notesSplitVertical: 'Split Top / Bottom',
+          notesSplitSwap: 'Swap Panes',
+          notesSplitToggleDir: 'Switch Orientation',
+          notesSplitRestore: 'Restore Single View',
+          notesMaximizeTip: 'Maximize Canvas',
+          notesMinimizeTip: 'Restore Size',
+          notesSplitSelectDoc: 'Switch Note…',
+          notesSplitOpenMain: 'Open in Main Pane',
+          notesSplitEmptyDoc: 'This note is currently empty',
+          docDictateBtn: 'Dictate',
+          docDictateTip: 'Dictate directly into the current line',
+          dueRemainDays: d => `${d}d left`,
+          dueRemainHours: h => `${h}h left`,
+          dueTodayBadge: 'Due today',
+          dueOverDays: d => `${d}d overdue`,
+          dueOverHours: h => `${h}h overdue`,
+          dueOverNow: 'Overdue',
+          livePopVoiceTitle: 'Voice',
+          livePopPaceTitle: 'Speaking Pace',
+          livePaceSwitchedToast: p => `⚡ Speaking pace: ${p}`,
           courseAddWork: '+ Add Coursework',
           courseEditBtn: 'Edit Course',
           workTagAll: 'All',
@@ -14471,6 +15240,13 @@
           flushCourseNotesOutlinerIfActive();
         }
         if (typeof closeCourseLinkPopover === 'function') closeCourseLinkPopover();
+        if (typeof syncNotesFocusMode === 'function') {
+          if (tab !== 'academic') {
+            notesCanvasState.maximized = false;
+            notesCanvasState.splitMode = null;
+          }
+          syncNotesFocusMode();
+        }
         const prevTab = currentTab;
         if (prevTab === 'settings' && tab !== 'settings') {
           if (typeof stopVoicePreview === 'function') stopVoicePreview();
@@ -17030,6 +17806,40 @@
       }
 
       const VOICE_SPINNER_SVG = '<svg class="voice-mini-spinner" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9" opacity=".22"/><path d="M21 12a9 9 0 0 0-9-9"/></svg>';
+      const DOC_DICTATE_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5v3"/><path d="M6.5 7.5v9"/><path d="M10 10.5v3"/><rect x="14" y="4" width="4.5" height="8.5" rx="2.25"/><path d="M12.25 11.25a4 4 0 0 0 8 0"/><line x1="16.25" y1="15.25" x2="16.25" y2="19.5"/><line x1="14" y1="19.5" x2="18.5" y2="19.5"/></svg>';
+
+      function applyVoiceTextToOutlinerTarget(target, voiceSegment) {
+        if (!target || !target.ownerId || !target.stepId) return false;
+        const oCtx = typeof getOutlinerContext === 'function' ? getOutlinerContext(target.ownerId) : null;
+        if (!oCtx) return false;
+        const nextText = joinBaseAndVoiceText(target.baseText || '', voiceSegment || '');
+        const box = $('lightboxStepsBox');
+        let el = box ? box.querySelector(`.wf-node-input[data-step-id="${CSS.escape(target.stepId)}"]`) : null;
+        const stepCtx = typeof wfEnsureStep === 'function' ? wfEnsureStep(target.ownerId, target.stepId) : null;
+        if (stepCtx && stepCtx.step) {
+          if (stepCtx.created && el) {
+            el.dataset.stepId = stepCtx.step.id;
+            const row = el.closest('.wf-node-row');
+            if (row) row.dataset.stepRowId = stepCtx.step.id;
+            target.stepId = stepCtx.step.id;
+            wfActiveStepId = stepCtx.step.id;
+          }
+          if (el) {
+            el.textContent = nextText;
+            if (typeof wfSyncStepFromDom === 'function') wfSyncStepFromDom(stepCtx.step, el, { preserveDom: true });
+            if (document.activeElement === el && typeof wfSetCaretCharOffset === 'function') {
+              wfSetCaretCharOffset(el, 'end');
+            }
+          } else {
+            stepCtx.step.text = nextText;
+            stepCtx.step.html = esc(nextText);
+          }
+          if (stepCtx.note) stepCtx.note.updatedAt = new Date().toISOString();
+          if (typeof scheduleWfSave === 'function') scheduleWfSave(target.ownerId);
+          return true;
+        }
+        return false;
+      }
 
       function updateUnifiedVoiceUi(mode = 'idle') {
         isVoiceProcessing = (mode === 'recording' || mode === 'transcribing');
@@ -17037,11 +17847,23 @@
         const badge = $(voiceState.badgeId);
         const inp = $(voiceState.targetInputId);
         const isPrompt = voiceState.targetInputId === 'quickPromptInput';
+        const isDocDictate = voiceState.btnId === 'docDictateBtn';
         if (!btn) return;
 
         btn.classList.toggle('recording', mode === 'recording');
         btn.classList.toggle('transcribing', mode === 'transcribing');
         btn.disabled = mode === 'transcribing';
+
+        if (isDocDictate) {
+          if (mode === 'recording') {
+            btn.innerHTML = `<span class="doc-dictate-rec-dot" aria-hidden="true"></span><span class="doc-fmt-act-lbl">${esc(formatVoiceDuration(voiceState.seconds))}</span>`;
+          } else if (mode === 'transcribing') {
+            btn.innerHTML = `${VOICE_SPINNER_SVG}<span class="doc-fmt-act-lbl">${esc(t('voiceTranscribing'))}</span>`;
+          } else {
+            btn.innerHTML = `${DOC_DICTATE_SVG}<span class="doc-fmt-act-lbl">${esc(t('docDictateBtn'))}</span>`;
+          }
+          return;
+        }
 
         if (mode === 'recording') {
           btn.innerHTML = VOICE_STOP_SVG;
@@ -17094,8 +17916,9 @@
         return t('sttModeDescAuto');
       }
 
-      async function calibrateVoiceWithGemini(blob, mimeType, targetInputId, baseText) {
+      async function calibrateVoiceWithGemini(blob, mimeType, targetInputId, baseText, outlinerTarget = null) {
         if (!getStoredGeminiKey() || !blob || blob.size < 400) {
+          voiceState.outlinerTarget = null;
           updateUnifiedVoiceUi('idle');
           return;
         }
@@ -17136,11 +17959,16 @@
           if (res.ok) {
             const finalGeminiText = cleanTranscribedText(res.text);
             if (finalGeminiText) {
-              const inp = $(targetInputId);
-              if (inp) {
-                inp.value = joinBaseAndVoiceText(baseText, finalGeminiText);
-                autoResizeTextarea(inp, targetInputId === 'chatInput' ? 120 : 140);
-                if (targetInputId === 'quickPromptInput') syncPromptHasText();
+              if (outlinerTarget) {
+                applyVoiceTextToOutlinerTarget(outlinerTarget, finalGeminiText);
+                if (typeof flushWfSave === 'function') flushWfSave();
+              } else {
+                const inp = $(targetInputId);
+                if (inp) {
+                  inp.value = joinBaseAndVoiceText(baseText, finalGeminiText);
+                  autoResizeTextarea(inp, targetInputId === 'chatInput' ? 120 : 140);
+                  if (targetInputId === 'quickPromptInput') syncPromptHasText();
+                }
               }
               playTickChime();
               if (res.model) showToast(t('generatedByModel')(res.model), 'api');
@@ -17150,11 +17978,12 @@
           // Graceful degradation: retain live SpeechRecognition text already written to input
         } finally {
           voiceState.transcribing = false;
+          voiceState.outlinerTarget = null;
           updateUnifiedVoiceUi('idle');
         }
       }
 
-      async function toggleUnifiedVoice(targetInputId = 'quickPromptInput', btnId = 'voiceBtn') {
+      async function toggleUnifiedVoice(targetInputId = 'quickPromptInput', btnId = 'voiceBtn', opts = {}) {
         if (voiceState.transcribing) return;
 
         // If currently recording, stop and trigger Track B Gemini calibration
@@ -17168,30 +17997,34 @@
           if (voiceState.mediaRecorder && voiceState.mediaRecorder.state !== 'inactive') {
             try { voiceState.mediaRecorder.stop(); } catch (e) {
               stopVoiceResources();
+              voiceState.outlinerTarget = null;
               updateUnifiedVoiceUi('idle');
             }
           } else {
             stopVoiceResources();
+            voiceState.outlinerTarget = null;
             updateUnifiedVoiceUi('idle');
           }
           if (wasSameBtn) return;
         }
 
-        const targetEl = $(targetInputId);
-        if (!targetEl) return;
+        const outlinerTarget = opts?.outlinerTarget || null;
+        const targetEl = outlinerTarget ? null : $(targetInputId);
+        if (!outlinerTarget && !targetEl) return;
 
         const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
         const shouldRecordAudio = Boolean(getStoredGeminiKey());
         const canRecord = shouldRecordAudio && Boolean(navigator.mediaDevices?.getUserMedia && typeof window.MediaRecorder !== 'undefined');
         if (!SpeechRec && !canRecord) return;
 
-        const badgeId = targetInputId === 'chatInput' ? 'chatVoiceBadge' : 'voiceStatusBadge';
-        const baseText = targetEl.value;
+        const badgeId = outlinerTarget ? '' : (targetInputId === 'chatInput' ? 'chatVoiceBadge' : 'voiceStatusBadge');
+        const baseText = outlinerTarget ? String(outlinerTarget.baseText || '') : targetEl.value;
 
-        voiceState.targetInputId = targetInputId;
+        voiceState.targetInputId = outlinerTarget ? '' : targetInputId;
         voiceState.btnId = btnId;
         voiceState.badgeId = badgeId;
         voiceState.baseText = baseText;
+        voiceState.outlinerTarget = outlinerTarget;
         voiceState.seconds = 0;
         voiceState.audioChunks = [];
 
@@ -17213,6 +18046,7 @@
             voiceState.mediaRecorder.onerror = () => {
               voiceState.recording = false;
               stopVoiceResources();
+              voiceState.outlinerTarget = null;
               updateUnifiedVoiceUi('idle');
             };
             voiceState.mediaRecorder.onstop = () => {
@@ -17221,7 +18055,7 @@
               const blob = new Blob(voiceState.audioChunks, { type: actualMime });
               voiceState.audioChunks = [];
               voiceState.mediaRecorder = null;
-              calibrateVoiceWithGemini(blob, actualMime, targetInputId, baseText);
+              calibrateVoiceWithGemini(blob, actualMime, targetInputId, baseText, outlinerTarget);
             };
             voiceState.mediaRecorder.start(250);
             startedRecorder = true;
@@ -17246,11 +18080,15 @@
                 liveCombined += event.results[i][0]?.transcript || '';
               }
               const cleaned = cleanTranscribedText(liveCombined);
-              const inp = $(targetInputId);
-              if (inp) {
-                inp.value = joinBaseAndVoiceText(baseText, cleaned);
-                autoResizeTextarea(inp, targetInputId === 'chatInput' ? 120 : 140);
-                if (targetInputId === 'quickPromptInput') syncPromptHasText();
+              if (outlinerTarget) {
+                applyVoiceTextToOutlinerTarget(outlinerTarget, cleaned);
+              } else {
+                const inp = $(targetInputId);
+                if (inp) {
+                  inp.value = joinBaseAndVoiceText(baseText, cleaned);
+                  autoResizeTextarea(inp, targetInputId === 'chatInput' ? 120 : 140);
+                  if (targetInputId === 'quickPromptInput') syncPromptHasText();
+                }
               }
             };
             rec.onerror = () => {};
@@ -17262,6 +18100,7 @@
 
         if (!startedRecorder && !startedRec) {
           stopVoiceResources();
+          voiceState.outlinerTarget = null;
           updateUnifiedVoiceUi('idle');
           return;
         }
@@ -17278,9 +18117,82 @@
         // Safety auto-stop cap at 60 seconds
         voiceState.maxTimer = setTimeout(() => {
           if (voiceState.recording) {
-            toggleUnifiedVoice(targetInputId, btnId);
+            toggleUnifiedVoice(targetInputId, btnId, opts);
           }
         }, 60000);
+      }
+
+      async function toggleDocDictateVoice() {
+        if (voiceState.recording && voiceState.btnId === 'docDictateBtn') {
+          return toggleUnifiedVoice('', 'docDictateBtn');
+        }
+        const ownerId = typeof getActiveOutlinerOwnerId === 'function' ? getActiveOutlinerOwnerId() : null;
+        if (!ownerId) return;
+        const oCtx = typeof getOutlinerContext === 'function' ? getOutlinerContext(ownerId) : null;
+        if (!oCtx) return;
+
+        const box = $('lightboxStepsBox');
+        let targetInput = document.activeElement?.closest?.('.wf-node-input') || null;
+        if (!targetInput && box) {
+          const prefId = wfActiveStepId || wfSavedStepId;
+          if (prefId) {
+            targetInput = box.querySelector(`.wf-node-input[data-step-id="${CSS.escape(prefId)}"]`);
+          }
+        }
+
+        let targetStepId = targetInput?.dataset?.stepId || null;
+        let baseText = '';
+
+        if (targetInput && targetStepId) {
+          baseText = typeof wfGetPlainText === 'function' ? wfGetPlainText(targetInput) : (targetInput.textContent || '');
+          if (targetStepId === '__draft__') {
+            const ensured = wfEnsureStep(ownerId, '__draft__');
+            if (ensured && ensured.step) {
+              targetStepId = ensured.step.id;
+              targetInput.dataset.stepId = targetStepId;
+              const row = targetInput.closest('.wf-node-row');
+              if (row) row.dataset.stepRowId = targetStepId;
+              wfActiveStepId = targetStepId;
+            }
+          }
+          targetInput.focus();
+          if (typeof wfSetCaretCharOffset === 'function') wfSetCaretCharOffset(targetInput, 'end');
+        } else {
+          // Auto-create a new line if no row is currently focused
+          if (typeof flushAllOutlinerDomToState === 'function') flushAllOutlinerDomToState(ownerId);
+          const steps = oCtx.steps;
+          const lastStep = steps.length ? steps[steps.length - 1] : null;
+          if (lastStep && !String(lastStep.text || '').trim() && !lastStep.mediaId) {
+            targetStepId = lastStep.id;
+            baseText = '';
+          } else {
+            const newStep = {
+              id: generateUniqueStepId('step'),
+              text: '',
+              html: '',
+              fontSize: 17,
+              fontFamily: '',
+              color: '',
+              bold: false,
+              indent: 0,
+              style: 'bullet',
+              done: false,
+              completed: false,
+              collapsed: false
+            };
+            steps.push(newStep);
+            targetStepId = newStep.id;
+            baseText = '';
+            oCtx.note.updatedAt = new Date().toISOString();
+            scheduleWfSave(ownerId);
+            renderLightboxStepsOutliner(ownerId, { stepId: newStep.id, caret: 'end' });
+          }
+          wfActiveStepId = targetStepId;
+        }
+
+        return toggleUnifiedVoice('', 'docDictateBtn', {
+          outlinerTarget: { ownerId, stepId: targetStepId, baseText }
+        });
       }
 
       function toggleVoiceInput() {
@@ -18062,9 +18974,18 @@
           activeSubDocId = null;
           editingNotesTreeNodeId = null;
           activeLightboxNoteId = null;
+          if (typeof notesCanvasState !== 'undefined') {
+            notesCanvasState.secondaryMode = 'syllabus';
+            notesCanvasState.secondaryDocId = null;
+            if (nextId === 'all') {
+              notesCanvasState.maximized = false;
+              notesCanvasState.splitMode = null;
+            }
+          }
         }
         selectedAcademicCourseId = nextId;
         academicWorkTagFilter = 'all';
+        if (typeof syncNotesFocusMode === 'function') syncNotesFocusMode();
         haptic(6);
         renderAcademicView($('viewArea'));
       }
@@ -18085,8 +19006,13 @@
         }
         if (nextTab !== 'notes') {
           activeLightboxNoteId = null;
+          if (typeof notesCanvasState !== 'undefined') {
+            notesCanvasState.maximized = false;
+            notesCanvasState.splitMode = null;
+          }
         }
         academicSubTab = nextTab;
+        if (typeof syncNotesFocusMode === 'function') syncNotesFocusMode();
         haptic(6);
         renderAcademicView($('viewArea'));
       }
@@ -18672,7 +19598,7 @@
           : activeCourses;
 
         const capsuleHtml = `
-          <div id="academicCourseBar" class="course-capsule-bar" role="tablist">
+          <div id="academicCourseBar" class="course-capsule-bar course-pills-row" role="tablist">
             <button type="button" class="course-capsule course-pill-item course-pill-all ${selectedAcademicCourseId === 'all' ? 'active' : ''}" data-course-id="all" onclick="selectAcademicCourse('all')">
               ${esc(t('catAll'))}
             </button>
@@ -18691,11 +19617,12 @@
 
         // View A: [All] Academic View
         if (!selectedCourse) {
+          if (typeof syncNotesFocusMode === 'function') syncNotesFocusMode();
           const filtered = getFilteredCategoryNotes('academic');
           const splitAcad = splitActiveAndArchived(filtered);
           currentViewIds = [...splitAcad.active, ...splitAcad.archived].map(n => n.id);
           container.innerHTML = `
-            <div class="page-head">
+            <div class="page-head academic-page-header">
               <div class="cat-hero cat-academic">
                 <div class="cat-hero-icon">${ICON.academic}</div>
                 <div>
@@ -18759,7 +19686,7 @@
         const courseNotesDocCount = countNotesTreeDocs(selectedCourse.notesTree);
 
         container.innerHTML = `
-          <div class="page-head">
+          <div class="page-head academic-page-header">
             <div class="cat-hero cat-academic">
               <div class="cat-hero-icon">${ICON.academic}</div>
               <div>
@@ -18811,6 +19738,7 @@
               ? renderCourseSyllabusHtml(selectedCourse)
               : `<div id="courseNotesHost" class="course-notes-canvas"></div>`}`;
         bindAcademicCourseBarObserver();
+        if (typeof syncNotesFocusMode === 'function') syncNotesFocusMode();
         if (academicSubTab === 'notes' && typeof renderCourseNotesHost === 'function') {
           renderCourseNotesHost(selectedCourse.id);
         }
@@ -24528,6 +25456,7 @@
           if (Math.abs(parseFloat(sl.value) - pace) > 0.001) sl.value = pace.toFixed(2);
         });
         syncLivePrefSummaryLabels();
+        if (typeof syncLiveQuickVoiceSelect === 'function') syncLiveQuickVoiceSelect();
       }
 
       function onLivePaceChange(val, previewBtnId = 'livePacePreviewBtn') {
@@ -24536,6 +25465,7 @@
         const label = getLivePaceLabel(pace);
         document.querySelectorAll('[data-pace-badge]').forEach(el => { el.textContent = label; });
         syncLivePrefSummaryLabels();
+        if (typeof syncLiveQuickVoiceSelect === 'function') syncLiveQuickVoiceSelect();
         if (getStoredGeminiKey()) {
           const sample = getCurrentLivePaceSample();
           playVoicePreview(getStoredLiveVoice(), pace, sample, $(previewBtnId) || $('livePacePreviewBtn'), sample);
@@ -26302,6 +27232,17 @@
               onclick="triggerDocInsertImage()"
               title="${esc(t('docInsertImgBtn'))}" aria-label="${esc(t('docInsertImgBtn'))}">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" stroke="#4285F4"/><circle cx="8.5" cy="8.5" r="1.8" fill="#FBBC05"/><path d="M21 15.5l-5-5-8.5 8.5" stroke="#34A853" stroke-width="2.1"/><path d="M13 18l-3.2-3.2L5.5 19" stroke="#EA4335" stroke-width="2"/></svg><span class="doc-fmt-act-lbl">${esc(t('docInsertImgBtn'))}</span>
+            </button>
+
+            <button type="button" id="docDictateBtn" class="doc-fmt-action-btn doc-dictate-btn ${voiceState.recording && voiceState.btnId === 'docDictateBtn' ? 'recording' : voiceState.transcribing && voiceState.btnId === 'docDictateBtn' ? 'transcribing' : ''}"
+              onmousedown="event.preventDefault()" onpointerdown="event.preventDefault()"
+              onclick="toggleDocDictateVoice()"
+              title="${esc(t('docDictateTip'))}" aria-label="${esc(t('docDictateTip'))}">
+              ${voiceState.recording && voiceState.btnId === 'docDictateBtn'
+                ? `<span class="doc-dictate-rec-dot" aria-hidden="true"></span><span class="doc-fmt-act-lbl">${esc(formatVoiceDuration(voiceState.seconds))}</span>`
+                : voiceState.transcribing && voiceState.btnId === 'docDictateBtn'
+                  ? `${VOICE_SPINNER_SVG}<span class="doc-fmt-act-lbl">${esc(t('voiceTranscribing'))}</span>`
+                  : `${DOC_DICTATE_SVG}<span class="doc-fmt-act-lbl">${esc(t('docDictateBtn'))}</span>`}
             </button>
 
             <button type="button" class="doc-fmt-action-btn"
@@ -28768,6 +29709,7 @@
         docMetaEditorOpen = false;
         forceDocShellRerender = true;
         document.body.classList.add('is-note-doc-view');
+        if (typeof syncNotesFocusMode === 'function') syncNotesFocusMode();
         renderCurrentView();
         window.scrollTo({ top: 0, behavior: 'instant' });
       }
@@ -28788,6 +29730,7 @@
         document.body.dataset.tab = currentTab;
         document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.tab === currentTab));
         updateNavIndicator(true);
+        if (typeof syncNotesFocusMode === 'function') syncNotesFocusMode();
         renderCurrentView();
         const targetScroll = prev?.scrollY || 0;
         requestAnimationFrame(() => window.scrollTo({ top: targetScroll, behavior: 'instant' }));
@@ -28924,15 +29867,73 @@
         return `<button type="button" class="doc-course-badge" style="--course-color:${catColor};background:${hexToRgba(catColor, 0.13)};color:${catColor};" onclick="toggleDocMetaPanel()"><span class="doc-course-badge-dot" style="background:${catColor};"></span><span>${esc(catLbl)}</span></button>`;
       }
 
-      function renderDocAttrRowHtml(note) {
+      function renderDocHeaderDueChipHtml(note) {
+        if (!note) return '';
+        const rawDate = typeof note.dueDate === 'string' ? note.dueDate.trim() : '';
+        const cleanTime = normalizeDueTime(note.dueTime);
+        if (!rawDate && !cleanTime) return '';
+
+        const dateMatch = rawDate.match(/^(\d{4})-(\d{2})-(\d{2})/);
+        const shortDate = dateMatch ? `${Number(dateMatch[2])}/${Number(dateMatch[3])}` : rawDate;
+        const dateTimeText = [shortDate, cleanTime].filter(Boolean).join(' · ');
+
+        let countdownText = '';
+        let isUrgent = false;
+
+        if (rawDate) {
+          const dueTs = getDueTimestamp(note);
+          if (Number.isFinite(dueTs)) {
+            const diffMs = dueTs - Date.now();
+            const HOUR_MS = 3600000;
+            const DAY_MS = 86400000;
+            if (diffMs < 0) {
+              isUrgent = true;
+              const overMs = Math.abs(diffMs);
+              if (overMs >= DAY_MS) {
+                countdownText = t('dueOverDays')(Math.max(1, Math.floor(overMs / DAY_MS)));
+              } else if (overMs >= HOUR_MS) {
+                countdownText = t('dueOverHours')(Math.max(1, Math.floor(overMs / HOUR_MS)));
+              } else {
+                countdownText = t('dueOverNow');
+              }
+            } else if (diffMs <= DAY_MS) {
+              isUrgent = true;
+              if (cleanTime) {
+                countdownText = t('dueRemainHours')(Math.max(1, Math.ceil(diffMs / HOUR_MS)));
+              } else {
+                const d = daysUntil(rawDate);
+                countdownText = d === 0 ? t('dueTodayBadge') : t('dueRemainHours')(Math.max(1, Math.ceil(diffMs / HOUR_MS)));
+              }
+            } else {
+              isUrgent = false;
+              const d = daysUntil(rawDate);
+              const daysLeft = (d !== null && d >= 1) ? d : Math.max(1, Math.ceil(diffMs / DAY_MS));
+              countdownText = t('dueRemainDays')(daysLeft);
+            }
+          }
+        }
+
+        return `
+          <button type="button" class="card-due-chip ${isUrgent ? 'is-urgent' : ''}" onclick="toggleDocMetaPanel()">
+            ${MINI_CLOCK_SVG}
+            <span>${esc(dateTimeText)}</span>
+            ${countdownText ? `<span class="card-due-countdown">${esc(countdownText)}</span>` : ''}
+          </button>`;
+      }
+
+      function renderDocHeaderMetaRightHtml(note) {
+        if (!note) return '';
         const parts = [];
         if (note.type === 'academic' && note.workTag) {
-          parts.push(`<button type="button" class="doc-worktag-pill" onclick="toggleDocMetaPanel()">${esc(note.workTag)}</button>`);
+          parts.push(`<button type="button" class="card-type-chip" onclick="toggleDocMetaPanel()">${esc(note.workTag)}</button>`);
         }
-        const dueHtml = renderStyledDueBadgeHtml(note.dueDate, note.dueTime, 'doc');
-        if (dueHtml) {
-          parts.push(dueHtml);
-        }
+        const dueHtml = renderDocHeaderDueChipHtml(note);
+        if (dueHtml) parts.push(dueHtml);
+        return parts.join('');
+      }
+
+      function renderDocAttrRowHtml(note) {
+        const parts = [];
         (note.tags || []).forEach(tag => {
           parts.push(`<button type="button" class="doc-attr-pill is-tag" onclick="toggleDocMetaPanel()">${esc(tag)}</button>`);
         });
@@ -29020,6 +30021,8 @@
         if (crumbWrap) crumbWrap.innerHTML = renderDocBreadcrumbHtml(note);
         const heroWrap = $('docCourseHero');
         if (heroWrap) heroWrap.innerHTML = renderDocCourseHeroHtml(note);
+        const rightMeta = $('docHeaderMetaRight');
+        if (rightMeta) rightMeta.innerHTML = renderDocHeaderMetaRightHtml(note);
         const attrRow = $('docAttrRow');
         if (attrRow) attrRow.innerHTML = renderDocAttrRowHtml(note);
         const preview = $('docPreviewMeta');
@@ -29341,6 +30344,12 @@
       function jumpFromSyllabusToNoteDoc(courseId, docId) {
         if (!courseId || !docId) return;
         closeCourseLinkPopover();
+        // If already in Course Notes Split View for this course, open directly in Pane 1 without losing Split View
+        if (currentTab === 'academic' && selectedAcademicCourseId === courseId && academicSubTab === 'notes' && notesCanvasState.splitMode) {
+          openCourseNoteDocument(courseId, docId);
+          haptic(6);
+          return;
+        }
         selectedAcademicCourseId = courseId;
         academicSubTab = 'notes';
         if (currentTab !== 'academic') {
@@ -29779,7 +30788,7 @@
           </nav>`;
       }
 
-      function renderNotesTreePanelHtml(ownerId, ownerObj) {
+      function renderNotesTreePanelHtml(ownerId, ownerObj, opts = {}) {
         const nid = esc(ownerId);
         const course = isCourseOwnerId(ownerId) ? ownerObj : null;
         const tree = Array.isArray(ownerObj?.notesTree) ? ownerObj.notesTree : [];
@@ -29798,7 +30807,7 @@
 
         return `
           <div class="notes-tree-panel">
-            ${currentFolder ? renderNotesFolderCrumbHtml(ownerId, currentFolder, currentFolderFound.trail, course) : ''}
+            ${(!opts.omitBreadcrumb && currentFolder) ? renderNotesFolderCrumbHtml(ownerId, currentFolder, currentFolderFound.trail, course) : ''}
             <div class="notes-tree-toolbar">
               <div class="notes-tree-toolbar-actions">
                 <button type="button" class="notes-tree-btn" onclick="createNotesTreeNode('${nid}', 'folder', ${parentArg})">
@@ -29851,32 +30860,381 @@
           </nav>`;
       }
 
+      // ---- Course Notes Independent Canvas, Bento Split View & Focus Mode ----
+      const notesCanvasState = {
+        maximized: false,
+        splitMode: null, // null | 'horizontal' | 'vertical'
+        swapped: false,
+        secondaryMode: 'syllabus', // 'syllabus' | 'doc'
+        secondaryDocId: null,
+        splitMenuOpen: false
+      };
+
+      const NOTES_CANVAS_ICONS = {
+        bentoSplit: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8.5" height="18" rx="2.2"/><rect x="14" y="3" width="7" height="8" rx="2"/><rect x="14" y="13" width="7" height="8" rx="2"/></svg>',
+        splitHoriz: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><line x1="12" y1="4" x2="12" y2="20"/></svg>',
+        splitVert: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><line x1="3" y1="12" x2="21" y2="12"/></svg>',
+        swap: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16 3 12l4-4"/><path d="M3 12h18"/><path d="m17 8 4 4-4 4"/></svg>',
+        restore: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/></svg>',
+        maximize: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>',
+        minimize: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>'
+      };
+
+      function syncNotesFocusMode() {
+        const isCourseNotesView = Boolean(
+          currentTab === 'academic'
+          && selectedAcademicCourseId
+          && selectedAcademicCourseId !== 'all'
+          && academicSubTab === 'notes'
+          && !activeNoteDocId
+        );
+        const shouldFocus = isCourseNotesView && Boolean(notesCanvasState.maximized || notesCanvasState.splitMode);
+        document.body.classList.toggle('notes-focus-mode', shouldFocus);
+        const host = $('courseNotesHost');
+        if (host) {
+          host.classList.toggle('is-wide-split', isCourseNotesView && Boolean(notesCanvasState.splitMode));
+        }
+      }
+
+      function toggleNotesSplitMenu(ev) {
+        if (ev) ev.stopPropagation();
+        notesCanvasState.splitMenuOpen = !notesCanvasState.splitMenuOpen;
+        const wrap = $('notesSplitBtnWrap');
+        if (wrap) wrap.classList.toggle('is-open', notesCanvasState.splitMenuOpen);
+      }
+
+      function closeNotesSplitMenu() {
+        notesCanvasState.splitMenuOpen = false;
+        const wrap = $('notesSplitBtnWrap');
+        if (wrap) wrap.classList.remove('is-open');
+      }
+
+      function setNotesSplitMode(mode) {
+        if (mode !== 'horizontal' && mode !== 'vertical') return;
+        flushCourseNotesOutlinerIfActive();
+        notesCanvasState.splitMode = mode;
+        notesCanvasState.splitMenuOpen = false;
+        if (!notesCanvasState.secondaryMode) notesCanvasState.secondaryMode = 'syllabus';
+        syncNotesFocusMode();
+        haptic(6);
+        if (selectedAcademicCourseId && selectedAcademicCourseId !== 'all') {
+          renderCourseNotesHost(selectedAcademicCourseId);
+        }
+      }
+
+      function swapNotesSplitPanes() {
+        if (!notesCanvasState.splitMode) return;
+        notesCanvasState.swapped = !notesCanvasState.swapped;
+        notesCanvasState.splitMenuOpen = false;
+        haptic(5);
+        const body = $('notesSplitBody');
+        if (body) {
+          body.classList.toggle('is-swapped', notesCanvasState.swapped);
+        }
+        closeNotesSplitMenu();
+      }
+
+      function toggleNotesSplitDirection() {
+        if (!notesCanvasState.splitMode) return;
+        notesCanvasState.splitMode = notesCanvasState.splitMode === 'horizontal' ? 'vertical' : 'horizontal';
+        notesCanvasState.splitMenuOpen = false;
+        haptic(6);
+        if (selectedAcademicCourseId && selectedAcademicCourseId !== 'all') {
+          renderCourseNotesHost(selectedAcademicCourseId);
+        }
+      }
+
+      function restoreNotesSinglePane() {
+        flushCourseNotesOutlinerIfActive();
+        notesCanvasState.splitMode = null;
+        notesCanvasState.swapped = false;
+        notesCanvasState.splitMenuOpen = false;
+        syncNotesFocusMode();
+        haptic(6);
+        if (selectedAcademicCourseId && selectedAcademicCourseId !== 'all') {
+          renderCourseNotesHost(selectedAcademicCourseId);
+        }
+      }
+
+      function toggleNotesMaximize() {
+        flushCourseNotesOutlinerIfActive();
+        notesCanvasState.maximized = !notesCanvasState.maximized;
+        notesCanvasState.splitMenuOpen = false;
+        syncNotesFocusMode();
+        haptic(6);
+        if (selectedAcademicCourseId && selectedAcademicCourseId !== 'all') {
+          renderCourseNotesHost(selectedAcademicCourseId);
+        }
+      }
+
+      function setNotesSecondaryPane(mode, docId = null) {
+        if (mode === 'doc' && docId) {
+          notesCanvasState.secondaryMode = 'doc';
+          notesCanvasState.secondaryDocId = docId;
+        } else {
+          notesCanvasState.secondaryMode = 'syllabus';
+          notesCanvasState.secondaryDocId = null;
+        }
+        haptic(5);
+        if (selectedAcademicCourseId && selectedAcademicCourseId !== 'all') {
+          renderCourseNotesHost(selectedAcademicCourseId);
+        }
+      }
+
+      function toggleSplitSecondaryStepDone(courseId, docId, stepId) {
+        const course = getCourseById(courseId);
+        if (!course) return;
+        const found = findNotesTreeNodeWithPath(course.notesTree || [], docId);
+        if (!found || !found.node || !Array.isArray(found.node.steps)) return;
+        const st = found.node.steps.find(s => s.id === stepId);
+        if (!st) return;
+        st.done = !st.done;
+        st.completed = st.done;
+        course.updatedAt = Date.now();
+        commitLocalChange({ skipRender: true });
+        renderCourseNotesHost(courseId);
+      }
+
+      function onSplitSecondaryStepBlur(courseId, docId, stepId, el) {
+        const course = getCourseById(courseId);
+        if (!course || !el) return;
+        const found = findNotesTreeNodeWithPath(course.notesTree || [], docId);
+        if (!found || !found.node || !Array.isArray(found.node.steps)) return;
+        const st = found.node.steps.find(s => s.id === stepId);
+        if (!st) return;
+        const nextText = String(el.textContent || '');
+        if (nextText !== (st.text || '')) {
+          st.text = nextText;
+          st.html = esc(nextText);
+          course.updatedAt = Date.now();
+          commitLocalChange({ skipRender: true });
+        }
+      }
+
+      function hydrateSplitSecondaryImages(courseId, docId) {
+        const pane = $('notesSplitSecondaryPane');
+        if (!pane) return;
+        const imgs = pane.querySelectorAll('img[data-split-media-id]');
+        imgs.forEach(img => {
+          const mid = img.dataset.splitMediaId;
+          if (!mid || typeof resolveNoteImageUrl !== 'function') return;
+          resolveNoteImageUrl(mid).then(url => {
+            if (url) {
+              img.src = url;
+              img.style.display = 'block';
+              img.onclick = () => {
+                if (typeof openMediaLightbox === 'function') openMediaLightbox(url);
+              };
+            }
+          }).catch(() => {});
+        });
+      }
+
+      function renderNotesCanvasControlsHtml() {
+        const isSplit = Boolean(notesCanvasState.splitMode);
+        const isMax = Boolean(notesCanvasState.maximized);
+        const popItems = isSplit
+          ? `
+            <button type="button" class="split-pop-item" onclick="swapNotesSplitPanes()">
+              ${NOTES_CANVAS_ICONS.swap}<span>${esc(t('notesSplitSwap'))}</span>
+            </button>
+            <button type="button" class="split-pop-item" onclick="toggleNotesSplitDirection()">
+              ${notesCanvasState.splitMode === 'horizontal' ? NOTES_CANVAS_ICONS.splitVert : NOTES_CANVAS_ICONS.splitHoriz}<span>${esc(t('notesSplitToggleDir'))}</span>
+            </button>
+            <div class="split-pop-sep"></div>
+            <button type="button" class="split-pop-item is-danger" onclick="restoreNotesSinglePane()">
+              ${NOTES_CANVAS_ICONS.restore}<span>${esc(t('notesSplitRestore'))}</span>
+            </button>`
+          : `
+            <button type="button" class="split-pop-item" onclick="setNotesSplitMode('horizontal')">
+              ${NOTES_CANVAS_ICONS.splitHoriz}<span>${esc(t('notesSplitHorizontal'))}</span>
+            </button>
+            <button type="button" class="split-pop-item" onclick="setNotesSplitMode('vertical')">
+              ${NOTES_CANVAS_ICONS.splitVert}<span>${esc(t('notesSplitVertical'))}</span>
+            </button>`;
+
+        return `
+          <div class="notes-canvas-controls">
+            <div class="split-btn-wrap ${notesCanvasState.splitMenuOpen ? 'is-open' : ''}" id="notesSplitBtnWrap">
+              <button type="button" class="notes-canvas-icon-btn ${isSplit ? 'is-active' : ''}"
+                onclick="toggleNotesSplitMenu(event)"
+                title="${esc(t('notesSplitBtnTip'))}"
+                aria-label="${esc(t('notesSplitBtnTip'))}"
+                aria-expanded="${notesCanvasState.splitMenuOpen ? 'true' : 'false'}">
+                ${NOTES_CANVAS_ICONS.bentoSplit}
+              </button>
+              <div class="split-hover-popover" role="menu" aria-label="${esc(t('notesSplitBtnTip'))}">
+                ${popItems}
+              </div>
+            </div>
+            <button type="button" class="notes-canvas-icon-btn ${isMax ? 'is-active' : ''}"
+              onclick="toggleNotesMaximize()"
+              title="${esc(isMax ? t('notesMinimizeTip') : t('notesMaximizeTip'))}"
+              aria-label="${esc(isMax ? t('notesMinimizeTip') : t('notesMaximizeTip'))}">
+              ${isMax ? NOTES_CANVAS_ICONS.minimize : NOTES_CANVAS_ICONS.maximize}
+            </button>
+          </div>`;
+      }
+
+      function renderNotesSecondaryDocHtml(course, docNode) {
+        const cid = esc(course.id);
+        const did = esc(docNode.id);
+        const steps = Array.isArray(docNode.steps) ? docNode.steps : [];
+        const linesHtml = steps.length
+          ? steps.map(s => {
+              const sid = esc(s.id);
+              const indent = Math.max(0, Math.min(6, Number(s.indent) || 0));
+              const isCheck = s.style === 'checkbox';
+              const isNone = s.style === 'none';
+              const isDone = Boolean(s.done || s.completed);
+              const markerHtml = isCheck
+                ? `<button type="button" class="split-doc-check ${isDone ? 'is-done' : ''}" onclick="toggleSplitSecondaryStepDone('${cid}','${did}','${sid}')" aria-label="Toggle step">${isDone ? '✓' : ''}</button>`
+                : isNone
+                  ? `<span class="split-doc-marker" aria-hidden="true"></span>`
+                  : `<span class="split-doc-marker" aria-hidden="true">•</span>`;
+              const textHtml = s.html ? sanitizeStepRichHtml(s.html) : esc(s.text || '');
+              const imgHtml = s.mediaId
+                ? `<div class="split-doc-img-wrap"><img data-split-media-id="${esc(s.mediaId)}" alt="Note image" style="display:none;"></div>`
+                : '';
+              return `
+                <div class="split-doc-line" style="--split-indent:${indent};">
+                  ${markerHtml}
+                  <div class="split-doc-text ${isDone ? 'is-done' : ''}" contenteditable="true" spellcheck="false"
+                    onblur="onSplitSecondaryStepBlur('${cid}','${did}','${sid}', this)">${textHtml}</div>
+                </div>
+                ${imgHtml}`;
+            }).join('')
+          : `<div class="notes-tree-empty" style="padding:26px 14px;">${esc(t('notesSplitEmptyDoc'))}</div>`;
+
+        return `
+          <div class="split-doc-view">
+            <div class="split-doc-title-row">
+              <div class="split-doc-title">📄 ${esc(docNode.name || 'Documents')}</div>
+              <button type="button" class="notes-split-pill-btn" onclick="openCourseNoteDocument('${cid}','${did}')">
+                ${esc(t('notesSplitOpenMain'))}
+              </button>
+            </div>
+            ${linesHtml}
+          </div>`;
+      }
+
+      function renderNotesSecondaryPaneHtml(course) {
+        const allDocs = collectAllCourseNoteDocs(course.notesTree || []);
+        let secondaryDoc = null;
+        if (notesCanvasState.secondaryMode === 'doc' && notesCanvasState.secondaryDocId) {
+          const match = allDocs.find(d => d.node.id === notesCanvasState.secondaryDocId);
+          if (match) secondaryDoc = match.node;
+          else {
+            notesCanvasState.secondaryMode = 'syllabus';
+            notesCanvasState.secondaryDocId = null;
+          }
+        }
+        const isSyl = !secondaryDoc;
+        const docOptions = `<option value="">${esc(t('notesSplitSelectDoc'))}</option>` +
+          allDocs.map(({ node, trail }) => {
+            const lbl = trail.length ? `${trail.join(' / ')} / ${node.name}` : node.name;
+            return `<option value="${esc(node.id)}" ${secondaryDoc && secondaryDoc.id === node.id ? 'selected' : ''}>📄 ${esc(lbl)}</option>`;
+          }).join('');
+
+        return `
+          <div id="notesSplitSecondaryPane" class="notes-split-pane is-secondary">
+            <div class="notes-split-pane-head">
+              <div class="notes-split-pane-tabs">
+                <button type="button" class="notes-split-pill-btn ${isSyl ? 'is-active' : ''}" onclick="setNotesSecondaryPane('syllabus')">
+                  ${COURSE_TAB_ICONS.syllabus}<span>${esc(t('courseTabSyllabus'))}</span>
+                </button>
+                ${allDocs.length > 0 ? `
+                  <select class="notes-split-doc-select ${!isSyl ? 'is-active' : ''}" aria-label="${esc(t('notesSplitSelectDoc'))}"
+                    onchange="if(this.value) setNotesSecondaryPane('doc', this.value); else setNotesSecondaryPane('syllabus');">
+                    ${docOptions}
+                  </select>` : ''}
+              </div>
+              <div class="notes-split-pane-acts">
+                <button type="button" class="notes-split-mini-btn" onclick="swapNotesSplitPanes()" title="${esc(t('notesSplitSwap'))}" aria-label="${esc(t('notesSplitSwap'))}">${NOTES_CANVAS_ICONS.swap}</button>
+                <button type="button" class="notes-split-mini-btn" onclick="restoreNotesSinglePane()" title="${esc(t('notesSplitRestore'))}" aria-label="${esc(t('notesSplitRestore'))}">✕</button>
+              </div>
+            </div>
+            <div class="notes-split-pane-content">
+              ${isSyl ? renderCourseSyllabusHtml(course) : renderNotesSecondaryDocHtml(course, secondaryDoc)}
+            </div>
+          </div>`;
+      }
+
       function renderCourseNotesHost(courseId, focusTarget = null) {
         const host = $('courseNotesHost');
         const course = getCourseById(courseId);
         if (!host || !course) return;
         const ownerId = `course:${course.id}`;
         const eid = esc(ownerId);
+        syncNotesFocusMode();
 
+        let activeDocFound = null;
         if (activeSubDocId) {
           const found = findNotesTreeNodeWithPath(course.notesTree || [], activeSubDocId);
           if (found && found.node && found.node.type === 'doc') {
-            host.innerHTML = `
-              ${renderNotesDocCrumbHtml(ownerId, found.node, found.trail, course)}
-              <div id="lightboxStepsBox" class="doc-outliner-host"></div>
-              <div class="doc-blank-clickzone" onclick="handleDocBlankAreaClick('${eid}', event)"></div>`;
-            renderLightboxStepsOutliner(ownerId, focusTarget);
-            return;
+            activeDocFound = found;
+          } else {
+            activeSubDocId = null;
           }
-          activeSubDocId = null;
         }
-        activeLightboxNoteId = null;
-        host.innerHTML = renderNotesTreePanelHtml(ownerId, course);
-        if (editingNotesTreeNodeId) {
-          requestAnimationFrame(() => {
-            const inp = $('notesTreeRenameInput');
-            if (inp) { inp.focus(); inp.select(); }
-          });
+
+        let activeFolderFound = null;
+        if (!activeDocFound && activeNotesFolderId) {
+          const found = findNotesTreeNodeWithPath(course.notesTree || [], activeNotesFolderId);
+          if (found && found.node && found.node.type === 'folder') {
+            activeFolderFound = found;
+          } else {
+            activeNotesFolderId = null;
+          }
+        }
+
+        const topPathHtml = activeDocFound
+          ? renderNotesDocCrumbHtml(ownerId, activeDocFound.node, activeDocFound.trail, course)
+          : activeFolderFound
+            ? renderNotesFolderCrumbHtml(ownerId, activeFolderFound.node, activeFolderFound.trail, course)
+            : `<nav class="note-breadcrumb-bar" aria-label="Notes path"><span class="notes-canvas-root-crumb">${COURSE_TAB_ICONS.notes}<span>${esc(t('courseTabNotes'))}</span></span></nav>`;
+
+        const primaryBodyHtml = activeDocFound
+          ? `<div id="lightboxStepsBox" class="doc-outliner-host"></div>
+             <div class="doc-blank-clickzone" onclick="handleDocBlankAreaClick('${eid}', event)"></div>`
+          : renderNotesTreePanelHtml(ownerId, course, { omitBreadcrumb: true });
+
+        const isSplit = Boolean(notesCanvasState.splitMode);
+        const splitBodyCls = [
+          'notes-split-body',
+          isSplit ? 'is-split' : '',
+          isSplit ? (notesCanvasState.splitMode === 'vertical' ? 'split-vertical' : 'split-horizontal') : '',
+          isSplit && notesCanvasState.swapped ? 'is-swapped' : ''
+        ].filter(Boolean).join(' ');
+
+        host.innerHTML = `
+          <div id="notesCanvasShell" class="notes-canvas-shell ${notesCanvasState.maximized ? 'is-maximized' : ''}">
+            <div class="notes-canvas-topbar">
+              ${topPathHtml}
+              ${renderNotesCanvasControlsHtml()}
+            </div>
+            <div id="notesSplitBody" class="${splitBodyCls}">
+              <div class="notes-split-pane is-primary">
+                ${primaryBodyHtml}
+              </div>
+              ${isSplit ? renderNotesSecondaryPaneHtml(course) : ''}
+            </div>
+          </div>`;
+
+        if (activeDocFound) {
+          renderLightboxStepsOutliner(ownerId, focusTarget);
+        } else {
+          activeLightboxNoteId = null;
+          if (editingNotesTreeNodeId) {
+            requestAnimationFrame(() => {
+              const inp = $('notesTreeRenameInput');
+              if (inp) { inp.focus(); inp.select(); }
+            });
+          }
+        }
+
+        if (isSplit && notesCanvasState.secondaryMode === 'doc' && notesCanvasState.secondaryDocId) {
+          hydrateSplitSecondaryImages(course.id, notesCanvasState.secondaryDocId);
         }
       }
 
@@ -30149,6 +31507,9 @@
                   <div id="docAttrRow" class="doc-attr-row">
                     ${renderDocAttrRowHtml(note)}
                   </div>
+                </div>
+                <div id="docHeaderMetaRight" class="card-header-meta-right">
+                  ${renderDocHeaderMetaRightHtml(note)}
                 </div>
               </div>
 
@@ -31074,6 +32435,7 @@
         const wasOpen = chatOpen || $('chatDrawer').classList.contains('open');
         chatOpen = false;
         closeAllAttachMenus();
+        if (typeof closeLiveVoicePopover === 'function') closeLiveVoicePopover();
         $('chatDrawer').classList.remove('open');
         $('chatFabBtn').classList.remove('open');
         updateLiveMiniBarUi();
@@ -31134,24 +32496,12 @@
       const LIVE_STOP_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>`;
       const VOICE_MIC_OFF_SVG = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="2" x2="22" y2="22"/><path d="M18.89 13.23A7.12 7.12 0 0 0 19 12v-2"/><path d="M5 10v2a7 7 0 0 0 12 5"/><path d="M15 9.34V5a3 3 0 0 0-5.68-1.33"/><path d="M9 9v3a3 3 0 0 0 5.12 2.12"/><line x1="12" y1="19" x2="12" y2="22"/></svg>`;
 
-      const LIVE_QUICK_VOICES = ['Aoede', 'Puck', 'Charon', 'Kore', 'Fenrir'];
+      const LIVE_QUICK_VOICES = ['Zephyr', 'Puck', 'Charon', 'Kore', 'Fenrir', 'Aoede'];
+      const LIVE_POPOVER_PACES = [0.85, 0.95, 1.00, 1.10, 1.25];
+      let liveVoicePopoverOpen = false;
 
       function syncLiveQuickModelSelect() {
-        const sel = $('liveQuickModelSelect');
-        if (!sel) return;
-        const current = (typeof liveSession !== 'undefined' && liveSession.active && liveSession.modelName)
-          ? liveSession.modelName
-          : (typeof getStoredLiveModel === 'function' ? getStoredLiveModel() : DEFAULT_LIVE_MODEL);
-        const list = typeof getLiveSelectableModels === 'function'
-          ? [...new Set([current, 'gemini-live-1', 'gemini-4-live', ...getLiveSelectableModels()])]
-          : [current, 'gemini-live-1', 'gemini-4-live'];
-        sel.innerHTML = list.map(m => {
-          const cls = classifyGeminiModel(m);
-          const tag = cls.experimentalNote === 'experimental_english' ? ` (${t('modelExpEnglishBadge')})` : '';
-          return `<option value="${esc(m)}"${m === current ? ' selected' : ''}>${esc(m + tag)}</option>`;
-        }).join('');
-        sel.value = current;
-        sel.title = t('liveModelSwitchTitle');
+        // Model dropdown intentionally removed from Live Header; model is managed in Settings
       }
 
       function onLiveQuickModelSelectChange(modelId) {
@@ -31163,15 +32513,113 @@
         }
       }
 
+      function getLiveVoicePopoverMeta(voiceName) {
+        const all = typeof getLiveVoiceList === 'function' ? getLiveVoiceList() : CLASSIC_GEMINI_LIVE_VOICES;
+        const found = (all || []).find(v => v.name === voiceName);
+        if (!found) return '';
+        const style = currentLang === 'en' ? (found.en || '') : currentLang === 'zh-CN' ? (found.zhCN || found.zhTW || '') : (found.zhTW || '');
+        const genderLbl = found.gender === 'female'
+          ? (currentLang === 'en' ? 'F' : '女')
+          : found.gender === 'male'
+            ? (currentLang === 'en' ? 'M' : '男')
+            : '';
+        return [style, genderLbl].filter(Boolean).join(' · ');
+      }
+
+      function renderLiveVoicePopoverContent() {
+        const pop = $('liveVoicePopover');
+        if (!pop) return;
+        const currentVoice = typeof getStoredLiveVoice === 'function' ? getStoredLiveVoice() : 'Zephyr';
+        const currentPace = typeof getStoredLivePace === 'function' ? getStoredLivePace() : 1.0;
+        const voices = LIVE_QUICK_VOICES.includes(currentVoice)
+          ? LIVE_QUICK_VOICES
+          : [currentVoice, ...LIVE_QUICK_VOICES];
+
+        pop.innerHTML = `
+          <div class="live-voice-pop-title">
+            <span>${esc(t('livePopVoiceTitle'))}</span>
+            <span class="live-voice-pop-badge">${esc(currentVoice)}</span>
+          </div>
+          <div class="live-voice-grid">
+            ${voices.map(v => {
+              const active = v === currentVoice;
+              const meta = getLiveVoicePopoverMeta(v);
+              return `
+                <button type="button" class="live-voice-chip ${active ? 'is-active' : ''}" onclick="selectLiveVoiceFromPopover('${esc(v)}')">
+                  <span class="live-voice-chip-info">
+                    <span class="live-voice-chip-name">${esc(v)}</span>
+                    ${meta ? `<span class="live-voice-chip-sub">${esc(meta)}</span>` : ''}
+                  </span>
+                  <span class="live-voice-chip-check" aria-hidden="true">✓</span>
+                </button>`;
+            }).join('')}
+          </div>
+          <div class="live-voice-pop-title">
+            <span>${esc(t('livePopPaceTitle'))}</span>
+            <span class="live-voice-pop-badge">${currentPace.toFixed(2)}x</span>
+          </div>
+          <div class="live-pace-segment" role="group" aria-label="${esc(t('livePopPaceTitle'))}">
+            ${LIVE_POPOVER_PACES.map(p => {
+              const active = Math.abs(currentPace - p) < 0.025;
+              const lbl = `${p.toFixed(2)}x`;
+              return `<button type="button" class="live-pace-btn ${active ? 'is-active' : ''}" onclick="selectLivePaceFromPopover(${p})">${lbl}</button>`;
+            }).join('')}
+          </div>`;
+      }
+
+      function toggleLiveVoicePopover(ev) {
+        if (ev) ev.stopPropagation();
+        const wrap = $('liveVoicePopoverWrap');
+        const btn = $('liveVoicePopoverBtn');
+        if (!wrap) return;
+        liveVoicePopoverOpen = !liveVoicePopoverOpen;
+        if (liveVoicePopoverOpen) renderLiveVoicePopoverContent();
+        wrap.classList.toggle('is-open', liveVoicePopoverOpen);
+        if (btn) btn.setAttribute('aria-expanded', liveVoicePopoverOpen ? 'true' : 'false');
+      }
+
+      function closeLiveVoicePopover() {
+        liveVoicePopoverOpen = false;
+        const wrap = $('liveVoicePopoverWrap');
+        const btn = $('liveVoicePopoverBtn');
+        if (wrap) wrap.classList.remove('is-open');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      }
+
+      function selectLiveVoiceFromPopover(voiceName) {
+        if (!voiceName) return;
+        haptic(6);
+        switchLiveVoiceHot(voiceName);
+        renderLiveVoicePopoverContent();
+      }
+
+      function selectLivePaceFromPopover(paceVal) {
+        const pace = Math.round(Math.min(1.35, Math.max(0.75, parseFloat(paceVal) || 1.0)) * 20) / 20;
+        const prevPace = typeof getStoredLivePace === 'function' ? getStoredLivePace() : 1.0;
+        localStorage.setItem(LIVE_PACE_STORAGE_KEY, pace.toFixed(2));
+        const label = typeof getLivePaceLabel === 'function' ? getLivePaceLabel(pace) : `${pace.toFixed(2)}x`;
+        document.querySelectorAll('[data-pace-badge]').forEach(el => { el.textContent = label; });
+        document.querySelectorAll('.live-pace-slider').forEach(sl => {
+          if (Math.abs(parseFloat(sl.value) - pace) > 0.001) sl.value = pace.toFixed(2);
+        });
+        if (typeof syncLivePrefSummaryLabels === 'function') syncLivePrefSummaryLabels();
+        syncLiveQuickVoiceSelect();
+        renderLiveVoicePopoverContent();
+        haptic(6);
+        if (typeof liveSession !== 'undefined' && liveSession.active && Math.abs(pace - prevPace) > 0.001) {
+          switchLivePaceHot(pace);
+        }
+      }
+
       function syncLiveQuickVoiceSelect() {
-        const sel = $('liveQuickVoiceSelect');
-        if (!sel) return;
-        const current = typeof getStoredLiveVoice === 'function' ? getStoredLiveVoice() : 'Aoede';
-        const list = LIVE_QUICK_VOICES.includes(current) ? LIVE_QUICK_VOICES : [current, ...LIVE_QUICK_VOICES];
-        sel.innerHTML = list.map(v => `<option value="${esc(v)}"${v === current ? ' selected' : ''}>${esc(v)}</option>`).join('');
-        sel.value = current;
-        sel.title = t('liveVoiceSwitchTitle');
-        syncLiveQuickModelSelect();
+        const btn = $('liveVoicePopoverBtn');
+        const currentVoice = typeof getStoredLiveVoice === 'function' ? getStoredLiveVoice() : 'Zephyr';
+        const currentPace = typeof getStoredLivePace === 'function' ? getStoredLivePace() : 1.0;
+        if (btn) {
+          btn.title = `${currentVoice} · ${currentPace.toFixed(2)}x`;
+          btn.setAttribute('aria-label', `${t('liveVoiceSwitchTitle')} (${currentVoice} · ${currentPace.toFixed(2)}x)`);
+        }
+        if (liveVoicePopoverOpen) renderLiveVoicePopoverContent();
       }
 
       function updateChatLiveMicUi() {
@@ -33840,6 +35288,38 @@
         connectLiveWebSocket(apiKey, { hotReconnectSummary: hotSummary, hotSwitchVoice: voice });
       }
 
+      function switchLivePaceHot(paceVal) {
+        if (!liveSession.active) return;
+        const apiKey = getStoredGeminiKey();
+        if (!apiKey) return;
+        const paceLabel = `${Number(paceVal || 1.0).toFixed(2)}x`;
+        showToast(t('livePaceSwitchedToast')(paceLabel));
+
+        liveSession.isHotReconnecting = true;
+        clearLiveWaitTimer();
+        clearLiveAudioQueue();
+        resetLiveTurnBubbles();
+        liveSession.wsReady = false;
+        liveSession.bargeInSpeechMs = 0;
+        liveSession.bargeInSuppressUntil = 0;
+        liveSession.pendingGroundingSources = [];
+
+        if (liveSession.ws) {
+          const oldWs = liveSession.ws;
+          liveSession.ws = null;
+          try {
+            oldWs.onopen = null;
+            oldWs.onmessage = null;
+            oldWs.onerror = null;
+            oldWs.onclose = null;
+            oldWs.close(1000, 'Hot pace switch');
+          } catch (e) {}
+        }
+
+        const hotSummary = buildLiveHotReconnectContext();
+        connectLiveWebSocket(apiKey, { hotReconnectSummary: hotSummary });
+      }
+
       function connectLiveWebSocket(apiKey, opts = {}) {
         if (!liveSession.active) return;
         const liveModelId = liveSession.modelName;
@@ -34611,6 +36091,8 @@
         }
 
         if (e.key === 'Escape') {
+          if (typeof liveVoicePopoverOpen !== 'undefined' && liveVoicePopoverOpen) { closeLiveVoicePopover(); return; }
+          if (typeof notesCanvasState !== 'undefined' && notesCanvasState.splitMenuOpen) { closeNotesSplitMenu(); return; }
           if (courseLinkPopoverState?.open) { closeCourseLinkPopover(); return; }
           if (activeDocToolbarMenu || docShortcutPopoverPinned) { closeAllDocToolbarMenus(); return; }
           if ($('docMoreWrap')?.classList.contains('is-open')) { closeDocMoreMenu(); return; }
@@ -34628,6 +36110,10 @@
             }
           });
           if (closedModal) return;
+          if (typeof notesCanvasState !== 'undefined' && notesCanvasState.maximized && !isTypingFocused) {
+            toggleNotesMaximize();
+            return;
+          }
           if (isBatchMode && !activeNoteDocId && !isTypingFocused) {
             e.preventDefault();
             toggleBatchMode();
@@ -34874,11 +36360,17 @@
           flushCourseNotesOutlinerIfActive();
         }
         if (typeof closeCourseLinkPopover === 'function') closeCourseLinkPopover();
+        if (typeof closeLiveVoicePopover === 'function') closeLiveVoicePopover();
         if (st.tab) currentTab = st.tab;
         if (st.scheduleSubTab) scheduleSubTab = st.scheduleSubTab;
         if (st.selectedAcademicCourseId !== undefined) selectedAcademicCourseId = st.selectedAcademicCourseId;
         if (st.academicSubTab) academicSubTab = st.academicSubTab;
         if (st.academicWorkTagFilter) academicWorkTagFilter = st.academicWorkTagFilter;
+        if (typeof notesCanvasState !== 'undefined' && (currentTab !== 'academic' || academicSubTab !== 'notes' || selectedAcademicCourseId === 'all')) {
+          notesCanvasState.maximized = false;
+          notesCanvasState.splitMode = null;
+        }
+        if (typeof syncNotesFocusMode === 'function') syncNotesFocusMode();
         document.body.dataset.tab = currentTab;
         document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.tab === currentTab));
         updateNavIndicator(true);
@@ -34917,7 +36409,12 @@
 
         if (overlayHistoryDepth > 0) overlayHistoryDepth--;
 
-        // 0. 關閉展開的附件選單、自製模型下拉選單或週次綁定彈窗
+        // 0. 關閉展開的附件選單、Live 音色語速彈窗、自製模型下拉選單或週次綁定彈窗
+        if (typeof liveVoicePopoverOpen !== 'undefined' && liveVoicePopoverOpen) {
+          closeLiveVoicePopover();
+          try { history.pushState({ mindnoteGuard: true }, '', location.href); } catch (e) {}
+          return;
+        }
         if (courseLinkPopoverState?.open) {
           closeCourseLinkPopover();
           try { history.pushState({ mindnoteGuard: true }, '', location.href); } catch (e) {}
@@ -34966,8 +36463,13 @@
           return;
         }
 
-        // 2.6 若目前在課程 Notes 子文件或子資料夾內，先逐層退回
+        // 2.6 若目前在課程 Notes 全螢幕放大、子文件或子資料夾內，先逐層退回
         if (currentTab === 'academic' && academicSubTab === 'notes' && selectedAcademicCourseId !== 'all') {
+          if (typeof notesCanvasState !== 'undefined' && notesCanvasState.maximized) {
+            toggleNotesMaximize();
+            try { history.pushState({ mindnoteGuard: true }, '', location.href); } catch (e) {}
+            return;
+          }
           const courseOwnerId = `course:${selectedAcademicCourseId}`;
           if (activeSubDocId) {
             closeNotesSubDocument(courseOwnerId);
@@ -35832,7 +37334,7 @@ ${transcriptText.slice(0, 28000)}`;
         }
       }
 
-      // Close Slash Menu, Course Link Popover & Export dropdown on outside click
+      // Close Slash Menu, Course Link Popover, Live Voice Popover, Split Menu & Export dropdown on outside click
       document.addEventListener('click', (ev) => {
         const slashMenu = $('wfSlashMenu');
         if (wfSlashState.open && slashMenu && !slashMenu.contains(ev.target) && !ev.target.closest?.('.wf-node-input')) {
@@ -35841,6 +37343,14 @@ ${transcriptText.slice(0, 28000)}`;
         const linkPop = $('courseLinkPopover');
         if (courseLinkPopoverState?.open && linkPop && !linkPop.contains(ev.target) && !ev.target.closest?.('.link-week-btn') && !ev.target.closest?.('.notes-tree-act-btn')) {
           closeCourseLinkPopover();
+        }
+        const livePopWrap = $('liveVoicePopoverWrap');
+        if (typeof liveVoicePopoverOpen !== 'undefined' && liveVoicePopoverOpen && livePopWrap && !livePopWrap.contains(ev.target)) {
+          closeLiveVoicePopover();
+        }
+        const splitWrap = $('notesSplitBtnWrap');
+        if (typeof notesCanvasState !== 'undefined' && notesCanvasState.splitMenuOpen && splitWrap && !splitWrap.contains(ev.target)) {
+          closeNotesSplitMenu();
         }
         const expWrap = $('docExportWrap');
         if (expWrap && expWrap.classList.contains('is-open') && !expWrap.contains(ev.target)) {
