@@ -3393,9 +3393,10 @@
       .doc-canvas,
       .doc-page-canvas {
         width: 100%;
-        max-width: 780px;
+        max-width: 880px;
         margin: 0 auto;
-        padding: 28px 24px 160px;
+        padding: 24px 32px 140px;
+        box-sizing: border-box;
         display: flex;
         flex-direction: column;
         flex: 1 1 auto;
@@ -3687,7 +3688,7 @@
         flex-shrink: 0;
       }
 
-      /* Card Dual Segmented Sub-Tabs: Action Steps + Notes (Top-Right of Card Header) */
+      /* Card Dual Underline Sliding Tabs: Action Steps | Notes (Top-Right of Card Header) */
       .doc-subtabs-wrap {
         display: flex;
         align-items: center;
@@ -3696,64 +3697,66 @@
         align-self: flex-start;
         flex-shrink: 0;
       }
-      @media (max-width: 640px) {
-        .doc-header-bar {
-          gap: 12px;
-        }
-        .doc-subtabs-wrap {
-          margin-left: 0;
-          width: 100%;
-          justify-content: flex-start;
-        }
-      }
-      .doc-subtabs-bar {
-        display: inline-flex;
-        align-items: center;
-        gap: 3px;
-        padding: 3.5px;
-        background: #F1F5F9;
-        border: 1px solid #E2E8F0;
-        border-radius: 12px;
-      }
-      .doc-subtab-btn {
+      .doc-subtabs-bar,
+      .card-mode-tabs {
+        position: relative;
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        padding: 6.5px 12px;
+        border-bottom: 1.5px solid #E2E8F0;
+        padding-bottom: 0;
+        background: transparent;
+        border-radius: 0;
+      }
+      .doc-subtab-btn,
+      .card-mode-tab {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        padding: 9px 14px 10px;
         border: none;
-        border-radius: 8.5px;
+        border-radius: 8px 8px 0 0;
         background: transparent;
         color: #64748B;
         font-family: inherit;
-        font-size: 13px;
-        font-weight: 600;
+        font-size: 14px;
+        font-weight: 500;
         cursor: pointer;
         white-space: nowrap;
-        transition: background-color .16s ease, color .16s ease, box-shadow .16s ease;
+        transition: color 0.2s ease, background-color 0.2s ease;
       }
-      .doc-subtab-btn:hover {
+      .doc-subtab-btn:hover,
+      .card-mode-tab:hover {
         color: #0F172A;
+        background: #F1F5F9;
       }
       .doc-subtab-btn .doc-subtab-icon {
         display: inline-flex;
         align-items: center;
         justify-content: center;
         color: #64748B;
-        transition: color .16s ease;
+        transition: color 0.2s ease;
       }
       .doc-subtab-btn:hover .doc-subtab-icon {
         color: #334155;
       }
-      .doc-subtab-btn.is-active {
-        background: #FFFFFF;
-        color: #0F172A;
-        box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+      .doc-subtab-btn.is-active,
+      .card-mode-tab.active {
+        background: transparent;
+        color: #2563EB;
+        font-weight: 600;
+      }
+      .doc-subtab-btn.is-active:hover,
+      .card-mode-tab.active:hover {
+        background: rgba(37, 99, 235, 0.05);
       }
       .doc-subtab-btn.is-active .doc-subtab-icon {
         color: #2563EB;
       }
       .doc-subtab-count {
-        font-size: 11.5px;
+        font-size: 12px;
         font-weight: 600;
         color: #64748B;
         font-variant-numeric: tabular-nums;
@@ -3761,17 +3764,54 @@
       .doc-subtab-btn.is-active .doc-subtab-count {
         color: #2563EB;
       }
+      .doc-subtabs-indicator {
+        position: absolute;
+        bottom: -1.5px;
+        left: 0;
+        height: 2.5px;
+        background: #2563EB;
+        border-radius: 2px 2px 0 0;
+        pointer-events: none;
+        opacity: 0;
+        transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), width 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.16s ease;
+        will-change: transform, width;
+      }
+      .doc-subtabs-indicator.is-ready {
+        opacity: 1;
+      }
+      @media (max-width: 640px) {
+        .doc-header-bar {
+          gap: 12px;
+        }
+        .doc-subtabs-wrap {
+          margin-left: 0;
+          width: 100%;
+          justify-content: stretch;
+        }
+        .doc-subtabs-bar,
+        .card-mode-tabs {
+          display: flex;
+          width: 100%;
+          gap: 0;
+        }
+        .doc-subtab-btn,
+        .card-mode-tab {
+          flex: 1 1 0;
+          justify-content: center;
+          padding: 10px 10px 11px;
+        }
+      }
       .doc-subview-host {
         display: flex;
         flex-direction: column;
         flex: 1 1 auto;
       }
 
-      /* RemNote-Style Notes Folder & Document Tree */
+      /* RemNote-Style Notes Folder & Document Tree (Enlarged Spacious Scale) */
       .notes-tree-panel {
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        gap: 10px;
       }
       .notes-tree-toolbar {
         display: flex;
@@ -3779,7 +3819,7 @@
         justify-content: space-between;
         gap: 10px;
         flex-wrap: wrap;
-        margin-bottom: 4px;
+        margin-bottom: 6px;
       }
       .notes-tree-toolbar-actions {
         display: flex;
@@ -3791,13 +3831,13 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        padding: 6.5px 13px;
+        padding: 7.5px 14px;
         border-radius: 999px;
         border: 1px solid transparent;
         background: #F1F5F9;
         color: #334155;
         font-family: inherit;
-        font-size: 12.5px;
+        font-size: 13px;
         font-weight: 600;
         cursor: pointer;
         transition: background-color .15s ease, color .15s ease, transform .12s ease;
@@ -3821,46 +3861,54 @@
       .notes-tree-list {
         display: flex;
         flex-direction: column;
-        gap: 1px;
+        gap: 0;
       }
-      .notes-tree-row {
+      .notes-tree-row,
+      .note-tree-row {
         display: flex;
         align-items: center;
-        gap: 5px;
-        min-height: 38px;
-        padding: 4px 10px 4px calc(4px + var(--tree-depth, 0) * 20px);
-        border-radius: 10px;
-        border-top: 2px solid transparent;
-        border-bottom: 2px solid transparent;
+        gap: 10px;
+        width: 100%;
+        min-height: 54px;
+        padding: 12px 16px 12px calc(14px + var(--tree-depth, 0) * 24px);
+        margin-bottom: 8px;
+        border-radius: 12px;
+        background: #F8FAFC;
+        border: 1px solid #EEF2F6;
+        box-sizing: border-box;
         cursor: pointer;
         user-select: none;
-        transition: background-color .14s ease, opacity .14s ease, outline-color .14s ease;
+        transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease, opacity 0.14s ease, outline-color 0.14s ease;
       }
-      .notes-tree-row:hover {
-        background: #F4F7FC;
+      .notes-tree-row:hover,
+      .note-tree-row:hover {
+        background: #EFF6FF;
+        border-color: #BFDBFE;
+        transform: translateY(-1px);
       }
       .notes-tree-row.is-dragging {
         opacity: 0.42;
       }
       .notes-tree-row.is-drop-before {
-        border-top-color: #2563EB;
+        border-top: 2.5px solid #2563EB;
       }
       .notes-tree-row.is-drop-after {
-        border-bottom-color: #2563EB;
+        border-bottom: 2.5px solid #2563EB;
       }
       .notes-tree-row.is-drop-inside {
         background: #EFF6FF !important;
+        border-color: #3B82F6;
         outline: 1.5px dashed #3B82F6;
-        outline-offset: -1.5px;
+        outline-offset: -2px;
       }
       .notes-tree-drag-handle {
-        width: 16px;
-        height: 22px;
+        width: 18px;
+        height: 26px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
         color: #94A3B8;
-        font-size: 12px;
+        font-size: 13px;
         letter-spacing: -1px;
         line-height: 1;
         opacity: 0;
@@ -3883,13 +3931,13 @@
         .notes-tree-drag-handle { opacity: 0.45; }
       }
       .notes-tree-chev {
-        width: 20px;
-        height: 20px;
+        width: 24px;
+        height: 24px;
         border: none;
         background: transparent;
         color: #94A3B8;
-        font-size: 11px;
-        border-radius: 6px;
+        font-size: 13px;
+        border-radius: 7px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -3906,8 +3954,8 @@
         opacity: 0;
       }
       .notes-tree-icon {
-        width: 20px;
-        height: 20px;
+        width: 26px;
+        height: 26px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -3924,8 +3972,9 @@
       .notes-tree-name {
         flex: 1;
         min-width: 0;
-        font-size: 14px;
+        font-size: 16.5px;
         font-weight: 500;
+        line-height: 1.35;
         color: #0F172A;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -3935,8 +3984,12 @@
         font-weight: 600;
       }
       .notes-tree-meta {
-        font-size: 11.5px;
-        color: #94A3B8;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: #64748B;
+        background: rgba(148, 163, 184, 0.14);
+        padding: 3px 10px;
+        border-radius: 999px;
         margin-right: 4px;
         flex-shrink: 0;
         font-variant-numeric: tabular-nums;
@@ -3944,20 +3997,20 @@
       .notes-tree-rename-input {
         flex: 1;
         min-width: 0;
-        height: 28px;
-        padding: 2px 8px;
+        height: 34px;
+        padding: 4px 10px;
         border: 1.5px solid #3B82F6;
-        border-radius: 7px;
+        border-radius: 8px;
         background: #FFFFFF;
         color: #0F172A;
-        font-size: 13.5px;
+        font-size: 15.5px;
         font-weight: 500;
         outline: none;
       }
       .notes-tree-actions {
         display: inline-flex;
         align-items: center;
-        gap: 2px;
+        gap: 3px;
         opacity: 0;
         transition: opacity .14s ease;
         flex-shrink: 0;
@@ -3970,13 +4023,13 @@
         .notes-tree-actions { opacity: 1; }
       }
       .notes-tree-act-btn {
-        width: 26px;
-        height: 26px;
+        width: 30px;
+        height: 30px;
         border: none;
-        border-radius: 7px;
+        border-radius: 8px;
         background: transparent;
         color: #64748B;
-        font-size: 12px;
+        font-size: 13px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -3984,7 +4037,7 @@
         transition: background-color .14s ease, color .14s ease;
       }
       .notes-tree-act-btn:hover {
-        background: rgba(15, 23, 42, 0.07);
+        background: rgba(15, 23, 42, 0.08);
         color: #0F172A;
       }
       .notes-tree-act-btn.is-del:hover {
@@ -3992,7 +4045,7 @@
         color: #DC2626;
       }
       .notes-tree-empty {
-        padding: 34px 20px;
+        padding: 38px 20px;
         text-align: center;
         border: 1.5px dashed #E2E8F0;
         border-radius: 14px;
@@ -4000,61 +4053,41 @@
         color: #64748B;
       }
       .notes-tree-empty-title {
-        font-size: 14px;
+        font-size: 15px;
         font-weight: 600;
         color: #334155;
         margin-bottom: 6px;
       }
       .notes-tree-empty-sub {
-        font-size: 12.5px;
+        font-size: 13px;
         color: #64748B;
         margin-bottom: 14px;
       }
 
-      /* Borderless Inline Note Breadcrumb Bar (Folder View & Sub-Document View) */
+      /* Borderless Enlarged Inline Note Breadcrumb Bar (Arrowless) */
       .note-breadcrumb-bar {
         display: flex;
         align-items: center;
         flex-wrap: wrap;
-        gap: 4px;
-        min-height: 28px;
-        padding: 2px 0 8px;
-        margin-bottom: 12px;
+        gap: 8px;
+        min-height: 36px;
+        padding: 8px 0 14px;
+        margin-bottom: 16px;
         border-bottom: 1px solid #F1F5F9;
-        font-size: 13px;
+        font-size: 16px;
         color: #64748B;
-      }
-      .note-crumb-back {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 24px;
-        height: 24px;
-        border: none;
-        border-radius: 6px;
-        background: transparent;
-        color: #64748B;
-        font-size: 14px;
-        line-height: 1;
-        cursor: pointer;
-        flex-shrink: 0;
-        transition: background-color 0.14s ease, color 0.14s ease;
-      }
-      .note-crumb-back:hover {
-        background: #F1F5F9;
-        color: #0F172A;
       }
       .note-crumb-item {
         display: inline-flex;
         align-items: center;
-        gap: 4px;
-        padding: 2px 6px;
+        gap: 5px;
+        padding: 4px 8px;
         border: none;
-        border-radius: 6px;
+        border-radius: 8px;
         background: transparent;
         color: #64748B;
         font-family: inherit;
-        font-size: 13px;
+        font-size: 16px;
         font-weight: 500;
         cursor: pointer;
         transition: background 0.15s, color 0.15s;
@@ -4069,18 +4102,20 @@
         outline: 1.5px dashed #3B82F6;
       }
       .note-crumb-sep {
-        color: #CBD5E1;
-        font-size: 13px;
+        color: #94A3B8;
+        font-size: 17px;
+        font-weight: 500;
+        line-height: 1;
         user-select: none;
       }
       .note-crumb-current {
         color: #0F172A;
-        font-weight: 600;
-        font-size: 13px;
-        padding: 2px 6px;
-        border-radius: 6px;
+        font-weight: 700;
+        font-size: 17.5px;
+        padding: 4px 8px;
+        border-radius: 8px;
         outline: none;
-        min-width: 36px;
+        min-width: 44px;
         cursor: text;
         transition: background-color 0.15s ease;
       }
@@ -4480,9 +4515,11 @@
       .wf-slash-title { font-size: 13px; font-weight: 600; line-height: 1.25; }
       .wf-slash-desc { font-size: 11.5px; color: #64748B; margin-top: 1px; line-height: 1.25; }
 
-      /* Document Export Menu */
+      /* Document Export & Mobile More Actions Menu */
       .doc-export-wrap { position: relative; display: inline-flex; }
-      .doc-export-menu {
+      .doc-more-wrap { position: relative; display: none; }
+      .doc-export-menu,
+      .doc-more-menu {
         position: absolute; top: calc(100% + 6px); right: 0; z-index: 120;
         min-width: 196px; padding: 6px;
         background: rgba(255, 255, 255, .98);
@@ -4492,7 +4529,8 @@
         box-shadow: 0 12px 30px rgba(15, 23, 42, .14);
         display: none; flex-direction: column; gap: 2px;
       }
-      .doc-export-wrap.is-open .doc-export-menu { display: flex; }
+      .doc-export-wrap.is-open .doc-export-menu,
+      .doc-more-wrap.is-open .doc-more-menu { display: flex; }
       .doc-export-item {
         width: 100%; border: none; background: transparent;
         display: flex; align-items: center; gap: 9px;
@@ -4502,6 +4540,9 @@
         transition: background-color .14s ease;
       }
       .doc-export-item:hover { background: #F1F5F9; color: #0F172A; }
+      .doc-export-item.is-danger { color: #DC2626; }
+      .doc-export-item.is-danger:hover { background: #FEF2F2; color: #B91C1C; }
+      .doc-more-sep { height: 1px; background: #F1F5F9; margin: 3px 6px; }
 
       /* Toolbar divider & quick media buttons */
       .doc-fmt-sep {
@@ -4907,8 +4948,7 @@
       /* Google 4-Color Animated API Module Icons */
       .icon-ai .ai-star-main,
       .icon-ai .ai-sparkles,
-      .icon-live .live-bar,
-      .icon-voice .voice-wave {
+      .icon-live .live-bar {
         transform-box: fill-box;
         transform-origin: center;
       }
@@ -4954,18 +4994,37 @@
         animation: liveWave 0.72s ease-in-out 0.42s infinite;
       }
 
-      /* 3. 語音轉文字：上方 4 條聲波高振幅輪番跳動 */
-      @keyframes micWaveStrong {
-        0%, 100% { transform: scaleY(0.4); opacity: 0.5; }
-        50%      { transform: scaleY(1.45); opacity: 1; }
+      /* 3. 語音轉文字：麥克風上方 5 條彩虹放射光束（由左至右掃描波浪） */
+      .icon-voice .mic-ray {
+        transform-box: fill-box;
+        transform-origin: center;
+        transition: transform 0.25s ease, opacity 0.25s ease;
       }
-      .module-voice:hover .icon-voice .voice-wave {
-        transform-origin: center bottom;
+      .api-module-card.module-voice:hover .r1 { animation: rayBurstLeft 1.2s ease-in-out 0.00s infinite; }
+      .api-module-card.module-voice:hover .r2 { animation: rayBurstTL   1.2s ease-in-out 0.14s infinite; }
+      .api-module-card.module-voice:hover .r3 { animation: rayBurstTop  1.2s ease-in-out 0.28s infinite; }
+      .api-module-card.module-voice:hover .r4 { animation: rayBurstTR   1.2s ease-in-out 0.42s infinite; }
+      .api-module-card.module-voice:hover .r5 { animation: rayBurstRight 1.2s ease-in-out 0.56s infinite; }
+      @keyframes rayBurstLeft {
+        0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.55; }
+        40%      { transform: translate(-2px, -0.8px) scale(1.25); opacity: 1; }
       }
-      .module-voice:hover .icon-voice .w1 { animation: micWaveStrong 0.65s ease-in-out 0s infinite; }
-      .module-voice:hover .icon-voice .w2 { animation: micWaveStrong 0.65s ease-in-out 0.12s infinite; }
-      .module-voice:hover .icon-voice .w3 { animation: micWaveStrong 0.65s ease-in-out 0.24s infinite; }
-      .module-voice:hover .icon-voice .w4 { animation: micWaveStrong 0.65s ease-in-out 0.36s infinite; }
+      @keyframes rayBurstTL {
+        0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.55; }
+        40%      { transform: translate(-1.4px, -1.8px) scale(1.25); opacity: 1; }
+      }
+      @keyframes rayBurstTop {
+        0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.55; }
+        40%      { transform: translate(0, -2.2px) scale(1.25); opacity: 1; }
+      }
+      @keyframes rayBurstTR {
+        0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.55; }
+        40%      { transform: translate(1.4px, -1.8px) scale(1.25); opacity: 1; }
+      }
+      @keyframes rayBurstRight {
+        0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.55; }
+        40%      { transform: translate(2px, -0.8px) scale(1.25); opacity: 1; }
+      }
       .ai-compact-utils {
         margin-top: 14px;
         padding-top: 12px;
@@ -6558,8 +6617,10 @@
           font-size: 12.5px;
         }
         .doc-crumb-current {
-          max-width: 118px;
-          font-size: 12.5px;
+          max-width: none;
+          flex: 1 1 auto;
+          min-width: 0;
+          font-size: 13.5px;
         }
         .doc-actions {
           gap: 4px;
@@ -6574,8 +6635,8 @@
         }
         .doc-canvas,
         .doc-page-canvas {
-          padding: 16px 12px 140px;
-          max-width: none;
+          padding: 16px 14px 140px;
+          max-width: 100%;
         }
         .doc-header-bar {
           gap: 12px;
@@ -6583,7 +6644,18 @@
         .doc-subtabs-wrap {
           margin-left: 0;
           width: 100%;
-          justify-content: flex-start;
+          justify-content: stretch;
+        }
+        .doc-subtabs-bar,
+        .card-mode-tabs {
+          display: flex;
+          width: 100%;
+          gap: 0;
+        }
+        .doc-subtab-btn,
+        .card-mode-tab {
+          flex: 1 1 0;
+          justify-content: center;
         }
         .doc-page-view .doc-title-input,
         .doc-title-input {
@@ -6596,34 +6668,50 @@
         .wf-outline-head {
           margin-bottom: 6px;
         }
-        .doc-toolbar-sticky-wrap {
+        /* Anti-clipping horizontal scroll toolbar: strictly flex-start (never justify-content: center) */
+        .doc-toolbar-sticky-wrap,
+        .editor-toolbar-wrap {
           position: -webkit-sticky;
           position: sticky;
           top: 0;
           z-index: 60;
           display: flex;
-          justify-content: center;
-          width: auto;
-          padding: 8px 12px;
-          margin: 0 -12px 12px -12px;
-          background: rgba(255, 255, 255, 0.92);
+          align-items: center;
+          justify-content: flex-start;
+          width: 100%;
+          max-width: 100%;
+          overflow-x: auto;
+          overflow-y: hidden;
+          flex-wrap: nowrap;
+          -webkit-overflow-scrolling: touch;
+          scrollbar-width: none;
+          padding: 8px 4px;
+          margin: 0 0 12px 0;
+          box-sizing: border-box;
+          background: rgba(255, 255, 255, 0.94);
           backdrop-filter: blur(10px);
           -webkit-backdrop-filter: blur(10px);
         }
+        .doc-toolbar-sticky-wrap::-webkit-scrollbar,
+        .editor-toolbar-wrap::-webkit-scrollbar {
+          display: none;
+        }
         .doc-format-toolbar {
-          width: 100%;
+          width: max-content;
+          min-width: 100%;
           margin-left: 0;
-          justify-content: center;
+          justify-content: flex-start;
           flex-wrap: nowrap;
           gap: 5px;
           padding: 6px 8px;
+          box-sizing: border-box;
         }
         .doc-font-trigger {
-          flex: 0 1 118px;
+          flex: 0 0 auto;
           width: auto;
-          min-width: 68px;
-          max-width: 124px;
-          padding: 0 8px;
+          min-width: 86px;
+          max-width: 132px;
+          padding: 0 9px;
         }
         .doc-size-trigger {
           min-width: 46px;
@@ -6641,6 +6729,29 @@
           left: 50%;
           right: auto;
           transform: translateX(-50%) translateY(-4px);
+        }
+        @media (max-width: 640px) {
+          .doc-topbar {
+            padding: 8px 10px;
+            gap: 6px;
+          }
+          .doc-breadcrumb .doc-crumb-btn,
+          .doc-breadcrumb .doc-crumb-sep {
+            display: none;
+          }
+          .doc-crumb-current {
+            flex: 1 1 auto;
+            min-width: 0;
+            max-width: none;
+            font-size: 14px;
+            font-weight: 600;
+          }
+          .doc-act-secondary {
+            display: none !important;
+          }
+          .doc-more-wrap {
+            display: inline-flex !important;
+          }
         }
         .doc-fmt-dropdown.is-open .doc-size-popover {
           transform: translateX(-50%) translateY(0);
@@ -10080,6 +10191,7 @@
           notesDeleteTip: '刪除',
           notesDeleteConfirm: (name) => `確定要刪除「${name}」嗎？（若為資料夾將一併刪除內部項目）`,
           notesDocLinesCount: (n) => `${n} 行`,
+          notesFolderItemsCount: (n) => `${n} 項`,
           docExportBtn: '匯出',
           docExportMd: '匯出 Markdown (.md)',
           docExportCopyText: '複製純文字大綱',
@@ -10395,7 +10507,7 @@
           viewCard: '卡片視圖',
           filterCatAll: '全部分類',
           batchComplete: '標記完成',
-          batchExit: '退出',
+          batchExit: '取消',
           emptyToday: '今天沒有待辦，先喘口氣吧。',
           emptyOverdue: '太棒了！目前沒有逾期任務。',
           emptyDone: '目前還沒有已完成的任務。',
@@ -10585,6 +10697,7 @@
           notesDeleteTip: '删除',
           notesDeleteConfirm: (name) => `确定要删除“${name}”吗？（若为文件夹将一并删除内部项目）`,
           notesDocLinesCount: (n) => `${n} 行`,
+          notesFolderItemsCount: (n) => `${n} 项`,
           docExportBtn: '导出',
           docExportMd: '导出 Markdown (.md)',
           docExportCopyText: '复制纯文本大纲',
@@ -10900,7 +11013,7 @@
           viewCard: '卡片视图',
           filterCatAll: '全部分类',
           batchComplete: '标记完成',
-          batchExit: '退出',
+          batchExit: '取消',
           emptyToday: '今天没有待办，先喘口气吧。',
           emptyOverdue: '太棒了！目前没有逾期任务。',
           emptyDone: '目前还没有已完成的任务。',
@@ -11090,6 +11203,7 @@
           notesDeleteTip: 'Delete',
           notesDeleteConfirm: (name) => `Delete "${name}"? (Deleting a folder also removes its contents.)`,
           notesDocLinesCount: (n) => `${n} blocks`,
+          notesFolderItemsCount: (n) => n === 1 ? '1 item' : `${n} items`,
           docExportBtn: 'Export',
           docExportMd: 'Export Markdown (.md)',
           docExportCopyText: 'Copy Plain Outline',
@@ -11405,7 +11519,7 @@
           viewCard: 'Card view',
           filterCatAll: 'All Categories',
           batchComplete: 'Complete',
-          batchExit: 'Exit',
+          batchExit: 'Cancel',
           emptyToday: 'Nothing due today. Enjoy the breather.',
           emptyOverdue: 'Great! No overdue tasks.',
           emptyDone: 'No completed tasks yet.',
@@ -13778,6 +13892,7 @@
       let editingNoteId = null;
       let isBatchMode = false;
       let selectedNoteIds = new Set();
+      let lastBatchAnchorId = null;
       let currentViewIds = [];
       let animateNext = true;
       let navGlideUntil = 0;
@@ -13854,14 +13969,37 @@
         const entering = !isBatchMode;
         isBatchMode = entering;
         selectedNoteIds.clear();
+        lastBatchAnchorId = null;
         if (entering) pushOverlayHistory('batch');
         else popOverlayHistoryIfNeeded();
         renderCurrentView();
       }
-      function toggleSelectNote(id, e) { if (e) e.stopPropagation(); selectedNoteIds.has(id) ? selectedNoteIds.delete(id) : selectedNoteIds.add(id); haptic(6); renderCurrentView(); }
-      function selectAllCurrentNotes() {
+      function toggleSelectNote(id, e) {
+        if (e) e.stopPropagation();
+        const visibleIds = currentViewIds.filter(vid => !String(vid).startsWith('temp-'));
+        if (e && e.shiftKey && lastBatchAnchorId && visibleIds.includes(lastBatchAnchorId) && visibleIds.includes(id)) {
+          e.preventDefault();
+          try { window.getSelection()?.removeAllRanges(); } catch (_) {}
+          const startIdx = visibleIds.indexOf(lastBatchAnchorId);
+          const endIdx = visibleIds.indexOf(id);
+          const lo = Math.min(startIdx, endIdx);
+          const hi = Math.max(startIdx, endIdx);
+          for (let i = lo; i <= hi; i++) selectedNoteIds.add(visibleIds[i]);
+          lastBatchAnchorId = id;
+        } else {
+          selectedNoteIds.has(id) ? selectedNoteIds.delete(id) : selectedNoteIds.add(id);
+          lastBatchAnchorId = id;
+        }
+        haptic(6);
+        renderCurrentView();
+      }
+      function selectAllCurrentNotes(forceSelectAll = false) {
         const ids = currentViewIds.filter(id => !String(id).startsWith('temp-'));
-        selectedNoteIds = selectedNoteIds.size === ids.length ? new Set() : new Set(ids);
+        if (forceSelectAll) {
+          selectedNoteIds = new Set(ids);
+        } else {
+          selectedNoteIds = selectedNoteIds.size === ids.length ? new Set() : new Set(ids);
+        }
         renderCurrentView();
       }
       function completeBatchSelected() {
@@ -13876,6 +14014,7 @@
           return { ...n, completed: true, updatedAt: nowIso };
         });
         selectedNoteIds.clear();
+        lastBatchAnchorId = null;
         haptic(18);
         if (changed > 0) {
           burst(pos.x, pos.y);
@@ -13890,6 +14029,7 @@
         recordDeletedIds([...selectedNoteIds]);
         notes = notes.filter(n => !selectedNoteIds.has(n.id));
         selectedNoteIds.clear();
+        lastBatchAnchorId = null;
         commitLocalChange();
         showToast(`🗑 -${c}`);
       }
@@ -17050,7 +17190,7 @@
           <article class="card note-card cat-${n.type} ${isAcademic ? 'is-academic-card' : ''} ${course ? 'has-course-accent' : ''} ${sel ? 'batch-selected' : ''} ${n.completed ? 'is-done' : ''} ${isPastCoursework ? 'is-past-coursework' : ''} ${picked ? 'ai-picked' : ''} ${extraClass}" data-note-id="${esc(n.id)}" style="${cardStyle}" onclick="handleCardClick('${esc(n.id)}', event)">
             <div class="card-top">
               <div class="card-top-left">
-                ${isBatchMode ? `<label class="round-check" style="--c:var(--primary)" onclick="event.stopPropagation()"><input type="checkbox" ${sel ? 'checked' : ''} onchange="toggleSelectNote('${esc(n.id)}', event)"><span></span></label>` : ''}
+                ${isBatchMode ? `<label class="round-check" style="--c:var(--primary)" onclick="event.preventDefault(); toggleSelectNote('${esc(n.id)}', event)"><input type="checkbox" ${sel ? 'checked' : ''} tabindex="-1"><span></span></label>` : ''}
                 ${topLeftBadgeHtml}
               </div>
               <div class="card-top-right">
@@ -17103,6 +17243,7 @@
           const wasBatch = isBatchMode;
           isBatchMode = true;
           selectedNoteIds.add(noteId);
+          lastBatchAnchorId = noteId;
           if (!wasBatch) pushOverlayHistory('batch');
           try { navigator.vibrate && navigator.vibrate(15); } catch (err) {}
           renderCurrentView();
@@ -17221,7 +17362,7 @@
         const workTag = n.type === 'academic' ? String(n.workTag || '').trim() : '';
 
         const leftCheckHtml = isBatchMode
-          ? `<label class="round-check" style="--c:var(--primary)" onclick="event.stopPropagation()"><input type="checkbox" ${sel ? 'checked' : ''} onchange="toggleSelectNote('${esc(n.id)}', event)"><span></span></label>`
+          ? `<label class="round-check" style="--c:var(--primary)" onclick="event.preventDefault(); toggleSelectNote('${esc(n.id)}', event)"><input type="checkbox" ${sel ? 'checked' : ''} tabindex="-1"><span></span></label>`
           : `<label class="round-check" onclick="event.stopPropagation()"><input type="checkbox" ${n.completed ? 'checked' : ''} onchange="toggleNoteComplete('${esc(n.id)}')"><span></span></label>`;
 
         return `
@@ -24006,7 +24147,7 @@
         lite: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
         chat: '<svg class="api-icon-svg icon-ai" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g class="ai-sparkles"><path class="ai-spark-1" d="M19 3L19.9 5.1L22 6L19.9 6.9L19 9L18.1 6.9L16 6L18.1 5.1Z" fill="#FBBC05"/><path class="ai-spark-2" d="M19 15L19.7 16.6L21.3 17.3L19.7 18L19 19.6L18.3 18L16.7 17.3L18.3 16.6Z" fill="#34A853"/><path class="ai-spark-3" d="M5 15L5.6 16.4L7 17L5.6 17.6L5 19L4.4 17.6L3 17L4.4 16.4Z" fill="#EA4335"/><path class="ai-spark-4" d="M5.5 3.5L6.1 4.9L7.5 5.5L6.1 6.1L5.5 7.5L4.9 6.1L3.5 5.5L4.9 4.9Z" fill="#4285F4"/></g><path class="ai-star-main" d="M12 4L14.2 9.8L20 12L14.2 14.2L12 20L9.8 14.2L4 12L9.8 9.8Z" fill="#4285F4"/></svg>',
         live: '<svg class="api-icon-svg icon-live" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><line class="live-bar live-bar-1" x1="4.5" y1="9" x2="4.5" y2="15" stroke="#4285F4"/><line class="live-bar live-bar-2" x1="9.5" y1="5" x2="9.5" y2="19" stroke="#EA4335"/><line class="live-bar live-bar-3" x1="14.5" y1="3.5" x2="14.5" y2="20.5" stroke="#FBBC05"/><line class="live-bar live-bar-4" x1="19.5" y1="8.5" x2="19.5" y2="15.5" stroke="#34A853"/></svg>',
-        transcribe: '<svg class="api-icon-svg icon-voice" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line class="voice-wave w1" x1="6.5" y1="4.5" x2="6.5" y2="8.5" stroke="#4285F4" stroke-width="2"/><line class="voice-wave w2" x1="10" y1="2.5" x2="10" y2="8.5" stroke="#EA4335" stroke-width="2"/><line class="voice-wave w3" x1="14" y1="3" x2="14" y2="8.5" stroke="#FBBC05" stroke-width="2"/><line class="voice-wave w4" x1="17.5" y1="5" x2="17.5" y2="8.5" stroke="#34A853" stroke-width="2"/><rect x="9.5" y="10" width="5" height="6.8" rx="2.5" fill="#4285F4"/><path d="M6.8 14.5a5.2 5.2 0 0 0 10.4 0" stroke="#EA4335" stroke-width="1.9"/><line x1="12" y1="19.7" x2="12" y2="21.8" stroke="#34A853" stroke-width="2"/><line x1="9.2" y1="21.8" x2="14.8" y2="21.8" stroke="#FBBC05" stroke-width="2"/></svg>',
+        transcribe: '<svg class="api-icon-svg icon-voice" viewBox="0 0 32 34" width="26" height="28" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line class="mic-ray r1" x1="3.5" y1="13" x2="6.2" y2="14.5" stroke="#4285F4" stroke-width="2.3"/><line class="mic-ray r2" x1="8" y1="6.5" x2="9.8" y2="9.2" stroke="#06B6D4" stroke-width="2.3"/><line class="mic-ray r3" x1="16" y1="3.2" x2="16" y2="6.5" stroke="#34A853" stroke-width="2.3"/><line class="mic-ray r4" x1="24" y1="6.5" x2="22.2" y2="9.2" stroke="#FBBC05" stroke-width="2.3"/><line class="mic-ray r5" x1="28.5" y1="13" x2="25.8" y2="14.5" stroke="#EA4335" stroke-width="2.3"/><rect x="11.8" y="10.5" width="8.4" height="12.5" rx="4.2" fill="#4285F4"/><path d="M8.5 18.8a7.5 7.5 0 0 0 15 0" stroke="#EA4335" stroke-width="2.4"/><line x1="16" y1="26.3" x2="16" y2="30.5" stroke="#34A853" stroke-width="2.4"/><line x1="11.2" y1="30.5" x2="20.8" y2="30.5" stroke="#FBBC05" stroke-width="2.4"/></svg>',
         chevRight: '<svg class="mobile-setting-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>',
         check: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>'
       };
@@ -25682,6 +25823,30 @@
         `;
       }
 
+      function positionDocToolbarPopoverForMobile(trigEl, popEl, isOpen) {
+        if (!popEl) return;
+        const isMobile = typeof window !== 'undefined' && window.innerWidth <= 768;
+        if (!isOpen || !isMobile || !trigEl) {
+          popEl.style.position = '';
+          popEl.style.top = '';
+          popEl.style.left = '';
+          popEl.style.right = '';
+          popEl.style.transform = '';
+          popEl.style.zIndex = '';
+          return;
+        }
+        const rect = trigEl.getBoundingClientRect();
+        popEl.style.position = 'fixed';
+        popEl.style.zIndex = '160';
+        popEl.style.right = 'auto';
+        popEl.style.transform = 'none';
+        popEl.style.top = `${Math.round(rect.bottom + 7)}px`;
+        const popW = popEl.offsetWidth || 220;
+        const maxLeft = Math.max(12, window.innerWidth - popW - 12);
+        const desiredLeft = Math.min(maxLeft, Math.max(12, Math.round(rect.left + rect.width / 2 - popW / 2)));
+        popEl.style.left = `${desiredLeft}px`;
+      }
+
       function syncDocToolbarMenusDom() {
         const map = {
           font: { drop: 'docFmtFontDrop', trig: 'docFmtFontTrigger' },
@@ -25693,7 +25858,10 @@
           const open = activeDocToolbarMenu === key;
           const drop = $(ids.drop);
           const trig = $(ids.trig);
-          if (drop) drop.classList.toggle('is-open', open);
+          if (drop) {
+            drop.classList.toggle('is-open', open);
+            positionDocToolbarPopoverForMobile(trig, drop.querySelector('.doc-fmt-popover'), open);
+          }
           if (trig) trig.setAttribute('aria-expanded', open ? 'true' : 'false');
         });
       }
@@ -25723,7 +25891,10 @@
         docShortcutPopoverPinned = !docShortcutPopoverPinned;
         const wrap = $('docShortcutWrap');
         const btn = $('docShortcutBtn');
-        if (wrap) wrap.classList.toggle('is-pinned', docShortcutPopoverPinned);
+        if (wrap) {
+          wrap.classList.toggle('is-pinned', docShortcutPopoverPinned);
+          positionDocToolbarPopoverForMobile(btn, wrap.querySelector('.doc-shortcut-popover'), docShortcutPopoverPinned);
+        }
         if (btn) btn.setAttribute('aria-expanded', docShortcutPopoverPinned ? 'true' : 'false');
       }
 
@@ -25732,7 +25903,10 @@
         docShortcutPopoverPinned = false;
         const wrap = $('docShortcutWrap');
         const btn = $('docShortcutBtn');
-        if (wrap) wrap.classList.remove('is-pinned');
+        if (wrap) {
+          wrap.classList.remove('is-pinned');
+          positionDocToolbarPopoverForMobile(btn, wrap.querySelector('.doc-shortcut-popover'), false);
+        }
         if (btn) btn.setAttribute('aria-expanded', 'false');
       }
 
@@ -27423,9 +27597,22 @@
       // ---- One-Click Note Export (Markdown .md & Plain Text Outline) ----
       function toggleDocExportMenu(e) {
         if (e) e.stopPropagation();
+        closeDocMoreMenu();
         const wrap = $('docExportWrap');
         if (!wrap) return;
         wrap.classList.toggle('is-open');
+      }
+
+      function toggleDocMoreMenu(e) {
+        if (e) e.stopPropagation();
+        $('docExportWrap')?.classList.remove('is-open');
+        const wrap = $('docMoreWrap');
+        if (!wrap) return;
+        wrap.classList.toggle('is-open');
+      }
+
+      function closeDocMoreMenu() {
+        $('docMoreWrap')?.classList.remove('is-open');
       }
 
       function buildNoteExportText(note, format = 'markdown') {
@@ -28306,15 +28493,15 @@
       const NOTES_TREE_ICON = {
         stepsTab: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="currentColor" fill-opacity="0.12" stroke="currentColor"/><path d="M8.5 12.2l2.4 2.4 4.8-5.1"/></svg>',
         notesTab: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 4.5A2.5 2.5 0 0 1 8 2h9.5A2.5 2.5 0 0 1 20 4.5v15a2.5 2.5 0 0 1-2.5 2.5H8a2.5 2.5 0 0 1-2.5-2.5z" fill="currentColor" fill-opacity="0.12"/><path d="M9.5 7.5h6"/><path d="M9.5 11.5h6"/><path d="M9.5 15.5h4"/><path d="M4 7.5h2.5M4 12h2.5M4 16.5h2.5"/></svg>',
-        folder: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.2A2.2 2.2 0 0 1 5.2 5h4.1c.7 0 1.35.33 1.76.89l1.08 1.42c.41.56 1.06.89 1.76.89h4.9A2.2 2.2 0 0 1 21 10.4v7.4A2.2 2.2 0 0 1 18.8 20H5.2A2.2 2.2 0 0 1 3 17.8V7.2Z" fill="#DBEAFE"/></svg>',
-        folderOpen: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.2A2.2 2.2 0 0 1 5.2 5h3.8c.68 0 1.32.32 1.73.86l1.02 1.28c.41.54 1.05.86 1.73.86H18a2 2 0 0 1 2 2v1.2H6.5a2 2 0 0 0-1.92 1.45L3 18.2V7.2Z" fill="#DBEAFE"/><path d="M4.6 12.65A2 2 0 0 1 6.52 11.2h13.2a1.8 1.8 0 0 1 1.74 2.26l-1.26 4.8A2.2 2.2 0 0 1 18.08 20H5.2A2.2 2.2 0 0 1 3 17.8l1.6-5.15Z" fill="#BFDBFE"/></svg>',
-        doc: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7.2A2.2 2.2 0 0 0 5 5.2v13.6A2.2 2.2 0 0 0 7.2 21h9.6a2.2 2.2 0 0 0 2.2-2.2V8L14 3Z" fill="#F1F5F9"/><path d="M14 3v3.5A1.5 1.5 0 0 0 15.5 8H19" fill="#E2E8F0"/><path d="M9 12.5h6"/><path d="M9 16h4.2"/></svg>',
-        folderSm: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.2A2.2 2.2 0 0 1 5.2 5h4.1c.7 0 1.35.33 1.76.89l1.08 1.42c.41.56 1.06.89 1.76.89h4.9A2.2 2.2 0 0 1 21 10.4v7.4A2.2 2.2 0 0 1 18.8 20H5.2A2.2 2.2 0 0 1 3 17.8V7.2Z" fill="#DBEAFE"/></svg>',
-        docSm: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7.2A2.2 2.2 0 0 0 5 5.2v13.6A2.2 2.2 0 0 0 7.2 21h9.6a2.2 2.2 0 0 0 2.2-2.2V8L14 3Z" fill="currentColor" fill-opacity="0.12"/><path d="M14 3v3.5A1.5 1.5 0 0 0 15.5 8H19"/><path d="M9 12.5h6"/><path d="M9 16h4"/></svg>',
-        addPlus: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
-        addFolder: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2.5h7.5A2.5 2.5 0 0 1 21 10v7.5A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5z"/><path d="M12 11v5M9.5 13.5h5"/></svg>',
-        rename: '<svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
-        trash: '<svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>'
+        folder: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.2A2.2 2.2 0 0 1 5.2 5h4.1c.7 0 1.35.33 1.76.89l1.08 1.42c.41.56 1.06.89 1.76.89h4.9A2.2 2.2 0 0 1 21 10.4v7.4A2.2 2.2 0 0 1 18.8 20H5.2A2.2 2.2 0 0 1 3 17.8V7.2Z" fill="#DBEAFE"/></svg>',
+        folderOpen: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.2A2.2 2.2 0 0 1 5.2 5h3.8c.68 0 1.32.32 1.73.86l1.02 1.28c.41.54 1.05.86 1.73.86H18a2 2 0 0 1 2 2v1.2H6.5a2 2 0 0 0-1.92 1.45L3 18.2V7.2Z" fill="#DBEAFE"/><path d="M4.6 12.65A2 2 0 0 1 6.52 11.2h13.2a1.8 1.8 0 0 1 1.74 2.26l-1.26 4.8A2.2 2.2 0 0 1 18.08 20H5.2A2.2 2.2 0 0 1 3 17.8l1.6-5.15Z" fill="#BFDBFE"/></svg>',
+        doc: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7.2A2.2 2.2 0 0 0 5 5.2v13.6A2.2 2.2 0 0 0 7.2 21h9.6a2.2 2.2 0 0 0 2.2-2.2V8L14 3Z" fill="#F1F5F9"/><path d="M14 3v3.5A1.5 1.5 0 0 0 15.5 8H19" fill="#E2E8F0"/><path d="M9 12.5h6"/><path d="M9 16h4.2"/></svg>',
+        folderSm: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.2A2.2 2.2 0 0 1 5.2 5h4.1c.7 0 1.35.33 1.76.89l1.08 1.42c.41.56 1.06.89 1.76.89h4.9A2.2 2.2 0 0 1 21 10.4v7.4A2.2 2.2 0 0 1 18.8 20H5.2A2.2 2.2 0 0 1 3 17.8V7.2Z" fill="#DBEAFE"/></svg>',
+        docSm: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7.2A2.2 2.2 0 0 0 5 5.2v13.6A2.2 2.2 0 0 0 7.2 21h9.6a2.2 2.2 0 0 0 2.2-2.2V8L14 3Z" fill="currentColor" fill-opacity="0.12"/><path d="M14 3v3.5A1.5 1.5 0 0 0 15.5 8H19"/><path d="M9 12.5h6"/><path d="M9 16h4"/></svg>',
+        addPlus: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+        addFolder: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2.5h7.5A2.5 2.5 0 0 1 21 10v7.5A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5z"/><path d="M12 11v5M9.5 13.5h5"/></svg>',
+        rename: '<svg width="14.5" height="14.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+        trash: '<svg width="14.5" height="14.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>'
       };
 
       function renderCardSubTabsHtml(note) {
@@ -28322,25 +28509,71 @@
         const docCount = countNotesTreeDocs(note.notesTree);
         const stepsCount = Array.isArray(note.steps) ? note.steps.length : 0;
         return `
-          <div class="doc-subtabs-bar" role="tablist" aria-label="Card workspace views">
-            <button type="button" class="doc-subtab-btn ${activeCardDocTab === 'steps' ? 'is-active' : ''}" role="tab" aria-selected="${activeCardDocTab === 'steps'}" onclick="switchCardDocTab('${nid}', 'steps')">
+          <div class="doc-subtabs-bar card-mode-tabs" role="tablist" aria-label="Card workspace views">
+            <button type="button" class="doc-subtab-btn card-mode-tab ${activeCardDocTab === 'steps' ? 'is-active active' : ''}" data-subtab="steps" role="tab" aria-selected="${activeCardDocTab === 'steps'}" onclick="switchCardDocTab('${nid}', 'steps')">
               <span class="doc-subtab-icon">${NOTES_TREE_ICON.stepsTab}</span>
               <span>${esc(t('cardSubTabSteps'))}</span>
-              ${stepsCount > 0 ? `<span class="doc-subtab-count">(${stepsCount})</span>` : ''}
+              <span class="doc-subtab-count" data-subtab-count="steps">${stepsCount > 0 ? `(${stepsCount})` : ''}</span>
             </button>
-            <button type="button" class="doc-subtab-btn ${activeCardDocTab === 'notes' ? 'is-active' : ''}" role="tab" aria-selected="${activeCardDocTab === 'notes'}" onclick="switchCardDocTab('${nid}', 'notes')">
+            <button type="button" class="doc-subtab-btn card-mode-tab ${activeCardDocTab === 'notes' ? 'is-active active' : ''}" data-subtab="notes" role="tab" aria-selected="${activeCardDocTab === 'notes'}" onclick="switchCardDocTab('${nid}', 'notes')">
               <span class="doc-subtab-icon">${NOTES_TREE_ICON.notesTab}</span>
               <span>${esc(t('cardSubTabNotes'))}</span>
-              ${docCount > 0 ? `<span class="doc-subtab-count">(${docCount})</span>` : ''}
+              <span class="doc-subtab-count" data-subtab-count="notes">${docCount > 0 ? `(${docCount})` : ''}</span>
             </button>
+            <span class="doc-subtabs-indicator" aria-hidden="true"></span>
           </div>`;
+      }
+
+      function syncCardSubTabIndicator(instant = false) {
+        const bar = $('docSubTabsWrap')?.querySelector('.doc-subtabs-bar');
+        if (!bar) return;
+        const ind = bar.querySelector('.doc-subtabs-indicator');
+        const activeBtn = bar.querySelector('.doc-subtab-btn.is-active');
+        if (!ind || !activeBtn) return;
+        const applyPos = () => {
+          const left = activeBtn.offsetLeft || 0;
+          const width = activeBtn.offsetWidth || 0;
+          if (!width) return;
+          if (instant) {
+            ind.style.transition = 'none';
+            ind.style.width = `${width}px`;
+            ind.style.transform = `translateX(${left}px)`;
+            ind.classList.add('is-ready');
+            void ind.offsetWidth;
+            ind.style.transition = '';
+          } else {
+            ind.style.width = `${width}px`;
+            ind.style.transform = `translateX(${left}px)`;
+            ind.classList.add('is-ready');
+          }
+        };
+        if (instant) requestAnimationFrame(applyPos);
+        else applyPos();
       }
 
       function updateCardSubTabsDom(noteId) {
         const wrap = $('docSubTabsWrap');
         const note = notes.find(n => n.id === noteId);
         if (!wrap || !note) return;
-        wrap.innerHTML = renderCardSubTabsHtml(note);
+        const bar = wrap.querySelector('.doc-subtabs-bar');
+        if (!bar) {
+          wrap.innerHTML = renderCardSubTabsHtml(note);
+          syncCardSubTabIndicator(true);
+          return;
+        }
+        const docCount = countNotesTreeDocs(note.notesTree);
+        const stepsCount = Array.isArray(note.steps) ? note.steps.length : 0;
+        bar.querySelectorAll('.doc-subtab-btn').forEach(btn => {
+          const isAct = btn.dataset.subtab === activeCardDocTab;
+          btn.classList.toggle('is-active', isAct);
+          btn.classList.toggle('active', isAct);
+          btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
+        });
+        const stepsBadge = bar.querySelector('[data-subtab-count="steps"]');
+        if (stepsBadge) stepsBadge.textContent = stepsCount > 0 ? `(${stepsCount})` : '';
+        const notesBadge = bar.querySelector('[data-subtab-count="notes"]');
+        if (notesBadge) notesBadge.textContent = docCount > 0 ? `(${docCount})` : '';
+        syncCardSubTabIndicator(false);
       }
 
       function switchCardDocTab(noteId, tab) {
@@ -28671,7 +28904,7 @@
             const children = Array.isArray(item.children) ? item.children : [];
             const childCount = children.length;
             return `
-              <div class="notes-tree-row is-folder ${!isCollapsed && childCount > 0 ? 'is-expanded' : ''}" style="--tree-depth:${depth};" data-tree-node-id="${itemId}"
+              <div class="notes-tree-row note-tree-row is-folder ${!isCollapsed && childCount > 0 ? 'is-expanded' : ''}" style="--tree-depth:${depth};" data-tree-node-id="${itemId}"
                    draggable="${isEditing ? 'false' : 'true'}"
                    ondragstart="onNotesNodeDragStart(event, '${nid}', '${itemId}')"
                    ondragover="onNotesNodeDragOver(event, '${nid}', '${itemId}', true)"
@@ -28691,7 +28924,7 @@
                        onkeydown="onNotesRenameKeydown(event, '${nid}', '${itemId}', this)"
                        onblur="commitRenameNotesTreeNode('${nid}', '${itemId}', this.value)">`
                   : `<span class="notes-tree-name">${esc(item.name)}</span>`}
-                ${!isEditing && childCount > 0 ? `<span class="notes-tree-meta">${childCount}</span>` : ''}
+                ${!isEditing && childCount > 0 ? `<span class="notes-tree-meta">${esc(t('notesFolderItemsCount')(childCount))}</span>` : ''}
                 <span class="notes-tree-actions" onclick="event.stopPropagation()">
                   <button type="button" class="notes-tree-act-btn" onclick="createNotesTreeNode('${nid}','doc','${itemId}')" title="${esc(t('notesAddChildDocTip'))}" aria-label="${esc(t('notesAddChildDocTip'))}">${NOTES_TREE_ICON.addPlus}</button>
                   <button type="button" class="notes-tree-act-btn" onclick="createNotesTreeNode('${nid}','folder','${itemId}')" title="${esc(t('notesAddChildFolderTip'))}" aria-label="${esc(t('notesAddChildFolderTip'))}">${NOTES_TREE_ICON.addFolder}</button>
@@ -28703,7 +28936,7 @@
           }
           const blockCount = Array.isArray(item.steps) ? item.steps.length : 0;
           return `
-            <div class="notes-tree-row is-doc" style="--tree-depth:${depth};" data-tree-node-id="${itemId}"
+            <div class="notes-tree-row note-tree-row is-doc" style="--tree-depth:${depth};" data-tree-node-id="${itemId}"
                  draggable="${isEditing ? 'false' : 'true'}"
                  ondragstart="onNotesNodeDragStart(event, '${nid}', '${itemId}')"
                  ondragover="onNotesNodeDragOver(event, '${nid}', '${itemId}', false)"
@@ -28732,8 +28965,6 @@
       function renderNotesFolderCrumbHtml(noteId, folderNode, trail = []) {
         const nid = esc(noteId);
         const fid = esc(folderNode.id);
-        const parentCrumb = Array.isArray(trail) && trail.length > 0 ? trail[trail.length - 1] : null;
-        const backTarget = parentCrumb ? `'${esc(parentCrumb.id)}'` : 'null';
         const trailHtml = (Array.isArray(trail) ? trail : []).map(f => {
           const ancId = esc(f.id);
           return `<span class="note-crumb-sep">›</span><button type="button" class="note-crumb-item"
@@ -28744,7 +28975,6 @@
         }).join('');
         return `
           <nav class="note-breadcrumb-bar" aria-label="Folder path">
-            <button type="button" class="note-crumb-back" onclick="navigateNotesCrumb('${nid}', ${backTarget})" title="${esc(t('notesBackToTree'))}" aria-label="Back">←</button>
             <button type="button" class="note-crumb-item"
               onclick="navigateNotesCrumb('${nid}', null)"
               ondragover="onNotesCrumbDragOver(event, '${nid}', null)"
@@ -28805,15 +29035,12 @@
       function renderNotesDocCrumbHtml(noteId, subDoc, trail = []) {
         const nid = esc(noteId);
         const did = esc(subDoc.id);
-        const parentFolder = Array.isArray(trail) && trail.length > 0 ? trail[trail.length - 1] : null;
-        const backTarget = parentFolder ? `'${esc(parentFolder.id)}'` : 'null';
         const trailHtml = (Array.isArray(trail) ? trail : []).map(f => {
           const fid = esc(f.id);
           return `<span class="note-crumb-sep">›</span><button type="button" class="note-crumb-item" onclick="navigateNotesCrumb('${nid}', '${fid}')">${esc(f.name)}</button>`;
         }).join('');
         return `
           <nav class="note-breadcrumb-bar" aria-label="Document path">
-            <button type="button" class="note-crumb-back" onclick="navigateNotesCrumb('${nid}', ${backTarget})" title="${esc(t('notesBackToTree'))}" aria-label="Back">←</button>
             <button type="button" class="note-crumb-item" onclick="navigateNotesCrumb('${nid}', null)">${esc(t('notesBackToTree'))}</button>
             ${trailHtml}
             <span class="note-crumb-sep">›</span>
@@ -29057,10 +29284,10 @@
                 <button type="button" id="docCompleteBtn" class="doc-act-btn done ${note.completed ? 'is-done' : ''}" onclick="toggleNoteComplete('${nid}')" title="${esc(note.completed ? t('completed') : t('done'))}">
                   ${ICON.check}<span class="doc-act-lbl-hide-sm">${esc(note.completed ? t('completed') : t('done'))}</span>
                 </button>
-                <button type="button" id="docMetaToggleBtn" class="doc-act-btn info ${docMetaEditorOpen ? 'is-active' : ''}" onclick="toggleDocMetaPanel()" title="${esc(t('docCardInfo'))}">
+                <button type="button" id="docMetaToggleBtn" class="doc-act-btn info doc-act-secondary ${docMetaEditorOpen ? 'is-active' : ''}" onclick="toggleDocMetaPanel()" title="${esc(t('docCardInfo'))}">
                   ${DOC_GEAR_SVG}<span class="doc-act-lbl-hide-sm">${esc(t('docCardInfo'))}</span>
                 </button>
-                <div class="doc-export-wrap" id="docExportWrap">
+                <div class="doc-export-wrap doc-act-secondary" id="docExportWrap">
                   <button type="button" class="doc-act-btn" onclick="toggleDocExportMenu(event)" title="${esc(t('docExportBtn'))}">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                     <span class="doc-act-lbl-hide-sm">${esc(t('docExportBtn'))}</span>
@@ -29074,9 +29301,29 @@
                     </button>
                   </div>
                 </div>
-                <button type="button" class="doc-act-icon-btn" onclick="deleteNote('${nid}')" title="${esc(t('del'))}" aria-label="${esc(t('del'))}">
+                <button type="button" class="doc-act-icon-btn doc-act-secondary" onclick="deleteNote('${nid}')" title="${esc(t('del'))}" aria-label="${esc(t('del'))}">
                   ${DOC_TRASH_SVG}
                 </button>
+                <div class="doc-more-wrap" id="docMoreWrap">
+                  <button type="button" class="doc-act-btn" onclick="toggleDocMoreMenu(event)" title="More actions" aria-label="More actions">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+                  </button>
+                  <div class="doc-more-menu" role="menu">
+                    <button type="button" class="doc-export-item" onclick="closeDocMoreMenu(); toggleDocMetaPanel();">
+                      ${DOC_GEAR_SVG}<span>${esc(t('docCardInfo'))}</span>
+                    </button>
+                    <button type="button" class="doc-export-item" onclick="closeDocMoreMenu(); exportNoteAsMarkdown('${nid}');">
+                      <span aria-hidden="true">📄</span><span>${esc(t('docExportMd'))}</span>
+                    </button>
+                    <button type="button" class="doc-export-item" onclick="closeDocMoreMenu(); copyNotePlainOutline('${nid}');">
+                      <span aria-hidden="true">📋</span><span>${esc(t('docExportCopyText'))}</span>
+                    </button>
+                    <div class="doc-more-sep"></div>
+                    <button type="button" class="doc-export-item is-danger" onclick="closeDocMoreMenu(); deleteNote('${nid}');">
+                      ${DOC_TRASH_SVG}<span>${esc(t('del'))}</span>
+                    </button>
+                  </div>
+                </div>
               </div>
             </header>
 
@@ -29124,6 +29371,7 @@
         requestAnimationFrame(() => {
           docAutoResizeTitle($('docTitleInput'));
           wfResizeAllInputs();
+          syncCardSubTabIndicator(true);
         });
       }
 
@@ -33543,8 +33791,29 @@
           }
         }
 
+        const activeEl = document.activeElement;
+        const isTypingFocused = Boolean(activeEl && (/INPUT|TEXTAREA|SELECT/.test(activeEl.tagName) || activeEl.isContentEditable));
+
+        // Global Batch Edit Desktop Keyboard Shortcuts (only when Batch Edit is active and not typing)
+        if (isBatchMode && !activeNoteDocId && !isTypingFocused && !document.querySelector('.modal-overlay.open') && !chatOpen) {
+          if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key.toLowerCase() === 'a' || e.code === 'KeyA')) {
+            e.preventDefault();
+            selectAllCurrentNotes(true);
+            return;
+          }
+          if (!e.ctrlKey && !e.metaKey && !e.altKey && (e.key === 'Delete' || e.key === 'Backspace')) {
+            if (selectedNoteIds.size > 0) {
+              e.preventDefault();
+              deleteBatchSelected();
+              return;
+            }
+          }
+        }
+
         if (e.key === 'Escape') {
           if (activeDocToolbarMenu || docShortcutPopoverPinned) { closeAllDocToolbarMenus(); return; }
+          if ($('docMoreWrap')?.classList.contains('is-open')) { closeDocMoreMenu(); return; }
+          if ($('docExportWrap')?.classList.contains('is-open')) { $('docExportWrap').classList.remove('is-open'); return; }
           if (document.querySelector('.custom-select.open')) { closeAllCustomSelects(); return; }
           if (document.querySelector('.attach-menu.open')) { closeAllAttachMenus(); return; }
           if (chatOpen) { closeChatDrawer(); return; }
@@ -33558,14 +33827,17 @@
             }
           });
           if (closedModal) return;
-          const activeEl = document.activeElement;
-          const isTypingFocused = Boolean(activeEl && (/INPUT|TEXTAREA|SELECT/.test(activeEl.tagName) || activeEl.isContentEditable));
+          if (isBatchMode && !activeNoteDocId && !isTypingFocused) {
+            e.preventDefault();
+            toggleBatchMode();
+            return;
+          }
           if (activeNoteDocId && !isTypingFocused) {
             closeNoteDocumentView();
           }
           return;
         }
-        if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || document.activeElement?.isContentEditable || e.ctrlKey || e.metaKey || e.altKey || document.querySelector('.modal-overlay.open')) return;
+        if (isTypingFocused || e.ctrlKey || e.metaKey || e.altKey || document.querySelector('.modal-overlay.open')) return;
         if (activeNoteDocId) return;
         if (e.key === '/') { e.preventDefault(); $('quickPromptInput').focus(); }
         else if (e.key.toLowerCase() === 'n') { e.preventDefault(); openNewModal(); }
@@ -34749,6 +35021,14 @@ ${transcriptText.slice(0, 28000)}`;
         if (expWrap && expWrap.classList.contains('is-open') && !expWrap.contains(ev.target)) {
           expWrap.classList.remove('is-open');
         }
+        const moreWrap = $('docMoreWrap');
+        if (moreWrap && moreWrap.classList.contains('is-open') && !moreWrap.contains(ev.target)) {
+          moreWrap.classList.remove('is-open');
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        if (activeNoteDocId) syncCardSubTabIndicator(true);
       });
 
       // Boot & Liquid-Mercury Nav Indicator Sync
